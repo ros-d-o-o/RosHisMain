@@ -1,0 +1,1463 @@
+If Ime = 'dmIzpisiOsnova_sqlOsebje' Then 
+  Begin 
+   DataSet.SQL.Clear; 
+   DataSet.SQL.Add(' SELECT OSEBA_ID, NAZIV, FUNKCIJA FROM OSEBJE'+
+' ');
+  End Else 
+If Ime = 'dmIzpisiOsnova_sqlNacPlac' Then 
+  Begin 
+   DataSet.SQL.Clear; 
+   DataSet.SQL.Add(' SELECT PLACILO_ID, NAZIV, METODA, VRSTA, MAGNETNA_KARTICA, VZPOREDNO_KNJIZENJE_V, INKASO FROM NACPLAC'+
+' ');
+  End Else 
+If Ime = 'dmIzpisiOsnova_sqlStrm' Then 
+  Begin 
+   DataSet.SQL.Clear; 
+   DataSet.SQL.Add(' SELECT STR_MESTO_ID, TIP_STR_MESTO ,  NAZIV FROM STR_MESTO'+
+' ');
+  End Else 
+If Ime = 'dmIzpisiOsnova_sqlEMere' Then 
+  Begin 
+   DataSet.SQL.Clear; 
+   DataSet.SQL.Add(' SELECT EMERE_ID,  ENOTA_NAZIV FROM EMEREDAT'+
+' ');
+  End Else 
+If Ime = 'dmIzpisiOsnova_sqlNivo2' Then 
+  Begin 
+   DataSet.SQL.Clear; 
+   DataSet.SQL.Add(' SELECT NIVO2_ID, NAZIV FROM NIVO2'+
+' ');
+  End Else 
+If Ime = 'dmIzpisiOsnova_sqlNivo4' Then 
+  Begin 
+   DataSet.SQL.Clear; 
+   DataSet.SQL.Add(' SELECT NIVO4_ID, NAZIV FROM NIVO4'+
+' ');
+  End Else 
+If Ime = 'dmIzpisiOsnova_sqlNivo3' Then 
+  Begin 
+   DataSet.SQL.Clear; 
+   DataSet.SQL.Add(' SELECT NIVO3_ID, NAZIV FROM NIVO3'+
+' ');
+  End Else 
+If Ime = 'dmIzpisiOsnova_sqlKuDo' Then 
+  Begin 
+   DataSet.SQL.Clear; 
+   DataSet.SQL.Add(' SELECT PARTNER_ID, NAZIV FROM PARTNER'+
+' '+
+' ');
+  End Else 
+If Ime = 'dmIzpisiOsnova_sqlNivo1' Then 
+  Begin 
+   DataSet.SQL.Clear; 
+   DataSet.SQL.Add(' SELECT NIVO1_ID, NAZIV FROM NIVO1'+
+' ');
+  End Else 
+If Ime = 'dmObracuni_sqlObracunProdajeT' Then 
+  Begin 
+   DataSet.SQL.Clear; 
+   DataSet.SQL.Add(' SELECT A.TOCILNICA_ID , '+
+' A.NIVO4_ID, '+
+' B.NIVO2_ID, '+
+' SUM(A.KOLICINA) AS KOL, '+
+' (SUM(A.PRODAJNA_CENA * A.KOLICINA) / SUM(KOLICINA)) AS PRODAJNA_CENA  ,'+
+' SUM(A.ZNESEK- (A.ZNESEK-A.KOLICINA*B.POLNJENJE)*DECODE(B.NIVO1_ID,8,DECODE(B.TEZA,1,1,0),0)) AS NETOZNESEK ,'+
+' SUM(A.ZNESEK) AS ZNESEK ,'+
+' B.ENOTA_MERE_ID, B.NAZIV_ZA_RAC  '+
+'  FROM MATOBRA A, NIVO4 B'+
+'    WHERE A.NIVO4_ID = B.NIVO4_ID'+
+'          AND         '+
+'            ((B.NIVO1_ID BETWEEN 3 AND 5 OR B.NIVO1_ID = 8) '+
+'               AND (:TIP = 11) AND A.TOCILNICA_ID BETWEEN  :OdToc  AND  :DoToc ) '+
+'          AND'+
+'                   ('+
+'                   (A.DATUM < :DoDne '+
+'                   AND A.DATUM > :OdDne)'+
+'                   OR'+
+'                   ((A.DATUM = :DoDne'+
+'                   AND A.URA <= :DoUre'+
+'                   AND A.DATUM <> :OdDne)'+
+'                   OR '+
+'                   (A.DATUM = :OdDne'+
+'                   AND A.URA >= :OdUre'+
+'                   AND A.DATUM <> :DoDne)'+
+'                   OR '+
+'                   (A.DATUM = :OdDne'+
+'                   AND A.DATUM = :DoDne'+
+'                   AND A.URA >= :OdUre'+
+'                   AND A.URA <= :DoUre))'+
+'                   )'+
+' GROUP BY A.TOCILNICA_ID, A.NIVO4_ID, B.NIVO2_ID,   B.ENOTA_MERE_ID, B.NAZIV_ZA_RAC '+
+' ORDER BY A.TOCILNICA_ID, B.NIVO2_ID, A.NIVO4_ID'+
+' ');
+  End Else 
+If Ime = 'dmObracuni_sqlObracunProdajeK' Then 
+  Begin 
+   DataSet.SQL.Clear; 
+   DataSet.SQL.Add(' SELECT A.KUHINJA_ID , '+
+' A.NIVO4_ID, '+
+' B.NIVO2_ID, '+
+' SUM(A.KOLICINA)  AS KOL, '+
+' (SUM ( A.PRODAJNA_CENA * A.KOLICINA) / SUM(A.KOLICINA )) AS PRODAJNA_CENA , '+
+' SUM(A.ZNESEK- (A.ZNESEK-A.KOLICINA*B.POLNJENJE)*DECODE(B.NIVO1_ID,8,DECODE(B.TEZA,1,1,0),0)) AS NETOZNESEK ,'+
+' SUM(A.ZNESEK) AS ZNESEK ,'+
+' B.ENOTA_MERE_ID, '+
+' B.NAZIV_ZA_RAC  '+
+'  FROM MATOBRA A, NIVO4 B'+
+'    WHERE A.NIVO4_ID = B.NIVO4_ID'+
+'          AND         '+
+'            (NOT(B.NIVO1_ID BETWEEN 3 AND 5 OR B.NIVO1_ID = 8) '+
+'               AND (:TIP = 12) AND A.KUHINJA_ID BETWEEN  :OdToc  AND  :DoToc ) '+
+'          AND'+
+'                   ('+
+'                   (A.DATUM < :DoDne '+
+'                   AND A.DATUM > :OdDne)'+
+'                   OR'+
+'                   ((A.DATUM = :DoDne'+
+'                   AND A.URA <= :DoUre'+
+'                   AND A.DATUM <> :OdDne)'+
+'                   OR '+
+'                   (A.DATUM = :OdDne'+
+'                   AND A.URA >= :OdUre'+
+'                   AND A.DATUM <> :DoDne)'+
+'                   OR '+
+'                   (A.DATUM = :OdDne'+
+'                   AND A.DATUM = :DoDne'+
+'                   AND A.URA >= :OdUre'+
+'                   AND A.URA <= :DoUre))'+
+'                   )'+
+' GROUP BY A.KUHINJA_ID, A.NIVO4_ID, B.NIVO2_ID,   B.ENOTA_MERE_ID, B.NAZIV_ZA_RAC '+
+' ORDER BY A.KUHINJA_ID, B.NIVO2_ID, A.NIVO4_ID'+
+' ');
+  End Else 
+If Ime = 'dmObracuni_sqlObracunProdajeTKont' Then 
+  Begin 
+   DataSet.SQL.Clear; 
+   DataSet.SQL.Add(' SELECT A.TOCILNICA_ID , '+
+' A.NIVO4_ID, '+
+' B.NIVO2_ID, '+
+' SUM(DECODE(A.KOLICINA*A.ENOTA_PRODAJE_ID,0,A.KOLICINA,A.KOLICINA*A.ENOTA_PRODAJE_ID)) AS KOL, '+
+' CENA AS PRODAJNA_CENA  ,'+
+' SUM(A.ZNESEK- (A.ZNESEK-A.KOLICINA*B.POLNJENJE)*DECODE(B.NIVO1_ID,8,DECODE(B.TEZA,1,1,0),0)) AS NETOZNESEK ,'+
+' SUM(A.ZNESEK) AS ZNESEK ,'+
+' B.ENOTA_MERE_ID, '+
+' B.NAZIV_ZA_RAC  '+
+'  FROM RACPOZIC A, NIVO4 B'+
+'    WHERE A.NIVO4_ID = B.NIVO4_ID'+
+'          AND         '+
+'            ((B.NIVO1_ID BETWEEN 3 AND 5 OR B.NIVO1_ID = 8) '+
+'               AND (:TIP = 11) AND A.TOCILNICA_ID BETWEEN  :OdToc  AND  :DoToc ) '+
+'          AND'+
+'                   ('+
+'                   (A.DATUM < :DoDne '+
+'                   AND A.DATUM > :OdDne)'+
+'                   OR'+
+'                   ((A.DATUM = :DoDne'+
+'                   AND A.URA <= :DoUre'+
+'                   AND A.DATUM <> :OdDne)'+
+'                   OR '+
+'                   (A.DATUM = :OdDne'+
+'                   AND A.URA >= :OdUre'+
+'                   AND A.DATUM <> :DoDne)'+
+'                   OR '+
+'                   (A.DATUM = :OdDne'+
+'                   AND A.DATUM = :DoDne'+
+'                   AND A.URA >= :OdUre'+
+'                   AND A.URA <= :DoUre))'+
+'                   )'+
+' GROUP BY A.CENA, A.TOCILNICA_ID, A.NIVO4_ID, B.NIVO2_ID,   B.ENOTA_MERE_ID, B.NAZIV_ZA_RAC '+
+' ORDER BY A.TOCILNICA_ID, B.NIVO2_ID, A.NIVO4_ID'+
+' ');
+  End Else 
+If Ime = 'dmObracuni_sqlObracunProdajeKKont' Then 
+  Begin 
+   DataSet.SQL.Clear; 
+   DataSet.SQL.Add(' SELECT A.KUHINJA_ID , '+
+' A.NIVO4_ID, '+
+' B.NIVO2_ID, '+
+' SUM(DECODE(A.KOLICINA*A.ENOTA_PRODAJE_ID,0,A.KOLICINA,A.KOLICINA*A.ENOTA_PRODAJE_ID)) AS KOL, '+
+' CENA AS PRODAJNA_CENA  ,'+
+' SUM(A.ZNESEK- (A.ZNESEK-A.KOLICINA*B.POLNJENJE)*DECODE(B.NIVO1_ID,8,DECODE(B.TEZA,1,1,0),0)) AS NETOZNESEK ,'+
+' SUM(A.ZNESEK) AS ZNESEK ,'+
+' B.ENOTA_MERE_ID, '+
+' B.NAZIV_ZA_RAC  '+
+'  FROM RACPOZIC A, NIVO4 B'+
+'    WHERE A.NIVO4_ID = B.NIVO4_ID'+
+'          AND         '+
+'            (NOT(B.NIVO1_ID BETWEEN 3 AND 5 OR B.NIVO1_ID = 8) '+
+'               AND (:TIP = 12) AND A.KUHINJA_ID BETWEEN  :OdToc  AND  :DoToc ) '+
+'          AND'+
+'                   ('+
+'                   (A.DATUM < :DoDne '+
+'                   AND A.DATUM > :OdDne)'+
+'                   OR'+
+'                   ((A.DATUM = :DoDne'+
+'                   AND A.URA <= :DoUre'+
+'                   AND A.DATUM <> :OdDne)'+
+'                   OR '+
+'                   (A.DATUM = :OdDne'+
+'                   AND A.URA >= :OdUre'+
+'                   AND A.DATUM <> :DoDne)'+
+'                   OR '+
+'                   (A.DATUM = :OdDne'+
+'                   AND A.DATUM = :DoDne'+
+'                   AND A.URA >= :OdUre'+
+'                   AND A.URA <= :DoUre))'+
+'                   )'+
+' GROUP BY A.CENA, A.KUHINJA_ID, A.NIVO4_ID, B.NIVO2_ID,   B.ENOTA_MERE_ID, B.NAZIV_ZA_RAC '+
+' ORDER BY A.KUHINJA_ID, B.NIVO2_ID, A.NIVO4_ID'+
+' ');
+  End Else 
+If Ime = 'dmObracuni_sqlProdajaTocilniceZaKuhinjo' Then 
+  Begin 
+   DataSet.SQL.Clear; 
+   DataSet.SQL.Add(' SELECT A.KUHINJA_ID , '+
+' A.TOCILNICA_ID,'+
+' A.NIVO4_ID, '+
+' B.NIVO2_ID, '+
+' SUM(DECODE(A.KOLICINA*A.ENOTA_PRODAJE_ID,0,A.KOLICINA,A.KOLICINA*A.ENOTA_PRODAJE_ID)) AS KOL, '+
+' CENA AS PRODAJNA_CENA  ,'+
+' SUM(A.ZNESEK- (A.ZNESEK-A.KOLICINA*B.POLNJENJE)*DECODE(B.NIVO1_ID,8,DECODE(B.TEZA,1,1,0),0)) AS NETOZNESEK ,'+
+' SUM(A.ZNESEK) AS ZNESEK ,'+
+' B.ENOTA_MERE_ID, '+
+' B.NAZIV_ZA_RAC  '+
+'  FROM RACPOZIC A, NIVO4 B'+
+'    WHERE A.NIVO4_ID = B.NIVO4_ID'+
+'          AND NOT(B.NIVO1_ID BETWEEN 3 AND 5 OR B.NIVO1_ID = 8) '+
+'          AND A.KUHINJA_ID =   :DoToc '+
+'          AND A.TOCILNICA_ID = :OdToc '+
+'          AND (:Tip = :Tip)'+
+'          AND'+
+'                   ('+
+'                   (A.DATUM < :DoDne '+
+'                   AND A.DATUM > :OdDne)'+
+'                   OR'+
+'                   ((A.DATUM = :DoDne'+
+'                   AND A.URA <= :DoUre'+
+'                   AND A.DATUM <> :OdDne)'+
+'                   OR '+
+'                   (A.DATUM = :OdDne'+
+'                   AND A.URA >= :OdUre'+
+'                   AND A.DATUM <> :DoDne)'+
+'                   OR '+
+'                   (A.DATUM = :OdDne'+
+'                   AND A.DATUM = :DoDne'+
+'                   AND A.URA >= :OdUre'+
+'                   AND A.URA <= :DoUre))'+
+'                   )'+
+' GROUP BY A.TOCILNICA_ID, A.CENA, A.KUHINJA_ID, A.NIVO4_ID, B.NIVO2_ID,   B.ENOTA_MERE_ID, B.NAZIV_ZA_RAC '+
+' ORDER BY A.KUHINJA_ID, B.NIVO2_ID, A.NIVO4_ID'+
+' ');
+  End Else 
+If Ime = 'dmObracuni_sqlBckUp' Then 
+  Begin 
+   DataSet.SQL.Clear; 
+   DataSet.SQL.Add(' SELECT A.KUHINJA_ID , '+
+' A.NIVO4_ID, '+
+' B.NIVO2_ID, '+
+' SUM(A.KOLICINA)  AS KOL, '+
+' (SUM ( A.PRODAJNA_CENA * A.KOLICINA) / SUM(A.KOLICINA )) AS PRODAJNA_CENA , '+
+' SUM(A.ZNESEK- (A.ZNESEK-A.KOLICINA*B.POLNJENJE)*DECODE(B.NIVO1_ID,8,DECODE(B.TEZA,1,1,0),0)) AS NETOZNESEK ,'+
+' SUM(A.ZNESEK) AS ZNESEK ,'+
+' B.ENOTA_MERE_ID, '+
+' B.NAZIV_ZA_RAC  '+
+'  FROM MATOBRA A, NIVO4 B'+
+'    WHERE A.NIVO4_ID = B.NIVO4_ID'+
+'          AND         '+
+'            (NOT(B.NIVO1_ID BETWEEN 3 AND 5 OR B.NIVO1_ID = 8) '+
+'               AND (:TIP = 12) AND A.KUHINJA_ID BETWEEN  :OdToc  AND  :DoToc ) '+
+'          AND'+
+'                   ('+
+'                   (A.DATUM < :DoDne '+
+'                   AND A.DATUM > :OdDne)'+
+'                   OR'+
+'                   ((A.DATUM = :DoDne'+
+'                   AND A.URA <= :DoUre'+
+'                   AND A.DATUM <> :OdDne)'+
+'                   OR '+
+'                   (A.DATUM = :OdDne'+
+'                   AND A.URA >= :OdUre'+
+'                   AND A.DATUM <> :DoDne)'+
+'                   OR '+
+'                   (A.DATUM = :OdDne'+
+'                   AND A.DATUM = :DoDne'+
+'                   AND A.URA >= :OdUre'+
+'                   AND A.URA <= :DoUre))'+
+'                   )'+
+' GROUP BY A.KUHINJA_ID, A.NIVO4_ID, B.NIVO2_ID,   B.ENOTA_MERE_ID, B.NAZIV_ZA_RAC '+
+' ORDER BY A.KUHINJA_ID, B.NIVO2_ID, A.NIVO4_ID'+
+' ');
+  End Else 
+If Ime = 'dmSQL_SQL' Then 
+  Begin 
+   DataSet.SQL.Clear; 
+   DataSet.SQL.Add(' ');
+  End Else 
+If Ime = 'dmFinancni_sqlFPAnaD' Then 
+  Begin 
+   DataSet.SQL.Clear; 
+   DataSet.SQL.Add(' SELECT (A.DATUM + DECODE(ROUND(A.URA+0.291666), TO_DATE('30.12.1899','DD.MM.YYYY'),-1,TO_DATE('31.12.1899','DD.MM.YYYY'),0,0)) AS OBRACUNSKI_DAN, '+
+'         SUM(A.ZNESEK* DECODE(A.PLACILO_ID,102,1,0)) AS STORNO, '+
+'         SUM(A.ZNESEK) AS ZNESEK , '+
+'         SUM(A.ZNESEK*DECODE(B.INKASO,2,1,0)) AS NEINKASO,'+
+'         A.PLACILO_ID, A.TOCILNICA_ID '+
+' FROM FINOBRA A, NACPLAC B'+
+'    WHERE A.TOCILNICA_ID BETWEEN  :OdToc  AND  :DoToc '+
+'          AND A.PLACILO_ID=B.PLACILO_ID'+
+'          AND'+
+'                   ('+
+'                   (A.DATUM < :DoDne '+
+'                   AND A.DATUM > :OdDne)'+
+'                   OR'+
+'                   ((A.DATUM = :DoDne'+
+'                   AND A.URA <= :DoUre'+
+'                   AND A.DATUM <> :OdDne)'+
+'                   OR '+
+'                   (A.DATUM = :OdDne'+
+'                   AND A.URA >= :OdUre'+
+'                   AND A.DATUM <> :DoDne)'+
+'                   OR '+
+'                   (A.DATUM = :OdDne'+
+'                   AND A.DATUM = :DoDne'+
+'                   AND A.URA >= :OdUre'+
+'                   AND A.URA <= :DoUre))'+
+'                   )'+
+' GROUP BY A.PLACILO_ID, A.TOCILNICA_ID, (A.DATUM + DECODE(ROUND(A.URA+0.291666), TO_DATE('30.12.1899','DD.MM.YYYY'),-1,TO_DATE('31.12.1899','DD.MM.YYYY'),0,0))'+
+' ORDER BY A.TOCILNICA_ID, OBRACUNSKI_DAN, A.PLACILO_ID'+
+' ');
+  End Else 
+If Ime = 'dmFinancni_sqlFPAna' Then 
+  Begin 
+   DataSet.SQL.Clear; 
+   DataSet.SQL.Add(' SELECT   SUM(A.ZNESEK) AS ZNESEK, '+
+'                 SUM(A.ZNESEK* DECODE(A.PLACILO_ID,102,1,0)) AS STORNO, A.PLACILO_ID, A.TOCILNICA_ID, '+
+'                 SUM(A.ZNESEK*DECODE(B.INKASO,2,1,0)) AS NEINKASO'+
+' FROM FINOBRA A, NACPLAC B'+
+'    WHERE A.TOCILNICA_ID BETWEEN  :OdToc  AND  :DoToc '+
+'          AND A.PLACILO_ID=B.PLACILO_ID'+
+'          AND'+
+'                   ('+
+'                   (A.DATUM < :DoDne '+
+'                   AND A.DATUM > :OdDne)'+
+'                   OR'+
+'                   ((A.DATUM = :DoDne'+
+'                   AND A.URA <= :DoUre'+
+'                   AND A.DATUM <> :OdDne)'+
+'                   OR '+
+'                   (A.DATUM = :OdDne'+
+'                   AND A.URA >= :OdUre'+
+'                   AND A.DATUM <> :DoDne)'+
+'                   OR '+
+'                   (A.DATUM = :OdDne'+
+'                   AND A.DATUM = :DoDne'+
+'                   AND A.URA >= :OdUre'+
+'                   AND A.URA <= :DoUre))'+
+'                   )'+
+' GROUP BY A.PLACILO_ID, A.TOCILNICA_ID'+
+' ORDER BY A.TOCILNICA_ID,  A.PLACILO_ID'+
+' ');
+  End Else 
+If Ime = 'dmFinancni_sqlFPSinD' Then 
+  Begin 
+   DataSet.SQL.Clear; 
+   DataSet.SQL.Add(' SELECT (A.DATUM + DECODE(ROUND(A.URA+0.291666), TO_DATE('30.12.1899','DD.MM.YYYY'),-1,TO_DATE('31.12.1899','DD.MM.YYYY'),0,0)) AS OBRACUNSKI_DAN, '+
+'        SUM(A.ZNESEK* DECODE(A.PLACILO_ID,102,0,1)*DECODE(B.INKASO,1,1,0)) AS NETOZNESEK, '+
+'        SUM(A.ZNESEK* DECODE(A.PLACILO_ID,102,0,1)) AS ZNESEK, '+
+'        SUM(A.ZNESEK* DECODE(A.PLACILO_ID,102,1,0)) AS STORNO , A.TOCILNICA_ID FROM '+
+' FINOBRA A, NACPLAC B'+
+'    WHERE A.TOCILNICA_ID BETWEEN  :OdToc  AND  :DoToc '+
+'          AND A.PLACILO_ID=B.PLACILO_ID'+
+'          AND'+
+'                   ('+
+'                   (A.DATUM < :DoDne '+
+'                   AND A.DATUM > :OdDne)'+
+'                   OR'+
+'                   ((A.DATUM = :DoDne'+
+'                   AND A.URA <= :DoUre'+
+'                   AND A.DATUM <> :OdDne)'+
+'                   OR '+
+'                   (A.DATUM = :OdDne'+
+'                   AND A.URA >= :OdUre'+
+'                   AND A.DATUM <> :DoDne)'+
+'                   OR '+
+'                   (A.DATUM = :OdDne'+
+'                   AND A.DATUM = :DoDne'+
+'                   AND A.URA >= :OdUre'+
+'                   AND A.URA <= :DoUre))'+
+'                   )'+
+' GROUP BY A.TOCILNICA_ID, (A.DATUM + DECODE(ROUND(A.URA+0.291666), TO_DATE('30.12.1899','DD.MM.YYYY'),-1,TO_DATE('31.12.1899','DD.MM.YYYY'),0,0))'+
+' ORDER BY A.TOCILNICA_ID, OBRACUNSKI_DAN'+
+' ');
+  End Else 
+If Ime = 'dmFinancni_sqlFPSin' Then 
+  Begin 
+   DataSet.SQL.Clear; 
+   DataSet.SQL.Add(' SELECT     '+
+' SUM(A.ZNESEK* DECODE(A.PLACILO_ID,102,0,1)*DECODE(B.INKASO,1,1,0)) AS NETOZNESEK, '+
+' SUM(A.ZNESEK* DECODE(A.PLACILO_ID,102,0,1)) AS ZNESEK, '+
+' SUM(A.ZNESEK* DECODE(A.PLACILO_ID,102,1,0)) AS STORNO ,A.TOCILNICA_ID '+
+' FROM FINOBRA A, NACPLAC B'+
+'    WHERE A.TOCILNICA_ID BETWEEN  :OdToc  AND  :DoToc '+
+'          AND A.PLACILO_ID=B.PLACILO_ID'+
+'          AND'+
+'                   ('+
+'                   (A.DATUM < :DoDne '+
+'                   AND A.DATUM > :OdDne)'+
+'                   OR'+
+'                   ((A.DATUM = :DoDne'+
+'                   AND A.URA <= :DoUre'+
+'                   AND A.DATUM <> :OdDne)'+
+'                   OR '+
+'                   (A.DATUM = :OdDne'+
+'                   AND A.URA >= :OdUre'+
+'                   AND A.DATUM <> :DoDne)'+
+'                   OR '+
+'                   (A.DATUM = :OdDne'+
+'                   AND A.DATUM = :DoDne'+
+'                   AND A.URA >= :OdUre'+
+'                   AND A.URA <= :DoUre))'+
+'                   )'+
+' GROUP BY  A.TOCILNICA_ID'+
+' ORDER BY A.TOCILNICA_ID'+
+' ');
+  End Else 
+If Ime = 'dmFinancni_sqlFPKontrolni' Then 
+  Begin 
+   DataSet.SQL.Clear; 
+   DataSet.SQL.Add(' SELECT   C.KASIRAL, SUM(A.DELNI_ZNESEK) AS ZNESEK, '+
+'                 SUM(A.DELNI_ZNESEK* DECODE(A.PLACILO_ID,102,1,0)) AS STORNO, DECODE(A.PLACILO_ID,100,1,A.PLACILO_ID) AS PLACILO_ID, A.TOCILNICA_ID, '+
+'                 SUM(A.DELNI_ZNESEK* DECODE(B.INKASO,2,1,0)) AS NEINKASO'+
+' FROM RACPLACI A, NACPLAC B, RACGLAVA C'+
+'    WHERE A.TOCILNICA_ID = :OdToc'+
+'          AND A.PLACILO_ID=B.PLACILO_ID'+
+'          AND A.RACUN_ID = C.RACUN_ID'+
+'          AND ('+
+'                   (A.DATUM < :DoDne '+
+'                   AND A.DATUM > :OdDne)'+
+'                   OR'+
+'                   ((A.DATUM = :DoDne'+
+'                   AND A.URA <= :DoUre'+
+'                   AND A.DATUM <> :OdDne)'+
+'                   OR '+
+'                   (A.DATUM = :OdDne'+
+'                   AND A.URA >= :OdUre'+
+'                   AND A.DATUM <> :DoDne)'+
+'                   OR '+
+'                   (A.DATUM = :OdDne'+
+'                   AND A.DATUM = :DoDne'+
+'                   AND A.URA >= :OdUre'+
+'                   AND A.URA <= :DoUre))'+
+'                   )'+
+' GROUP BY DECODE(A.PLACILO_ID,100,1,A.PLACILO_ID)  , A.TOCILNICA_ID, C.KASIRAL'+
+' ORDER BY A.TOCILNICA_ID,  C.KASIRAL, PLACILO_ID'+
+' ');
+  End Else 
+If Ime = 'dmProdaja_sqlTMP_Seznam' Then 
+  Begin 
+   DataSet.SQL.Clear; 
+   DataSet.SQL.Add(' ');
+  End Else 
+If Ime = 'dmRacuni_sqlPozicije' Then 
+  Begin 
+   DataSet.SQL.Clear; 
+   DataSet.SQL.Add(' SELECT A.RACUN_ID, A.NIVO4_ID, A.KOLICINA, A.ENOTA_PRODAJE_ID, A.CENA, A.ZNESEK, B.NAZIV_ZA_RAC, B.ENOTA_MERE_ID  FROM RACPOZIC A, NIVO4 B'+
+' WHERE A.NIVO4_ID = B.NIVO4_ID'+
+' AND RACUN_ID = :Racun_id'+
+' ');
+  End Else 
+If Ime = 'dmRacuni_sqlRacuni' Then 
+  Begin 
+   DataSet.SQL.Clear; 
+   DataSet.SQL.Add(' SELECT PLACANO, RACUN_ID, ZNESEK, KASIRAL, DATUM, URA, STATUS, TOCILNICA_ID FROM RACGLAVA'+
+' WHERE KASIRAL BETWEEN :OdOsebe AND :DoOsebe'+
+'    AND  NOT((STATUS=3) OR (STATUS=5))'+
+'    AND      ('+
+'                   (DATUM < :DoDne '+
+'                   AND DATUM > :OdDne)'+
+'                   OR'+
+'                   ((DATUM = :DoDne'+
+'                   AND URA <= :DoUre'+
+'                   AND DATUM <> :OdDne)'+
+'                   OR '+
+'                   (DATUM = :OdDne'+
+'                   AND URA >= :OdUre'+
+'                   AND DATUM <> :DoDne)'+
+'                   OR '+
+'                   (DATUM = :OdDne'+
+'                   AND DATUM = :DoDne'+
+'                   AND URA >= :OdUre'+
+'                   AND URA <= :DoUre))'+
+'                   )'+
+' ORDER BY KASIRAL, RACUN_ID'+
+' ');
+  End Else 
+If Ime = 'dmRacuni_sqlPlacila' Then 
+  Begin 
+   DataSet.SQL.Clear; 
+   DataSet.SQL.Add(' SELECT RACUN_ID, PLACILO_ID, DELNI_ZNESEK FROM RACPLACI'+
+' WHERE RACUN_ID = :Racun_id'+
+' ');
+  End Else 
+If Ime = 'dmRacuni_sqlRacuniStrm' Then 
+  Begin 
+   DataSet.SQL.Clear; 
+   DataSet.SQL.Add(' SELECT PLACANO, RACUN_ID, ZNESEK, KASIRAL, DATUM, URA, STATUS, TOCILNICA_ID FROM RACGLAVA'+
+' WHERE TOCILNICA_ID BETWEEN :OdToc AND :DoToc'+
+'    AND  ((NOT(STATUS=3 OR STATUS=5)  AND  (0 = :Storno ))'+
+'       OR '+
+'             ((STATUS=3 OR STATUS=5)  AND  (1 = :Storno )))'+
+'    AND       ('+
+'                   (DATUM < :DoDne '+
+'                   AND DATUM > :OdDne)'+
+'                   OR'+
+'                   ((DATUM = :DoDne'+
+'                   AND URA <= :DoUre'+
+'                   AND DATUM <> :OdDne)'+
+'                   OR '+
+'                   (DATUM = :OdDne'+
+'                   AND URA >= :OdUre'+
+'                   AND DATUM <> :DoDne)'+
+'                   OR '+
+'                   (DATUM = :OdDne'+
+'                   AND DATUM = :DoDne'+
+'                   AND URA >= :OdUre'+
+'                   AND URA <= :DoUre))'+
+'                   )'+
+' ORDER BY TOCILNICA_ID, RACUN_ID'+
+' ');
+  End Else 
+If Ime = 'dmRacuni_sqlRacuniID' Then 
+  Begin 
+   DataSet.SQL.Clear; 
+   DataSet.SQL.Add(' SELECT PLACANO, RACUN_ID, ZNESEK, KASIRAL, DATUM, URA, STATUS, TOCILNICA_ID FROM RACGLAVA'+
+' WHERE RACUN_ID BETWEEN :OdRac AND :DoRac'+
+'    AND  NOT((STATUS=3) OR (STATUS=5))'+
+' ORDER BY RACUN_ID'+
+' ');
+  End Else 
+If Ime = 'dmRacuni_sqlRacPoUrah' Then 
+  Begin 
+   DataSet.SQL.Clear; 
+   DataSet.SQL.Add(' SELECT TOCILNICA_ID, (DATUM + DECODE(ROUND(URA+7/24), TO_DATE('30.12.1899','DD.MM.YYYY'),-1,TO_DATE('31.12.1899','DD.MM.YYYY'),0,0)) AS OBRACUNSKI_DAN,'+
+' SUM(ZNESEK * DECODE(TRUNC((URA-TRUNC(URA))*24),0,1,0)) AS T0001,'+
+' SUM(ZNESEK * DECODE(TRUNC((URA-TRUNC(URA))*24),1,1,0)) AS T0102, '+
+' SUM(ZNESEK * DECODE(TRUNC((URA-TRUNC(URA))*24),2,1,0)) AS T0203, '+
+' SUM(ZNESEK * DECODE(TRUNC((URA-TRUNC(URA))*24),3,1,0)) AS T0304, '+
+' SUM(ZNESEK * DECODE(TRUNC((URA-TRUNC(URA))*24),4,1,0)) AS T0405, '+
+' SUM(ZNESEK * DECODE(TRUNC((URA-TRUNC(URA))*24),5,1,0)) AS T0506, '+
+' SUM(ZNESEK * DECODE(TRUNC((URA-TRUNC(URA))*24),6,1,0)) AS T0607, '+
+' SUM(ZNESEK * DECODE(TRUNC((URA-TRUNC(URA))*24),7,1,0)) AS T0708, '+
+' SUM(ZNESEK * DECODE(TRUNC((URA-TRUNC(URA))*24),8,1,0)) AS T0809, '+
+' SUM(ZNESEK * DECODE(TRUNC((URA-TRUNC(URA))*24),9,1,0)) AS T0910, '+
+' SUM(ZNESEK * DECODE(TRUNC((URA-TRUNC(URA))*24),10,1,0)) AS T1011, '+
+' SUM(ZNESEK * DECODE(TRUNC((URA-TRUNC(URA))*24),11,1,0)) AS T1112, '+
+' SUM(ZNESEK * DECODE(TRUNC((URA-TRUNC(URA))*24),12,1,0)) AS T1213, '+
+' SUM(ZNESEK * DECODE(TRUNC((URA-TRUNC(URA))*24),13,1,0)) AS T1314, '+
+' SUM(ZNESEK * DECODE(TRUNC((URA-TRUNC(URA))*24),14,1,0)) AS T1415, '+
+' SUM(ZNESEK * DECODE(TRUNC((URA-TRUNC(URA))*24),15,1,0)) AS T1516, '+
+' SUM(ZNESEK * DECODE(TRUNC((URA-TRUNC(URA))*24),16,1,0)) AS T1617, '+
+' SUM(ZNESEK * DECODE(TRUNC((URA-TRUNC(URA))*24),17,1,0)) AS T1718, '+
+' SUM(ZNESEK * DECODE(TRUNC((URA-TRUNC(URA))*24),18,1,0)) AS T1819, '+
+' SUM(ZNESEK * DECODE(TRUNC((URA-TRUNC(URA))*24),19,1,0)) AS T1920, '+
+' SUM(ZNESEK * DECODE(TRUNC((URA-TRUNC(URA))*24),20,1,0)) AS T2021, '+
+' SUM(ZNESEK * DECODE(TRUNC((URA-TRUNC(URA))*24),21,1,0)) AS T2122, '+
+' SUM(ZNESEK * DECODE(TRUNC((URA-TRUNC(URA))*24),22,1,0)) AS T2223, '+
+' SUM(ZNESEK * DECODE(TRUNC((URA-TRUNC(URA))*24),23,1,0)) AS T2324 ,'+
+' SUM(ZNESEK) AS ZNESEK_TOTAL,'+
+' AVG(ZNESEK) AS POVPRECJE,'+
+' COUNT(ZNESEK) AS STEVILORAC'+
+'  FROM RACGLAVA'+
+' WHERE NOT(STATUS IN (3,5))'+
+' AND'+
+' ('+
+' (DATUM < :DoDne'+
+' AND DATUM > :OdDne)'+
+' OR'+
+' ((DATUM = :DoDne'+
+' AND URA <= :DoUre'+
+' AND DATUM <> :OdDne)'+
+' OR'+
+' (DATUM = :OdDne'+
+' AND URA >= :OdUre'+
+' AND DATUM <> :DoDne)'+
+' OR'+
+' (DATUM = :OdDne'+
+' AND DATUM = :DoDne'+
+' AND URA >= :OdUre'+
+' AND URA <= :DoUre))'+
+' )'+
+' AND TOCILNICA_ID BETWEEN :OdToc AND :DoToc'+
+' GROUP BY TOCILNICA_ID, (DATUM + DECODE(ROUND(URA+0.291666), TO_DATE('30.12.1899','DD.MM.YYYY'),-1,TO_DATE('31.12.1899','DD.MM.YYYY'),0,0))'+
+' ORDER BY TOCILNICA_ID,OBRACUNSKI_DAN'+
+' ');
+  End Else 
+If Ime = 'dmRacuni_sqlAvgNaRacun' Then 
+  Begin 
+   DataSet.SQL.Clear; 
+   DataSet.SQL.Add(' SELECT COUNT(RACUN_ID) AS ST_RACUNOV , AVG(ZNESEK) AS AVGZNESEK, AVG(PLACANO) AS AVGPLACANO, SUM(ZNESEK) AS ZNESEK_TOTAL, SUM(PLACANO) AS PLACANO_TOTAL, TOCILNICA_ID FROM RACGLAVA'+
+' WHERE TOCILNICA_ID BETWEEN :OdToc AND :DoToc'+
+'    AND  NOT(STATUS=3 OR STATUS=5)  '+
+'    AND       ('+
+'                   (DATUM < :DoDne '+
+'                   AND DATUM > :OdDne)'+
+'                   OR'+
+'                   ((DATUM = :DoDne'+
+'                   AND URA <= :DoUre'+
+'                   AND DATUM <> :OdDne)'+
+'                   OR '+
+'                   (DATUM = :OdDne'+
+'                   AND URA >= :OdUre'+
+'                   AND DATUM <> :DoDne)'+
+'                   OR '+
+'                   (DATUM = :OdDne'+
+'                   AND DATUM = :DoDne'+
+'                   AND URA >= :OdUre'+
+'                   AND URA <= :DoUre))'+
+'                   )'+
+' GROUP BY TOCILNICA_ID'+
+' ORDER BY TOCILNICA_ID'+
+' ');
+  End Else 
+If Ime = 'dmPromet_sqlPrometPoO' Then 
+  Begin 
+   DataSet.SQL.Clear; 
+   DataSet.SQL.Add(' SELECT     SUM(A.ZNESEK* DECODE(A.PLACILO_ID,102,1,0)) AS STORNO, A.OSEBA_ID, SUM(A.ZNESEK) AS ZNESEK, SUM(A.ZNESEK*DECODE(B.INKASO,2,1,0)) AS NEINKASO, A.PLACILO_ID  '+
+' FROM FINOBRA A, NACPLAC B'+
+'    WHERE A.OSEBA_ID BETWEEN :OdOsebe AND :DoOsebe'+
+'          AND A.PLACILO_ID=B.PLACILO_ID'+
+'          AND'+
+'                   ('+
+'                   (A.DATUM < :DoDne '+
+'                   AND A.DATUM > :OdDne)'+
+'                   OR'+
+'                   ((A.DATUM = :DoDne'+
+'                   AND A.URA <= :DoUre'+
+'                   AND A.DATUM <> :OdDne)'+
+'                   OR '+
+'                   (A.DATUM = :OdDne'+
+'                   AND A.URA >= :OdUre'+
+'                   AND A.DATUM <> :DoDne)'+
+'                   OR '+
+'                   (A.DATUM = :OdDne'+
+'                   AND A.DATUM = :DoDne'+
+'                   AND A.URA >= :OdUre'+
+'                   AND A.URA <= :DoUre))'+
+'                   )'+
+' GROUP BY A.OSEBA_ID, A.PLACILO_ID'+
+' ORDER BY A.OSEBA_ID,  A.PLACILO_ID'+
+' ');
+  End Else 
+If Ime = 'dmPromet_sqlPrometPoKuDo' Then 
+  Begin 
+   DataSet.SQL.Clear; 
+   DataSet.SQL.Add(' SELECT A.TOCILNICA_ID, A.DELNI_ZNESEK,  (A.DATUM + DECODE(ROUND(A.URA+7/24), TO_DATE('30.12.1899','DD.MM.YYYY'),-1,TO_DATE('31.12.1899','DD.MM.YYYY'),0,0)) AS OBRACUNSKI_DAN, A.RACUN_ID, A.PLACILO_ID, A.KUPEC_ID, A.ST_NAROCILNICE FROM RACPLACI A, NACPLAC B '+
+' WHERE A.PLACILO_ID = B.PLACILO_ID'+
+'   AND A.KUPEC_ID BETWEEN :OdKuDo AND :DoKuDo'+
+'   AND A.TOCILNICA_ID BETWEEN :OdToc AND :DoToc'+
+'   AND        ('+
+'                   (A.DATUM < :DoDne '+
+'                   AND A.DATUM > :OdDne)'+
+'                   OR'+
+'                   ((A.DATUM = :DoDne'+
+'                   AND A.URA <= :DoUre'+
+'                   AND A.DATUM <> :OdDne)'+
+'                   OR '+
+'                   (A.DATUM = :OdDne'+
+'                   AND A.URA >= :OdUre'+
+'                   AND A.DATUM <> :DoDne)'+
+'                   OR '+
+'                   (A.DATUM = :OdDne'+
+'                   AND A.DATUM = :DoDne'+
+'                   AND A.URA >= :OdUre'+
+'                   AND A.URA <= :DoUre))'+
+'                   )  '+
+'   AND ((B.METODA=3) '+
+'        OR'+
+'        (B.METODA=6 '+
+'        AND B.VZPOREDNO_KNJIZENJE_V = 'N''+
+'        AND B.MAGNETNA_KARTICA = 'S'))  '+
+' ORDER BY A.TOCILNICA_ID, A.PLACILO_ID, A.KUPEC_ID'+
+' ');
+  End Else 
+If Ime = 'dmPromet_sqlPrometPoOKum' Then 
+  Begin 
+   DataSet.SQL.Clear; 
+   DataSet.SQL.Add(' SELECT     A.OSEBA_ID, '+
+' SUM(A.ZNESEK) AS ZNESEK,'+
+' SUM(A.ZNESEK*DECODE(B.INKASO,1,1,0)) AS NETOZNESEK FROM '+
+' FINOBRA A, NACPLAC B'+
+'    WHERE A.OSEBA_ID BETWEEN :OdOsebe AND :DoOsebe'+
+'          AND A.PLACILO_ID=B.PLACILO_ID'+
+'          AND NOT(A.PLACILO_ID=102)'+
+'          AND'+
+'                   ('+
+'                   (A.DATUM < :DoDne '+
+'                   AND A.DATUM > :OdDne)'+
+'                   OR'+
+'                   ((A.DATUM = :DoDne'+
+'                   AND A.URA <= :DoUre'+
+'                   AND A.DATUM <> :OdDne)'+
+'                   OR '+
+'                   (A.DATUM = :OdDne'+
+'                   AND A.URA >= :OdUre'+
+'                   AND A.DATUM <> :DoDne)'+
+'                   OR '+
+'                   (A.DATUM = :OdDne'+
+'                   AND A.DATUM = :DoDne'+
+'                   AND A.URA >= :OdUre'+
+'                   AND A.URA <= :DoUre))'+
+'                   )'+
+' GROUP BY A.OSEBA_ID '+
+' ORDER BY A.OSEBA_ID'+
+' ');
+  End Else 
+If Ime = 'dmPromet_sqlProdajaPoCenah' Then 
+  Begin 
+   DataSet.SQL.Clear; 
+   DataSet.SQL.Add(' SELECT C.NIVO2_ID, A.TOCILNICA_ID, SUM(A.KOLICINA*DECODE(A.PRODAJNA_CENA,B.CENA1,1,0)) AS KOL1, SUM(A.KOLICINA*DECODE(A.PRODAJNA_CENA,B.CENA2,1,0)) AS KOL2, SUM(A.KOLICINA*DECODE(A.PRODAJNA_CENA,B.CENA1,0,DECODE(A.PRODAJNA_CENA,B.CENA2,0,1))) AS KOL3, SUM(A.KOLICINA) AS KOL, SUM(A.KOLICINA*A.PRODAJNA_CENA*DECODE(A.PRODAJNA_CENA,B.CENA1,1,0)) AS ZNES1, SUM(A.KOLICINA*A.PRODAJNA_CENA*DECODE(A.PRODAJNA_CENA,B.CENA2,1,0)) AS ZNES2, SUM(A.KOLICINA*A.PRODAJNA_CENA*DECODE(A.PRODAJNA_CENA,B.CENA1,0,DECODE(A.PRODAJNA_CENA,B.CENA2,0,1))) AS ZNES3, A.NIVO4_ID, AVG(A.PRODAJNA_CENA) AS CEN3, AVG(B.CENA1) AS CEN1, AVG(B.CENA2) AS CEN2 '+
+' FROM MATOBRA A, CENIKVR B, NIVO4 C'+
+' WHERE A.NIVO4_ID=B.NIVO4_ID'+
+' AND A.NIVO4_ID = C.NIVO4_ID'+
+' AND A.TOCILNICA_ID BETWEEN :OdToc AND :DoToc'+
+' AND A.NIVO4_ID BETWEEN :OdNivo4 AND :DoNivo4'+
+' AND'+
+'                   ('+
+'                   (A.DATUM < :DoDne '+
+'                   AND A.DATUM > :OdDne)'+
+'                   OR'+
+'                   ((A.DATUM = :DoDne'+
+'                   AND A.URA <= :DoUre'+
+'                   AND A.DATUM <> :OdDne)'+
+'                   OR '+
+'                   (A.DATUM = :OdDne'+
+'                   AND A.URA >= :OdUre'+
+'                   AND A.DATUM <> :DoDne)'+
+'                   OR '+
+'                   (A.DATUM = :OdDne'+
+'                   AND A.DATUM = :DoDne'+
+'                   AND A.URA >= :OdUre'+
+'                   AND A.URA <= :DoUre))'+
+'                   )'+
+' AND B.CENIK_ID ='+
+' (SELECT MAX(CENIK_ID) FROM CENIKGL '+
+'  WHERE DATUM=(SELECT MAX(DATUM)FROM CENIKGL'+
+'               WHERE DATUM<=(A.DATUM + DECODE(ROUND(A.URA+0.291666), TO_DATE('30.12.1899','DD.MM.YYYY'),-1,TO_DATE('31.12.1899','DD.MM.YYYY'),0,0))'+
+'               AND STROSKOVNO_ID = A.TOCILNICA_ID)'+
+'  AND STROSKOVNO_ID = A.TOCILNICA_ID  '+
+' )'+
+' GROUP BY A.TOCILNICA_ID,  C.NIVO2_ID, A.NIVO4_ID'+
+' ORDER BY A.TOCILNICA_ID, C.NIVO2_ID, A.NIVO4_ID'+
+' ');
+  End Else 
+If Ime = 'dmPromet_sqlProdajaVIntervalu' Then 
+  Begin 
+   DataSet.SQL.Clear; 
+   DataSet.SQL.Add(' SELECT A.NIVO4_ID, B.NIVO2_ID, B.ENOTA_MERE_ID, SUM(A.KOLICINA) AS KOL, SUM(A.ZNESEK) AS ZNES'+
+' FROM RACPOZIC A, NIVO4 B'+
+' WHERE A.NIVO4_ID = B.NIVO4_ID'+
+' AND A.NIVO4_ID BETWEEN :OdNivo4 AND :DoNivo4'+
+' AND A.TOCILNICA_ID BETWEEN :OdToc AND :DoToc'+
+' AND (((A.URA BETWEEN :OdTermina AND :DoTermina) AND (:Zamenjani = 0)) OR'+
+'           ((A.URA NOT BETWEEN :OdTermina AND :DoTermina) AND (:Zamenjani = 1)))'+
+' '+
+' AND'+
+'                   ('+
+'                   (A.DATUM < :DoDne '+
+'                   AND A.DATUM > :OdDne)'+
+'                   OR'+
+'                   ((A.DATUM = :DoDne'+
+'                   AND A.URA <= :DoUre'+
+'                   AND A.DATUM <> :OdDne)'+
+'                   OR '+
+'                   (A.DATUM = :OdDne'+
+'                   AND A.URA >= :OdUre'+
+'                   AND A.DATUM <> :DoDne)'+
+'                   OR '+
+'                   (A.DATUM = :OdDne'+
+'                   AND A.DATUM = :DoDne'+
+'                   AND A.URA >= :OdUre'+
+'                   AND A.URA <= :DoUre))'+
+'                   )'+
+' GROUP BY A.NIVO4_ID, B.NIVO2_ID, B.ENOTA_MERE_ID'+
+' ORDER BY B.NIVO2_ID, A.NIVO4_ID'+
+' ');
+  End Else 
+If Ime = 'dmMatObra_sqlStartZaloge' Then 
+  Begin 
+   DataSet.SQL.Clear; 
+   DataSet.SQL.Add(' SELECT A.NIVO4_ID, A.NABAVNA_CENA,  B.NIVO2_ID,  B.ENOTA_MERE_ID,  A.ZALOGA , (A.NABAVNA_CENA*A.ZALOGA) AS ZACETNA_VREDNOST '+
+' FROM JZALOGE A, NIVO4 B'+
+' WHERE  '+
+'       A.DATUM = :Dne    AND  A.URA  = :Ura'+
+'       AND  A.TOCILNICA_ID = :Strm_ID'+
+'       AND A.NIVO4_ID = B.NIVO4_ID'+
+' UNION'+
+' ('+
+' SELECT DISTINCT A.NIVO4_ID, 0 ,  B.NIVO2_ID, B.ENOTA_MERE_ID, 0, 0 '+
+' FROM MATE_VR A, NIVO4 B'+
+' WHERE A.NIVO4_ID = B.NIVO4_ID'+
+' AND NOT(A.VRSTA_PROMETA_ID = 3)'+
+' AND'+
+'                   ('+
+'                   (A.DATUM_PREVZEMA < :DoDne '+
+'                   AND A.DATUM_PREVZEMA > :Dne)'+
+'                   OR'+
+'                   ((A.DATUM_PREVZEMA = :DoDne'+
+'                   AND A.URA_PREVZEMA <= :Ura'+
+'                   AND A.DATUM_PREVZEMA <> :Dne)'+
+'                   OR '+
+'                   (A.DATUM_PREVZEMA = :Dne'+
+'                   AND A.URA_PREVZEMA >= :Ura'+
+'                   AND A.DATUM_PREVZEMA <> :DoDne)'+
+'                   OR '+
+'                   (A.DATUM_PREVZEMA = :Dne'+
+'                   AND A.DATUM_PREVZEMA = :DoDne'+
+'                   AND A.URA_PREVZEMA >= :Ura'+
+'                   AND A.URA_PREVZEMA <= :DoUre))'+
+'                   )'+
+' AND  A.STROSKOVNO_MESTO_ID = :Strm_ID'+
+' MINUS'+
+' SELECT A.NIVO4_ID, 0,  B.NIVO2_ID,  B.ENOTA_MERE_ID,  0 ,  0'+
+' FROM JZALOGE A, NIVO4 B'+
+' WHERE  '+
+'       A.DATUM = :Dne    AND  A.URA  = :Ura'+
+'       AND  A.TOCILNICA_ID = :Strm_ID'+
+'       AND A.NIVO4_ID = B.NIVO4_ID'+
+' )'+
+' ORDER BY NIVO4_ID'+
+' ');
+  End Else 
+If Ime = 'dmMatObra_sqlStopZaloge' Then 
+  Begin 
+   DataSet.SQL.Clear; 
+   DataSet.SQL.Add(' SELECT A.NIVO4_ID, A.NABAVNA_CENA,  B.NIVO2_ID, B.ENOTA_MERE_ID, A.ZALOGA, (A.NABAVNA_CENA*A.ZALOGA) AS KONCNA_VREDNOST '+
+'  FROM JZALOGE A, NIVO4 B'+
+' WHERE  '+
+'       DATUM = :Dne    AND  URA  = :Ura'+
+'       AND  TOCILNICA_ID = :Strm_ID'+
+'       AND A.NIVO4_ID = B.NIVO4_ID'+
+' ORDER BY A.NIVO4_ID'+
+' ');
+  End Else 
+If Ime = 'dmMatObra_sqlPrejemiIzdaje' Then 
+  Begin 
+   DataSet.SQL.Clear; 
+   DataSet.SQL.Add(' SELECT NIVO4_ID,  '+
+'    SUM(KOLICINA*DECODE(PREVZEM_IZDAJA,'P',1,0)) AS PREVZEM, '+
+'    SUM(IZHODNA_CENA * KOLICINA*DECODE(PREVZEM_IZDAJA,'P',1,0)) AS PREVZEM_VREDNOST, '+
+'    SUM(KOLICINA*DECODE(PREVZEM_IZDAJA,'I',1,0)) AS IZDAJA, '+
+'    SUM(IZHODNA_CENA * KOLICINA*DECODE(PREVZEM_IZDAJA,'I',1,0)) AS IZDAJA_VREDNOST '+
+' FROM MATE_VR'+
+' WHERE '+
+' NOT(VRSTA_PROMETA_ID = 3)'+
+' AND'+
+'                   ('+
+'                   (DATUM_PREVZEMA < :DoDne '+
+'                   AND DATUM_PREVZEMA > :OdDne)'+
+'                   OR'+
+'                   ((DATUM_PREVZEMA = :DoDne'+
+'                   AND URA_PREVZEMA <= :DoUre'+
+'                   AND DATUM_PREVZEMA <> :OdDne)'+
+'                   OR '+
+'                   (DATUM_PREVZEMA = :OdDne'+
+'                   AND URA_PREVZEMA >= :OdUre'+
+'                   AND DATUM_PREVZEMA <> :DoDne)'+
+'                   OR '+
+'                   (DATUM_PREVZEMA = :OdDne'+
+'                   AND DATUM_PREVZEMA = :DoDne'+
+'                   AND URA_PREVZEMA >= :OdUre'+
+'                   AND URA_PREVZEMA <= :DoUre))'+
+'                   )'+
+' AND  STROSKOVNO_MESTO_ID = :Strm'+
+' GROUP BY NIVO4_ID'+
+' ORDER BY NIVO4_ID'+
+' ');
+  End Else 
+If Ime = 'dmMatObra_sqlObracunProdajeT' Then 
+  Begin 
+   DataSet.SQL.Clear; 
+   DataSet.SQL.Add(' SELECT SUM(A.ZNESEK- (A.ZNESEK-A.KOLICINA*B.POLNJENJE)*DECODE(B.NIVO1_ID,8,DECODE(B.TEZA,1,1,0),0)) AS ZNESEK '+
+'  FROM MATOBRA A, NIVO4 B'+
+'    WHERE A.NIVO4_ID = B.NIVO4_ID'+
+'          AND         '+
+'            ((B.NIVO1_ID BETWEEN 3 AND 5 '+
+'              OR B.NIVO1_ID = 8) AND (:TIP = 11) AND A.TOCILNICA_ID BETWEEN  :OdToc  AND  :DoToc ) '+
+'          AND'+
+'                   ('+
+'                   (A.DATUM < :DoDne '+
+'                   AND A.DATUM > :OdDne)'+
+'                   OR'+
+'                   ((A.DATUM = :DoDne'+
+'                   AND A.URA <= :DoUre'+
+'                   AND A.DATUM <> :OdDne)'+
+'                   OR '+
+'                   (A.DATUM = :OdDne'+
+'                   AND A.URA >= :OdUre'+
+'                   AND A.DATUM <> :DoDne)'+
+'                   OR '+
+'                   (A.DATUM = :OdDne'+
+'                   AND A.DATUM = :DoDne'+
+'                   AND A.URA >= :OdUre'+
+'                   AND A.URA <= :DoUre))'+
+'                   )'+
+' ');
+  End Else 
+If Ime = 'dmMatObra_sqlObracunProdajeK' Then 
+  Begin 
+   DataSet.SQL.Clear; 
+   DataSet.SQL.Add(' SELECT SUM(A.ZNESEK- (A.ZNESEK-A.KOLICINA*B.POLNJENJE)*DECODE(B.NIVO1_ID,8,DECODE(B.TEZA,1,1,0),0)) AS ZNESEK'+
+'  FROM MATOBRA A, NIVO4 B'+
+'    WHERE A.NIVO4_ID = B.NIVO4_ID'+
+'          AND         '+
+'            (NOT(B.NIVO1_ID BETWEEN 3 AND 5'+
+'                     OR B.NIVO1_ID = 8 ) AND (:TIP = 12) AND A.KUHINJA_ID BETWEEN  :OdToc  AND  :DoToc ) '+
+'          AND'+
+'                   ('+
+'                   (A.DATUM < :DoDne '+
+'                   AND A.DATUM > :OdDne)'+
+'                   OR'+
+'                   ((A.DATUM = :DoDne'+
+'                   AND A.URA <= :DoUre'+
+'                   AND A.DATUM <> :OdDne)'+
+'                   OR '+
+'                   (A.DATUM = :OdDne'+
+'                   AND A.URA >= :OdUre'+
+'                   AND A.DATUM <> :DoDne)'+
+'                   OR '+
+'                   (A.DATUM = :OdDne'+
+'                   AND A.DATUM = :DoDne'+
+'                   AND A.URA >= :OdUre'+
+'                   AND A.URA <= :DoUre))'+
+'                   )'+
+' ');
+  End Else 
+If Ime = 'dmMatObra_sqlObracuni' Then 
+  Begin 
+   DataSet.SQL.Clear; 
+   DataSet.SQL.Add(' SELECT DISTINCT DATUM, URA FROM JZALOGE'+
+' WHERE TOCILNICA_ID =  :Strm_Id'+
+' AND'+
+'                   ('+
+'                   (DATUM < :DoDne '+
+'                   AND DATUM > :OdDne)'+
+'                   OR'+
+'                   ((DATUM = :DoDne'+
+'                   AND URA <= :DoUre'+
+'                   AND DATUM <> :OdDne)'+
+'                   OR '+
+'                   (DATUM = :OdDne'+
+'                   AND URA >= :OdUre'+
+'                   AND DATUM <> :DoDne)'+
+'                   OR '+
+'                   (DATUM = :OdDne'+
+'                   AND DATUM = :DoDne'+
+'                   AND URA >= :OdUre'+
+'                   AND URA <= :DoUre))'+
+'                   )'+
+' ORDER BY DATUM , URA '+
+' ');
+  End Else 
+If Ime = 'dmRekapitulacija_sqlProdajaPoVP' Then 
+  Begin 
+   DataSet.SQL.Clear; 
+   DataSet.SQL.Add(' SELECT E.NAZIV, B.NAZIV, A.NIVO4_ID, SUM(A.ZNESEK/C.ZNESEK*D.DELNI_ZNESEK) AS DEL_ZNESEK, DECODE(D.PLACILO_ID,100,1,D.PLACILO_ID) AS PLAC_ID'+
+'  FROM  NIVO4 B, RACPOZIC A, RACGLAVA C, RACPLACI D, NACPLAC E'+
+' WHERE A.NIVO4_ID=B.NIVO4_ID'+
+'  AND A.ZNESEK <> 0'+
+'  AND DECODE(D.PLACILO_ID,100,1,D.PLACILO_ID) = E.PLACILO_ID'+
+'  AND A.RACUN_ID = C.RACUN_ID'+
+'  AND A.RACUN_ID = D.RACUN_ID'+
+'  AND B.NIVO4_ID BETWEEN :OdNivo4 AND :DoNivo4'+
+'  AND ('+
+' ('+
+' (B.NIVO1_ID IN (3,4,5,8)) AND (A.TOCILNICA_ID BETWEEN :OdToc AND :DoToc)) '+
+' OR '+
+' (NOT(B.NIVO1_ID IN (3,4,5,8)) AND (A.KUHINJA_ID BETWEEN :OdToc AND :DoToc)) '+
+' )'+
+'  AND         ('+
+'                   (C.DATUM < :DoDne '+
+'                   AND C.DATUM > :OdDne)'+
+'                   OR'+
+'                   ((C.DATUM = :DoDne'+
+'                   AND C.URA <= :DoUre'+
+'                   AND C.DATUM <> :OdDne)'+
+'                   OR '+
+'                   (C.DATUM = :OdDne'+
+'                   AND C.URA >= :OdUre'+
+'                   AND C.DATUM <> :DoDne)'+
+'                   OR '+
+'                   (C.DATUM = :OdDne'+
+'                   AND C.DATUM = :DoDne'+
+'                   AND C.URA >= :OdUre'+
+'                   AND C.URA <= :DoUre))'+
+'                   )'+
+' '+
+' GROUP BY B.NAZIV, A.NIVO4_ID, DECODE(D.PLACILO_ID,100,1,D.PLACILO_ID),E.NAZIV'+
+' ORDER BY PLAC_ID, A.NIVO4_ID'+
+' ');
+  End Else 
+If Ime = 'dmRekapitulacija_sqlRekapitulacija1' Then 
+  Begin 
+   DataSet.SQL.Clear; 
+   DataSet.SQL.Add(' SELECT  '+
+' A.TOCILNICA_ID, '+
+' A.KUHINJA_ID, '+
+' E.NAZIV, '+
+' SUM(A.ZNESEK/C.ZNESEK*D.DELNI_ZNESEK* DECODE(B.NIVO1_ID,3,1,4,1,5,1,8,1,0)) AS ZNESEK_TOC ,'+
+' SUM(A.ZNESEK/C.ZNESEK*D.DELNI_ZNESEK*DECODE(B.NIVO1_ID,3,0,4,0,5,0,8,0,1))   AS ZNESEK_KUH, '+
+' SUM(A.ZNESEK/C.ZNESEK*D.DELNI_ZNESEK) AS ZNESEK_TOTAL, '+
+' DECODE(D.PLACILO_ID,100,1,D.PLACILO_ID) AS PLACILO_ID,'+
+' SUM(A.ZNESEK/C.ZNESEK*D.DELNI_ZNESEK* DECODE(B.NIVO1_ID,3,1,4,1,5,1,8,1,0) *DECODE(E.INKASO,2,1,0)) AS NEINKASO_TOC,'+
+' SUM(A.ZNESEK/C.ZNESEK*D.DELNI_ZNESEK* DECODE(B.NIVO1_ID,3,0,4,0,5,0,8,0,1) *DECODE(E.INKASO,2,1,0)) AS NEINKASO_KUH, '+
+' SUM(A.ZNESEK/C.ZNESEK*D.DELNI_ZNESEK* DECODE(E.INKASO,2,1,0)) AS NEINKASO_TOTAL'+
+'  FROM  NIVO4 B, RACPOZIC A, RACGLAVA C, RACPLACI D, NACPLAC E'+
+' '+
+' WHERE A.NIVO4_ID=B.NIVO4_ID'+
+'  AND         ('+
+'                   (C.DATUM < :DoDne '+
+'                   AND C.DATUM > :OdDne)'+
+'                   OR'+
+'                   ((C.DATUM = :DoDne'+
+'                   AND C.URA <= :DoUre'+
+'                   AND C.DATUM <> :OdDne)'+
+'                   OR '+
+'                   (C.DATUM = :OdDne'+
+'                   AND C.URA >= :OdUre'+
+'                   AND C.DATUM <> :DoDne)'+
+'                   OR '+
+'                   (C.DATUM = :OdDne'+
+'                   AND C.DATUM = :DoDne'+
+'                   AND C.URA >= :OdUre'+
+'                   AND C.URA <= :DoUre))'+
+'                   )'+
+'       AND C.TOCILNICA_ID BETWEEN :OdToc AND :DoToc'+
+'       AND A.ZNESEK <> 0'+
+'       AND DECODE(D.PLACILO_ID,100,1,D.PLACILO_ID) = E.PLACILO_ID'+
+'       AND A.RACUN_ID = C.RACUN_ID'+
+'       AND A.RACUN_ID = D.RACUN_ID'+
+' GROUP BY A.TOCILNICA_ID, A.KUHINJA_ID, E.NAZIV,  DECODE(D.PLACILO_ID,100,1,D.PLACILO_ID)'+
+' ORDER BY PLACILO_ID, A.TOCILNICA_ID, A.KUHINJA_ID '+
+' ');
+  End Else 
+If Ime = 'dmRekapitulacija_sqlPrometPoStrm' Then 
+  Begin 
+   DataSet.SQL.Clear; 
+   DataSet.SQL.Add(' SELECT A.TOCILNICA_ID, A.KUHINJA_ID, (A.DATUM + DECODE(ROUND(A.URA+0.291666), TO_DATE('30.12.1899','DD.MM.YYYY'),-1,TO_DATE('31.12.1899','DD.MM.YYYY'),0,0)) AS OBRACUNSKI_DAN,  '+
+' SUM(A.ZNESEK * DECODE(B.NIVO1_ID,3,1,4,1,5,1,8,1,0))  AS ZNESEK_TOC ,'+
+' SUM(A.ZNESEK * DECODE(B.NIVO1_ID,3,1,4,1,5,1,8,1,0) - (A.ZNESEK-A.KOLICINA*B.POLNJENJE)*DECODE(B.NIVO1_ID,8,DECODE(B.TEZA,1,1,0),0))  AS NETOZNESEK_TOC ,'+
+' SUM(A.ZNESEK * DECODE(B.NIVO1_ID,3,0,4,0,5,0,8,0,1))  AS ZNESEK_KUH, '+
+' SUM(A.ZNESEK) AS ZNESEK_TOTAL,'+
+' SUM(A.ZNESEK- (A.ZNESEK-A.KOLICINA*B.POLNJENJE)*DECODE(B.NIVO1_ID,8,DECODE(B.TEZA,1,1,0),0)) AS NETOZNESEK_TOTAL'+
+'  FROM  NIVO4 B, RACPOZIC A '+
+' WHERE A.NIVO4_ID=B.NIVO4_ID'+
+'  AND         ('+
+'                   (A.DATUM < :DoDne '+
+'                   AND A.DATUM > :OdDne)'+
+'                   OR'+
+'                   ((A.DATUM = :DoDne'+
+'                   AND A.URA <= :DoUre'+
+'                   AND A.DATUM <> :OdDne)'+
+'                   OR '+
+'                   (A.DATUM = :OdDne'+
+'                   AND A.URA >= :OdUre'+
+'                   AND A.DATUM <> :DoDne)'+
+'                   OR '+
+'                   (A.DATUM = :OdDne'+
+'                   AND A.DATUM = :DoDne'+
+'                   AND A.URA >= :OdUre'+
+'                   AND A.URA <= :DoUre))'+
+'                   )'+
+'       AND A.TOCILNICA_ID BETWEEN :OdToc AND :DoToc'+
+' GROUP BY A.TOCILNICA_ID, A.KUHINJA_ID, (A.DATUM + DECODE(ROUND(A.URA+0.291666), TO_DATE('30.12.1899','DD.MM.YYYY'),-1,TO_DATE('31.12.1899','DD.MM.YYYY'),0,0)) '+
+' ORDER BY  A.TOCILNICA_ID, A.KUHINJA_ID, OBRACUNSKI_DAN '+
+' ');
+  End Else 
+If Ime = 'dmRekapitulacija_sqlKartPrijInfo' Then 
+  Begin 
+   DataSet.SQL.Clear; 
+   DataSet.SQL.Add(' SELECT COUNT(KART_AI) AS ST_KARTIC,'+
+'        SUM(SALDO) AS NEPORABLJEN,'+
+'        SUM(ZAC_SALDO-SALDO) AS PORABLJEN,'+
+'        SUM(ZAC_SALDO) AS PLACAN,'+
+'        DAT_PRI'+
+'  FROM KARTPRIJ'+
+' WHERE NAZIVSTORITVE='INTERNA KARTICA''+
+' AND DAT_PRI BETWEEN :OdDne AND :DoDne'+
+' GROUP BY DAT_PRI'+
+' ');
+  End Else 
+If Ime = 'dmStatistika_sqlStatNivo4' Then 
+  Begin 
+   DataSet.SQL.Clear; 
+   DataSet.SQL.Add(' SELECT A.TOCILNICA_ID, '+
+'        B.NIVO4_ID, '+
+'        SUM(A.KOLICINA) AS KOL, '+
+'        SUM(A.ZNESEK) AS ZNESEK, '+
+'        SUM(A.ZNESEK- (A.ZNESEK-A.KOLICINA*B.POLNJENJE)*DECODE(B.NIVO1_ID,8,DECODE(B.TEZA,1,1,0),0)) AS NETOZNESEK, '+
+'        B.ENOTA_MERE_ID,'+
+'        A.PRODAJNA_CENA,'+
+'       (A.DATUM + DECODE(ROUND(A.URA+0.291666), TO_DATE('30.12.1899','DD.MM.YYYY'),-1,TO_DATE('31.12.1899','DD.MM.YYYY'),0,0)) AS OBRACUNSKI_DAN'+
+'  FROM MATOBRA A, NIVO4 B'+
+'   WHERE A.NIVO4_ID = B.NIVO4_ID'+
+'         AND TOCILNICA_ID BETWEEN :OdToc AND :DoToc'+
+'         AND A.NIVO4_ID BETWEEN :OdNivo4 AND :DoNivo4'+
+'         AND  ('+
+'                   (A.DATUM < :DoDne '+
+'                   AND A.DATUM > :OdDne)'+
+'                   OR'+
+'                   ((A.DATUM = :DoDne'+
+'                   AND A.URA <= :DoUre'+
+'                   AND A.DATUM <> :OdDne)'+
+'                   OR '+
+'                   (A.DATUM = :OdDne'+
+'                   AND A.URA >= :OdUre'+
+'                   AND A.DATUM <> :DoDne)'+
+'                   OR '+
+'                   (A.DATUM = :OdDne'+
+'                   AND A.DATUM = :DoDne'+
+'                   AND A.URA >= :OdUre'+
+'                   AND A.URA <= :DoUre))'+
+'                   )'+
+' GROUP BY A.PRODAJNA_CENA, A.TOCILNICA_ID,(A.DATUM + DECODE(ROUND(A.URA+0.291666), TO_DATE('30.12.1899','DD.MM.YYYY'),-1,TO_DATE('31.12.1899','DD.MM.YYYY'),0,0)) ,B.NIVO4_ID, B.ENOTA_MERE_ID'+
+' ORDER BY A.TOCILNICA_ID, OBRACUNSKI_DAN, B.NIVO4_ID'+
+' ');
+  End Else 
+If Ime = 'dmStatistika_sqlStatNivo3' Then 
+  Begin 
+   DataSet.SQL.Clear; 
+   DataSet.SQL.Add(' SELECT A.TOCILNICA_ID, '+
+'        B.NIVO3_ID, '+
+'        SUM(A.KOLICINA) AS KOL, '+
+'        SUM(A.ZNESEK) AS ZNESEK, '+
+'        SUM(A.ZNESEK- (A.ZNESEK-A.KOLICINA*B.POLNJENJE)*DECODE(B.NIVO1_ID,8,DECODE(B.TEZA,1,1,0),0)) AS NETOZNESEK, '+
+'        B.ENOTA_MERE_ID,'+
+'       (A.DATUM + DECODE(ROUND(A.URA+0.291666), TO_DATE('30.12.1899','DD.MM.YYYY'),-1,TO_DATE('31.12.1899','DD.MM.YYYY'),0,0)) AS OBRACUNSKI_DAN'+
+'  FROM MATOBRA A, NIVO4 B'+
+'   WHERE A.NIVO4_ID = B.NIVO4_ID'+
+'         AND TOCILNICA_ID BETWEEN :OdToc AND :DoToc'+
+'         AND B.NIVO3_ID BETWEEN :OdNivo3 AND :DoNivo3'+
+'         AND  ('+
+'                   (A.DATUM < :DoDne '+
+'                   AND A.DATUM > :OdDne)'+
+'                   OR'+
+'                   ((A.DATUM = :DoDne'+
+'                   AND A.URA <= :DoUre'+
+'                   AND A.DATUM <> :OdDne)'+
+'                   OR '+
+'                   (A.DATUM = :OdDne'+
+'                   AND A.URA >= :OdUre'+
+'                   AND A.DATUM <> :DoDne)'+
+'                   OR '+
+'                   (A.DATUM = :OdDne'+
+'                   AND A.DATUM = :DoDne'+
+'                   AND A.URA >= :OdUre'+
+'                   AND A.URA <= :DoUre))'+
+'                   )'+
+' GROUP BY A.TOCILNICA_ID,(A.DATUM + DECODE(ROUND(A.URA+0.291666), TO_DATE('30.12.1899','DD.MM.YYYY'),-1,TO_DATE('31.12.1899','DD.MM.YYYY'),0,0)) ,B.NIVO3_ID, B.ENOTA_MERE_ID'+
+' ORDER BY A.TOCILNICA_ID, OBRACUNSKI_DAN, B.NIVO3_ID'+
+' ');
+  End Else 
+If Ime = 'dmStatistika_sqlAnaProd' Then 
+  Begin 
+   DataSet.SQL.Clear; 
+   DataSet.SQL.Add(' SELECT A.NIVO4_ID, A.RACUN_ID, A.NATAKAR_ID, A.TOCILNICA_ID, A.DATUM, A.URA, A.ENOTA_PRODAJE_ID, A.KOLICINA, A.CENA, A.ZNESEK FROM RACPOZIC A'+
+' WHERE A.NIVO4_ID BETWEEN :OdNivo4 AND :DoNivo4'+
+'      AND '+
+'                   ('+
+'                   (A.DATUM < :DoDne '+
+'                   AND A.DATUM > :OdDne)'+
+'                   OR'+
+'                   ((A.DATUM = :DoDne'+
+'                   AND A.URA <= :DoUre'+
+'                   AND A.DATUM <> :OdDne)'+
+'                   OR '+
+'                   (A.DATUM = :OdDne'+
+'                   AND A.URA >= :OdUre'+
+'                   AND A.DATUM <> :DoDne)'+
+'                   OR '+
+'                   (A.DATUM = :OdDne'+
+'                   AND A.DATUM = :DoDne'+
+'                   AND A.URA >= :OdUre'+
+'                   AND A.URA <= :DoUre))'+
+'                   )'+
+' ORDER BY A.NIVO4_ID, A.DATUM, A.URA'+
+' ');
+  End Else 
+If Ime = 'dmGrafi_sqlRacuniPoUrah' Then 
+  Begin 
+   DataSet.SQL.Clear; 
+   DataSet.SQL.Add(' SELECT '+
+' SUM(A.ZNESEK) AS ZNESEK, '+
+' AVG(A.ZNESEK) AS POVPRECJE,'+
+' COUNT(A.ZNESEK) AS ST,'+
+' B.NAZIV AS STRMNAZIV , '+
+' (A.DATUM + '+
+' DECODE(ROUND(A.URA+7/24),TO_DATE('30.12.1899','DD.MM.YYYY'),-1,TO_DATE('31.12.1899','DD.MM.YYYY'),0,0)) AS OBRACUNSKI_DAN, TRUNC((A.URA-TRUNC(A.URA))*24) AS OBRACUNSKA_URA'+
+'  FROM RACGLAVA A, RCP0.STR_MESTO B'+
+' WHERE NOT(A.STATUS IN (3,5))'+
+' AND'+
+' ('+
+' (A.DATUM < :DoDne'+
+' AND A.DATUM > :OdDne)'+
+' OR'+
+' ((A.DATUM = :DoDne'+
+' AND A.URA <= :DoUre'+
+' AND A.DATUM <> :OdDne)'+
+' OR'+
+' (A.DATUM = :OdDne'+
+' AND A.URA >= :OdUre'+
+' AND A.DATUM <> :DoDne)'+
+' OR'+
+' (A.DATUM = :OdDne'+
+' AND A.DATUM = :DoDne'+
+' AND A.URA >= :OdUre'+
+' AND A.URA <= :DoUre))'+
+' )'+
+' AND A.TOCILNICA_ID BETWEEN :OdToc AND :DoToc'+
+' AND A.TOCILNICA_ID = B.STR_MESTO_ID'+
+' GROUP BY B.NAZIV, (DATUM + DECODE(ROUND(A.URA+0.291666), TO_DATE('30.12.1899','DD.MM.YYYY'),-1,TO_DATE('31.12.1899','DD.MM.YYYY'),0,0)), TRUNC((A.URA-TRUNC(A.URA))*24)'+
+' ORDER BY B.NAZIV, OBRACUNSKI_DAN, OBRACUNSKA_URA'+
+' ');
+  End Else 
+If Ime = 'dmGrafi_sqlInkasoOsebje' Then 
+  Begin 
+   DataSet.SQL.Clear; 
+   DataSet.SQL.Add(' SELECT SUM( A.ZNESEK ) ZNESEK, SUM(  A.ZNESEK * DECODE(((A.PLACILO_ID, 102), 1), 0)  ) STORNO, B.NAZIV NAZIVPLACILA, C.NAZIV NAZIVOSEBA, D.NAZIV NAZIVSTRM, SUM(  A.ZNESEK * DECODE(((B.INKASO, 2), 1), 0)  ) NEINKASO'+
+' FROM FINOBRA A, NACPLAC B, RCP0.OSEBJE C, RCP0.STR_MESTO D'+
+' WHERE  (A.OSEBA_ID = C.OSEBA_ID)  '+
+'    AND  (A.TOCILNICA_ID = D.STR_MESTO_ID)  '+
+'    AND  (A.PLACILO_ID = B.PLACILO_ID)  '+
+' GROUP BY B.NAZIV, C.NAZIV, D.NAZIV, A.DATUM'+
+' '+
+' --ANSI== SELECT SUM( A.ZNESEK ) ZNESEK, SUM(  A.ZNESEK * DECODE(((A.PLACILO_ID, 102), 1), 0)  ) STORNO, B.NAZIV NAZIVPLACILA, C.NAZIV NAZIVOSEBA, D.NAZIV NAZIVSTRM, SUM(  A.ZNESEK * DECODE(((B.INKASO, 2), 1), 0)  ) NEINKASO'+
+' --ANSI== FROM FINOBRA A, RCP0.OSEBJE C, RCP0.STR_MESTO D, NACPLAC B'+
+' --ANSI== WHERE  (A.OSEBA_ID = C.OSEBA_ID)  '+
+' --ANSI==    AND  (A.TOCILNICA_ID = D.STR_MESTO_ID)  '+
+' --ANSI==    AND  (A.PLACILO_ID = B.PLACILO_ID)  '+
+' --ANSI== GROUP BY B.NAZIV, C.NAZIV, D.NAZIV, A.DATUM'+
+' ');
+  End Else 
+If Ime = 'dmGrafi_sqlGrafInkaso' Then 
+  Begin 
+   DataSet.SQL.Clear; 
+   DataSet.SQL.Add(' SELECT SUM(A.ZNESEK) AS ZNESEK, '+
+' SUM(A.ZNESEK * DECODE(A.PLACILO_ID, 102, 1, 0)) AS STORNO, '+
+' TO_CHAR(A.DATUM, 'YYYY MM') AS DATUM,'+
+' DECODE(TO_CHAR(A.DATUM, 'MM'),'01','Januar','+
+' DECODE(TO_CHAR(A.DATUM, 'MM'),'02','Februar','+
+' DECODE(TO_CHAR(A.DATUM, 'MM'),'03','Marec','+
+' DECODE(TO_CHAR(A.DATUM, 'MM'),'04','April','+
+' DECODE(TO_CHAR(A.DATUM, 'MM'),'05','Maj','+
+' DECODE(TO_CHAR(A.DATUM, 'MM'),'06','Junij','+
+' DECODE(TO_CHAR(A.DATUM, 'MM'),'07','Julij','+
+' DECODE(TO_CHAR(A.DATUM, 'MM'),'08','Avgust','+
+' DECODE(TO_CHAR(A.DATUM, 'MM'),'09','September','+
+' DECODE(TO_CHAR(A.DATUM, 'MM'),'10','Oktober','+
+' DECODE(TO_CHAR(A.DATUM, 'MM'),'11','November','+
+' DECODE(TO_CHAR(A.DATUM, 'MM'),'12','December','')))))))))))) AS IME,'+
+' SUM(A.ZNESEK * DECODE(B.INKASO, 2, 1, 0) ) AS NEINKASO'+
+' FROM FINOBRA A, NACPLAC B'+
+' WHERE '+
+'    A.PLACILO_ID = B.PLACILO_ID'+
+'    AND A.TOCILNICA_ID BETWEEN :OdToc AND :DoToc'+
+'    AND (A.DATUM + DECODE(ROUND(A.URA+0.291666), TO_DATE('30.12.1899','DD.MM.YYYY'),-1,TO_DATE('31.12.1899','DD.MM.YYYY'),0,0)) BETWEEN :OdDne AND :DoDne'+
+' GROUP BY  TO_CHAR(A.DATUM, 'YYYY MM'),DECODE(TO_CHAR(A.DATUM, 'MM'),'01','Januar','+
+' DECODE(TO_CHAR(A.DATUM, 'MM'),'02','Februar','+
+' DECODE(TO_CHAR(A.DATUM, 'MM'),'03','Marec','+
+' DECODE(TO_CHAR(A.DATUM, 'MM'),'04','April','+
+' DECODE(TO_CHAR(A.DATUM, 'MM'),'05','Maj','+
+' DECODE(TO_CHAR(A.DATUM, 'MM'),'06','Junij','+
+' DECODE(TO_CHAR(A.DATUM, 'MM'),'07','Julij','+
+' DECODE(TO_CHAR(A.DATUM, 'MM'),'08','Avgust','+
+' DECODE(TO_CHAR(A.DATUM, 'MM'),'09','September','+
+' DECODE(TO_CHAR(A.DATUM, 'MM'),'10','Oktober','+
+' DECODE(TO_CHAR(A.DATUM, 'MM'),'11','November','+
+' DECODE(TO_CHAR(A.DATUM, 'MM'),'12','December',''))))))))))))'+
+' ');
+  End Else 
+If Ime = 'dmGrafi_sqlGrafNacPlac' Then 
+  Begin 
+   DataSet.SQL.Clear; 
+   DataSet.SQL.Add(' SELECT SUM(A.ZNESEK) AS ZNESEK, '+
+' B.NAZIV'+
+' FROM FINOBRA A, NACPLAC B, RCP0.OSEBJE C, RCP0.STR_MESTO D'+
+' WHERE  (A.OSEBA_ID = C.OSEBA_ID)  '+
+'    AND  (A.TOCILNICA_ID = D.STR_MESTO_ID)  '+
+'    AND  (A.PLACILO_ID = B.PLACILO_ID)  '+
+'    AND A.TOCILNICA_ID BETWEEN :OdToc AND :DoToc'+
+'    AND (A.DATUM + DECODE(ROUND(A.URA+0.291666), TO_DATE('30.12.1899','DD.MM.YYYY'),-1,TO_DATE('31.12.1899','DD.MM.YYYY'),0,0)) BETWEEN :OdDne AND :DoDne'+
+' GROUP BY  B.NAZIV'+
+' ');
+  End Else 
+If Ime = 'dmGrafi_sqlGrafMatObraNivo1' Then 
+  Begin 
+   DataSet.SQL.Clear; 
+   DataSet.SQL.Add(' SELECT SUM(A.ZNESEK), B.NAZIV '+
+' FROM RACPOZIC A,  NIVO1 B, NIVO4 C'+
+' WHERE A.NIVO4_ID=C.NIVO4_ID'+
+' AND C.NIVO1_ID=B.NIVO1_ID'+
+'    AND DECODE(C.NIVO1_ID,2,A.KUHINJA_ID,A.TOCILNICA_ID) BETWEEN :OdToc AND :DoToc'+
+'    AND (A.DATUM + DECODE(ROUND(A.URA+0.291666), TO_DATE('30.12.1899','DD.MM.YYYY'),-1,TO_DATE('31.12.1899','DD.MM.YYYY'),0,0)) BETWEEN :OdDne AND :DoDne'+
+' GROUP BY   B.NAZIV'+
+' ');
+  End Else 
+If Ime = 'dmGrafi_sqlGrafOsebPlac' Then 
+  Begin 
+   DataSet.SQL.Clear; 
+   DataSet.SQL.Add(' SELECT SUM(A.ZNESEK) AS ZNESEK, '+
+' C.NAZIV'+
+' FROM FINOBRA A, RCP0.OSEBJE C'+
+' WHERE  (A.OSEBA_ID = C.OSEBA_ID)  '+
+'    AND A.OSEBA_ID BETWEEN :OdToc AND :DoToc'+
+'    AND (A.DATUM + DECODE(ROUND(A.URA+0.291666), TO_DATE('30.12.1899','DD.MM.YYYY'),-1,TO_DATE('31.12.1899','DD.MM.YYYY'),0,0)) BETWEEN :OdDne AND :DoDne'+
+' GROUP BY  C.NAZIV'+
+' ORDER BY ZNESEK'+
+' ');
+  End Else 
+If Ime = 'dmGrafi_sqlGrafProdPoStrm' Then 
+  Begin 
+   DataSet.SQL.Clear; 
+   DataSet.SQL.Add(' SELECT A.TOCILNICA_ID AS STRM_ID, F.NAZIV, SUM(A.ZNESEK) '+
+' FROM RACPOZIC A, RCP0.STR_MESTO F, NIVO4 B'+
+' WHERE A.NIVO4_ID = B.NIVO4_ID'+
+' AND A.TOCILNICA_ID = F.STR_MESTO_ID'+
+' AND A.TOCILNICA_ID BETWEEN :OdToc AND :DoTOc'+
+'    AND (A.DATUM + DECODE(ROUND(A.URA+0.291666), TO_DATE('30.12.1899','DD.MM.YYYY'),-1,TO_DATE('31.12.1899','DD.MM.YYYY'),0,0)) BETWEEN :OdDne AND :DoDne'+
+' AND B.NIVO1_ID IN (3,4,5,8)'+
+' GROUP BY A.TOCILNICA_ID, F.NAZIV'+
+' UNION'+
+' SELECT A.KUHINJA_ID AS STRM_ID, F.NAZIV, SUM(A.ZNESEK) '+
+' FROM RACPOZIC A, RCP0.STR_MESTO F, NIVO4 B'+
+' WHERE A.NIVO4_ID = B.NIVO4_ID'+
+' AND A.KUHINJA_ID = F.STR_MESTO_ID'+
+' AND A.KUHINJA_ID BETWEEN :OdToc AND :DoTOc'+
+'    AND (A.DATUM + DECODE(ROUND(A.URA+0.291666), TO_DATE('30.12.1899','DD.MM.YYYY'),-1,TO_DATE('31.12.1899','DD.MM.YYYY'),0,0)) BETWEEN :OdDne AND :DoDne'+
+' AND B.NIVO1_ID IN (1,2,6,7)'+
+' GROUP BY A.KUHINJA_ID, F.NAZIV'+
+' ');
+  End Else 
+If Ime = 'dmGrafi_sqlGrafPromPoStrm' Then 
+  Begin 
+   DataSet.SQL.Clear; 
+   DataSet.SQL.Add(' SELECT A.TOCILNICA_ID AS STRM_ID, F.NAZIV, SUM(A.ZNESEK) '+
+' FROM FINOBRA A, RCP0.STR_MESTO F'+
+' WHERE A.TOCILNICA_ID = F.STR_MESTO_ID'+
+'   AND A.PLACILO_ID <> 102'+
+'    AND A.TOCILNICA_ID BETWEEN :OdToc AND :DoToc'+
+'    AND (A.DATUM + DECODE(ROUND(A.URA+0.291666), TO_DATE('30.12.1899','DD.MM.YYYY'),-1,TO_DATE('31.12.1899','DD.MM.YYYY'),0,0)) BETWEEN :OdDne AND :DoDne'+
+' GROUP BY A.TOCILNICA_ID, F.NAZIV'+
+' ');
+  End Else 
+If Ime = 'dmGrafi_sqlGrafProdTocZaKuh' Then 
+  Begin 
+   DataSet.SQL.Clear; 
+   DataSet.SQL.Add(' SELECT A.TOCILNICA_ID, '+
+' A.KUHINJA_ID,'+
+' F.NAZIV AS NAZIV_TOCILNICE, '+
+' SUM(A.ZNESEK*DECODE(B.NIVO1_ID,2,1,0)) AS ZNESEK_KUHINJE, '+
+' SUM(A.ZNESEK*DECODE(B.NIVO1_ID,2,0,1)) AS ZNESEK_TOCILNICE, '+
+' G.NAZIV AS NAZIV_KUHINJE'+
+' FROM RACPOZIC A, RCP0.STR_MESTO F, RCP0.STR_MESTO G, NIVO4 B'+
+' WHERE A.NIVO4_ID = B.NIVO4_ID'+
+' AND A.TOCILNICA_ID = F.STR_MESTO_ID'+
+' AND DECODE(A.KUHINJA_ID,0,A.TOCILNICA_ID,A.KUHINJA_ID) = G.STR_MESTO_ID'+
+'    AND (A.DATUM + DECODE(ROUND(A.URA+0.291666), TO_DATE('30.12.1899','DD.MM.YYYY'),-1,TO_DATE('31.12.1899','DD.MM.YYYY'),0,0)) BETWEEN :OdDne AND :DoDne'+
+' GROUP BY A.TOCILNICA_ID, A.KUHINJA_ID, F.NAZIV, G.NAZIV'+
+' ');
+  End Else 
+If Ime = 'dmGrafi_sqlPribitki' Then 
+  Begin 
+   DataSet.SQL.Clear; 
+   DataSet.SQL.Add(' SELECT NIVO1_ID, SUM(NABAVNA) AS NABAVNI_ZNESEK, SUM(PRODAJNA) PRODAJNI_ZNESEK, SUM(PRODAJNA-NABAVNA) AS PRIBITEK FROM PROMETBLAGO'+
+' GROUP BY NIVO1_ID'+
+' ');
+  End Else 
+If Ime = 'dmGrafi_sqlGrafMatObraNivo2' Then 
+  Begin 
+   DataSet.SQL.Clear; 
+   DataSet.SQL.Add(' SELECT SUM(A.ZNESEK), B.NAZIV '+
+' FROM RACPOZIC A,  NIVO2 B, NIVO4 C'+
+' WHERE A.NIVO4_ID=C.NIVO4_ID'+
+' AND C.NIVO2_ID=B.NIVO2_ID'+
+'    AND DECODE(C.NIVO1_ID,2,A.KUHINJA_ID,A.TOCILNICA_ID) BETWEEN :OdToc AND :DoToc'+
+'    AND (A.DATUM + DECODE(ROUND(A.URA+0.291666), TO_DATE('30.12.1899','DD.MM.YYYY'),-1,TO_DATE('31.12.1899','DD.MM.YYYY'),0,0)) BETWEEN :OdDne AND :DoDne'+
+' GROUP BY   B.NAZIV'+
+' ');
+  End Else 
+If Ime = 'dmGrafi_sqlGrafProdTocZaKuhTortni' Then 
+  Begin 
+   DataSet.SQL.Clear; 
+   DataSet.SQL.Add(' SELECT  DECODE(F.TIP_STR_MESTO,11,'TOÈILNICA','KUHINJA'),  SUM(A.ZNESEK)'+
+' FROM RACPOZIC A,  NIVO4 B, RCP0.STR_MESTO F'+
+' WHERE A.NIVO4_ID = B.NIVO4_ID'+
+'    AND A.TOCILNICA_ID = :OdToc '+
+'    AND A.KUHINJA_ID = :DoToc'+
+'    AND DECODE(B.NIVO1_ID,2,A.KUHINJA_ID,A.TOCILNICA_ID) = F.STR_MESTO_ID'+
+'    AND (A.DATUM + DECODE(ROUND(A.URA+0.291666), TO_DATE('30.12.1899','DD.MM.YYYY'),-1,TO_DATE('31.12.1899','DD.MM.YYYY'),0,0)) BETWEEN :OdDne AND :DoDne'+
+' GROUP BY F.TIP_STR_MESTO'+
+' ');
+  End Else 
+If Ime = 'dmGrafi_sqlGrafKreditorji' Then 
+  Begin 
+   DataSet.SQL.Clear; 
+   DataSet.SQL.Add(' SELECT A.KUPEC_ID, B.NAZIV, SUM(A.DELNI_ZNESEK) '+
+' FROM RACPLACI A, NACPLAC B'+
+' WHERE A.PLACILO_ID = B.PLACILO_ID'+
+' AND A.PLACILO_ID = :Placilo'+
+'   AND B.METODA=3'+
+'    AND A.TOCILNICA_ID BETWEEN :OdToc AND :DoToc'+
+'    AND (A.DATUM + DECODE(ROUND(A.URA+0.291666), TO_DATE('30.12.1899','DD.MM.YYYY'),-1,TO_DATE('31.12.1899','DD.MM.YYYY'),0,0)) BETWEEN :OdDne AND :DoDne'+
+' GROUP BY A.KUPEC_ID, B.NAZIV'+
+' ORDER BY B.NAZIV, A.KUPEC_ID'+
+' ');
+  End Else 
+If Ime = 'dmGrafi_sqlPribitekSkupaj' Then 
+  Begin 
+   DataSet.SQL.Clear; 
+   DataSet.SQL.Add(' SELECT   1,SUM(NABAVNA) AS ZNESEK FROM PROMETBLAGO'+
+' UNION'+
+' SELECT  2, SUM(PRODAJNA-NABAVNA) AS ZNESEK FROM PROMETBLAGO'+
+' ');
+  End Else 
+If Ime = 'dmSankomat_sqlSankomat' Then 
+  Begin 
+   DataSet.SQL.Clear; 
+   DataSet.SQL.Add(' SELECT   TOCILNICA_ID,  NIVO4_ID, DOZATOR_ID, NAZIV, ENOTA_TOCENJA, ZDRUZI_NIVO3 FROM SANKINFO'+
+' WHERE TOCILNICA_ID = :TocID'+
+' ');
+  End Else 
+If Ime = 'dmSankomat_sqlSankomatIzpis' Then 
+  Begin 
+   DataSet.SQL.Clear; 
+   DataSet.SQL.Add(' SELECT   ZDRUZI_NIVO3, TOCILNICA_ID,  NIVO4_ID, DOZATOR_ID, NAZIV, ENOTA_TOCENJA FROM SANKINFO'+
+' WHERE TOCILNICA_ID = :TocID'+
+' ORDER BY TOCILNICA_ID, DOZATOR_ID'+
+' ');
+  End Else 
+If Ime = 'dmSankomat_sqlSankObra' Then 
+  Begin 
+   DataSet.SQL.Clear; 
+   DataSet.SQL.Add(' SELECT  A.DATUM, A.URA, AVG(A.PRODAJNA_CENA) AS PROD_CENA, A.TOCILNICA_ID, A.NIVO4_ID, AVG(A.KOLICINA_KASA)  AS KOLOBRA, SUM(A.KOLICINA_SANK) AS KOLSANK FROM SANKPROD A'+
+'  WHERE A.TOCILNICA_ID BETWEEN :OdToc AND :DoToc'+
+' AND '+
+'                   ('+
+'                   (A.DATUM < :DoDne '+
+'                   AND A.DATUM > :OdDne)'+
+'                   OR'+
+'                   ((A.DATUM = :DoDne'+
+'                   AND A.URA <= :DoUre'+
+'                   AND A.DATUM <> :OdDne)'+
+'                   OR '+
+'                   (A.DATUM = :OdDne'+
+'                   AND A.URA >= :OdUre'+
+'                   AND A.DATUM <> :DoDne)'+
+'                   OR '+
+'                   (A.DATUM = :OdDne'+
+'                   AND A.DATUM = :DoDne'+
+'                   AND A.URA >= :OdUre'+
+'                   AND A.URA <= :DoUre))'+
+'                   )'+
+' GROUP BY A.TOCILNICA_ID, A.NIVO4_ID, A.DATUM, A.URA'+
+' ORDER BY A.TOCILNICA_ID, A.DATUM, A.URA, A.NIVO4_ID'+
+' ');
+  End Else 

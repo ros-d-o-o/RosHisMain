@@ -1,0 +1,19 @@
+Ver 2.0,QBE - Integra Visual Database Builder,0, 10, 1600, 1106,,,,,
+ , , - Distinct & Quote,,,,,
+    1, - Number of Tables,-1, -1, 463, 333, 455, 123,,,,
+SINT_SOBE.db,SINT_SOBE,20, 10, 137, 135,,,,,
+    3, - Number of Columns,,,,,,
+KATEGORIJA_ID,SINT_SOBE,                   1,     , ,,,
+     , - Number of Criteria,,,,,,
+DATUM,SINT_SOBE,                   1,     , ,,,
+     , - Number of Criteria,,,,,,
+ZASEDENE_SOBE,SINT_SOBE,                   1,     , ,,,
+     , - Number of Criteria,,,,,,
+     , - Number of Joins,,,,,,
+
+"SELECT Statement"
+,,,,,,,
+SELECT	SINT_SOBE."KATEGORIJA_ID" , 
+	SINT_SOBE."DATUM" , 
+	SINT_SOBE."ZASEDENE_SOBE"
+FROM	"SINT_SOBE.db" SINT_SOBE,,,,,,,

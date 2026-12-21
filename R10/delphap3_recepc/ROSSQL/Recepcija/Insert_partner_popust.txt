@@ -1,0 +1,1 @@
+INSERT INTO PARTNER_POPUST (select PARTNER_ID,20,null,PROVIZIJA,0 from partner where nvl(provizija,0)<>0 and tip_partner<>4)

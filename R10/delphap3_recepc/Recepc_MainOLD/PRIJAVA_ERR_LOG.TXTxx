@@ -1,0 +1,34 @@
+[PRI]
+1001011 20.04.2011 14:01:46   P:10348 -TEST 04=1 - ERR :Invalid field name.
+111001 15.11.2011 10:04:06   P:372388 -TEST=3 - ERR :Dataset not in edit or insert mode
+111001 15.11.2011 10:04:39   P:372388 -TEST=3 - ERR :Dataset not in edit or insert mode
+111001 15.11.2011 10:04:48   P:372388 -TEST=3 - ERR :Dataset not in edit or insert mode
+111001 15.11.2011 10:06:56   P:372388 -TEST=3 - ERR :Dataset not in edit or insert mode
+111001 15.11.2011 10:07:16   P:372388 -TEST=3 - ERR :Dataset not in edit or insert mode
+111001 15.11.2011 10:36:51   P:372394 -=2 - ERR :Field value required.
+111001 15.11.2011 10:39:38   P:372397 -=2 - ERR :Field value required.
+996501 20.12.2011 10:58:25   P:32427 -NOVAK JANEZ=11 - ERR :Table does not exist.
+996501 20.12.2011 10:59:02   P:32428 -NOVAK JANJA=11 - ERR :Table does not exist.
+996501 20.12.2011 11:31:09   P:32429 -NOVAK JANEZ=11 - ERR :Table does not exist.
+996501 20.12.2011 11:31:38   P:32430 -NOVAK JANJA=11 - ERR :Table does not exist.
+996501 16.01.2012 10:43:00   P:32431 -BLAŽIÈ SABINA=6 - ERR :General SQL error.
+996501 16.01.2012 10:43:01   P:32431 -BLAŽIÈ SABINA=11 - ERR :Table does not exist.
+111001 16.01.2013 12:24:25   P:372714 -BABIÈ KLEMEN=3 - ERR :General SQL error.
+111001 16.01.2013 12:27:50   P:372715 -BABIÈ KLEMEN=3 - ERR :General SQL error.
+111001 16.01.2013 12:29:30   P:372716 -BABIÈ KLEMEN=3 - ERR :General SQL error.
+111001 16.01.2013 12:36:39   P:372717 -BABIÈ KLEMEN=3 - ERR :General SQL error.
+111001 16.01.2013 12:37:46   P:372718 -ŠTANDEKER ALEŠ=3 - ERR :General SQL error.
+ORA-14400: inserted partition key does not map to any partition
+ORA-14400: inserted partition key does not map to any partition
+ORA-14400: inserted partition key does not map to any partition
+ORA-14400: inserted partition key does not map to any partition
+ORA-14400: inserted partition key does not map to any partition
+[Microsoft][ODBC SQL Server Driver][SQL Server]Invalid object name 'TELPRIJ'.
+[Microsoft][ODBC SQL Server Driver][SQL Server]'nvl' is not a recognized built-in function name.
+[Microsoft][ODBC SQL Server Driver][SQL Server]Invalid object name 'TELPRIJ'.
+[Microsoft][ODBC SQL Server Driver][SQL Server]Invalid object name 'TELPRIJ'.
+[Microsoft][ODBC SQL Server Driver][SQL Server]Invalid object name 'TELPRIJ'.
+[Microsoft][ODBC SQL Server Driver][SQL Server]Invalid object name 'TELPRIJ'.
+ORA-01400: cannot insert NULL into ("RCPS"."GOST"."NAZIV")
+ORA-01400: cannot insert NULL into ("RCPS"."GOST"."NAZIV")
+ORA-00904: invalid column name

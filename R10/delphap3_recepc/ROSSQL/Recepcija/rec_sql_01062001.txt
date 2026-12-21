@@ -1,0 +1,12 @@
+ALTER TABLE GOST ADD (TITULA varchar2(20) null, KREDIT_KARD varchar2(20) null);
+
+ALTER TABLE DRZAVA ADD (TITULA_M varchar2(20) null, TITULA_Z varchar2(20) null);
+
+update drzava set TITULA_M='Mr.'
+update drzava set TITULA_Z='Mrs.'
+
+
+ALTER TABLE GOST ADD (PRIPADNOST varchar2(20) null);
+
+
+ALTER TABLE RACUNI ADD (PARTNER_ID number( 7 ) null);

@@ -1,0 +1,21 @@
+OPIS POLJ: NAPOTNICE
+
+#01	--	NAZIV_OSEBA
+#02	--	NAS_ULICA
+#03	--	POSTA_ID + NAS_POSTA
+#04	--	Nagovor (Spoštovani gospod/ -a)
+#05	--	Gospod/Gospa
+#06	--	št napotnice
+#07	--	naziv partnerja
+#08	--	datum prejema
+#09	--	datum izdaje
+#10	--	datum veljavnosti
+#11	--	opomba
+#12	--	tip zdavljenja
+#13	--	standard
+#14	--	število dni
+#15	--	ime receptorja
+#16	--	datum pregleda pri zdravniku
+#17	--	ura pregleda pri zdravniku
+#18	--	datum
+#19	--	destinacija

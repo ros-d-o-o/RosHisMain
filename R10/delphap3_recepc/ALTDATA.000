@@ -1,0 +1,43 @@
+Sistem za obdelavo tarifnih podatkov
+
+Format datoteène povezave za HIS
+
+interna (4 mesta)
+!    klicna (16 mest)
+!    !                datum (8 mest (DDMMLLLL))
+!    !                !        cas (6 mest (HHMMSS))
+!    !                !        !      trajanje (6 mest (sek))
+!    !                !        !      !      impulzi (6 mest)
+!    !                !        !      !      !      cena (4 cela.2 dec)
+!    !                !        !      !      !      !
+0015 218033           14111994 151700 000100 000001 0001.50
+0050 060821810        01011995 010300 000213 000001 0001.50
+0050 060821810        01011995 020300 000154 000001 0001.50
+0050 060821810        01011995 033200 000140 000001 0001.50
+0050 060821810        01011995 040300 000150 000001 0001.50
+0050 060821810        01011995 043300 000221 000001 0001.50
+0050 060821810        01011995 053300 000122 000001 0001.50
+0050 060821810        01011995 060300 000202 000001 0001.50
+0050 060821810        01011995 070200 000122 000002 0001.50
+0050 060821810        01011995 073200 000113 000001 0001.50
+0050 060821810        01011995 080200 000135 000002 0001.50
+0099 00434635362899   01011995 081700 000027 000011 0001.50
+
+
+Datoteka je linijsko sekvencialna, delimiter je CR LF (0D 0A hex).
+Polja imajo pomene kot je zapisano v legendi polj na sliki, delimiter med
+polji je SPACE (20 hex).
+
+Datoteka se piše na server na direktorij \\Rogla_s1\puls
+ 
+
+Princip povezave je:
+- program PULS dodaja v to datoteko podatke o pogovorih
+- program, ki podatke uporablja, mora datoteko po branju brisati
+  da ne bi prišlo do podvajanja podatkov (svetujemo preimenovanje
+  datoteke ali funkcijo MOVE file)
+- program PULS kreira datoteko, èe ta ne obstaja
+- program PULS kreira datoteke z extention .000 .001 .002 .003 .004 ... .999, èe
+  dostop do datoteke trenutno ni možen
+
+

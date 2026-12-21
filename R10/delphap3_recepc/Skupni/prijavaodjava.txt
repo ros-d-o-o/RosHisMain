@@ -1,0 +1,48 @@
+spremeba gesla
+
+    dmPrijava.SpremembaGesla(True,True);
+
+prijava
+
+  if dmPrijava.Prijava then
+    UpostevajUporabnika;
+
+odjava
+
+  dmPrijava.Odjava;
+  UpostevajUporabnika;
+
+
+procedure TMainForm.UpostevajUporabnika;
+var
+  Vidno : Boolean;
+begin
+  Vidno := dmPrijava.Uporabnik>0;
+  miPrijava.Visible := not Vidno;
+  miOdjava.Visible := Vidno;
+  odkup1.Visible:=Vidno;
+  Vnosvalut1.Visible:=Vidno;
+  Stanjeblagajne1.Visible:=Vidno;
+  Odkupekov1.Visible:=Vidno;
+  oDKUPgOTOVINEp2.Visible:=Vidno;
+  PRODAJA1.Visible:=Vidno;
+  Obraun1.Visible:=Vidno;
+  if dmPrijava.tblPrijavaPrivilegiji.aSSTRING = 'X' then
+  Begin  {skrijemo privilegije}
+       Vrsteprometa1.visible:=True;
+       Osebje1.visible:=True;
+  end
+  else
+  begin
+       Osebje1.visible:=False;
+       Vrsteprometa1.visible:=False;
+  end;
+end;
+
+
+zagon v source :
+
+   if not dmPrijava.Prijava then
+     Application.Terminate
+  else
+    Application.Run;

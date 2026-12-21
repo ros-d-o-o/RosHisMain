@@ -1,0 +1,133 @@
+Primerjanje datotek BtrDdf.pas in d:BtrDdf.pas
+FC: ni razlik
+
+Primerjanje datotek DB.pas in d:DB.pas
+FC: ni razlik
+
+Primerjanje datotek BtrCursor.pas in d:BtrCursor.pas
+FC: ni razlik
+
+Primerjanje datotek BtrErr.pas in d:BtrErr.pas
+FC: ni razlik
+
+Primerjanje datotek DBTables.pas in d:DBTables.pas
+FC: ni razlik
+
+Primerjanje datotek Mipscomp.pas in d:Mipscomp.pas
+FC: ni razlik
+
+Primerjanje datotek bdeprov.pas in d:bdeprov.pas
+FC: ni razlik
+
+Primerjanje datotek IzpisTest.pas in d:IzpisTest.pas
+FC: ni razlik
+
+Primerjanje datotek BtrAlias.pas in d:BtrAlias.pas
+FC: ni razlik
+
+Primerjanje datotek BtrTableCursor.pas in d:BtrTableCursor.pas
+FC: ni razlik
+
+Primerjanje datotek DBCtrls.pas in d:DBCtrls.pas
+FC: ni razlik
+
+Primerjanje datotek BtrDatabase.pas in d:BtrDatabase.pas
+FC: ni razlik
+
+Primerjanje datotek Btr.pas in d:Btr.pas
+FC: ni razlik
+
+Primerjanje datotek BtrCreat.pas in d:BtrCreat.pas
+FC: ni razlik
+
+Primerjanje datotek BtrProcs.pas in d:BtrProcs.pas
+FC: ni razlik
+
+Primerjanje datotek BtrTypes.pas in d:BtrTypes.pas
+FC: ni razlik
+
+Primerjanje datotek BtrConst.pas in d:BtrConst.pas
+FC: ni razlik
+
+Primerjanje datotek Main.pas in d:Main.pas
+****** Main.pas
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  StdCtrls, DBTables, Db, Grids, DBGrids, DBCtrls, Mask;
+
+****** d:Main.pas
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  StdCtrls, DBTables, Db, Grids, DBGrids, DBCtrls;
+
+******
+
+****** Main.pas
+    Button3: TButton;
+    Table1Sifraclanice: TIntegerField;
+    Table1Sifrazavarovanja: TIntegerField;
+    Table1Sifravalute: TIntegerField;
+    Table1Vrednost: TFloatField;
+    Table1Veljavnost: TDateField;
+    Table1Komentar: TMemoField;
+    DBEdit1: TDBEdit;
+    Button4: TButton;
+    procedure Button1Click(Sender: TObject);
+****** d:Main.pas
+    Button3: TButton;
+    DBMemo1: TDBMemo;
+    procedure Button1Click(Sender: TObject);
+******
+
+****** Main.pas
+    procedure Button3Click(Sender: TObject);
+    procedure Button4Click(Sender: TObject);
+  private
+****** d:Main.pas
+    procedure Button3Click(Sender: TObject);
+  private
+******
+
+****** Main.pas
+
+procedure TForm1.Button4Click(Sender: TObject);
+begin
+  Table1.Edit;
+  Table1['Veljavnost'] := Null;
+  Table1.Post;
+end;
+
+end.
+****** d:Main.pas
+
+end.
+******
+
+
+Primerjanje datotek Btrapiw.pas in d:Btrapiw.pas
+FC: ni razlik
+
+Primerjanje datotek Sqlapi32.pas in d:Sqlapi32.pas
+FC: ni razlik
+
+Primerjanje datotek BtrSQLCursor.PAS in d:BtrSQLCursor.PAS
+FC: ni razlik
+
+Primerjanje datotek BtrFDesc.pas in d:BtrFDesc.pas
+****** BtrFDesc.pas
+          Move(Buffer[0],l,4);
+          if l<>0 then
+            begin
+              if UseBtrDates then
+                l := InternalDateToBtrDate(l)
+              else if UseWinDates then
+                l := l + WinDateOffset
+****** d:BtrFDesc.pas
+          Move(Buffer[0],l,4);
+          if UseBtrDates then
+            l := InternalDateToBtrDate(l)
+          else if l<>0 then
+            begin
+              if UseWinDates then
+                l := l + WinDateOffset
+******
+
+

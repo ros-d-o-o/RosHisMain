@@ -1,0 +1,101 @@
+ALTER TABLE REZERV_STORITVE ADD 
+(CENA number(14,2) null, CENIK_AI number(7) null, OBLIKA_STORITVE number(1) null, KOLICINA number(7) null);
+
+ALTER TABLE PREMESTITEV ADD (Oblika_storitve number(1) null);
+
+ALTER TABLE PREMESTITEV ADD (OBROKI varchar2(3) null);
+
+UPDATE PREMESTITEV PP
+SET PP.OBROKI=
+(
+     SELECT 
+	   SUBSTR(COUNT(Z.TIP_OBROK)||COUNT(K.TIP_OBROK)||COUNT(V.TIP_OBROK),1,3) AS ZKV
+     FROM CENIK_SEST, STORITEV Z, STORITEV K, STORITEV V 
+     WHERE CENIK_SEST.VRSTA_STORITVE = 2
+       AND CENIK_SEST.CENIK_AI=PP.CENIK_AI
+	   AND CENIK_SEST.VRSTA_STORITVE=Z.VRSTA_STORITVE(+) 
+	   AND CENIK_SEST.VRSTA_STORITVE=K.VRSTA_STORITVE(+) 
+	   AND CENIK_SEST.VRSTA_STORITVE=V.VRSTA_STORITVE(+) 
+	   AND CENIK_SEST.STORITEV_ID=Z.STORITEV_ID(+) 
+	   AND CENIK_SEST.STORITEV_ID=K.STORITEV_ID(+) 
+	   AND CENIK_SEST.STORITEV_ID=V.STORITEV_ID(+) 
+	   AND Z.TIP_OBROK(+) = 'Z'
+	   AND K.TIP_OBROK(+) = 'K'
+	   AND V.TIP_OBROK(+) = 'V'
+	 GROUP BY CENIK_SEST.CENIK_AI
+)
+WHERE PP.PRIJAVLJEN='D' 
+  AND PP.VRSTA_STORITVE=3
+
+ALTER TABLE POPUST ADD (VRSTA varchar2(1) null, LETO_OD NUMBER(2) null, LETO_DO NUMBER(2) null, DODATNO_L varchar2(1) null);
+
+
+Create Table Pogodba_popusti
+( Pog_Rez_id			number( 7 )			not null,
+  Popust_id			number( 7 )			not null,  
+  Odstotek			number( 5,2 )			null, 
+  Znesek			number( 14,2 )			null,
+  Valuta_id			number( 7 )			null ) tablespace rcp0_data
+
+
+create unique index IN00_Pogodba_popusti on Pogodba_popusti
+ ( Pog_Rez_id, Popust_id )
+  tablespace rcp0_indx
+
+
+Create Table Rezerv_popusti
+( Pog_Rez_id			number( 7 )			not null,
+  Popust_id			number( 7 )			not null,  
+  Odstotek			number( 5,2 )			null, 
+  Znesek			number( 14,2 )			null,
+  Valuta_id			number( 7 )			null ) tablespace rcp0_data
+
+
+create unique index IN00_Rezerv_popusti on Rezerv_popusti
+ ( Pog_Rez_id, Popust_id )
+  tablespace rcp0_indx
+
+
+ALTER TABLE DRZAVA ADD (NAGOVOR_M varchar2(30) null, NAGOVOR_Z varchar2(30) null, NARODNOST varchar2(30) null);
+
+update drzava set NAGOVOR_M='Spoštovani gospod'
+
+update drzava set NAGOVOR_Z='Spoštovana gospa'
+
+
+ALTER TABLE STORITEV_NAZIVI MODIFY (NAZIV varchar2(40) NULL);
+
+ALTER TABLE STORITEV_NAZIVI ADD (NAZIV_REZ varchar2(80) null);
+
+ALTER TABLE TIP_PROSTOR ADD (NAZIV_POTRD varchar2( 40 ) null);
+
+ALTER TABLE PROSTOR ADD (RAJON varchar2( 5 ) null);
+
+update prostor set rajon=1
+
+
+ALTER TABLE REZERVACIJA ADD (DRZAVA_ID number(7) null);
+
+update REZERVACIJA set DRZAVA_ID=1 where DRZAVA_ID is null;
+
+
+ALTER TABLE REZERVACIJA ADD (DOKUMENT varchar2(30) null);
+
+ALTER TABLE REZERVACIJA ADD (PLACILO_ID number(7) null);
+
+
+ALTER TABLE REZERV_DOLOCILA ADD (DRZAVA_ID number(7) null, OBROKI varchar2(3) null);
+
+update REZERV_DOLOCILA set REZERV_DOLOCILA.DRZAVA_ID = 
+(select REZERVACIJA.DRZAVA_ID 
+ from REZERVACIJA 
+ where REZERVACIJA.REZERVACIJA_ID=REZERV_DOLOCILA.REZERVACIJA_ID);
+
+
+update REZERV_DOLOCILA set OBROKI='101'
+
+
+--ALTER TABLE RACUNI ADD (PARTNER_ID number( 7 ) null);
+--ALTER TABLE RACUNI ADD (NAZIV_GOST varchar2(30) null, DAVCNASTEVILKA number(8) null, NAZIV_PARTNER varchar2(40) null, NASLOV_PARTNER varchar2(30) null, KRAJ_PARTNER varchar2(40) null);
+
+ALTER TABLE RACUNI ADD (SKUPINA_ID number( 7 ) null);

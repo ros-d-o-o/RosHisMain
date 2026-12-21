@@ -1,0 +1,271 @@
+﻿object FrmGostSQL: TFrmGostSQL
+  Left = 3
+  Top = 74
+  Width = 786
+  Height = 480
+  Caption = 'Gostje'
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'MS Sans Serif'
+  Font.Style = []
+  KeyPreview = True
+  OnKeyDown = FormKeyDown
+  OnKeyPress = FormKeyPress
+  OnShow = FormShow
+  PixelsPerInch = 96
+  TextHeight = 13
+  object Panel1: TPanel
+    Left = 0
+    Top = 0
+    Width = 778
+    Height = 45
+    Align = alTop
+    TabOrder = 0
+    object Label1: TLabel
+      Left = 18
+      Top = 12
+      Width = 46
+      Height = 16
+      Caption = 'Iskanje:'
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -13
+      Font.Name = 'MS Sans Serif'
+      Font.Style = []
+      ParentFont = False
+    end
+    object EditiSCI: TEdit
+      Left = 68
+      Top = 10
+      Width = 201
+      Height = 24
+      CharCase = ecUpperCase
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -13
+      Font.Name = 'MS Sans Serif'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 0
+      Text = 'ROS'
+      OnExit = EditiSCIExit
+    end
+    object DBNavSQL: TDBNavigator
+      Left = 272
+      Top = 10
+      Width = 80
+      Height = 24
+      DataSource = DSSQLgost
+      VisibleButtons = [nbFirst, nbPrior, nbNext, nbLast]
+      TabOrder = 1
+    end
+  end
+  object StatusBar1: TStatusBar
+    Left = 0
+    Top = 434
+    Width = 778
+    Height = 19
+    Panels = <>
+    SimplePanel = False
+  end
+  object Panel3: TPanel
+    Left = 0
+    Top = 401
+    Width = 778
+    Height = 33
+    Align = alBottom
+    TabOrder = 2
+    object BitBtn1: TBitBtn
+      Left = 308
+      Top = 4
+      Width = 75
+      Height = 25
+      Caption = 'OK'
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -13
+      Font.Name = 'MS Sans Serif'
+      Font.Style = []
+      ModalResult = 1
+      ParentFont = False
+      TabOrder = 0
+      Glyph.Data = {
+        BE060000424DBE06000000000000360400002800000024000000120000000100
+        0800000000008802000000000000000000000001000000010000000000000000
+        80000080000000808000800000008000800080800000C0C0C000C0DCC000F0CA
+        A600000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        000000000000000000000000000000000000F0FBFF00A4A0A000808080000000
+        FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00030303030303
+        0303030303030303030303030303030303030303030303030303030303030303
+        03030303030303030303030303030303030303030303FF030303030303030303
+        03030303030303040403030303030303030303030303030303F8F8FF03030303
+        03030303030303030303040202040303030303030303030303030303F80303F8
+        FF030303030303030303030303040202020204030303030303030303030303F8
+        03030303F8FF0303030303030303030304020202020202040303030303030303
+        0303F8030303030303F8FF030303030303030304020202FA0202020204030303
+        0303030303F8FF0303F8FF030303F8FF03030303030303020202FA03FA020202
+        040303030303030303F8FF03F803F8FF0303F8FF03030303030303FA02FA0303
+        03FA0202020403030303030303F8FFF8030303F8FF0303F8FF03030303030303
+        FA0303030303FA0202020403030303030303F80303030303F8FF0303F8FF0303
+        0303030303030303030303FA0202020403030303030303030303030303F8FF03
+        03F8FF03030303030303030303030303FA020202040303030303030303030303
+        0303F8FF0303F8FF03030303030303030303030303FA02020204030303030303
+        03030303030303F8FF0303F8FF03030303030303030303030303FA0202020403
+        030303030303030303030303F8FF0303F8FF03030303030303030303030303FA
+        0202040303030303030303030303030303F8FF03F8FF03030303030303030303
+        03030303FA0202030303030303030303030303030303F8FFF803030303030303
+        030303030303030303FA0303030303030303030303030303030303F803030303
+        0303030303030303030303030303030303030303030303030303030303030303
+        0303}
+      NumGlyphs = 2
+    end
+    object BitBtn2: TBitBtn
+      Left = 400
+      Top = 4
+      Width = 75
+      Height = 25
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -13
+      Font.Name = 'MS Sans Serif'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 1
+      Kind = bkCancel
+    end
+  end
+  object DBGridSQL: TwwDBGrid
+    Left = 0
+    Top = 45
+    Width = 778
+    Height = 356
+    Selected.Strings = (
+      'NAZIV'#9'40'#9'Naziv'
+      'NAS_ULICA'#9'30'#9'Naslov'
+      'NAS_KRAJ'#9'30'#9'Kraj'
+      'DAT_ROJSTVA'#9'10'#9'Rojen'
+      'GOST_ID'#9'10'#9'`tevilka')
+    TitleColor = clBtnFace
+    FixedCols = 0
+    ShowHorzScrollBar = True
+    Align = alClient
+    DataSource = DSSQLgost
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -11
+    Font.Name = 'MS Sans Serif'
+    Font.Style = []
+    KeyOptions = [dgEnterToTab]
+    Options = [dgEditing, dgTitles, dgIndicator, dgColumnResize, dgColLines, dgRowLines, dgTabs, dgRowSelect, dgAlwaysShowSelection, dgConfirmDelete, dgCancelOnExit, dgWordWrap]
+    ParentFont = False
+    TabOrder = 1
+    TitleAlignment = taLeftJustify
+    TitleFont.Charset = DEFAULT_CHARSET
+    TitleFont.Color = clWindowText
+    TitleFont.Height = -13
+    TitleFont.Name = 'MS Sans Serif'
+    TitleFont.Style = []
+    TitleLines = 1
+    TitleButtons = False
+    OnKeyDown = FormKeyDown
+    OnKeyPress = FormKeyPress
+    IndicatorColor = icBlack
+  end
+  object DSSQLgost: TwwDataSource
+    DataSet = SQLGost
+    Left = 240
+    Top = 130
+  end
+  object SQLGost: TFDQuery
+    Active = True
+    ConnectionName = 'DBRECEPC'
+    UpdateOptions.RequestLive = True
+    SQL.Strings = (
+      'SELECT GOST_ID, NAZIV, NAS_ULICA, NAS_POSTA,'
+      '              NAS_KRAJ, DAT_ROJSTVA, KRAJ_ROJSTVA, OPOMBA'
+      ' FROM GOST WHERE NAZIV LIKE '#39'%ROTO%'#39'  ORDER BY NAZIV ASC'#39)
+    ValidateWithMask = True
+    Left = 198
+    Top = 130
+    object SQLGostNAZIV: TStringField
+      DisplayLabel = 'Naziv'
+      DisplayWidth = 40
+      FieldName = 'NAZIV'
+
+      Size = 50
+    end
+    object SQLGostNAS_ULICA: TStringField
+      DisplayLabel = 'Naslov'
+      DisplayWidth = 30
+      FieldName = 'NAS_ULICA'
+
+      Size = 30
+    end
+    object SQLGostNAS_KRAJ: TStringField
+      DisplayLabel = 'Kraj'
+      DisplayWidth = 30
+      FieldName = 'NAS_KRAJ'
+
+      Size = 30
+    end
+    object SQLGostDAT_ROJSTVA: TDateTimeField
+      DisplayLabel = 'Rojen'
+      DisplayWidth = 10
+      FieldName = 'DAT_ROJSTVA'
+
+    end
+    object SQLGostGOST_ID: TFloatField
+      DisplayLabel = '`tevilka'
+      DisplayWidth = 10
+      FieldName = 'GOST_ID'
+
+    end
+    object SQLGostNAS_POSTA: TStringField
+      FieldName = 'NAS_POSTA'
+
+      Visible = False
+      Size = 9
+    end
+    object SQLGostKRAJ_ROJSTVA: TStringField
+      FieldName = 'KRAJ_ROJSTVA'
+
+      Visible = False
+      Size = 30
+    end
+    object SQLGostOPOMBA: TStringField
+      FieldName = 'OPOMBA'
+
+      Visible = False
+      Size = 30
+    end
+  end
+end

@@ -1,0 +1,22 @@
+alter table AUTOINC modify (GOST_ID NUMBER(14));
+alter table AUTOINCCEN modify (GOST_ID NUMBER(14));
+alter table AUTOINCREZ modify (GOST_ID NUMBER(14));
+alter table AUTOINC_PRIJ modify (GOST_ID NUMBER(14));
+alter table AUTOINC_RAC modify (GOST_ID NUMBER(14));
+alter table BLOKIRANE_SOBE modify (GOST_ID NUMBER(14));
+alter table GOST modify (GOST_ID NUMBER(14));
+alter table NAPOTNICA modify (GOST_ID NUMBER(14));
+alter table PRIJAVA modify (GOST_ID NUMBER(14));
+alter table PRIJAVA_POSREDNIK modify (GOST_ID NUMBER(14));
+alter table RACUNI modify (GOST_ID NUMBER(14));
+alter table REZERV_DOLOCILA modify (GOST_ID NUMBER(14));
+alter table REZERV_PROSTORI modify (GOST_ID NUMBER(14));
+alter table TELPRIJ modify (GOST_ID NUMBER(14));
+alter table KARTPRIJ modify (PRIJAVA_ID NUMBER(14));
+alter table PARTNER_POPUST modify (PARTNER_ID NUMBER(14));
+
+
+;SELECT * FROM ALL_TAB_COLUMNS WHERE COLUMN_NAME = 'GOST_ID'
+
+
+

@@ -1,0 +1,4826 @@
+*****  4.11.2011  13:05  *****
+UnRegister from VingCart
+
+*****  4.11.2011  13:06  *****
+Init
+
+*****  4.11.2011  13:06  *****
+Create Interface
+
+*****  4.11.2011  13:06  *****
+TCP/IP mode
+
+*****  4.11.2011  13:06  *****
+Register to VingCard
+
+*****  4.11.2011  14:11  *****
+UnRegister from VingCart
+
+*****  6.12.2011  10:10  *****
+Init
+
+*****  6.12.2011  10:10  *****
+Create Interface
+
+*****  6.12.2011  10:10  *****
+TCP/IP mode
+
+*****  6.12.2011  10:26  *****
+UnRegister from VingCart
+
+*****  6.12.2011  10:29  *****
+Init
+
+*****  6.12.2011  10:29  *****
+Create Interface
+
+*****  6.12.2011  10:29  *****
+TCP/IP mode
+
+*****  6.12.2011  10:41  *****
+UnRegister from VingCart
+
+*****  16.10.2012  10:02  *****
+Init
+
+*****  16.10.2012  10:03  *****
+Create Interface
+
+*****  16.10.2012  10:03  *****
+TCP/IP mode
+
+*****  16.10.2012  10:03  *****
+UnRegister from VingCart
+
+*****  16.10.2012  10:03  *****
+VingCard: TCP/IP Connection not established.
+
+*****  16.10.2012  10:03  *****
+Init
+
+*****  16.10.2012  10:03  *****
+Create Interface
+
+*****  16.10.2012  10:03  *****
+TCP/IP mode
+
+*****  16.10.2012  10:04  *****
+UnRegister from VingCart
+
+*****  16.10.2012  10:04  *****
+VingCard: TCP/IP Connection not established.
+
+*****  16.10.2012  10:04  *****
+Init
+
+*****  16.10.2012  10:04  *****
+Create Interface
+
+*****  16.10.2012  10:04  *****
+dll mode
+
+*****  16.10.2012  10:04  *****
+Create Interface:I/O error 123
+
+*****  16.10.2012  10:04  *****
+Register to VingCard
+
+*****  16.10.2012  10:04  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  16.10.2012  10:04  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  16.10.2012  10:05  *****
+UnRegister from VingCart
+
+*****  16.10.2012  10:05  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  16.10.2012  10:05  *****
+Init
+
+*****  16.10.2012  10:05  *****
+Create Interface
+
+*****  16.10.2012  10:05  *****
+dll mode
+
+*****  16.10.2012  10:05  *****
+Create Interface:I/O error 123
+
+*****  16.10.2012  10:05  *****
+Register to VingCard
+
+*****  16.10.2012  10:05  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  16.10.2012  10:05  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  16.10.2012  10:05  *****
+UnRegister from VingCart
+
+*****  16.10.2012  10:05  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  16.10.2012  10:05  *****
+Init
+
+*****  16.10.2012  10:13  *****
+Create Interface
+
+*****  16.10.2012  10:13  *****
+TCP/IP mode
+
+*****  16.10.2012  10:13  *****
+UnRegister from VingCart
+
+*****  16.10.2012  10:13  *****
+VingCard: TCP/IP Connection not established.
+
+*****  16.10.2012  10:50  *****
+Init
+
+*****  16.10.2012  10:50  *****
+Create Interface
+
+*****  16.10.2012  10:50  *****
+TCP/IP mode
+
+*****  16.10.2012  10:51  *****
+UnRegister from VingCart
+
+*****  16.10.2012  10:51  *****
+VingCard: TCP/IP Connection not established.
+
+*****  26.11.2013  9:55  *****
+Init
+
+*****  26.11.2013  9:55  *****
+Create Interface
+
+*****  26.11.2013  9:55  *****
+dll mode
+
+*****  26.11.2013  9:55  *****
+Create Interface:I/O error 123
+
+*****  26.11.2013  9:55  *****
+Register to VingCard
+
+*****  26.11.2013  9:55  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  26.11.2013  9:55  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  26.11.2013  10:20  *****
+CheckIn:Access violation at address 00000000. Read of address 00000000
+ Dump:L215TGOSTD201311261020O201311271100UGOSTINHIROFTESTP1372808?generic
+
+*****  26.11.2013  10:21  *****
+CheckIn:Access violation at address 00000000. Read of address 00000000
+ Dump:L215TGOSTD201311261021O201311271100UGOSTINKLIMAFTESTP1372809?generic
+
+*****  26.11.2013  10:24  *****
+CheckIn:Access violation at address 00000000. Read of address 00000000
+ Dump:L215TGOSTD201311261024O201311271100UGOSTINHIROFTESTP1372808?generic
+
+*****  26.11.2013  10:28  *****
+CheckIn:Access violation at address 00000000. Read of address 00000000
+ Dump:L2101TGOSTD201311261028O201311271100UGOSTINHORVETFMIRANP933014?generic
+
+*****  26.11.2013  10:29  *****
+CheckIn:Access violation at address 00000000. Read of address 00000000
+ Dump:L2101TGOSTD201311261029O201311271100UGOSTINANAFJAGODIÈP1372772?generic
+
+*****  26.11.2013  10:40  *****
+UnRegister from VingCart
+
+*****  26.11.2013  10:40  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  26.11.2013  10:40  *****
+Init
+
+*****  26.11.2013  10:40  *****
+Create Interface
+
+*****  26.11.2013  10:40  *****
+dll mode
+
+*****  26.11.2013  10:40  *****
+Create Interface:I/O error 123
+
+*****  26.11.2013  10:40  *****
+Register to VingCard
+
+*****  26.11.2013  10:40  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  26.11.2013  10:40  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  26.11.2013  10:49  *****
+CheckIn:Access violation at address 00000000. Read of address 00000000
+ Dump:L2101TGOSTD201311261049O201311271100UGOSTINHORVETFMIRANP933014?generic
+
+*****  26.11.2013  11:04  *****
+UnRegister from VingCart
+
+*****  26.11.2013  11:04  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  26.11.2013  11:05  *****
+Init
+
+*****  26.11.2013  11:05  *****
+Create Interface
+
+*****  26.11.2013  11:05  *****
+dll mode
+
+*****  26.11.2013  11:05  *****
+Create Interface:I/O error 123
+
+*****  26.11.2013  11:05  *****
+Register to VingCard
+
+*****  26.11.2013  11:05  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  26.11.2013  11:05  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  26.11.2013  12:36  *****
+UnRegister from VingCart
+
+*****  26.11.2013  12:36  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  26.11.2013  12:37  *****
+Init
+
+*****  26.11.2013  12:37  *****
+Create Interface
+
+*****  26.11.2013  12:37  *****
+dll mode
+
+*****  26.11.2013  12:37  *****
+Create Interface:I/O error 123
+
+*****  26.11.2013  12:37  *****
+Register to VingCard
+
+*****  26.11.2013  12:37  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  26.11.2013  12:37  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  26.11.2013  13:56  *****
+UnRegister from VingCart
+
+*****  26.11.2013  13:56  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  26.11.2013  14:09  *****
+Init
+
+*****  26.11.2013  14:09  *****
+Create Interface
+
+*****  26.11.2013  14:09  *****
+dll mode
+
+*****  26.11.2013  14:09  *****
+Create Interface:I/O error 123
+
+*****  26.11.2013  14:09  *****
+Register to VingCard
+
+*****  26.11.2013  14:09  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  26.11.2013  14:09  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  26.11.2013  14:11  *****
+UnRegister from VingCart
+
+*****  26.11.2013  14:11  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  26.11.2013  14:19  *****
+Init
+
+*****  26.11.2013  14:19  *****
+Create Interface
+
+*****  26.11.2013  14:19  *****
+dll mode
+
+*****  26.11.2013  14:19  *****
+Create Interface:I/O error 123
+
+*****  26.11.2013  14:19  *****
+Register to VingCard
+
+*****  26.11.2013  14:19  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  26.11.2013  14:19  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  26.11.2013  14:43  *****
+UnRegister from VingCart
+
+*****  26.11.2013  14:43  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  27.11.2013  9:25  *****
+Init
+
+*****  27.11.2013  9:25  *****
+Create Interface
+
+*****  27.11.2013  9:25  *****
+dll mode
+
+*****  27.11.2013  9:25  *****
+Create Interface:I/O error 123
+
+*****  27.11.2013  9:25  *****
+Register to VingCard
+
+*****  27.11.2013  9:25  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  27.11.2013  9:25  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  27.11.2013  9:33  *****
+UnRegister from VingCart
+
+*****  27.11.2013  9:33  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  27.11.2013  9:35  *****
+Init
+
+*****  27.11.2013  9:35  *****
+Create Interface
+
+*****  27.11.2013  9:35  *****
+dll mode
+
+*****  27.11.2013  9:35  *****
+Create Interface:I/O error 123
+
+*****  27.11.2013  9:35  *****
+Register to VingCard
+
+*****  27.11.2013  9:35  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  27.11.2013  9:35  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  27.11.2013  10:38  *****
+UnRegister from VingCart
+
+*****  27.11.2013  10:38  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  27.11.2013  11:35  *****
+Init
+
+*****  27.11.2013  11:35  *****
+Create Interface
+
+*****  27.11.2013  11:35  *****
+dll mode
+
+*****  27.11.2013  11:35  *****
+Create Interface:I/O error 123
+
+*****  27.11.2013  11:35  *****
+Register to VingCard
+
+*****  27.11.2013  11:35  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  27.11.2013  11:35  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  27.11.2013  11:38  *****
+UnRegister from VingCart
+
+*****  27.11.2013  11:38  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  28.11.2013  12:09  *****
+Init
+
+*****  28.11.2013  12:09  *****
+Create Interface
+
+*****  28.11.2013  12:09  *****
+dll mode
+
+*****  28.11.2013  12:09  *****
+Create Interface:I/O error 123
+
+*****  28.11.2013  12:09  *****
+Register to VingCard
+
+*****  28.11.2013  12:09  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  28.11.2013  12:09  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  28.11.2013  13:24  *****
+UnRegister from VingCart
+
+*****  28.11.2013  13:24  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  28.11.2013  13:25  *****
+Init
+
+*****  28.11.2013  13:25  *****
+Create Interface
+
+*****  28.11.2013  13:25  *****
+dll mode
+
+*****  28.11.2013  13:25  *****
+Create Interface:I/O error 123
+
+*****  28.11.2013  13:25  *****
+Register to VingCard
+
+*****  28.11.2013  13:25  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  28.11.2013  13:25  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  28.11.2013  13:26  *****
+CheckIn:Access violation at address 00000000. Read of address 00000000
+ Dump:L2115TGOSTD201311281326O201311281100UGOSTINKLEMENFBABIÈP1372792?generic
+
+*****  28.11.2013  13:26  *****
+UnRegister from VingCart
+
+*****  28.11.2013  13:26  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  29.11.2013  9:20  *****
+Init
+
+*****  29.11.2013  9:20  *****
+Create Interface
+
+*****  29.11.2013  9:20  *****
+dll mode
+
+*****  29.11.2013  9:20  *****
+Create Interface:I/O error 123
+
+*****  29.11.2013  9:20  *****
+Register to VingCard
+
+*****  29.11.2013  9:20  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  29.11.2013  9:20  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  29.11.2013  9:33  *****
+UnRegister from VingCart
+
+*****  29.11.2013  9:33  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  29.11.2013  9:33  *****
+Init
+
+*****  29.11.2013  9:33  *****
+Create Interface
+
+*****  29.11.2013  9:33  *****
+dll mode
+
+*****  29.11.2013  9:33  *****
+Create Interface:I/O error 123
+
+*****  29.11.2013  9:33  *****
+Register to VingCard
+
+*****  29.11.2013  9:33  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  29.11.2013  9:33  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  29.11.2013  9:46  *****
+AddGuest:Access violation at address 00000000. Read of address 00000000
+ Dump:L2115TGOSTD201301160936O201311281100UGOSTINKLEMENFBABIÈP1372792?generic
+
+*****  29.11.2013  10:21  *****
+UnRegister from VingCart
+
+*****  29.11.2013  10:21  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  29.11.2013  10:22  *****
+Init
+
+*****  29.11.2013  10:22  *****
+Create Interface
+
+*****  29.11.2013  10:22  *****
+dll mode
+
+*****  29.11.2013  10:22  *****
+Create Interface:I/O error 123
+
+*****  29.11.2013  10:22  *****
+Register to VingCard
+
+*****  29.11.2013  10:22  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  29.11.2013  10:22  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  29.11.2013  10:23  *****
+AddGuest:Access violation at address 00000000. Read of address 00000000
+ Dump:L2115TGOSTD201301161023O201311291100UGOSTINKLEMENFBABIÈP1372792?generic
+
+*****  29.11.2013  10:24  *****
+UnRegister from VingCart
+
+*****  29.11.2013  10:24  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  29.11.2013  10:24  *****
+Init
+
+*****  29.11.2013  10:24  *****
+Create Interface
+
+*****  29.11.2013  10:24  *****
+dll mode
+
+*****  29.11.2013  10:24  *****
+Create Interface:I/O error 123
+
+*****  29.11.2013  10:24  *****
+Register to VingCard
+
+*****  29.11.2013  10:24  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  29.11.2013  10:24  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  29.11.2013  11:29  *****
+UnRegister from VingCart
+
+*****  29.11.2013  11:29  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  29.11.2013  11:29  *****
+Init
+
+*****  29.11.2013  11:29  *****
+Create Interface
+
+*****  29.11.2013  11:29  *****
+dll mode
+
+*****  29.11.2013  11:29  *****
+Create Interface:I/O error 123
+
+*****  29.11.2013  11:29  *****
+Register to VingCard
+
+*****  29.11.2013  11:29  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  29.11.2013  11:29  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  29.11.2013  11:31  *****
+AddGuest:Access violation at address 00000000. Read of address 00000000
+ Dump:L2115TGOSTD201301161131O201311291100UGOSTINKLEMENFBABIÈP1372792?generic
+
+*****  29.11.2013  11:42  *****
+UnRegister from VingCart
+
+*****  29.11.2013  11:42  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  3.12.2013  9:05  *****
+Init
+
+*****  3.12.2013  9:05  *****
+Create Interface
+
+*****  3.12.2013  9:05  *****
+dll mode
+
+*****  3.12.2013  9:05  *****
+Create Interface:I/O error 123
+
+*****  3.12.2013  9:05  *****
+Register to VingCard
+
+*****  3.12.2013  9:05  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  3.12.2013  9:05  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  3.12.2013  10:54  *****
+Init
+
+*****  3.12.2013  10:54  *****
+Create Interface
+
+*****  3.12.2013  10:54  *****
+dll mode
+
+*****  3.12.2013  10:54  *****
+Create Interface:I/O error 123
+
+*****  3.12.2013  10:54  *****
+Register to VingCard
+
+*****  3.12.2013  10:54  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  3.12.2013  10:54  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  11.12.2013  9:51  *****
+Init
+
+*****  11.12.2013  9:51  *****
+Create Interface
+
+*****  11.12.2013  9:51  *****
+dll mode
+
+*****  11.12.2013  9:51  *****
+Create Interface:I/O error 123
+
+*****  11.12.2013  9:51  *****
+Register to VingCard
+
+*****  11.12.2013  9:51  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  11.12.2013  9:51  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  11.12.2013  10:04  *****
+UnRegister from VingCart
+
+*****  11.12.2013  10:04  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  11.12.2013  10:04  *****
+Init
+
+*****  11.12.2013  10:04  *****
+Create Interface
+
+*****  11.12.2013  10:04  *****
+dll mode
+
+*****  11.12.2013  10:04  *****
+Create Interface:I/O error 123
+
+*****  11.12.2013  10:04  *****
+Register to VingCard
+
+*****  11.12.2013  10:04  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  11.12.2013  10:04  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  11.12.2013  10:13  *****
+UnRegister from VingCart
+
+*****  11.12.2013  10:13  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  11.12.2013  10:16  *****
+Init
+
+*****  11.12.2013  10:16  *****
+Create Interface
+
+*****  11.12.2013  10:16  *****
+dll mode
+
+*****  11.12.2013  10:16  *****
+Create Interface:I/O error 123
+
+*****  11.12.2013  10:16  *****
+Register to VingCard
+
+*****  11.12.2013  10:16  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  11.12.2013  10:16  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  11.12.2013  10:18  *****
+UnRegister from VingCart
+
+*****  11.12.2013  10:18  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  11.12.2013  10:18  *****
+Init
+
+*****  11.12.2013  10:18  *****
+Create Interface
+
+*****  11.12.2013  10:18  *****
+dll mode
+
+*****  11.12.2013  10:18  *****
+Create Interface:I/O error 123
+
+*****  11.12.2013  10:18  *****
+Register to VingCard
+
+*****  11.12.2013  10:18  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  11.12.2013  10:18  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  11.12.2013  10:23  *****
+UnRegister from VingCart
+
+*****  11.12.2013  10:23  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  11.12.2013  10:24  *****
+Init
+
+*****  11.12.2013  10:24  *****
+Create Interface
+
+*****  11.12.2013  10:24  *****
+dll mode
+
+*****  11.12.2013  10:24  *****
+Create Interface:I/O error 123
+
+*****  11.12.2013  10:24  *****
+Register to VingCard
+
+*****  11.12.2013  10:24  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  11.12.2013  10:24  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  11.12.2013  10:27  *****
+UnRegister from VingCart
+
+*****  11.12.2013  10:27  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  11.12.2013  10:28  *****
+Init
+
+*****  11.12.2013  10:28  *****
+Create Interface
+
+*****  11.12.2013  10:28  *****
+dll mode
+
+*****  11.12.2013  10:28  *****
+Create Interface:I/O error 123
+
+*****  11.12.2013  10:28  *****
+Register to VingCard
+
+*****  11.12.2013  10:28  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  11.12.2013  10:28  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  11.12.2013  10:39  *****
+UnRegister from VingCart
+
+*****  11.12.2013  10:39  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  11.12.2013  10:39  *****
+Init
+
+*****  11.12.2013  10:39  *****
+Create Interface
+
+*****  11.12.2013  10:39  *****
+dll mode
+
+*****  11.12.2013  10:39  *****
+Create Interface:I/O error 123
+
+*****  11.12.2013  10:39  *****
+Register to VingCard
+
+*****  11.12.2013  10:39  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  11.12.2013  10:39  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  11.12.2013  10:53  *****
+UnRegister from VingCart
+
+*****  11.12.2013  10:53  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  11.12.2013  10:57  *****
+Init
+
+*****  11.12.2013  10:57  *****
+Create Interface
+
+*****  11.12.2013  10:57  *****
+dll mode
+
+*****  11.12.2013  10:57  *****
+Create Interface:I/O error 123
+
+*****  11.12.2013  10:57  *****
+Register to VingCard
+
+*****  11.12.2013  10:57  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  11.12.2013  10:57  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  11.12.2013  11:00  *****
+UnRegister from VingCart
+
+*****  11.12.2013  11:00  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  11.12.2013  11:01  *****
+Init
+
+*****  11.12.2013  11:01  *****
+Create Interface
+
+*****  11.12.2013  11:01  *****
+dll mode
+
+*****  11.12.2013  11:01  *****
+Create Interface:I/O error 123
+
+*****  11.12.2013  11:01  *****
+Register to VingCard
+
+*****  11.12.2013  11:01  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  11.12.2013  11:01  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  11.12.2013  11:04  *****
+UnRegister from VingCart
+
+*****  11.12.2013  11:04  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  11.12.2013  11:06  *****
+Init
+
+*****  11.12.2013  11:06  *****
+Create Interface
+
+*****  11.12.2013  11:06  *****
+dll mode
+
+*****  11.12.2013  11:06  *****
+Create Interface:I/O error 123
+
+*****  11.12.2013  11:06  *****
+Register to VingCard
+
+*****  11.12.2013  11:06  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  11.12.2013  11:06  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  11.12.2013  11:06  *****
+UnRegister from VingCart
+
+*****  11.12.2013  11:06  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  11.12.2013  11:16  *****
+Init
+
+*****  11.12.2013  11:16  *****
+Create Interface
+
+*****  11.12.2013  11:16  *****
+dll mode
+
+*****  11.12.2013  11:16  *****
+Create Interface:I/O error 123
+
+*****  11.12.2013  11:16  *****
+Register to VingCard
+
+*****  11.12.2013  11:16  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  11.12.2013  11:16  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  11.12.2013  11:18  *****
+UnRegister from VingCart
+
+*****  11.12.2013  11:18  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  11.12.2013  11:44  *****
+Init
+
+*****  11.12.2013  11:44  *****
+Create Interface
+
+*****  11.12.2013  11:44  *****
+dll mode
+
+*****  11.12.2013  11:44  *****
+Create Interface:I/O error 123
+
+*****  11.12.2013  11:44  *****
+Register to VingCard
+
+*****  11.12.2013  11:44  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  11.12.2013  11:44  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  11.12.2013  11:45  *****
+UnRegister from VingCart
+
+*****  11.12.2013  11:45  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  23.12.2013  10:22  *****
+Init
+
+*****  23.12.2013  10:22  *****
+Create Interface
+
+*****  23.12.2013  10:22  *****
+dll mode
+
+*****  23.12.2013  10:22  *****
+Create Interface:I/O error 123
+
+*****  23.12.2013  10:22  *****
+Register to VingCard
+
+*****  23.12.2013  10:22  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  23.12.2013  10:22  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  3.1.2014  8:53  *****
+Init
+
+*****  3.1.2014  8:53  *****
+Create Interface
+
+*****  3.1.2014  8:53  *****
+dll mode
+
+*****  3.1.2014  8:53  *****
+Create Interface:I/O error 123
+
+*****  3.1.2014  8:53  *****
+Register to VingCard
+
+*****  3.1.2014  8:53  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  3.1.2014  8:53  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  3.1.2014  12:55  *****
+UnRegister from VingCart
+
+*****  3.1.2014  12:55  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  3.1.2014  13:39  *****
+Init
+
+*****  3.1.2014  13:39  *****
+Create Interface
+
+*****  3.1.2014  13:39  *****
+dll mode
+
+*****  3.1.2014  13:39  *****
+Create Interface:I/O error 123
+
+*****  3.1.2014  13:39  *****
+Register to VingCard
+
+*****  3.1.2014  13:39  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  3.1.2014  13:39  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  3.1.2014  14:39  *****
+UnRegister from VingCart
+
+*****  3.1.2014  14:39  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  3.1.2014  14:39  *****
+Init
+
+*****  3.1.2014  14:39  *****
+Create Interface
+
+*****  3.1.2014  14:39  *****
+dll mode
+
+*****  3.1.2014  14:39  *****
+Create Interface:I/O error 123
+
+*****  3.1.2014  14:39  *****
+Register to VingCard
+
+*****  3.1.2014  14:39  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  3.1.2014  14:39  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  3.1.2014  14:48  *****
+UnRegister from VingCart
+
+*****  3.1.2014  14:48  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  3.1.2014  14:48  *****
+Init
+
+*****  3.1.2014  14:48  *****
+Create Interface
+
+*****  3.1.2014  14:48  *****
+dll mode
+
+*****  3.1.2014  14:48  *****
+Create Interface:I/O error 123
+
+*****  3.1.2014  14:48  *****
+Register to VingCard
+
+*****  3.1.2014  14:48  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  3.1.2014  14:48  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  3.1.2014  15:59  *****
+UnRegister from VingCart
+
+*****  3.1.2014  15:59  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  6.1.2014  11:10  *****
+Init
+
+*****  6.1.2014  11:10  *****
+Create Interface
+
+*****  6.1.2014  11:10  *****
+dll mode
+
+*****  6.1.2014  11:10  *****
+Create Interface:I/O error 123
+
+*****  6.1.2014  11:10  *****
+Register to VingCard
+
+*****  6.1.2014  11:10  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  6.1.2014  11:10  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  6.1.2014  12:19  *****
+Init
+
+*****  6.1.2014  12:19  *****
+Create Interface
+
+*****  6.1.2014  12:19  *****
+dll mode
+
+*****  6.1.2014  12:19  *****
+Create Interface:I/O error 123
+
+*****  6.1.2014  12:19  *****
+Register to VingCard
+
+*****  6.1.2014  12:19  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  6.1.2014  12:19  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  6.1.2014  14:09  *****
+UnRegister from VingCart
+
+*****  6.1.2014  14:09  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  6.1.2014  14:29  *****
+Init
+
+*****  6.1.2014  14:29  *****
+Create Interface
+
+*****  6.1.2014  14:29  *****
+dll mode
+
+*****  6.1.2014  14:29  *****
+Create Interface:I/O error 123
+
+*****  6.1.2014  14:29  *****
+Register to VingCard
+
+*****  6.1.2014  14:29  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  6.1.2014  14:29  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  6.1.2014  14:39  *****
+UnRegister from VingCart
+
+*****  6.1.2014  14:39  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  6.1.2014  14:39  *****
+Init
+
+*****  6.1.2014  14:39  *****
+Create Interface
+
+*****  6.1.2014  14:39  *****
+dll mode
+
+*****  6.1.2014  14:39  *****
+Create Interface:I/O error 123
+
+*****  6.1.2014  14:39  *****
+Register to VingCard
+
+*****  6.1.2014  14:39  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  6.1.2014  14:39  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  6.1.2014  15:00  *****
+UnRegister from VingCart
+
+*****  6.1.2014  15:00  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  7.1.2014  10:00  *****
+Init
+
+*****  7.1.2014  10:00  *****
+Create Interface
+
+*****  7.1.2014  10:00  *****
+dll mode
+
+*****  7.1.2014  10:00  *****
+Create Interface:I/O error 123
+
+*****  7.1.2014  10:00  *****
+Register to VingCard
+
+*****  7.1.2014  10:00  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  7.1.2014  10:00  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  7.1.2014  10:35  *****
+UnRegister from VingCart
+
+*****  7.1.2014  10:35  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  7.1.2014  10:35  *****
+Init
+
+*****  7.1.2014  10:35  *****
+Create Interface
+
+*****  7.1.2014  10:35  *****
+dll mode
+
+*****  7.1.2014  10:35  *****
+Create Interface:I/O error 123
+
+*****  7.1.2014  10:35  *****
+Register to VingCard
+
+*****  7.1.2014  10:35  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  7.1.2014  10:35  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  7.1.2014  11:34  *****
+UnRegister from VingCart
+
+*****  7.1.2014  11:34  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  7.1.2014  11:35  *****
+Init
+
+*****  7.1.2014  11:35  *****
+Create Interface
+
+*****  7.1.2014  11:35  *****
+dll mode
+
+*****  7.1.2014  11:35  *****
+Create Interface:I/O error 123
+
+*****  7.1.2014  11:35  *****
+Register to VingCard
+
+*****  7.1.2014  11:35  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  7.1.2014  11:35  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  7.1.2014  12:50  *****
+UnRegister from VingCart
+
+*****  7.1.2014  12:50  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  7.1.2014  12:51  *****
+Init
+
+*****  7.1.2014  12:51  *****
+Create Interface
+
+*****  7.1.2014  12:51  *****
+dll mode
+
+*****  7.1.2014  12:51  *****
+Create Interface:I/O error 123
+
+*****  7.1.2014  12:51  *****
+Register to VingCard
+
+*****  7.1.2014  12:51  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  7.1.2014  12:51  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  7.1.2014  14:17  *****
+UnRegister from VingCart
+
+*****  7.1.2014  14:17  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  7.1.2014  14:40  *****
+Init
+
+*****  7.1.2014  14:40  *****
+Create Interface
+
+*****  7.1.2014  14:40  *****
+dll mode
+
+*****  7.1.2014  14:40  *****
+Create Interface:I/O error 123
+
+*****  7.1.2014  14:40  *****
+Register to VingCard
+
+*****  7.1.2014  14:40  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  7.1.2014  14:40  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  7.1.2014  14:51  *****
+UnRegister from VingCart
+
+*****  7.1.2014  14:51  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  7.1.2014  14:51  *****
+Init
+
+*****  7.1.2014  14:51  *****
+Create Interface
+
+*****  7.1.2014  14:51  *****
+dll mode
+
+*****  7.1.2014  14:51  *****
+Create Interface:I/O error 123
+
+*****  7.1.2014  14:51  *****
+Register to VingCard
+
+*****  7.1.2014  14:51  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  7.1.2014  14:51  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  7.1.2014  14:57  *****
+UnRegister from VingCart
+
+*****  7.1.2014  14:57  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  7.1.2014  15:00  *****
+Init
+
+*****  7.1.2014  15:00  *****
+Create Interface
+
+*****  7.1.2014  15:00  *****
+dll mode
+
+*****  7.1.2014  15:00  *****
+Create Interface:I/O error 123
+
+*****  7.1.2014  15:00  *****
+Register to VingCard
+
+*****  7.1.2014  15:00  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  7.1.2014  15:00  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  7.1.2014  15:15  *****
+UnRegister from VingCart
+
+*****  7.1.2014  15:15  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  8.1.2014  9:36  *****
+Init
+
+*****  8.1.2014  9:36  *****
+Create Interface
+
+*****  8.1.2014  9:36  *****
+dll mode
+
+*****  8.1.2014  9:36  *****
+Create Interface:I/O error 123
+
+*****  8.1.2014  9:36  *****
+Register to VingCard
+
+*****  8.1.2014  9:36  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  8.1.2014  9:36  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  8.1.2014  9:51  *****
+UnRegister from VingCart
+
+*****  8.1.2014  9:51  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  8.1.2014  9:51  *****
+Init
+
+*****  8.1.2014  9:51  *****
+Create Interface
+
+*****  8.1.2014  9:51  *****
+dll mode
+
+*****  8.1.2014  9:51  *****
+Create Interface:I/O error 123
+
+*****  8.1.2014  9:51  *****
+Register to VingCard
+
+*****  8.1.2014  9:51  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  8.1.2014  9:51  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  8.1.2014  10:49  *****
+UnRegister from VingCart
+
+*****  8.1.2014  10:49  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  8.1.2014  10:50  *****
+Init
+
+*****  8.1.2014  10:50  *****
+Create Interface
+
+*****  8.1.2014  10:50  *****
+dll mode
+
+*****  8.1.2014  10:50  *****
+Create Interface:I/O error 123
+
+*****  8.1.2014  10:50  *****
+Register to VingCard
+
+*****  8.1.2014  10:50  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  8.1.2014  10:50  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  8.1.2014  12:18  *****
+UnRegister from VingCart
+
+*****  8.1.2014  12:18  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  8.1.2014  12:20  *****
+Init
+
+*****  8.1.2014  12:20  *****
+Create Interface
+
+*****  8.1.2014  12:20  *****
+dll mode
+
+*****  8.1.2014  12:20  *****
+Create Interface:I/O error 123
+
+*****  8.1.2014  12:20  *****
+Register to VingCard
+
+*****  8.1.2014  12:20  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  8.1.2014  12:20  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  8.1.2014  12:21  *****
+UnRegister from VingCart
+
+*****  8.1.2014  12:21  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  8.1.2014  13:09  *****
+Init
+
+*****  8.1.2014  13:09  *****
+Create Interface
+
+*****  8.1.2014  13:09  *****
+dll mode
+
+*****  8.1.2014  13:09  *****
+Create Interface:I/O error 123
+
+*****  8.1.2014  13:09  *****
+Register to VingCard
+
+*****  8.1.2014  13:09  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  8.1.2014  13:09  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  8.1.2014  13:16  *****
+UnRegister from VingCart
+
+*****  8.1.2014  13:16  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  8.1.2014  13:16  *****
+Init
+
+*****  8.1.2014  13:16  *****
+Create Interface
+
+*****  8.1.2014  13:16  *****
+dll mode
+
+*****  8.1.2014  13:16  *****
+Create Interface:I/O error 123
+
+*****  8.1.2014  13:16  *****
+Register to VingCard
+
+*****  8.1.2014  13:16  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  8.1.2014  13:16  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  8.1.2014  13:58  *****
+UnRegister from VingCart
+
+*****  8.1.2014  13:58  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  8.1.2014  14:12  *****
+Init
+
+*****  8.1.2014  14:12  *****
+Create Interface
+
+*****  8.1.2014  14:12  *****
+dll mode
+
+*****  8.1.2014  14:12  *****
+Create Interface:I/O error 123
+
+*****  8.1.2014  14:12  *****
+Register to VingCard
+
+*****  8.1.2014  14:12  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  8.1.2014  14:12  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  8.1.2014  14:27  *****
+UnRegister from VingCart
+
+*****  8.1.2014  14:27  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  8.1.2014  14:30  *****
+Init
+
+*****  8.1.2014  14:30  *****
+Create Interface
+
+*****  8.1.2014  14:30  *****
+dll mode
+
+*****  8.1.2014  14:30  *****
+Create Interface:I/O error 123
+
+*****  8.1.2014  14:30  *****
+Register to VingCard
+
+*****  8.1.2014  14:30  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  8.1.2014  14:30  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  8.1.2014  14:52  *****
+UnRegister from VingCart
+
+*****  8.1.2014  14:52  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  8.1.2014  14:52  *****
+Init
+
+*****  8.1.2014  14:52  *****
+Create Interface
+
+*****  8.1.2014  14:52  *****
+dll mode
+
+*****  8.1.2014  14:52  *****
+Create Interface:I/O error 123
+
+*****  8.1.2014  14:52  *****
+Register to VingCard
+
+*****  8.1.2014  14:52  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  8.1.2014  14:52  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  8.1.2014  14:59  *****
+UnRegister from VingCart
+
+*****  8.1.2014  14:59  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  8.1.2014  14:59  *****
+Init
+
+*****  8.1.2014  14:59  *****
+Create Interface
+
+*****  8.1.2014  14:59  *****
+dll mode
+
+*****  8.1.2014  14:59  *****
+Create Interface:I/O error 123
+
+*****  8.1.2014  14:59  *****
+Register to VingCard
+
+*****  8.1.2014  14:59  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  8.1.2014  14:59  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  8.1.2014  15:01  *****
+UnRegister from VingCart
+
+*****  8.1.2014  15:01  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  8.1.2014  15:01  *****
+Init
+
+*****  8.1.2014  15:01  *****
+Create Interface
+
+*****  8.1.2014  15:01  *****
+dll mode
+
+*****  8.1.2014  15:01  *****
+Create Interface:I/O error 123
+
+*****  8.1.2014  15:01  *****
+Register to VingCard
+
+*****  8.1.2014  15:01  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  8.1.2014  15:01  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  8.1.2014  15:02  *****
+UnRegister from VingCart
+
+*****  8.1.2014  15:02  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  8.1.2014  21:31  *****
+Init
+
+*****  8.1.2014  21:31  *****
+Create Interface
+
+*****  8.1.2014  21:31  *****
+dll mode
+
+*****  8.1.2014  21:31  *****
+Create Interface:I/O error 123
+
+*****  8.1.2014  21:31  *****
+Register to VingCard
+
+*****  8.1.2014  21:31  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  8.1.2014  21:31  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  8.1.2014  21:40  *****
+UnRegister from VingCart
+
+*****  8.1.2014  21:40  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  8.1.2014  21:45  *****
+Init
+
+*****  8.1.2014  21:45  *****
+Create Interface
+
+*****  8.1.2014  21:45  *****
+dll mode
+
+*****  8.1.2014  21:45  *****
+Create Interface:I/O error 123
+
+*****  8.1.2014  21:45  *****
+Register to VingCard
+
+*****  8.1.2014  21:45  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  8.1.2014  21:45  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  8.1.2014  21:50  *****
+UnRegister from VingCart
+
+*****  8.1.2014  21:50  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  8.1.2014  21:57  *****
+Init
+
+*****  8.1.2014  21:57  *****
+Create Interface
+
+*****  8.1.2014  21:57  *****
+dll mode
+
+*****  8.1.2014  21:57  *****
+Create Interface:I/O error 123
+
+*****  8.1.2014  21:57  *****
+Register to VingCard
+
+*****  8.1.2014  21:57  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  8.1.2014  21:57  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  8.1.2014  22:34  *****
+UnRegister from VingCart
+
+*****  8.1.2014  22:34  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  8.1.2014  22:41  *****
+Init
+
+*****  8.1.2014  22:41  *****
+Create Interface
+
+*****  8.1.2014  22:41  *****
+dll mode
+
+*****  8.1.2014  22:41  *****
+Create Interface:I/O error 123
+
+*****  8.1.2014  22:41  *****
+Register to VingCard
+
+*****  8.1.2014  22:41  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  8.1.2014  22:41  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  8.1.2014  22:47  *****
+UnRegister from VingCart
+
+*****  8.1.2014  22:47  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  8.1.2014  22:52  *****
+Init
+
+*****  8.1.2014  22:52  *****
+Create Interface
+
+*****  8.1.2014  22:52  *****
+dll mode
+
+*****  8.1.2014  22:52  *****
+Create Interface:I/O error 123
+
+*****  8.1.2014  22:52  *****
+Register to VingCard
+
+*****  8.1.2014  22:52  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  8.1.2014  22:52  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  8.1.2014  22:52  *****
+UnRegister from VingCart
+
+*****  8.1.2014  22:52  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  8.1.2014  22:55  *****
+Init
+
+*****  8.1.2014  22:55  *****
+Create Interface
+
+*****  8.1.2014  22:55  *****
+dll mode
+
+*****  8.1.2014  22:55  *****
+Create Interface:I/O error 123
+
+*****  8.1.2014  22:55  *****
+Register to VingCard
+
+*****  8.1.2014  22:55  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  8.1.2014  22:55  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  8.1.2014  22:58  *****
+UnRegister from VingCart
+
+*****  8.1.2014  22:58  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  9.1.2014  9:22  *****
+Init
+
+*****  9.1.2014  9:22  *****
+Create Interface
+
+*****  9.1.2014  9:22  *****
+dll mode
+
+*****  9.1.2014  9:22  *****
+Create Interface:I/O error 123
+
+*****  9.1.2014  9:22  *****
+Register to VingCard
+
+*****  9.1.2014  9:22  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  9.1.2014  9:22  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  9.1.2014  9:38  *****
+UnRegister from VingCart
+
+*****  9.1.2014  9:38  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  9.1.2014  9:41  *****
+Init
+
+*****  9.1.2014  9:41  *****
+Create Interface
+
+*****  9.1.2014  9:41  *****
+dll mode
+
+*****  9.1.2014  9:41  *****
+Create Interface:I/O error 123
+
+*****  9.1.2014  9:41  *****
+Register to VingCard
+
+*****  9.1.2014  9:41  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  9.1.2014  9:41  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  9.1.2014  9:58  *****
+UnRegister from VingCart
+
+*****  9.1.2014  9:58  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  9.1.2014  10:14  *****
+Init
+
+*****  9.1.2014  10:14  *****
+Create Interface
+
+*****  9.1.2014  10:14  *****
+dll mode
+
+*****  9.1.2014  10:14  *****
+Create Interface:I/O error 123
+
+*****  9.1.2014  10:14  *****
+Register to VingCard
+
+*****  9.1.2014  10:14  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  9.1.2014  10:14  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  9.1.2014  10:16  *****
+UnRegister from VingCart
+
+*****  9.1.2014  10:16  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  9.1.2014  10:19  *****
+Init
+
+*****  9.1.2014  10:19  *****
+Create Interface
+
+*****  9.1.2014  10:19  *****
+dll mode
+
+*****  9.1.2014  10:19  *****
+Create Interface:I/O error 123
+
+*****  9.1.2014  10:19  *****
+Register to VingCard
+
+*****  9.1.2014  10:19  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  9.1.2014  10:19  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  9.1.2014  10:49  *****
+UnRegister from VingCart
+
+*****  9.1.2014  10:49  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  9.1.2014  10:58  *****
+Init
+
+*****  9.1.2014  10:58  *****
+Create Interface
+
+*****  9.1.2014  10:58  *****
+dll mode
+
+*****  9.1.2014  10:58  *****
+Create Interface:I/O error 123
+
+*****  9.1.2014  10:58  *****
+Register to VingCard
+
+*****  9.1.2014  10:58  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  9.1.2014  10:58  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  9.1.2014  11:29  *****
+UnRegister from VingCart
+
+*****  9.1.2014  11:29  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  9.1.2014  11:32  *****
+Init
+
+*****  9.1.2014  11:32  *****
+Create Interface
+
+*****  9.1.2014  11:32  *****
+dll mode
+
+*****  9.1.2014  11:32  *****
+Create Interface:I/O error 123
+
+*****  9.1.2014  11:32  *****
+Register to VingCard
+
+*****  9.1.2014  11:32  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  9.1.2014  11:32  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  9.1.2014  11:34  *****
+UnRegister from VingCart
+
+*****  9.1.2014  11:34  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  9.1.2014  11:34  *****
+Init
+
+*****  9.1.2014  11:34  *****
+Create Interface
+
+*****  9.1.2014  11:34  *****
+dll mode
+
+*****  9.1.2014  11:34  *****
+Create Interface:I/O error 123
+
+*****  9.1.2014  11:34  *****
+Register to VingCard
+
+*****  9.1.2014  11:34  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  9.1.2014  11:34  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  9.1.2014  11:35  *****
+UnRegister from VingCart
+
+*****  9.1.2014  11:35  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  9.1.2014  11:36  *****
+Init
+
+*****  9.1.2014  11:36  *****
+Create Interface
+
+*****  9.1.2014  11:36  *****
+dll mode
+
+*****  9.1.2014  11:36  *****
+Create Interface:I/O error 123
+
+*****  9.1.2014  11:36  *****
+Register to VingCard
+
+*****  9.1.2014  11:36  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  9.1.2014  11:36  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  9.1.2014  13:42  *****
+UnRegister from VingCart
+
+*****  9.1.2014  13:42  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  9.1.2014  13:50  *****
+Init
+
+*****  9.1.2014  13:50  *****
+Create Interface
+
+*****  9.1.2014  13:50  *****
+dll mode
+
+*****  9.1.2014  13:50  *****
+Create Interface:I/O error 123
+
+*****  9.1.2014  13:50  *****
+Register to VingCard
+
+*****  9.1.2014  13:50  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  9.1.2014  13:50  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  9.1.2014  14:06  *****
+UnRegister from VingCart
+
+*****  9.1.2014  14:06  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  9.1.2014  14:08  *****
+Init
+
+*****  9.1.2014  14:08  *****
+Create Interface
+
+*****  9.1.2014  14:08  *****
+dll mode
+
+*****  9.1.2014  14:08  *****
+Create Interface:I/O error 123
+
+*****  9.1.2014  14:08  *****
+Register to VingCard
+
+*****  9.1.2014  14:08  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  9.1.2014  14:08  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  9.1.2014  14:08  *****
+UnRegister from VingCart
+
+*****  9.1.2014  14:08  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  9.1.2014  14:09  *****
+Init
+
+*****  9.1.2014  14:09  *****
+Create Interface
+
+*****  9.1.2014  14:09  *****
+dll mode
+
+*****  9.1.2014  14:09  *****
+Create Interface:I/O error 123
+
+*****  9.1.2014  14:09  *****
+Register to VingCard
+
+*****  9.1.2014  14:09  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  9.1.2014  14:09  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  9.1.2014  14:23  *****
+UnRegister from VingCart
+
+*****  9.1.2014  14:23  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  10.1.2014  9:20  *****
+Init
+
+*****  10.1.2014  9:20  *****
+Create Interface
+
+*****  10.1.2014  9:20  *****
+dll mode
+
+*****  10.1.2014  9:20  *****
+Create Interface:I/O error 123
+
+*****  10.1.2014  9:20  *****
+Register to VingCard
+
+*****  10.1.2014  9:20  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  10.1.2014  9:20  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  10.1.2014  10:09  *****
+UnRegister from VingCart
+
+*****  10.1.2014  10:09  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  10.1.2014  10:10  *****
+Init
+
+*****  10.1.2014  10:10  *****
+Create Interface
+
+*****  10.1.2014  10:10  *****
+dll mode
+
+*****  10.1.2014  10:10  *****
+Create Interface:I/O error 123
+
+*****  10.1.2014  10:10  *****
+Register to VingCard
+
+*****  10.1.2014  10:10  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  10.1.2014  10:10  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  10.1.2014  12:12  *****
+UnRegister from VingCart
+
+*****  10.1.2014  12:12  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  10.1.2014  12:12  *****
+Init
+
+*****  10.1.2014  12:12  *****
+Create Interface
+
+*****  10.1.2014  12:12  *****
+dll mode
+
+*****  10.1.2014  12:12  *****
+Create Interface:I/O error 123
+
+*****  10.1.2014  12:12  *****
+Register to VingCard
+
+*****  10.1.2014  12:12  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  10.1.2014  12:12  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  10.1.2014  13:17  *****
+UnRegister from VingCart
+
+*****  10.1.2014  13:17  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  10.1.2014  13:17  *****
+Init
+
+*****  10.1.2014  13:17  *****
+Create Interface
+
+*****  10.1.2014  13:17  *****
+dll mode
+
+*****  10.1.2014  13:17  *****
+Create Interface:I/O error 123
+
+*****  10.1.2014  13:17  *****
+Register to VingCard
+
+*****  10.1.2014  13:17  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  10.1.2014  13:17  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  10.1.2014  13:18  *****
+UnRegister from VingCart
+
+*****  10.1.2014  13:18  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  10.1.2014  13:18  *****
+Init
+
+*****  10.1.2014  13:18  *****
+Create Interface
+
+*****  10.1.2014  13:18  *****
+dll mode
+
+*****  10.1.2014  13:18  *****
+Create Interface:I/O error 123
+
+*****  10.1.2014  13:18  *****
+Register to VingCard
+
+*****  10.1.2014  13:18  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  10.1.2014  13:18  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  10.1.2014  13:18  *****
+UnRegister from VingCart
+
+*****  10.1.2014  13:18  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  10.1.2014  13:20  *****
+Init
+
+*****  10.1.2014  13:20  *****
+Create Interface
+
+*****  10.1.2014  13:20  *****
+dll mode
+
+*****  10.1.2014  13:20  *****
+Create Interface:I/O error 123
+
+*****  10.1.2014  13:20  *****
+Register to VingCard
+
+*****  10.1.2014  13:20  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  10.1.2014  13:20  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  10.1.2014  13:26  *****
+UnRegister from VingCart
+
+*****  10.1.2014  13:26  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  10.1.2014  13:26  *****
+Init
+
+*****  10.1.2014  13:26  *****
+Create Interface
+
+*****  10.1.2014  13:26  *****
+dll mode
+
+*****  10.1.2014  13:26  *****
+Create Interface:I/O error 123
+
+*****  10.1.2014  13:26  *****
+Register to VingCard
+
+*****  10.1.2014  13:26  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  10.1.2014  13:26  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  10.1.2014  13:34  *****
+UnRegister from VingCart
+
+*****  10.1.2014  13:34  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  10.1.2014  13:38  *****
+Init
+
+*****  10.1.2014  13:38  *****
+Create Interface
+
+*****  10.1.2014  13:38  *****
+dll mode
+
+*****  10.1.2014  13:38  *****
+Create Interface:I/O error 123
+
+*****  10.1.2014  13:38  *****
+Register to VingCard
+
+*****  10.1.2014  13:38  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  10.1.2014  13:38  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  10.1.2014  13:42  *****
+UnRegister from VingCart
+
+*****  10.1.2014  13:42  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  10.1.2014  13:42  *****
+Init
+
+*****  10.1.2014  13:42  *****
+Create Interface
+
+*****  10.1.2014  13:42  *****
+dll mode
+
+*****  10.1.2014  13:42  *****
+Create Interface:I/O error 123
+
+*****  10.1.2014  13:42  *****
+Register to VingCard
+
+*****  10.1.2014  13:42  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  10.1.2014  13:42  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  10.1.2014  14:37  *****
+UnRegister from VingCart
+
+*****  10.1.2014  14:37  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  10.1.2014  14:37  *****
+Init
+
+*****  10.1.2014  14:37  *****
+Create Interface
+
+*****  10.1.2014  14:37  *****
+dll mode
+
+*****  10.1.2014  14:37  *****
+Create Interface:I/O error 123
+
+*****  10.1.2014  14:37  *****
+Register to VingCard
+
+*****  10.1.2014  14:37  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  10.1.2014  14:37  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  10.1.2014  14:43  *****
+UnRegister from VingCart
+
+*****  10.1.2014  14:43  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  10.1.2014  14:43  *****
+Init
+
+*****  10.1.2014  14:43  *****
+Create Interface
+
+*****  10.1.2014  14:43  *****
+dll mode
+
+*****  10.1.2014  14:43  *****
+Create Interface:I/O error 123
+
+*****  10.1.2014  14:43  *****
+Register to VingCard
+
+*****  10.1.2014  14:43  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  10.1.2014  14:43  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  10.1.2014  14:51  *****
+UnRegister from VingCart
+
+*****  10.1.2014  14:51  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  11.1.2014  16:18  *****
+Init
+
+*****  11.1.2014  16:18  *****
+Create Interface
+
+*****  11.1.2014  16:18  *****
+dll mode
+
+*****  11.1.2014  16:18  *****
+Create Interface:I/O error 123
+
+*****  11.1.2014  16:18  *****
+Register to VingCard
+
+*****  11.1.2014  16:18  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  11.1.2014  16:18  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  11.1.2014  17:16  *****
+UnRegister from VingCart
+
+*****  11.1.2014  17:16  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  11.1.2014  17:17  *****
+Init
+
+*****  11.1.2014  17:17  *****
+Create Interface
+
+*****  11.1.2014  17:17  *****
+dll mode
+
+*****  11.1.2014  17:17  *****
+Create Interface:I/O error 123
+
+*****  11.1.2014  17:17  *****
+Register to VingCard
+
+*****  11.1.2014  17:17  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  11.1.2014  17:17  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  11.1.2014  17:23  *****
+UnRegister from VingCart
+
+*****  11.1.2014  17:23  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  11.1.2014  17:24  *****
+Init
+
+*****  11.1.2014  17:24  *****
+Create Interface
+
+*****  11.1.2014  17:24  *****
+dll mode
+
+*****  11.1.2014  17:24  *****
+Create Interface:I/O error 123
+
+*****  11.1.2014  17:24  *****
+Register to VingCard
+
+*****  11.1.2014  17:24  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  11.1.2014  17:24  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  11.1.2014  17:26  *****
+UnRegister from VingCart
+
+*****  11.1.2014  17:26  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  11.1.2014  17:27  *****
+Init
+
+*****  11.1.2014  17:27  *****
+Create Interface
+
+*****  11.1.2014  17:27  *****
+dll mode
+
+*****  11.1.2014  17:27  *****
+Create Interface:I/O error 123
+
+*****  11.1.2014  17:27  *****
+Register to VingCard
+
+*****  11.1.2014  17:27  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  11.1.2014  17:27  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  11.1.2014  17:28  *****
+UnRegister from VingCart
+
+*****  11.1.2014  17:28  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  11.1.2014  17:31  *****
+Init
+
+*****  11.1.2014  17:31  *****
+Create Interface
+
+*****  11.1.2014  17:31  *****
+dll mode
+
+*****  11.1.2014  17:31  *****
+Create Interface:I/O error 123
+
+*****  11.1.2014  17:31  *****
+Register to VingCard
+
+*****  11.1.2014  17:31  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  11.1.2014  17:31  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  11.1.2014  17:33  *****
+UnRegister from VingCart
+
+*****  11.1.2014  17:33  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  11.1.2014  17:37  *****
+Init
+
+*****  11.1.2014  17:37  *****
+Create Interface
+
+*****  11.1.2014  17:37  *****
+dll mode
+
+*****  11.1.2014  17:37  *****
+Create Interface:I/O error 123
+
+*****  11.1.2014  17:37  *****
+Register to VingCard
+
+*****  11.1.2014  17:37  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  11.1.2014  17:37  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  11.1.2014  17:38  *****
+UnRegister from VingCart
+
+*****  11.1.2014  17:38  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  11.1.2014  17:39  *****
+Init
+
+*****  11.1.2014  17:39  *****
+Create Interface
+
+*****  11.1.2014  17:39  *****
+dll mode
+
+*****  11.1.2014  17:39  *****
+Create Interface:I/O error 123
+
+*****  11.1.2014  17:39  *****
+Register to VingCard
+
+*****  11.1.2014  17:39  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  11.1.2014  17:39  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  11.1.2014  17:40  *****
+UnRegister from VingCart
+
+*****  11.1.2014  17:40  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  11.1.2014  17:42  *****
+Init
+
+*****  11.1.2014  17:42  *****
+Create Interface
+
+*****  11.1.2014  17:42  *****
+dll mode
+
+*****  11.1.2014  17:42  *****
+Create Interface:I/O error 123
+
+*****  11.1.2014  17:42  *****
+Register to VingCard
+
+*****  11.1.2014  17:42  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  11.1.2014  17:42  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  11.1.2014  18:03  *****
+UnRegister from VingCart
+
+*****  11.1.2014  18:03  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  11.1.2014  18:04  *****
+Init
+
+*****  11.1.2014  18:04  *****
+Create Interface
+
+*****  11.1.2014  18:04  *****
+dll mode
+
+*****  11.1.2014  18:04  *****
+Create Interface:I/O error 123
+
+*****  11.1.2014  18:04  *****
+Register to VingCard
+
+*****  11.1.2014  18:04  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  11.1.2014  18:04  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  11.1.2014  18:22  *****
+UnRegister from VingCart
+
+*****  11.1.2014  18:22  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  11.1.2014  18:23  *****
+Init
+
+*****  11.1.2014  18:23  *****
+Create Interface
+
+*****  11.1.2014  18:23  *****
+dll mode
+
+*****  11.1.2014  18:23  *****
+Create Interface:I/O error 123
+
+*****  11.1.2014  18:23  *****
+Register to VingCard
+
+*****  11.1.2014  18:23  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  11.1.2014  18:23  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  11.1.2014  18:37  *****
+UnRegister from VingCart
+
+*****  11.1.2014  18:37  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  11.1.2014  18:37  *****
+Init
+
+*****  11.1.2014  18:37  *****
+Create Interface
+
+*****  11.1.2014  18:37  *****
+dll mode
+
+*****  11.1.2014  18:37  *****
+Create Interface:I/O error 123
+
+*****  11.1.2014  18:37  *****
+Register to VingCard
+
+*****  11.1.2014  18:37  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  11.1.2014  18:37  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  11.1.2014  18:39  *****
+UnRegister from VingCart
+
+*****  11.1.2014  18:39  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  11.1.2014  18:41  *****
+Init
+
+*****  11.1.2014  18:41  *****
+Create Interface
+
+*****  11.1.2014  18:41  *****
+dll mode
+
+*****  11.1.2014  18:41  *****
+Create Interface:I/O error 123
+
+*****  11.1.2014  18:41  *****
+Register to VingCard
+
+*****  11.1.2014  18:41  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  11.1.2014  18:41  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  11.1.2014  19:21  *****
+UnRegister from VingCart
+
+*****  11.1.2014  19:21  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  11.1.2014  22:23  *****
+Init
+
+*****  11.1.2014  22:23  *****
+Create Interface
+
+*****  11.1.2014  22:23  *****
+dll mode
+
+*****  11.1.2014  22:23  *****
+Create Interface:I/O error 123
+
+*****  11.1.2014  22:23  *****
+Register to VingCard
+
+*****  11.1.2014  22:23  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  11.1.2014  22:23  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  11.1.2014  23:13  *****
+UnRegister from VingCart
+
+*****  11.1.2014  23:13  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  11.1.2014  23:17  *****
+Init
+
+*****  11.1.2014  23:17  *****
+Create Interface
+
+*****  11.1.2014  23:17  *****
+dll mode
+
+*****  11.1.2014  23:17  *****
+Create Interface:I/O error 123
+
+*****  11.1.2014  23:17  *****
+Register to VingCard
+
+*****  11.1.2014  23:17  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  11.1.2014  23:17  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  11.1.2014  23:18  *****
+UnRegister from VingCart
+
+*****  11.1.2014  23:18  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  11.1.2014  23:19  *****
+Init
+
+*****  11.1.2014  23:19  *****
+Create Interface
+
+*****  11.1.2014  23:19  *****
+dll mode
+
+*****  11.1.2014  23:19  *****
+Create Interface:I/O error 123
+
+*****  11.1.2014  23:19  *****
+Register to VingCard
+
+*****  11.1.2014  23:19  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  11.1.2014  23:19  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  11.1.2014  23:25  *****
+UnRegister from VingCart
+
+*****  11.1.2014  23:25  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  12.1.2014  21:40  *****
+Init
+
+*****  12.1.2014  21:40  *****
+Create Interface
+
+*****  12.1.2014  21:40  *****
+dll mode
+
+*****  12.1.2014  21:40  *****
+Create Interface:I/O error 123
+
+*****  12.1.2014  21:40  *****
+Register to VingCard
+
+*****  12.1.2014  21:40  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  12.1.2014  21:40  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  12.1.2014  21:43  *****
+UnRegister from VingCart
+
+*****  12.1.2014  21:43  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  12.1.2014  21:48  *****
+Init
+
+*****  12.1.2014  21:48  *****
+Create Interface
+
+*****  12.1.2014  21:48  *****
+dll mode
+
+*****  12.1.2014  21:48  *****
+Create Interface:I/O error 123
+
+*****  12.1.2014  21:48  *****
+Register to VingCard
+
+*****  12.1.2014  21:48  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  12.1.2014  21:48  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  12.1.2014  21:55  *****
+UnRegister from VingCart
+
+*****  12.1.2014  21:55  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  12.1.2014  21:57  *****
+Init
+
+*****  12.1.2014  21:57  *****
+Create Interface
+
+*****  12.1.2014  21:57  *****
+dll mode
+
+*****  12.1.2014  21:57  *****
+Create Interface:I/O error 123
+
+*****  12.1.2014  21:57  *****
+Register to VingCard
+
+*****  12.1.2014  21:57  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  12.1.2014  21:57  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  12.1.2014  21:59  *****
+UnRegister from VingCart
+
+*****  12.1.2014  21:59  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  13.1.2014  9:17  *****
+Init
+
+*****  13.1.2014  9:17  *****
+Create Interface
+
+*****  13.1.2014  9:17  *****
+dll mode
+
+*****  13.1.2014  9:17  *****
+Create Interface:I/O error 123
+
+*****  13.1.2014  9:17  *****
+Register to VingCard
+
+*****  13.1.2014  9:17  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  13.1.2014  9:17  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  13.1.2014  9:18  *****
+UnRegister from VingCart
+
+*****  13.1.2014  9:18  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  13.1.2014  9:20  *****
+Init
+
+*****  13.1.2014  9:20  *****
+Create Interface
+
+*****  13.1.2014  9:20  *****
+dll mode
+
+*****  13.1.2014  9:20  *****
+Create Interface:I/O error 123
+
+*****  13.1.2014  9:20  *****
+Register to VingCard
+
+*****  13.1.2014  9:20  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  13.1.2014  9:20  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  13.1.2014  10:13  *****
+UnRegister from VingCart
+
+*****  13.1.2014  10:13  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  13.1.2014  10:14  *****
+Init
+
+*****  13.1.2014  10:14  *****
+Create Interface
+
+*****  13.1.2014  10:14  *****
+dll mode
+
+*****  13.1.2014  10:14  *****
+Create Interface:I/O error 123
+
+*****  13.1.2014  10:14  *****
+Register to VingCard
+
+*****  13.1.2014  10:14  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  13.1.2014  10:14  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  13.1.2014  10:48  *****
+Init
+
+*****  13.1.2014  10:48  *****
+Create Interface
+
+*****  13.1.2014  10:48  *****
+dll mode
+
+*****  13.1.2014  10:48  *****
+Create Interface:I/O error 123
+
+*****  13.1.2014  10:48  *****
+Register to VingCard
+
+*****  13.1.2014  10:48  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  13.1.2014  10:48  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  13.1.2014  10:53  *****
+Init
+
+*****  13.1.2014  10:53  *****
+Create Interface
+
+*****  13.1.2014  10:53  *****
+dll mode
+
+*****  13.1.2014  10:53  *****
+Create Interface:I/O error 123
+
+*****  13.1.2014  10:53  *****
+Register to VingCard
+
+*****  13.1.2014  10:53  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  13.1.2014  10:53  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  13.1.2014  10:54  *****
+UnRegister from VingCart
+
+*****  13.1.2014  10:54  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  13.1.2014  11:04  *****
+Init
+
+*****  13.1.2014  11:04  *****
+Create Interface
+
+*****  13.1.2014  11:04  *****
+dll mode
+
+*****  13.1.2014  11:04  *****
+Create Interface:I/O error 123
+
+*****  13.1.2014  11:04  *****
+Register to VingCard
+
+*****  13.1.2014  11:04  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  13.1.2014  11:04  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  13.1.2014  11:14  *****
+UnRegister from VingCart
+
+*****  13.1.2014  11:14  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  13.1.2014  11:15  *****
+Init
+
+*****  13.1.2014  11:15  *****
+Create Interface
+
+*****  13.1.2014  11:15  *****
+dll mode
+
+*****  13.1.2014  11:15  *****
+Create Interface:I/O error 123
+
+*****  13.1.2014  11:15  *****
+Register to VingCard
+
+*****  13.1.2014  11:15  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  13.1.2014  11:15  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  13.1.2014  11:15  *****
+UnRegister from VingCart
+
+*****  13.1.2014  11:15  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  13.1.2014  11:16  *****
+Init
+
+*****  13.1.2014  11:16  *****
+Create Interface
+
+*****  13.1.2014  11:16  *****
+dll mode
+
+*****  13.1.2014  11:16  *****
+Create Interface:I/O error 123
+
+*****  13.1.2014  11:16  *****
+Register to VingCard
+
+*****  13.1.2014  11:16  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  13.1.2014  11:16  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  13.1.2014  11:33  *****
+UnRegister from VingCart
+
+*****  13.1.2014  11:33  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  13.1.2014  11:33  *****
+Init
+
+*****  13.1.2014  11:33  *****
+Create Interface
+
+*****  13.1.2014  11:33  *****
+dll mode
+
+*****  13.1.2014  11:33  *****
+Create Interface:I/O error 123
+
+*****  13.1.2014  11:33  *****
+Register to VingCard
+
+*****  13.1.2014  11:33  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  13.1.2014  11:33  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  13.1.2014  11:36  *****
+UnRegister from VingCart
+
+*****  13.1.2014  11:36  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  13.1.2014  11:36  *****
+Init
+
+*****  13.1.2014  11:36  *****
+Create Interface
+
+*****  13.1.2014  11:36  *****
+dll mode
+
+*****  13.1.2014  11:36  *****
+Create Interface:I/O error 123
+
+*****  13.1.2014  11:36  *****
+Register to VingCard
+
+*****  13.1.2014  11:36  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  13.1.2014  11:36  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  13.1.2014  11:52  *****
+UnRegister from VingCart
+
+*****  13.1.2014  11:52  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  13.1.2014  12:23  *****
+Init
+
+*****  13.1.2014  12:23  *****
+Create Interface
+
+*****  13.1.2014  12:23  *****
+dll mode
+
+*****  13.1.2014  12:23  *****
+Create Interface:I/O error 123
+
+*****  13.1.2014  12:23  *****
+Register to VingCard
+
+*****  13.1.2014  12:23  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  13.1.2014  12:23  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  13.1.2014  13:24  *****
+UnRegister from VingCart
+
+*****  13.1.2014  13:24  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  13.1.2014  13:25  *****
+Init
+
+*****  13.1.2014  13:25  *****
+Create Interface
+
+*****  13.1.2014  13:25  *****
+dll mode
+
+*****  13.1.2014  13:25  *****
+Create Interface:I/O error 123
+
+*****  13.1.2014  13:25  *****
+Register to VingCard
+
+*****  13.1.2014  13:25  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  13.1.2014  13:25  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  13.1.2014  13:30  *****
+UnRegister from VingCart
+
+*****  13.1.2014  13:30  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  13.1.2014  14:08  *****
+Init
+
+*****  13.1.2014  14:08  *****
+Create Interface
+
+*****  13.1.2014  14:08  *****
+dll mode
+
+*****  13.1.2014  14:08  *****
+Create Interface:I/O error 123
+
+*****  13.1.2014  14:08  *****
+Register to VingCard
+
+*****  13.1.2014  14:08  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  13.1.2014  14:08  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  13.1.2014  14:58  *****
+UnRegister from VingCart
+
+*****  13.1.2014  14:58  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  13.1.2014  14:58  *****
+Init
+
+*****  13.1.2014  14:58  *****
+Create Interface
+
+*****  13.1.2014  14:58  *****
+dll mode
+
+*****  13.1.2014  14:58  *****
+Create Interface:I/O error 123
+
+*****  13.1.2014  14:58  *****
+Register to VingCard
+
+*****  13.1.2014  14:58  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  13.1.2014  14:58  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  13.1.2014  15:07  *****
+UnRegister from VingCart
+
+*****  13.1.2014  15:07  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  13.1.2014  15:07  *****
+Init
+
+*****  13.1.2014  15:07  *****
+Create Interface
+
+*****  13.1.2014  15:07  *****
+dll mode
+
+*****  13.1.2014  15:07  *****
+Create Interface:I/O error 123
+
+*****  13.1.2014  15:07  *****
+Register to VingCard
+
+*****  13.1.2014  15:07  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  13.1.2014  15:07  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  13.1.2014  15:12  *****
+UnRegister from VingCart
+
+*****  13.1.2014  15:12  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  13.1.2014  15:13  *****
+Init
+
+*****  13.1.2014  15:13  *****
+Create Interface
+
+*****  13.1.2014  15:13  *****
+dll mode
+
+*****  13.1.2014  15:13  *****
+Create Interface:I/O error 123
+
+*****  13.1.2014  15:13  *****
+Register to VingCard
+
+*****  13.1.2014  15:13  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  13.1.2014  15:13  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  13.1.2014  15:15  *****
+UnRegister from VingCart
+
+*****  13.1.2014  15:15  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  14.1.2014  12:27  *****
+Init
+
+*****  14.1.2014  12:27  *****
+Create Interface
+
+*****  14.1.2014  12:27  *****
+dll mode
+
+*****  14.1.2014  12:27  *****
+Create Interface:I/O error 123
+
+*****  14.1.2014  12:27  *****
+Register to VingCard
+
+*****  14.1.2014  12:27  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  14.1.2014  12:27  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  14.1.2014  12:38  *****
+UnRegister from VingCart
+
+*****  14.1.2014  12:38  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  14.1.2014  12:39  *****
+Init
+
+*****  14.1.2014  12:39  *****
+Create Interface
+
+*****  14.1.2014  12:39  *****
+dll mode
+
+*****  14.1.2014  12:39  *****
+Create Interface:I/O error 123
+
+*****  14.1.2014  12:39  *****
+Register to VingCard
+
+*****  14.1.2014  12:39  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  14.1.2014  12:39  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  14.1.2014  12:43  *****
+UnRegister from VingCart
+
+*****  14.1.2014  12:43  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  14.1.2014  12:54  *****
+Init
+
+*****  14.1.2014  12:54  *****
+Create Interface
+
+*****  14.1.2014  12:54  *****
+dll mode
+
+*****  14.1.2014  12:54  *****
+Create Interface:I/O error 123
+
+*****  14.1.2014  12:54  *****
+Register to VingCard
+
+*****  14.1.2014  12:54  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  14.1.2014  12:54  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  14.1.2014  13:01  *****
+UnRegister from VingCart
+
+*****  14.1.2014  13:01  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  14.1.2014  13:01  *****
+Init
+
+*****  14.1.2014  13:01  *****
+Create Interface
+
+*****  14.1.2014  13:01  *****
+dll mode
+
+*****  14.1.2014  13:01  *****
+Create Interface:I/O error 123
+
+*****  14.1.2014  13:01  *****
+Register to VingCard
+
+*****  14.1.2014  13:01  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  14.1.2014  13:01  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  14.1.2014  13:20  *****
+UnRegister from VingCart
+
+*****  14.1.2014  13:20  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  14.1.2014  13:45  *****
+Init
+
+*****  14.1.2014  13:45  *****
+Create Interface
+
+*****  14.1.2014  13:45  *****
+dll mode
+
+*****  14.1.2014  13:45  *****
+Create Interface:I/O error 123
+
+*****  14.1.2014  13:45  *****
+Register to VingCard
+
+*****  14.1.2014  13:45  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  14.1.2014  13:45  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  14.1.2014  13:55  *****
+UnRegister from VingCart
+
+*****  14.1.2014  13:55  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  14.1.2014  22:17  *****
+Init
+
+*****  14.1.2014  22:17  *****
+Create Interface
+
+*****  14.1.2014  22:17  *****
+dll mode
+
+*****  14.1.2014  22:17  *****
+Create Interface:I/O error 123
+
+*****  14.1.2014  22:17  *****
+Register to VingCard
+
+*****  14.1.2014  22:17  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  14.1.2014  22:17  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  14.1.2014  22:19  *****
+UnRegister from VingCart
+
+*****  14.1.2014  22:19  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  14.1.2014  22:20  *****
+Init
+
+*****  14.1.2014  22:20  *****
+Create Interface
+
+*****  14.1.2014  22:20  *****
+dll mode
+
+*****  14.1.2014  22:20  *****
+Create Interface:I/O error 123
+
+*****  14.1.2014  22:20  *****
+Register to VingCard
+
+*****  14.1.2014  22:20  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  14.1.2014  22:20  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  14.1.2014  22:27  *****
+UnRegister from VingCart
+
+*****  14.1.2014  22:27  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  14.1.2014  22:46  *****
+Init
+
+*****  14.1.2014  22:46  *****
+Create Interface
+
+*****  14.1.2014  22:46  *****
+dll mode
+
+*****  14.1.2014  22:46  *****
+Create Interface:I/O error 123
+
+*****  14.1.2014  22:46  *****
+Register to VingCard
+
+*****  14.1.2014  22:46  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  14.1.2014  22:46  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  14.1.2014  22:50  *****
+UnRegister from VingCart
+
+*****  14.1.2014  22:50  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  15.1.2014  8:24  *****
+Init
+
+*****  15.1.2014  8:24  *****
+Create Interface
+
+*****  15.1.2014  8:24  *****
+dll mode
+
+*****  15.1.2014  8:24  *****
+Create Interface:I/O error 123
+
+*****  15.1.2014  8:24  *****
+Register to VingCard
+
+*****  15.1.2014  8:24  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  15.1.2014  8:24  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  15.1.2014  8:27  *****
+UnRegister from VingCart
+
+*****  15.1.2014  8:27  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  15.1.2014  8:33  *****
+Init
+
+*****  15.1.2014  8:33  *****
+Create Interface
+
+*****  15.1.2014  8:33  *****
+dll mode
+
+*****  15.1.2014  8:33  *****
+Create Interface:I/O error 123
+
+*****  15.1.2014  8:33  *****
+Register to VingCard
+
+*****  15.1.2014  8:33  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  15.1.2014  8:33  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  15.1.2014  8:36  *****
+UnRegister from VingCart
+
+*****  15.1.2014  8:36  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  15.1.2014  8:37  *****
+Init
+
+*****  15.1.2014  8:37  *****
+Create Interface
+
+*****  15.1.2014  8:37  *****
+dll mode
+
+*****  15.1.2014  8:37  *****
+Create Interface:I/O error 123
+
+*****  15.1.2014  8:37  *****
+Register to VingCard
+
+*****  15.1.2014  8:37  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  15.1.2014  8:37  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  15.1.2014  8:41  *****
+UnRegister from VingCart
+
+*****  15.1.2014  8:41  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  15.1.2014  8:41  *****
+Init
+
+*****  15.1.2014  8:41  *****
+Create Interface
+
+*****  15.1.2014  8:41  *****
+dll mode
+
+*****  15.1.2014  8:41  *****
+Create Interface:I/O error 123
+
+*****  15.1.2014  8:41  *****
+Register to VingCard
+
+*****  15.1.2014  8:41  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  15.1.2014  8:41  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  15.1.2014  8:47  *****
+UnRegister from VingCart
+
+*****  15.1.2014  8:47  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  15.1.2014  8:47  *****
+Init
+
+*****  15.1.2014  8:47  *****
+Create Interface
+
+*****  15.1.2014  8:47  *****
+dll mode
+
+*****  15.1.2014  8:47  *****
+Create Interface:I/O error 123
+
+*****  15.1.2014  8:47  *****
+Register to VingCard
+
+*****  15.1.2014  8:47  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  15.1.2014  8:47  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  15.1.2014  10:16  *****
+UnRegister from VingCart
+
+*****  15.1.2014  10:16  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  15.1.2014  10:21  *****
+Init
+
+*****  15.1.2014  10:21  *****
+Create Interface
+
+*****  15.1.2014  10:21  *****
+dll mode
+
+*****  15.1.2014  10:21  *****
+Create Interface:I/O error 123
+
+*****  15.1.2014  10:21  *****
+Register to VingCard
+
+*****  15.1.2014  10:21  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  15.1.2014  10:21  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  15.1.2014  11:27  *****
+UnRegister from VingCart
+
+*****  15.1.2014  11:27  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  15.1.2014  11:28  *****
+Init
+
+*****  15.1.2014  11:28  *****
+Create Interface
+
+*****  15.1.2014  11:28  *****
+dll mode
+
+*****  15.1.2014  11:28  *****
+Create Interface:I/O error 123
+
+*****  15.1.2014  11:28  *****
+Register to VingCard
+
+*****  15.1.2014  11:28  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  15.1.2014  11:28  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  15.1.2014  11:40  *****
+UnRegister from VingCart
+
+*****  15.1.2014  11:40  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  15.1.2014  11:47  *****
+Init
+
+*****  15.1.2014  11:47  *****
+Create Interface
+
+*****  15.1.2014  11:47  *****
+dll mode
+
+*****  15.1.2014  11:47  *****
+Create Interface:I/O error 123
+
+*****  15.1.2014  11:47  *****
+Register to VingCard
+
+*****  15.1.2014  11:47  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  15.1.2014  11:47  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  15.1.2014  11:51  *****
+UnRegister from VingCart
+
+*****  15.1.2014  11:51  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  15.1.2014  11:51  *****
+Init
+
+*****  15.1.2014  11:51  *****
+Create Interface
+
+*****  15.1.2014  11:51  *****
+dll mode
+
+*****  15.1.2014  11:51  *****
+Create Interface:I/O error 123
+
+*****  15.1.2014  11:51  *****
+Register to VingCard
+
+*****  15.1.2014  11:51  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  15.1.2014  11:51  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  15.1.2014  11:52  *****
+UnRegister from VingCart
+
+*****  15.1.2014  11:52  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  15.1.2014  12:18  *****
+Init
+
+*****  15.1.2014  12:18  *****
+Create Interface
+
+*****  15.1.2014  12:18  *****
+dll mode
+
+*****  15.1.2014  12:18  *****
+Create Interface:I/O error 123
+
+*****  15.1.2014  12:18  *****
+Register to VingCard
+
+*****  15.1.2014  12:18  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  15.1.2014  12:18  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  15.1.2014  13:00  *****
+UnRegister from VingCart
+
+*****  15.1.2014  13:00  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  15.1.2014  13:02  *****
+Init
+
+*****  15.1.2014  13:02  *****
+Create Interface
+
+*****  15.1.2014  13:02  *****
+dll mode
+
+*****  15.1.2014  13:02  *****
+Create Interface:I/O error 123
+
+*****  15.1.2014  13:02  *****
+Register to VingCard
+
+*****  15.1.2014  13:02  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  15.1.2014  13:02  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  15.1.2014  13:03  *****
+UnRegister from VingCart
+
+*****  15.1.2014  13:03  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  15.1.2014  13:04  *****
+Init
+
+*****  15.1.2014  13:04  *****
+Create Interface
+
+*****  15.1.2014  13:04  *****
+dll mode
+
+*****  15.1.2014  13:04  *****
+Create Interface:I/O error 123
+
+*****  15.1.2014  13:04  *****
+Register to VingCard
+
+*****  15.1.2014  13:04  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  15.1.2014  13:04  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  15.1.2014  13:04  *****
+UnRegister from VingCart
+
+*****  15.1.2014  13:04  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  15.1.2014  13:04  *****
+Init
+
+*****  15.1.2014  13:04  *****
+Create Interface
+
+*****  15.1.2014  13:04  *****
+dll mode
+
+*****  15.1.2014  13:04  *****
+Create Interface:I/O error 123
+
+*****  15.1.2014  13:04  *****
+Register to VingCard
+
+*****  15.1.2014  13:04  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  15.1.2014  13:04  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  15.1.2014  13:06  *****
+UnRegister from VingCart
+
+*****  15.1.2014  13:06  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  15.1.2014  13:07  *****
+Init
+
+*****  15.1.2014  13:07  *****
+Create Interface
+
+*****  15.1.2014  13:07  *****
+dll mode
+
+*****  15.1.2014  13:07  *****
+Create Interface:I/O error 123
+
+*****  15.1.2014  13:07  *****
+Register to VingCard
+
+*****  15.1.2014  13:07  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  15.1.2014  13:07  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  15.1.2014  13:33  *****
+UnRegister from VingCart
+
+*****  15.1.2014  13:33  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  15.1.2014  13:34  *****
+Init
+
+*****  15.1.2014  13:34  *****
+Create Interface
+
+*****  15.1.2014  13:34  *****
+dll mode
+
+*****  15.1.2014  13:34  *****
+Create Interface:I/O error 123
+
+*****  15.1.2014  13:34  *****
+Register to VingCard
+
+*****  15.1.2014  13:34  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  15.1.2014  13:34  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  15.1.2014  13:35  *****
+UnRegister from VingCart
+
+*****  15.1.2014  13:35  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  15.1.2014  13:36  *****
+Init
+
+*****  15.1.2014  13:36  *****
+Create Interface
+
+*****  15.1.2014  13:36  *****
+dll mode
+
+*****  15.1.2014  13:36  *****
+Create Interface:I/O error 123
+
+*****  15.1.2014  13:36  *****
+Register to VingCard
+
+*****  15.1.2014  13:36  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  15.1.2014  13:36  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  15.1.2014  15:09  *****
+UnRegister from VingCart
+
+*****  15.1.2014  15:09  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  16.1.2014  9:09  *****
+Init
+
+*****  16.1.2014  9:09  *****
+Create Interface
+
+*****  16.1.2014  9:09  *****
+dll mode
+
+*****  16.1.2014  9:09  *****
+Create Interface:I/O error 123
+
+*****  16.1.2014  9:09  *****
+Register to VingCard
+
+*****  16.1.2014  9:09  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  16.1.2014  9:09  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  16.1.2014  11:43  *****
+UnRegister from VingCart
+
+*****  16.1.2014  11:43  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  16.1.2014  11:43  *****
+Init
+
+*****  16.1.2014  11:43  *****
+Create Interface
+
+*****  16.1.2014  11:43  *****
+dll mode
+
+*****  16.1.2014  11:43  *****
+Create Interface:I/O error 123
+
+*****  16.1.2014  11:43  *****
+Register to VingCard
+
+*****  16.1.2014  11:43  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  16.1.2014  11:43  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  16.1.2014  11:54  *****
+UnRegister from VingCart
+
+*****  16.1.2014  11:54  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  16.1.2014  11:54  *****
+Init
+
+*****  16.1.2014  11:54  *****
+Create Interface
+
+*****  16.1.2014  11:54  *****
+dll mode
+
+*****  16.1.2014  11:54  *****
+Create Interface:I/O error 123
+
+*****  16.1.2014  11:54  *****
+Register to VingCard
+
+*****  16.1.2014  11:54  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  16.1.2014  11:54  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  16.1.2014  12:19  *****
+UnRegister from VingCart
+
+*****  16.1.2014  12:19  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  16.1.2014  12:20  *****
+Init
+
+*****  16.1.2014  12:20  *****
+Create Interface
+
+*****  16.1.2014  12:20  *****
+dll mode
+
+*****  16.1.2014  12:20  *****
+Create Interface:I/O error 123
+
+*****  16.1.2014  12:20  *****
+Register to VingCard
+
+*****  16.1.2014  12:20  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  16.1.2014  12:20  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  16.1.2014  12:52  *****
+UnRegister from VingCart
+
+*****  16.1.2014  12:52  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  16.1.2014  12:52  *****
+Init
+
+*****  16.1.2014  12:52  *****
+Create Interface
+
+*****  16.1.2014  12:52  *****
+dll mode
+
+*****  16.1.2014  12:52  *****
+Create Interface:I/O error 123
+
+*****  16.1.2014  12:52  *****
+Register to VingCard
+
+*****  16.1.2014  12:52  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  16.1.2014  12:52  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  16.1.2014  13:08  *****
+UnRegister from VingCart
+
+*****  16.1.2014  13:08  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  16.1.2014  13:08  *****
+Init
+
+*****  16.1.2014  13:08  *****
+Create Interface
+
+*****  16.1.2014  13:08  *****
+dll mode
+
+*****  16.1.2014  13:08  *****
+Create Interface:I/O error 123
+
+*****  16.1.2014  13:08  *****
+Register to VingCard
+
+*****  16.1.2014  13:08  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  16.1.2014  13:08  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  16.1.2014  14:09  *****
+UnRegister from VingCart
+
+*****  16.1.2014  14:09  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  16.1.2014  14:18  *****
+Init
+
+*****  16.1.2014  14:18  *****
+Create Interface
+
+*****  16.1.2014  14:18  *****
+dll mode
+
+*****  16.1.2014  14:18  *****
+Create Interface:I/O error 123
+
+*****  16.1.2014  14:18  *****
+Register to VingCard
+
+*****  16.1.2014  14:18  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  16.1.2014  14:18  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  16.1.2014  14:21  *****
+UnRegister from VingCart
+
+*****  16.1.2014  14:21  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  16.1.2014  14:21  *****
+Init
+
+*****  16.1.2014  14:21  *****
+Create Interface
+
+*****  16.1.2014  14:21  *****
+dll mode
+
+*****  16.1.2014  14:21  *****
+Create Interface:I/O error 123
+
+*****  16.1.2014  14:21  *****
+Register to VingCard
+
+*****  16.1.2014  14:21  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  16.1.2014  14:21  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  16.1.2014  14:39  *****
+UnRegister from VingCart
+
+*****  16.1.2014  14:39  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  16.1.2014  21:17  *****
+Init
+
+*****  16.1.2014  21:17  *****
+Create Interface
+
+*****  16.1.2014  21:17  *****
+dll mode
+
+*****  16.1.2014  21:17  *****
+Create Interface:I/O error 123
+
+*****  16.1.2014  21:17  *****
+Register to VingCard
+
+*****  16.1.2014  21:17  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  16.1.2014  21:17  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  16.1.2014  21:21  *****
+UnRegister from VingCart
+
+*****  16.1.2014  21:21  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  17.1.2014  12:28  *****
+Init
+
+*****  17.1.2014  12:28  *****
+Create Interface
+
+*****  17.1.2014  12:28  *****
+dll mode
+
+*****  17.1.2014  12:28  *****
+Create Interface:I/O error 123
+
+*****  17.1.2014  12:28  *****
+Register to VingCard
+
+*****  17.1.2014  12:28  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  17.1.2014  12:28  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  17.1.2014  12:53  *****
+UnRegister from VingCart
+
+*****  17.1.2014  12:53  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  17.1.2014  12:53  *****
+Init
+
+*****  17.1.2014  12:53  *****
+Create Interface
+
+*****  17.1.2014  12:53  *****
+dll mode
+
+*****  17.1.2014  12:53  *****
+Create Interface:I/O error 123
+
+*****  17.1.2014  12:53  *****
+Register to VingCard
+
+*****  17.1.2014  12:53  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  17.1.2014  12:53  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  17.1.2014  13:27  *****
+UnRegister from VingCart
+
+*****  17.1.2014  13:27  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  17.1.2014  13:38  *****
+Init
+
+*****  17.1.2014  13:38  *****
+Create Interface
+
+*****  17.1.2014  13:38  *****
+dll mode
+
+*****  17.1.2014  13:38  *****
+Create Interface:I/O error 123
+
+*****  17.1.2014  13:38  *****
+Register to VingCard
+
+*****  17.1.2014  13:38  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  17.1.2014  13:38  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  17.1.2014  13:51  *****
+UnRegister from VingCart
+
+*****  17.1.2014  13:51  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  17.1.2014  13:51  *****
+Init
+
+*****  17.1.2014  13:51  *****
+Create Interface
+
+*****  17.1.2014  13:51  *****
+dll mode
+
+*****  17.1.2014  13:51  *****
+Create Interface:I/O error 123
+
+*****  17.1.2014  13:51  *****
+Register to VingCard
+
+*****  17.1.2014  13:51  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  17.1.2014  13:51  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  17.1.2014  13:52  *****
+UnRegister from VingCart
+
+*****  17.1.2014  13:52  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  17.1.2014  13:52  *****
+Init
+
+*****  17.1.2014  13:52  *****
+Create Interface
+
+*****  17.1.2014  13:52  *****
+dll mode
+
+*****  17.1.2014  13:52  *****
+Create Interface:I/O error 123
+
+*****  17.1.2014  13:52  *****
+Register to VingCard
+
+*****  17.1.2014  13:52  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  17.1.2014  13:52  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  17.1.2014  13:54  *****
+UnRegister from VingCart
+
+*****  17.1.2014  13:54  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  17.1.2014  13:55  *****
+Init
+
+*****  17.1.2014  13:55  *****
+Create Interface
+
+*****  17.1.2014  13:55  *****
+dll mode
+
+*****  17.1.2014  13:55  *****
+Create Interface:I/O error 123
+
+*****  17.1.2014  13:55  *****
+Register to VingCard
+
+*****  17.1.2014  13:55  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  17.1.2014  13:55  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  17.1.2014  14:15  *****
+UnRegister from VingCart
+
+*****  17.1.2014  14:15  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  17.1.2014  14:16  *****
+Init
+
+*****  17.1.2014  14:16  *****
+Create Interface
+
+*****  17.1.2014  14:16  *****
+dll mode
+
+*****  17.1.2014  14:16  *****
+Create Interface:I/O error 123
+
+*****  17.1.2014  14:16  *****
+Register to VingCard
+
+*****  17.1.2014  14:16  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  17.1.2014  14:16  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  17.1.2014  14:55  *****
+UnRegister from VingCart
+
+*****  17.1.2014  14:55  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  17.1.2014  14:55  *****
+Init
+
+*****  17.1.2014  14:55  *****
+Create Interface
+
+*****  17.1.2014  14:55  *****
+dll mode
+
+*****  17.1.2014  14:55  *****
+Create Interface:I/O error 123
+
+*****  17.1.2014  14:55  *****
+Register to VingCard
+
+*****  17.1.2014  14:55  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  17.1.2014  14:55  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  17.1.2014  21:04  *****
+Init
+
+*****  17.1.2014  21:04  *****
+Create Interface
+
+*****  17.1.2014  21:04  *****
+dll mode
+
+*****  17.1.2014  21:04  *****
+Create Interface:I/O error 123
+
+*****  17.1.2014  21:04  *****
+Register to VingCard
+
+*****  17.1.2014  21:04  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  17.1.2014  21:04  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  17.1.2014  21:05  *****
+UnRegister from VingCart
+
+*****  17.1.2014  21:05  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  17.1.2014  21:06  *****
+Init
+
+*****  17.1.2014  21:06  *****
+Create Interface
+
+*****  17.1.2014  21:06  *****
+dll mode
+
+*****  17.1.2014  21:06  *****
+Create Interface:I/O error 123
+
+*****  17.1.2014  21:06  *****
+Register to VingCard
+
+*****  17.1.2014  21:06  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  17.1.2014  21:06  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  17.1.2014  21:07  *****
+UnRegister from VingCart
+
+*****  17.1.2014  21:07  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  17.1.2014  21:15  *****
+Init
+
+*****  17.1.2014  21:15  *****
+Create Interface
+
+*****  17.1.2014  21:15  *****
+dll mode
+
+*****  17.1.2014  21:15  *****
+Create Interface:I/O error 123
+
+*****  17.1.2014  21:15  *****
+Register to VingCard
+
+*****  17.1.2014  21:15  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  17.1.2014  21:15  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  17.1.2014  21:23  *****
+UnRegister from VingCart
+
+*****  17.1.2014  21:23  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  17.1.2014  21:23  *****
+Init
+
+*****  17.1.2014  21:23  *****
+Create Interface
+
+*****  17.1.2014  21:23  *****
+dll mode
+
+*****  17.1.2014  21:23  *****
+Create Interface:I/O error 123
+
+*****  17.1.2014  21:23  *****
+Register to VingCard
+
+*****  17.1.2014  21:23  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  17.1.2014  21:23  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  17.1.2014  21:45  *****
+Init
+
+*****  17.1.2014  21:45  *****
+Create Interface
+
+*****  17.1.2014  21:45  *****
+dll mode
+
+*****  17.1.2014  21:45  *****
+Create Interface:I/O error 123
+
+*****  17.1.2014  21:45  *****
+Register to VingCard
+
+*****  17.1.2014  21:45  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  17.1.2014  21:45  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  17.1.2014  21:51  *****
+UnRegister from VingCart
+
+*****  17.1.2014  21:51  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  17.1.2014  21:52  *****
+Init
+
+*****  17.1.2014  21:52  *****
+Create Interface
+
+*****  17.1.2014  21:52  *****
+dll mode
+
+*****  17.1.2014  21:52  *****
+Create Interface:I/O error 123
+
+*****  17.1.2014  21:52  *****
+Register to VingCard
+
+*****  17.1.2014  21:52  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  17.1.2014  21:52  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  17.1.2014  22:16  *****
+UnRegister from VingCart
+
+*****  17.1.2014  22:16  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+
+*****  17.1.2014  22:51  *****
+Init
+
+*****  17.1.2014  22:51  *****
+Create Interface
+
+*****  17.1.2014  22:51  *****
+dll mode
+
+*****  17.1.2014  22:51  *****
+Create Interface:I/O error 123
+
+*****  17.1.2014  22:51  *****
+Register to VingCard
+
+*****  17.1.2014  22:51  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  17.1.2014  22:51  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  17.1.2014  23:41  *****
+UnRegister from VingCart
+
+*****  17.1.2014  23:41  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+

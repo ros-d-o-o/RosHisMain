@@ -1,0 +1,33 @@
+ALTER TABLE GOST MODIFY (EMAIL varchar2(50));
+
+ALTER TABLE GOST MODIFY (OPOMBA varchar2(255));
+
+--------------
+
+Create Table VRSTA_CENIKA 
+( CENIK_ID		    number			not null, 
+  NAZIV			    varchar2( 30 )		not null,   
+  VRSTA			    number( 1 )			not null,
+  REC_ZDR		    number( 1 )			not null ) tablespace RCP0_data;
+
+create unique index IN00_VRSTA_CENIKA on VRSTA_CENIKA 
+( CENIK_ID,REC_ZDR ) tablespace RCP0_indx;
+
+---------------
+
+ALTER TABLE ZAKUP ADD (PROSTOR_ID number(7) null);
+
+drop index IN00_Zakup
+
+create unique index IN00_Zakup on Zakup
+ ( Pogodba_id,Obrat_id,Tip_prostor_id,PROSTOR_ID,Datum_od,Datum_do ) tablespace RCP0_INDX
+
+---------------
+
+ALTER TABLE NAPOTNICA ADD (DAT_VELJAV DATE null);
+
+---------------
+
+ALTER TABLE KATEGORIJA MODIFY (KATEGORIJA_ID NUMBER(7));
+
+ALTER TABLE PROSTOR ADD (OBRACUN_SOBE varchar2( 1 ) null);

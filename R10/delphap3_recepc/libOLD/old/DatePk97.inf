@@ -1,0 +1,29 @@
+[DSP upload]
+Filename=DatePk97.zip
+Replacements=DateEd97.zip
+Version=3.01
+FileURL=
+Description=DateTime field with drop down calendar like '97. Database version too. New : tDateFromTo component.
+Delphi 1.0=Y
+Delphi 2.0=Y
+Delphi 3.0=Y
+C++Builder 1.0=N
+File Status=Freeware
+Full Source=Included
+Category=Visible Components
+Note=see DatePk97.txt
+Additional info=
+
+[DSP Support]
+DSP Support=N
+
+[Versions available]
+Delphi 1.0=
+Delphi 2.0=
+Delphi 3.0=
+C++Builder 1.0=
+
+[Uploader]
+Author name=BOURMAD Mehdi
+Author E-mail=bourmad@mygale.org
+Author URL=www.mygale.org/~bourmad

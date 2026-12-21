@@ -1,0 +1,61 @@
+--------- soldo obracuna -----------------------
+
+update OBRACUN set KONCNI_SALDO=koncni_saldo + XY
+where DATUM>=to_date('05.11.1999','dd.mm.yyyy')
+
+update OBRACUN set ZACETNI_SALDO=ZACETNI_SALDO + XY
+where DATUM>to_date('05.11.1999','dd.mm.yyyy')
+
+-------------------------------------
+select sum(dolg) from sint_prijave
+where DATUM = to_date('01.01.2001','dd.mm.yyyy')
+
+select KONCNI_SALDO from obracun 
+where DATUM = to_date('01.01.2001','dd.mm.yyyy')
+
+select sum(KONCNI_SALDO) Saldo, sum(DOLG) Dolg, 
+       (sum(KONCNI_SALDO) - sum(DOLG)) Razlika 
+from 
+(select 0 as KONCNI_SALDO, sum(dolg) as DOLG from sint_prijave
+where DATUM = to_date('01.01.2000','dd.mm.yyyy')
+union 
+select KONCNI_SALDO, 0 as DOLG from obracun 
+where DATUM = to_date('01.01.2000','dd.mm.yyyy'))
+-------------------------------------
+
+--- BIVANJE ----
+select sum(cena_sit), count(prijava_id) from premestitev where vrsta_storitve=3 and 
+			  dat_kon >= To_Date('22.06.1998','DD.MM.YYYY') and
+			  dat_zac < To_Date('22.06.1998','DD.MM.YYYY')
+
+select cena_sit, prijava_id from premestitev where vrsta_storitve=3 and 
+			  dat_kon >= To_Date('22.06.1998','DD.MM.YYYY') and
+			  dat_zac < To_Date('22.06.1998','DD.MM.YYYY')
+
+--- DAJATVE ----
+select sum(cena_sit), count(prijava_id) from premestitev where vrsta_storitve=4 and 
+			  dat_kon >= To_Date('11.01.1998','DD.MM.YYYY') and
+			  dat_zac < To_Date('11.01.1998','DD.MM.YYYY')
+
+
+--- DOD STORITVE ----
+select sum(cena_sit*kolicina) from premestitev where vrsta_storitve>4 and 
+			  dat_zac >= To_Date('10.01.1998 00:23:56','DD.MM.YYYY HH24:MI:SS') and
+			  dat_zac < To_Date('11.01.1998 02:05:28','DD.MM.YYYY HH24:MI:SS')
+
+select vrsta_storitve,storitev_id, sum(kolicina), sum(cena_sit*kolicina) from premestitev where vrsta_storitve>4 and 
+			  dat_zac >= To_Date('11.01.1998 02:05:28','DD.MM.YYYY HH24:MI:SS') and
+			  dat_zac < To_Date('12.01.1998 00:18:35','DD.MM.YYYY HH24:MI:SS')
+group by vrsta_storitve,storitev_id
+
+select vrsta_storitve,storitev_id, sum(kolicina), sum(cena_sit*kolicina) from premestitev where vrsta_storitve>4 and 
+			  dat_zac = To_Date('07.06.1998','DD.MM.YYYY')
+group by vrsta_storitve,storitev_id
+
+select prijava_id,dat_zac,status,cena_sit,kolicina from premestitev where vrsta_storitve>4 and storitev_id=103 and
+			  dat_zac >= To_Date('11.01.1998 02:05:28','DD.MM.YYYY HH24:MI:SS') and
+			  dat_zac < To_Date('12.01.1998 00:18:35','DD.MM.YYYY HH24:MI:SS')
+-------------------------------------------
+select prijava_id,status from premestitev where vrsta_storitve=3 and 
+			  dat_kon >= To_Date('13.01.1998','DD.MM.YYYY') and
+			  dat_zac < To_Date('13.01.1998','DD.MM.YYYY')

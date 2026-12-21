@@ -1,0 +1,2 @@
+alter table POGODBA add (OSEBA_ID number(7));
+

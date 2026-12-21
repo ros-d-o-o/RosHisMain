@@ -1,0 +1,7 @@
+dbutil - dopolnitve :
+
+- število prenešenih /brisanih recordov, (Tbl1 in Tbl2)),
+
+- seznam neprenešenih (Tbl1), shrani listo neprenešenih
+
+- 

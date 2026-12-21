@@ -1,0 +1,62 @@
+select distinct racun_storitve.CENIK_AI, cenik.CENIK_AI,
+       racun_storitve.CENA_SIT,racun_storitve.CENA_VLT,racun_storitve.VALUTA_ID
+from racun_storitve, cenik
+where racun_storitve.CENIK_AI = cenik.CENIK_AI(+)
+  and racun_storitve.VRSTA_STORITVE=3
+
+
+------------------
+ spisek raèunov
+------------------
+select * from
+(select RACUNI.RACUN_ID,
+	   sum(RACUNI.ZNESEK_RACUNA) as Z,
+       sum(RACUNI.DOLG_RACUNA) as D,
+	   sum(RACUNI.STARI_DOLG) as S
+from RACUNI
+where RACUNI.OBRAT_ID = 1001011
+  and RACUNI.DATUM_RACUNA >= to_date('01.02.2002','dd.mm.yyyy')
+  and RACUNI.DATUM_RACUNA <= to_date('01.03.2002','dd.mm.yyyy')
+  and RACUNI.STATUS in (1,2)
+--  and RACUNI.RACUN_ID = 1477
+group by RACUNI.RACUN_ID)
+where Z-S <> Z-D
+
+------------------
+_______________________________________
+
+select st.racun_id, zr, zs, zp from
+(select racun_id,sum(racuni.ZNESEK_RACUNA-racuni.DOLG_RACUNA) as ZR from racuni where status<>3 group by racun_id) ra, 
+(select racun_id,sum(racun_storitve.CENA_SIT*racun_storitve.KOLICINA-racun_storitve.VREDNOST_POPUSTA) as ZS from racun_storitve where status<>3 group by racun_id) st, 
+(select racun_id,sum(racuni_placila.ZNESEK) as ZP from racuni_placila where status<>3 group by racun_id) pl
+where ra.racun_id = st.racun_id(+)
+  and ra.racun_id = pl.racun_id(+) 
+  and ABS(ZS-ZP)>1
+
+_______________________________________
+
+
+
+select max(racuni.TIP_PLACILO_ID), max(racun_storitve.TIP_PLACILO_ID),
+       racuni.RACUN_ID,racuni.status,
+	   max(placilo.ZAVEZANEC)
+from racuni,racun_storitve,racuni_placila,placilo
+where racuni.RACUN_ID=racun_storitve.RACUN_ID(+) 
+--  and racuni.RACUN_ZAP=racun_storitve.RACUN_ZAP(+)
+  and racuni.RACUN_ID=racuni_placila.RACUN_ID(+) 
+--  and racuni.RACUN_ZAP=racuni_placila.RACUN_ZAP(+)
+  and racuni_placila.TIP_PLACILO_ID=placilo.TIP_PLACILO_ID(+)  
+  and (racuni.TIP_PLACILO_ID<>racun_storitve.TIP_PLACILO_ID or
+       racuni.TIP_PLACILO_ID<>placilo.ZAVEZANEC or
+	   racun_storitve.TIP_PLACILO_ID<>placilo.ZAVEZANEC)
+group by racuni.RACUN_ID,racuni.status
+  
+  
+select sum(racun_storitve.CENA_SIT*racun_storitve.KOLICINA), sum(racuni.ZNESEK_RACUNA-racuni.DOLG_RACUNA)
+from racuni,racun_storitve,racuni_placila,placilo
+where racuni.RACUN_ID=racun_storitve.RACUN_ID 
+  and racuni.RACUN_ZAP=racun_storitve.RACUN_ZAP
+  and racuni.RACUN_ID=racuni_placila.RACUN_ID(+) 
+  and racuni.RACUN_ZAP=racuni_placila.RACUN_ZAP(+)
+  and racuni_placila.TIP_PLACILO_ID=placilo.TIP_PLACILO_ID(+)  
+  and racuni.TIP_PLACILO_ID<>racun_storitve.TIP_PLACILO_ID

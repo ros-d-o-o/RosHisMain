@@ -1,0 +1,26 @@
+$CHECKOUT 1343 
+$CHECKIN  1343                               ŠTAJDUHAR BORIS               SLOGospod    AVDA                 1
+$CHECKOUT 1215 
+$CHECKIN  1215 VINKO                         KOREN                         SLOHerrn     BVDA                 1
+$CHECKOUT 1340 
+$CHECKIN  1340                               ASD                           SLOGospa     AVDA                 1
+$CHECKOUT 1210 
+$CHECKIN  1210                               TROFIMENKO IGOR               ITAMr.       AVDA                 1
+$CHECKOUT 1120 
+$CHECKIN  1120                               TARTARI MARA                  ENGMrs.      AVDA                 1
+$CHECKOUT 1105 
+$CHECKIN  1105                               GLOBOÈNIK JANEZ               SLOGospod    AVDA                 1
+$CHECKOUT 1116 
+$CHECKIN  1116                               RANDI MARIA                   ENGMrs.      AVDA                 1
+$CHECKOUT 1101 
+$CHECKIN  1101                               ADRIANOVA NATALIA             ITAMrs.      BVDA                 1
+$CHECKOUT 1140 
+$CHECKIN  1140 KART                          NOVI                          SLOGospa     AVDA                 1
+$CHECKOUT 1102 
+$CHECKIN  1102 BLA                           BLA                           SLOGospa     AVDA                 1
+$CHECKOUT 1108 
+$CHECKIN  1108                               FRAS JOŽE                     SLOGospod    AVDA                 1
+$CHECKOUT 1118 
+$CHECKIN  1118                               RUPPITSCH MARIA               SLOMrs.      AVDA                 1
+$CHECKOUT 1104 
+$CHECKIN  1104 OTROK                         NOVI                          SLOGospod    BVDA                 1

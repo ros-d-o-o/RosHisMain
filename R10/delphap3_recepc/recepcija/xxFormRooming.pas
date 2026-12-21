@@ -1,0 +1,769 @@
+unit FormRooming;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs, 
+  ExtCtrls, ComCtrls, Grids, DBGrids, Db, StdCtrls, Buttons, Wwdatsrc, Wwquery, 
+  Wwdbigrd, Wwdbgrid, FireDAC.Stan.Intf, FireDAC.Stan.Option, 
+  FireDAC.Stan.Param, FireDAC.Stan.Error, FireDAC.DatS, FireDAC.Phys.Intf, 
+  FireDAC.DApt.Intf, FireDAC.Stan.Async, FireDAC.DApt, FireDAC.Comp.DataSet, 
+  FireDAC.Comp.Client;
+
+type
+  TfrmRooming = class(TForm)
+    Panel1: TPanel;
+    Splitter1: TSplitter;
+    StatusBar1: TStatusBar;
+    Panel2: TPanel;
+    sqlProstori: TFDQuery;
+    sqlProstoriTIP_PROSTOR_ID: TFloatField;
+    sqlProstoriPROSTOR_ID: TFloatField;
+    sqlProstoriZ: TFloatField;
+    sqlProstoriR: TFloatField;
+    sqlProstoriZASEDENO: TFloatField;
+    sqlProstoriNADSTROPJE: TFloatField;
+    sqlProstoriOPIS_LEGE: TStringField;
+    sqlProstoriOPREMA: TStringField;
+    sqlProstoriStatus: TStringField;
+    sqlProstoriStatusR: TStringField;
+    sqlProstoriZ_M: TFloatField;
+    sqlProstoriZ_Z: TFloatField;
+    sqlProstoriP_M: TFloatField;
+    sqlProstoriP_Z: TFloatField;
+    sqlProstoriR_M: TFloatField;
+    sqlProstoriR_Z: TFloatField;
+    sqlProstoriZAKUPLJENA: TFloatField;
+    sqlProstoriBLOKIRANA: TFloatField;
+    sqlProstoriProstaOd: TDateField;
+    sqlProstoriProstaDo: TDateField;
+    dsProstori: TwwDataSource;
+    sqlP_osn: TFDQuery;
+    sqlProstoriNAZIV: TStringField;
+    ScrollBox1: TScrollBox;
+    DBGrid1: TwwDBGrid;
+    ScrollBox2: TScrollBox;
+    Panel3: TPanel;
+    CheckBox1: TCheckBox;
+    Panel4: TPanel;
+    edSearch: TEdit;
+    Panel5: TPanel;
+    Label1: TLabel;
+    fldSearch: TEdit;
+    DBGrid2: TwwDBGrid;
+    BitBtn1: TBitBtn;
+    Label2: TLabel;
+    cbObrat: TComboBox;
+    sqlRezerv: TFDQuery;
+    dsRezerv: TwwDataSource;
+    Panel6: TPanel;
+    sqlRezervREZERVACIJA_ID: TFloatField;
+    sqlRezervDOLOCILO_ID: TFloatField;
+    sqlRezervSTATUS_R: TStringField;
+    sqlRezervSTATUS: TStringField;
+    sqlRezervNAZIV_OSEBA: TStringField;
+    sqlRezervDATUM_ZAC: TDateTimeField;
+    sqlRezervDATUM_KON: TDateTimeField;
+    sqlRezervTIP_PROSTORA: TFloatField;
+    sqlRezervNAZIV: TStringField;
+    sqlRezervKOLIKO_SOB: TFloatField;
+    sqlRezervKOLIKO_OSEB: TFloatField;
+    sqlRezervKORISTI_OSEB: TFloatField;
+    sqlRezervPROSTOR_ID: TFloatField;
+    sqlRezervOSEB: TFloatField;
+    sqlRezervTIP_GOST_ID: TFloatField;
+    sqlRezervNAZIV_TG: TStringField;
+    sqlRezervPOGODBA_ID: TFloatField;
+    sqlRezervPARTNER_ID: TFloatField;
+    sqlRezervOBRAT_ID: TFloatField;
+    sqlRezervOPOMBA: TStringField;
+    sqlRezervStat_rez: TStringField;
+    sqlRezervNazivPart: TStringField;
+    CheckBox2: TCheckBox;
+    sqlRezervALI_ZASEDA_LEZ: TStringField;
+    sqlRezervSPOL: TStringField;
+    sqlRezervCNT: TFloatField;
+    procedure sqlProstoriCalcFields(DataSet: TDataSet);
+    procedure CheckBox1Click(Sender: TObject);
+    procedure edSearchChange(Sender: TObject);
+    procedure FormKeyPress(Sender: TObject; var Key: Char);
+    procedure sqlRezervCalcFields(DataSet: TDataSet);
+    procedure CheckBox2Click(Sender: TObject);
+    procedure DBGrid2DblClick(Sender: TObject);
+    procedure DBGrid2KeyDown(Sender: TObject; var Key: Word;
+      Shift: TShiftState);
+    procedure DBGrid1DblClick(Sender: TObject);
+    procedure DBGrid1TitleButtonClick(Sender: TObject; AFieldName: String);
+    procedure DBGrid1CalcTitleAttributes(Sender: TObject;
+      AFieldName: String; AFont: TFont; ABrush: TBrush;
+      var ATitleAlignment: TAlignment);
+    procedure DBGrid2TitleButtonClick(Sender: TObject; AFieldName: String);
+    procedure DBGrid2CalcTitleAttributes(Sender: TObject;
+      AFieldName: String; AFont: TFont; ABrush: TBrush;
+      var ATitleAlignment: TAlignment);
+    procedure DBGrid2CalcCellColors(Sender: TObject; Field: TField;
+      State: TGridDrawState; Highlight: Boolean; AFont: TFont;
+      ABrush: TBrush);
+    procedure fldSearchChange(Sender: TObject);
+  private
+    { Private declarations }
+    PObrat:Integer;
+    PDatumOd,PDatumDo : TDateTime;
+    OrderByS,OrderByR : string;
+    procedure PostaviPregledSob;
+    procedure PostaviPregledRezerv;
+    procedure ZapisiSobo;
+  public
+    { Public declarations }
+    procedure PostaviRooming(Obrat : Integer; DatumOd,DatumDo : TDateTime);
+  end;
+
+var
+  frmRooming: TfrmRooming;
+
+implementation
+
+uses
+  Global_params, AppGlob, DataSQL, UnitKonvertSQL, DataGlaveRezervacij, 
+  UnitListeREC, DataDolocila, DialogDolocila, DialogRezervacije, DataProstori;
+
+{$R *.DFM}
+
+
+procedure TfrmRooming.PostaviRooming(Obrat : Integer; DatumOd,DatumDo : TDateTime);
+begin
+  PObrat := Obrat;
+  PDatumOd := DatumOd;
+  PDatumDo := DatumDo;
+
+  edSearch.Text := '';
+  fldSearch.Text := '';
+
+  OrderByR := 'REZERVACIJA_ID';
+  OrderByS := 'PROSTOR_ID';
+
+  PostaviPregledRezerv;
+  PostaviPregledSob;
+
+  ActiveControl := DBGrid2;
+
+  ShowModal;
+
+  sqlProstori.Close;
+  sqlRezerv.Close;
+end;
+
+procedure TfrmRooming.PostaviPregledRezerv;
+begin
+  sqlRezerv.Close;
+
+  if CheckBox2.Checked then
+    sqlRezerv.SQL.Text := KonvertSQL.Prevedi_SQL(
+       'SELECT REZERV_DOLOCILA.REZERVACIJA_ID, REZERV_DOLOCILA.DOLOCILO_ID, '+
+       '       REZERVACIJA.STATUS as STATUS_R, REZERV_DOLOCILA.STATUS, '+
+       '       REZERV_DOLOCILA.NAZIV_OSEBA, REZERV_DOLOCILA.DATUM_ZAC, REZERV_DOLOCILA.DATUM_KON, '+
+       '       REZERV_DOLOCILA.TIP_PROSTORA, TIP_PROSTOR.NAZIV, '+
+       '       REZERV_DOLOCILA.KOLIKO_SOB, REZERV_DOLOCILA.KOLIKO_OSEB, REZERV_DOLOCILA.KORISTI_OSEB, '+
+       '       REZERV_PROSTORI.PROSTOR_ID, REZERV_PROSTORI.KOLIKO_OSEB as OSEB, '+
+       '       REZERV_DOLOCILA.TIP_GOST_ID, TIP_GOST.NAZIV as Naziv_TG, '+
+       '       REZERVACIJA.POGODBA_ID, REZERVACIJA.PARTNER_ID, REZERV_DOLOCILA.OBRAT_ID, '+
+       '       REZERV_DOLOCILA.ALI_ZASEDA_LEZ,REZERV_DOLOCILA.SPOL, '+
+       '       REZERV_DOLOCILA.OPOMBA, S.CNT '+
+       'FROM REZERVACIJA, REZERV_DOLOCILA, REZERV_PROSTORI, TIP_PROSTOR, TIP_GOST, '+
+       '     (select REZERV_PROSTORI.REZERVACIJA_ID,REZERV_PROSTORI.DOLOCILO_ID, count(1) CNT '+
+       '      from REZERV_DOLOCILA,REZERV_PROSTORI '+
+       '      where REZERV_PROSTORI.REZERVACIJA_ID = REZERV_DOLOCILA.REZERVACIJA_ID '+
+       '        AND REZERV_PROSTORI.DOLOCILO_ID = REZERV_DOLOCILA.DOLOCILO_ID '+
+       '        AND REZERV_DOLOCILA.OBRAT_ID = :Obrat '+
+       '        AND REZERV_DOLOCILA.DATUM_ZAC >= :DatOd '+
+       '        AND REZERV_DOLOCILA.DATUM_ZAC <= :DatDo '+
+       '      group by REZERV_PROSTORI.REZERVACIJA_ID,REZERV_PROSTORI.DOLOCILO_ID) S '+
+       'WHERE REZERVACIJA.REZERVACIJA_ID = REZERV_DOLOCILA.REZERVACIJA_ID '+
+       '  AND REZERV_DOLOCILA.REZERVACIJA_ID = REZERV_PROSTORI.REZERVACIJA_ID(+) '+
+       '  AND REZERV_DOLOCILA.DOLOCILO_ID = REZERV_PROSTORI.DOLOCILO_ID(+) '+
+       '  AND REZERV_DOLOCILA.REZERVACIJA_ID = S.REZERVACIJA_ID(+) '+
+       '  AND REZERV_DOLOCILA.DOLOCILO_ID = S.DOLOCILO_ID(+) '+
+       '  AND REZERV_DOLOCILA.TIP_PROSTORA = TIP_PROSTOR.TIP_PROSTOR_ID '+
+       '  AND TIP_PROSTOR.VRSTA_PROSTORA = 0 '+
+       '  AND REZERV_DOLOCILA.TIP_GOST_ID = TIP_GOST.TIP_GOST_ID '+
+       '  AND nvl(REZERV_DOLOCILA.STATUS,'''+' '+''')<>'''+'S'+''''+
+       '  AND REZERV_DOLOCILA.OBRAT_ID = :Obrat '+
+       '  AND REZERV_DOLOCILA.DATUM_ZAC >= :DatOd '+
+       '  AND REZERV_DOLOCILA.DATUM_ZAC <= :DatDo '+
+       'ORDER BY '+OrderByR+',REZERV_DOLOCILA.REZERVACIJA_ID, REZERV_DOLOCILA.DOLOCILO_ID')
+  else
+    sqlRezerv.SQL.Text := KonvertSQL.Prevedi_SQL(
+       'SELECT REZERV_DOLOCILA.REZERVACIJA_ID, REZERV_DOLOCILA.DOLOCILO_ID, '+
+       '       REZERVACIJA.STATUS as STATUS_R, REZERV_DOLOCILA.STATUS, '+
+       '       REZERV_DOLOCILA.NAZIV_OSEBA, REZERV_DOLOCILA.DATUM_ZAC, REZERV_DOLOCILA.DATUM_KON, '+
+       '       REZERV_DOLOCILA.TIP_PROSTORA, TIP_PROSTOR.NAZIV, '+
+       '       REZERV_DOLOCILA.KOLIKO_SOB, REZERV_DOLOCILA.KOLIKO_OSEB, REZERV_DOLOCILA.KORISTI_OSEB, '+
+       '       REZERV_PROSTORI.PROSTOR_ID, REZERV_PROSTORI.KOLIKO_OSEB as OSEB, '+
+       '       REZERV_DOLOCILA.TIP_GOST_ID, TIP_GOST.NAZIV as Naziv_TG, '+
+       '       REZERVACIJA.POGODBA_ID, REZERVACIJA.PARTNER_ID, REZERV_DOLOCILA.OBRAT_ID, '+
+       '       REZERV_DOLOCILA.ALI_ZASEDA_LEZ,REZERV_DOLOCILA.SPOL, '+
+       '       REZERV_DOLOCILA.OPOMBA, S.CNT '+
+       'FROM REZERVACIJA, REZERV_DOLOCILA, REZERV_PROSTORI, TIP_PROSTOR, TIP_GOST, '+
+       '     (select REZERV_PROSTORI.REZERVACIJA_ID,REZERV_PROSTORI.DOLOCILO_ID, count(1) CNT '+
+       '      from REZERV_DOLOCILA,REZERV_PROSTORI '+
+       '      where REZERV_PROSTORI.REZERVACIJA_ID = REZERV_DOLOCILA.REZERVACIJA_ID '+
+       '        AND REZERV_PROSTORI.DOLOCILO_ID = REZERV_DOLOCILA.DOLOCILO_ID '+
+       '        AND REZERV_DOLOCILA.OBRAT_ID = :Obrat '+
+       '        AND REZERV_DOLOCILA.DATUM_ZAC >= :DatOd '+
+       '        AND REZERV_DOLOCILA.DATUM_ZAC <= :DatDo '+
+       '      group by REZERV_PROSTORI.REZERVACIJA_ID,REZERV_PROSTORI.DOLOCILO_ID) S '+
+       'WHERE REZERVACIJA.REZERVACIJA_ID = REZERV_DOLOCILA.REZERVACIJA_ID '+
+       '  AND REZERV_DOLOCILA.REZERVACIJA_ID = REZERV_PROSTORI.REZERVACIJA_ID(+) '+
+       '  AND REZERV_DOLOCILA.DOLOCILO_ID = REZERV_PROSTORI.DOLOCILO_ID(+) '+
+       '  AND REZERV_DOLOCILA.REZERVACIJA_ID = S.REZERVACIJA_ID(+) '+
+       '  AND REZERV_DOLOCILA.DOLOCILO_ID = S.DOLOCILO_ID(+) '+
+       '  AND REZERV_DOLOCILA.TIP_PROSTORA = TIP_PROSTOR.TIP_PROSTOR_ID '+
+       '  AND TIP_PROSTOR.VRSTA_PROSTORA = 0 '+
+       '  AND REZERV_DOLOCILA.KOLIKO_SOB > nvl(S.CNT,0) '+
+//       '  AND REZERV_DOLOCILA.KOLIKO_SOB > (select count(1) CNT from REZERV_PROSTORI '+
+//       '                                    where REZERV_PROSTORI.REZERVACIJA_ID = REZERV_DOLOCILA.REZERVACIJA_ID '+
+//       '                                      AND REZERV_PROSTORI.DOLOCILO_ID = REZERV_DOLOCILA.DOLOCILO_ID) '+
+       '  AND REZERV_DOLOCILA.TIP_GOST_ID = TIP_GOST.TIP_GOST_ID '+
+       '  AND nvl(REZERV_DOLOCILA.STATUS,'''+' '+''')<>'''+'S'+''''+
+       '  AND REZERV_DOLOCILA.OBRAT_ID = :Obrat '+
+       '  AND REZERV_DOLOCILA.DATUM_ZAC >= :DatOd '+
+       '  AND REZERV_DOLOCILA.DATUM_ZAC <= :DatDo '+
+       'ORDER BY '+OrderByR+',REZERV_DOLOCILA.REZERVACIJA_ID, REZERV_DOLOCILA.DOLOCILO_ID');
+
+  sqlRezerv.paramByName('Obrat').AsInteger:=PObrat;
+  sqlRezerv.paramByName('DatOd').AsDateTime:=PDatumOd;
+  sqlRezerv.paramByName('DatDo').AsDateTime:=PDatumDo;
+  sqlRezerv.Open;
+end;
+
+procedure TfrmRooming.PostaviPregledSob;
+begin
+  sqlProstori.Close;
+
+  if TP_najem_prm<>0 then begin
+    sqlProstori.SQL.Text := 'select TIP_PROSTOR_ID,PROSTOR_ID,NAZIV,Z,R,Zasedeno, '+
+                                   'Z_M,Z_Z, P_M,P_Z, R_M,R_Z, '+
+                                   'Nadstropje,Opis_Lege,Oprema, Zakupljena, Blokirana '+
+                            'from ';
+
+    sqlProstori.SQL.Text := sqlProstori.SQL.Text + sqlP_osn.SQL.Text;
+
+    sqlProstori.SQL.Text := sqlProstori.SQL.Text +
+        ', (select ZAKUP.PROSTOR_ID as Zakupljena '+
+           'from ZAKUP '+
+           'where  ZAKUP.OBRAT_ID=:Obrat '+
+             ' and ZAKUP.STEVILO = 1 '+
+             ' and nvl(ZAKUP.PROSTOR_ID,0) <> 0 '+
+             ' and ZAKUP.DATUM_OD < :DatDo '+
+             ' and ZAKUP.DATUM_DO > :DatOd) Zakup, '+
+         ' (select BLOKIRANE_SOBE.PROSTOR_ID as Blokirana '+
+           'from BLOKIRANE_SOBE '+
+           'where BLOKIRANE_SOBE.OBRAT_ID=:Obrat '+
+             ' and BLOKIRANE_SOBE.VRSTA_PROSTORA=0 '+
+             ' and BLOKIRANE_SOBE.DATUM_ZAC < :DatDo '+
+             ' and BLOKIRANE_SOBE.DATUM_KON > :DatOd '+
+             ' and ( (BLOKIRANE_SOBE.OBLIKA=0 AND BLOKIRANE_SOBE.DATUM_ZAC >= '+FormatSQLDate(Date)+') OR '+
+                    '(BLOKIRANE_SOBE.OBLIKA=1) ) ) Blok '+
+           ' where PROSTOR_ID = Blokirana(+)'+
+           '   and PROSTOR_ID = Zakupljena(+)';
+    if not CheckBox1.Checked then
+      sqlProstori.SQL.Text := sqlProstori.SQL.Text + ' and Zasedeno=0 and Zakupljena is null and Blokirana is null ';
+  end
+
+  else if not MsSql then begin
+    sqlProstori.SQL.Text := 'select TIP_PROSTOR_ID,PROSTOR_ID,NAZIV,Z,R,Zasedeno, '+
+                                   'Z_M,Z_Z, P_M,P_Z, R_M,R_Z, '+
+                                   'Nadstropje,Opis_Lege,Oprema, 0.0 as Zakupljena, Blokirana '+
+                            'from ';
+
+    sqlProstori.SQL.Text := sqlProstori.SQL.Text + sqlP_osn.SQL.Text;
+
+    sqlProstori.SQL.Text := sqlProstori.SQL.Text +
+        ', (select BLOKIRANE_SOBE.PROSTOR_ID as Blokirana '+
+           'from BLOKIRANE_SOBE '+
+           'where BLOKIRANE_SOBE.OBRAT_ID=:Obrat '+
+             ' and BLOKIRANE_SOBE.VRSTA_PROSTORA=0 '+
+             ' and BLOKIRANE_SOBE.DATUM_ZAC < :DatDo '+
+             ' and BLOKIRANE_SOBE.DATUM_KON > :DatOd '+
+             ' and ( (BLOKIRANE_SOBE.OBLIKA=0 AND BLOKIRANE_SOBE.DATUM_ZAC >= '+FormatSQLDate(Date)+') OR '+
+                    '(BLOKIRANE_SOBE.OBLIKA=1) ) ) Blok '+
+           ' where PROSTOR_ID = Blokirana(+)';
+
+    if not CheckBox1.Checked then
+      sqlProstori.SQL.Text := sqlProstori.SQL.Text + ' and Zasedeno=0 and Blokirana is null ';
+  end
+
+  else begin
+    sqlProstori.SQL.Text := 'select TIP_PROSTOR_ID,PROSTOR_ID,NAZIV,Z,R,Zasedeno, '+
+                                   'Z_M,Z_Z, P_M,P_Z, R_M,R_Z, '+
+                                   'Nadstropje,Opis_Lege,Oprema, 0.0 as Zakupljena, 0.0 as Blokirana '+
+                            'from ';
+
+    sqlProstori.SQL.Text := sqlProstori.SQL.Text + sqlP_osn.SQL.Text;
+
+    if not CheckBox1.Checked then
+      sqlProstori.SQL.Text := sqlProstori.SQL.Text + ' where Zasedeno=0 ';
+  end;
+
+  sqlProstori.SQL.Text := sqlProstori.SQL.Text + ' ORDER BY '+OrderByS;
+
+  {sqlProstori.SQL.Text := KonvertSQL.Prevedi_SQL(sqlProstori.SQL.Text);}
+  sqlProstori.paramByName('Obrat').AsInteger:=PObrat;
+  sqlProstori.paramByName('DatOd').AsDateTime:=PDatumOd;
+  sqlProstori.paramByName('DatDo').AsDateTime:=PDatumDo;
+  sqlProstori.Open;
+end;
+
+procedure TfrmRooming.sqlProstoriCalcFields(DataSet: TDataSet);
+var
+  Stavek : string;
+begin
+  {case sqlProstoriSTATUS_PROSTOR.AsInteger of
+    0 : sqlProstoriStatus.AsString := 'Prosta';
+    1 : sqlProstoriStatus.AsString := 'Zasedena';
+    2 : sqlProstoriStatus.AsString := 'Neoèišèena';
+    3 : sqlProstoriStatus.AsString := 'Neuporabna';
+  end;}
+
+  if sqlProstoriZ.AsInteger <> 0 then begin
+    if (sqlProstoriZ_M.AsInteger<>999) AND (sqlProstoriZ_Z.AsInteger<>999) then begin
+      sqlProstoriStatus.AsString := 'Zasedeno ' +
+                                    IntToStr(sqlProstoriZ_M.AsInteger+sqlProstoriZ_Z.AsInteger);
+      if sqlProstoriZ_M.AsInteger<>0 then
+        sqlProstoriStatus.AsString := sqlProstoriStatus.AsString + 'M';
+      if sqlProstoriZ_Z.AsInteger<>0 then
+        sqlProstoriStatus.AsString := sqlProstoriStatus.AsString + 'Ž';
+    end
+    else
+      sqlProstoriStatus.AsString := 'ZASEDENA';
+  end;
+
+  if sqlProstoriR.AsInteger <> 0 then begin
+    if (sqlProstoriP_M.AsInteger<>999) AND (sqlProstoriP_Z.AsInteger<>999) AND
+       (sqlProstoriR_M.AsInteger<>999) AND (sqlProstoriR_Z.AsInteger<>999) then begin
+      sqlProstoriStatusR.AsString := 'Rezervirano ' +
+                                     IntToStr(sqlProstoriP_M.AsInteger+sqlProstoriP_Z.AsInteger+
+                                              sqlProstoriR_M.AsInteger+sqlProstoriR_Z.AsInteger);
+      if (sqlProstoriP_M.AsInteger<>0) OR (sqlProstoriR_M.AsInteger<>0) then
+        sqlProstoriStatusR.AsString := sqlProstoriStatusR.AsString + 'M';
+      if (sqlProstoriP_Z.AsInteger<>0) OR (sqlProstoriR_Z.AsInteger<>0) then
+        sqlProstoriStatusR.AsString := sqlProstoriStatusR.AsString + 'Ž';
+    end
+    else
+      sqlProstoriStatusR.AsString := 'REZERVIRANA';
+
+  end;
+
+  if (sqlProstoriStatusR.AsString = '') AND (sqlProstoriZAKUPLJENA.AsInteger <> 0) then
+    sqlProstoriStatusR.AsString := 'ZAKUPLJENA'
+  else if (sqlProstoriStatusR.AsString = '') AND (sqlProstoriBLOKIRANA.AsInteger <> 0) then
+    sqlProstoriStatusR.AsString := 'BLOKIRANA';
+
+  if sqlProstoriZASEDENO.AsInteger = 0 then begin
+    try
+      Stavek := 'SELECT MIN(D1) as D1, MAX(D2) as D2 from ( '+
+                ' SELECT NVL(Max(DATUM)+1,'+FormatSQLDate(Date)+') as D1, To_date(null) as D2 '+
+                ' FROM INVERTI '+
+                ' WHERE INVERTI.OBRAT_ID = '+IntToStr(PObrat) +
+                  ' AND INVERTI.TIP_PROSTOR_ID = '+IntToStr(sqlProstoriTIP_PROSTOR_ID.AsInteger) +
+                  ' AND INVERTI.PROSTOR_ID = '+IntToStr(sqlProstoriPROSTOR_ID.AsInteger) +
+                  ' AND INVERTI.DATUM < '+FormatSQLDate(PDatumOd) +
+                  ' AND (INVERTI.ZASEDENO+INVERTI.REZERVIRANO+INVERTI.POTRJENO) <> 0 '+
+                ' union all ' +
+                ' SELECT To_date(null) as D1, NVL(Min(DATUM),'+FormatSQLDate(PDatumOd)+') as D2 '+
+                ' FROM INVERTI '+
+                ' WHERE INVERTI.OBRAT_ID = '+IntToStr(PObrat) +
+                  ' AND INVERTI.TIP_PROSTOR_ID = '+IntToStr(sqlProstoriTIP_PROSTOR_ID.AsInteger) +
+                  ' AND INVERTI.PROSTOR_ID = '+IntToStr(sqlProstoriPROSTOR_ID.AsInteger) +
+                  ' AND INVERTI.DATUM >= '+FormatSQLDate(PDatumDo) +
+                  ' AND (INVERTI.ZASEDENO+INVERTI.REZERVIRANO+INVERTI.POTRJENO) <> 0 ) ';
+
+      dmSQL.Query(KonvertSQL.Prevedi_SQL(Stavek),'dbRecepc');
+
+      if not dmSQL.Prazno then begin
+        if dmSQL.SQL.FieldByName('D1').AsDateTime >= Date then
+          sqlProstoriProstaOd.AsDateTime := dmSQL.SQL.FieldByName('D1').AsDateTime
+        else
+          sqlProstoriProstaOd.AsDateTime := Date;
+
+        if dmSQL.SQL.FieldByName('D2').AsDateTime <> PDatumOd then
+          sqlProstoriProstaDo.AsDateTime := dmSQL.SQL.FieldByName('D2').AsDateTime;
+      end;
+    except
+    end;
+  end;
+end;
+
+procedure TfrmRooming.CheckBox1Click(Sender: TObject);
+begin
+  PostaviPregledSob;
+end;
+
+procedure TfrmRooming.edSearchChange(Sender: TObject);
+begin
+  if Trim(edSearch.Text)='' then Exit;
+  sqlProstori.Locate('PROSTOR_ID',StrToIntDef(Trim(edSearch.Text),0),[]);
+end;
+
+procedure TfrmRooming.fldSearchChange(Sender: TObject);
+begin
+  if Trim(fldSearch.Text)='' then Exit;
+
+  if IsNumber(fldSearch.Text) then
+    sqlRezerv.Locate('REZERVACIJA_ID',StrToIntDef(Trim(fldSearch.Text),0),[])
+  else
+    if not sqlRezerv.Locate('NAZIV_OSEBA',AnsiUpperCase(fldSearch.Text),[loPartialKey]) then
+      fldSearch.Text := '';
+end;
+
+procedure TfrmRooming.FormKeyPress(Sender: TObject; var Key: Char);
+begin
+  if (ActiveControl=DBGrid2) AND
+     (Key in [' '..#126,'Š','š','Ž','ž','È','è','Æ','æ','Ð','ð','ä','Ä','ö','Ö','ü','Ü']) then
+    begin
+      fldSearch.Text := fldSearch.Text+Key;
+      Key := #0;
+    end
+  else if (ActiveControl=DBGrid1) AND (Length(edSearch.Text)<6) and (Key in ['0'..'9']) then
+    begin
+      edSearch.Text := edSearch.Text+Key;
+      Key := #0;
+    end
+  else if Key = #8 then { del }
+    begin
+      if edSearch.Text<>'' then
+        edSearch.Text := '';
+      if fldSearch.Text<>'' then
+        fldSearch.Text := '';
+      Key := #0;
+    end;
+end;
+
+procedure TfrmRooming.sqlRezervCalcFields(DataSet: TDataSet);
+begin
+  if sqlRezervPARTNER_ID.AsInteger>0 then
+    sqlRezervNazivPart.AsString := NazivPartnerja(sqlRezervPARTNER_ID.AsInteger);
+
+
+  if sqlRezervSTATUS_R.AsString = 'N' then
+    DataSet['Stat_Rez'] := 'Nepot'
+  else if sqlRezervSTATUS_R.AsString = 'P' then
+    DataSet['Stat_Rez'] := 'Pot'
+  else if sqlRezervSTATUS_R.AsString = 'A' then begin
+    if Recepcija_prm='LARIX' then
+      DataSet['Stat_Rez'] := 'Sem'
+    else
+      DataSet['Stat_Rez'] := 'Pog'
+  end
+  else if sqlRezervSTATUS_R.AsString = 'I' then
+    DataSet['Stat_Rez'] := 'Info'
+  else if sqlRezervSTATUS_R.AsString = 'O' then
+    DataSet['Stat_Rez'] := 'Opcija'
+  else if sqlRezervSTATUS_R.AsString = 'U' then
+    DataSet['Stat_Rez'] := 'Ponud'
+  else if sqlRezervSTATUS_R.AsString = 'Z' then
+    DataSet['Stat_Rez'] := 'NAPOT'
+  else
+    DataSet['Stat_Rez'] := sqlRezervSTATUS_R.AsString;
+end;
+
+procedure TfrmRooming.CheckBox2Click(Sender: TObject);
+begin
+  PostaviPregledRezerv;
+end;
+
+procedure TfrmRooming.DBGrid2DblClick(Sender: TObject);
+var
+  R_id,D_id : LongInt;
+begin
+  R_id := sqlRezervREZERVACIJA_ID.AsInteger;
+  D_id := sqlRezervDOLOCILO_ID.AsInteger;
+
+  with dmGlaveRezervacij,dmDolocila do begin
+    if tblGlaveRezervacij.Locate('REZERVACIJA_ID',R_id,[]) then begin
+      tblDolocila.CancelRange;
+      if tblDolocila.Locate('REZERVACIJA_ID;DOLOCILO_ID',VarArrayOf([R_id,D_id]),[]) then begin
+
+        {dlgRezervacije.Spreminjanje;}
+        dlgDolocila.Spreminjanje;
+        PostaviPregledSob;
+        PostaviPregledRezerv;
+        sqlRezerv.Locate('REZERVACIJA_ID;DOLOCILO_ID',VarArrayOf([R_id,D_id]),[]);
+
+      end;
+    end;
+  end;
+end;
+
+procedure TfrmRooming.DBGrid2KeyDown(Sender: TObject; var Key: Word;
+  Shift: TShiftState);
+var
+  R_id : LongInt;
+begin
+  case Key of
+    VK_RETURN : begin
+                  R_id := sqlRezervREZERVACIJA_ID.AsInteger;
+                  dmGlaveRezervacij.tblGlaveRezervacij.Refresh;
+
+                  if dmGlaveRezervacij.tblGlaveRezervacij.Locate('REZERVACIJA_ID', R_id,[]) then begin
+                    dmGlaveRezervacij.IzNapotnice := false;
+                    dmGlaveRezervacij.TekociStatus := '';
+                    dlgRezervacije.Spreminjanje;
+                    PostaviPregledSob;
+                    PostaviPregledRezerv;
+                    sqlRezerv.Locate('REZERVACIJA_ID',R_id,[]);
+                  end;
+                end;
+  end;
+end;
+
+procedure TfrmRooming.ZapisiSobo;
+var
+  R_id,D_id : LongInt;
+  Dat_zac, Dat_kon : TDateTime;
+  TipSobeRez,TipSobe,Soba, KolikoSob,KolikoOseb : Integer;
+  ImeGosta,Tekst : string;
+
+
+  procedure ZapisiSoboDolocila;
+  var
+    Napaka, Prosto_L, M_Z, KolikoR_S,KolikoP_S,KolikoR_O,KolikoP_O :Integer;
+  begin
+    try
+
+      if sqlRezervALI_ZASEDA_LEZ.AsString<>'D' then
+        M_Z := $FF
+      else if sqlRezervSPOL.AsString = 'M' then
+        M_Z := 0
+      else
+        M_Z := 1;
+
+      if (sqlRezervSTATUS_R.AsString = 'P') OR (sqlRezervSTATUS_R.AsString = 'A') then begin
+        KolikoR_S := 0;
+        KolikoP_S := KolikoSob;
+        KolikoR_O := 0;
+        KolikoP_O := KolikoOseb;
+      end
+      else begin
+        KolikoR_S := KolikoSob;
+        KolikoP_S := 0;
+        KolikoR_O := KolikoOseb;
+        KolikoP_O := 0;
+      end;
+
+
+      if Invert_Prosto(PObrat,0,TipSobe,Soba, Dat_zac, Dat_kon,
+                       1, { operacija zasedanja }
+                       1, { koliko oseb - probamo samo za eno }
+                       M_Z, Napaka, Prosto_L) then begin
+
+        if (TipSobeRez <> TipSobe) AND (sqlRezervKOLIKO_SOB.AsInteger > 1) then begin
+
+    {if dmsQL.SQL.RowsAffected > 0 then}
+
+(*          dmsql.exec('update REZERV_DOLOCILA set KOLIKO_SOB = KOLIKO_SOB - '+IntToStr(KolikoSob)+
+                     'where REZERV_DOLOCILA.DOLOCILO_ID = '+IntToStr(D_id)+
+                     ' and REZERV_DOLOCILA.REZERVACIJA_ID = '+IntToStr(R_id), 'dbRecepc');
+
+          dmsql.exec('Insert into REZERV_DOLOCILA set KOLIKO_SOB = KOLIKO_SOB - '+IntToStr(KolikoSob)+
+                     'where REZERV_DOLOCILA.DOLOCILO_ID = '+IntToStr(D_id)+
+                     ' and REZERV_DOLOCILA.REZERVACIJA_ID = '+IntToStr(R_id), 'dbRecepc');
+
+
+          dmsql.Exec('INSERT INTO REZERV_PROSTORI VALUES ('+IntToStr(R_id)+','+
+                                                            IntToStr(D_id)+',0,'+
+                                                            IntToStr(TipSobe)+','+
+                                                            IntToStr(Soba)+','+
+                                                            IntToStr(KolikoOseb)+','+
+                                                            '0,null,null,'+
+                                                            ''''+ImeGosta+''''+')','dbRecepc');
+
+
+          Invert_Zasedi(PObrat,0,TipSobeRez,0, Dat_zac, Dat_kon,
+                        0, { operacija od odzasedanja }
+                        KolikoR_S,KolikoP_S,
+                        M_Z);
+          Invert_Zasedi(PObrat,0,TipSobe,0, Dat_zac, Dat_kon,
+                        1, { operacija zasedanja }
+                        KolikoR_S,KolikoP_S,
+                        M_Z);
+          Invert_Zasedi(PObrat,0,TipSobe,Soba, Dat_zac, Dat_kon,
+                        1, { operacija zasedanja }
+                        KolikoR_O,KolikoP_O,
+                        M_Z);  *)
+        end
+        else if (TipSobeRez <> TipSobe) then begin
+
+          dmsql.exec('update REZERV_DOLOCILA set TIP_PROSTORA = '+IntToStr(TipSobe)+
+                     'where REZERV_DOLOCILA.DOLOCILO_ID = '+IntToStr(D_id)+
+                     ' and REZERV_DOLOCILA.REZERVACIJA_ID = '+IntToStr(R_id), 'dbRecepc');
+
+          dmsql.Exec('INSERT INTO REZERV_PROSTORI VALUES ('+IntToStr(R_id)+','+
+                                                            IntToStr(D_id)+',0,'+
+                                                            IntToStr(TipSobe)+','+
+                                                            IntToStr(Soba)+','+
+                                                            IntToStr(KolikoOseb)+','+
+                                                            '0,null,null,'+
+                                                            ''''+ImeGosta+''''+')','dbRecepc');
+
+
+          Invert_Zasedi(PObrat,0,TipSobeRez,0, Dat_zac, Dat_kon,
+                        0, { operacija od odzasedanja }
+                        KolikoR_S,KolikoP_S,
+                        M_Z);
+          Invert_Zasedi(PObrat,0,TipSobe,0, Dat_zac, Dat_kon,
+                        1, { operacija zasedanja }
+                        KolikoR_S,KolikoP_S,
+                        M_Z);
+          Invert_Zasedi(PObrat,0,TipSobe,Soba, Dat_zac, Dat_kon,
+                        1, { operacija zasedanja }
+                        KolikoR_O,KolikoP_O,
+                        M_Z);
+        end
+        else begin
+          dmsql.Exec('INSERT INTO REZERV_PROSTORI VALUES ('+IntToStr(R_id)+','+
+                                                            IntToStr(D_id)+',0,'+
+                                                            IntToStr(TipSobe)+','+
+                                                            IntToStr(Soba)+','+
+                                                            IntToStr(KolikoOseb)+','+
+                                                            '0,null,null,'+
+                                                            ''''+ImeGosta+''''+')','dbRecepc');
+
+          Invert_Zasedi(PObrat,0,TipSobe,Soba, Dat_zac, Dat_kon,
+                        1, { operacija zasedanja }
+                        KolikoR_O,KolikoP_O,
+                        M_Z);
+        end;
+      end
+      else begin
+        if Prevedi_prm then
+          Tekst := 'Sobe '+IntToStr(Soba)+' nije moguèe rezervisati !'
+        else
+          Tekst := 'Sobe '+IntToStr(Soba)+' ni možno rezervirati !';
+        MessageDlg(Tekst,mtError,[mbOk],0);
+      end;
+
+
+    except
+      MessageDlg('Napaka v postopku',mtError,[mbOk],0);
+    end;
+  end;
+
+begin
+  R_id := sqlRezervREZERVACIJA_ID.AsInteger;
+  D_id := sqlRezervDOLOCILO_ID.AsInteger;
+
+  TipSobeRez := sqlRezervTIP_PROSTORA.AsInteger;
+  TipSobe := sqlProstoriTIP_PROSTOR_ID.AsInteger;
+  Soba    := sqlProstoriPROSTOR_ID.AsInteger;
+
+  if sqlRezervKOLIKO_SOB.AsInteger > 1 then begin
+    KolikoSob := 1;
+    if Round(sqlRezervKOLIKO_OSEB.AsInteger/sqlRezervKOLIKO_SOB.AsInteger) >= 1 then
+      KolikoOseb := Round(sqlRezervKOLIKO_OSEB.AsInteger/sqlRezervKOLIKO_SOB.AsInteger)
+    else
+      KolikoOseb := 2;
+  end
+  else begin
+    KolikoSob := sqlRezervKOLIKO_SOB.AsInteger;
+    KolikoOseb := sqlRezervKOLIKO_OSEB.AsInteger;
+  end;
+
+  ImeGosta := sqlRezervNAZIV_OSEBA.AsString;
+
+  Dat_zac := sqlRezervDATUM_ZAC.AsDateTime;
+  Dat_kon := sqlRezervDATUM_KON.AsDateTime;
+
+  ZapisiSoboDolocila;
+
+  PostaviPregledSob;
+  PostaviPregledRezerv;
+  sqlRezerv.Locate('REZERVACIJA_ID;DOLOCILO_ID',VarArrayOf([R_id,D_id]),[]);
+end;
+
+procedure TfrmRooming.DBGrid1DblClick(Sender: TObject);
+begin
+  ZapisiSobo;
+end;
+
+procedure TfrmRooming.DBGrid1TitleButtonClick(Sender: TObject;
+  AFieldName: String);
+var
+  Id1 : LongInt;
+begin
+  if (AFieldName='PROSTOR_ID') OR (AFieldName='NAZIV') then begin
+
+    Id1 := sqlRezervPROSTOR_ID.AsInteger;
+    if AFieldName='NAZIV' then
+      OrderByS := 'TIP_PROSTOR_ID'
+    else
+      OrderByS := AFieldName;
+
+    PostaviPregledSob;
+    sqlProstori.Locate('PROSTOR_ID',Id1,[]);
+  end;
+end;
+
+procedure TfrmRooming.DBGrid1CalcTitleAttributes(Sender: TObject;
+  AFieldName: String; AFont: TFont; ABrush: TBrush;
+  var ATitleAlignment: TAlignment);
+begin
+  if (AFieldName=OrderByS) OR
+     ((AFieldName='NAZIV') AND (OrderByS='TIP_PROSTOR_ID')) then
+    AFont.Style := [fsBold]
+  else
+    AFont.Style := [];
+end;
+
+procedure TfrmRooming.DBGrid2TitleButtonClick(Sender: TObject;
+  AFieldName: String);
+var
+  Id1,Id2 : LongInt;
+begin
+  if (AFieldName='REZERVACIJA_ID') OR
+     (AFieldName='NAZIV_OSEBA') OR
+     (AFieldName='NazivPart') OR
+     (AFieldName='DATUM_ZAC') OR
+     (AFieldName='DATUM_KON') OR
+     (AFieldName='NAZIV') OR
+     (AFieldName='PROSTOR_ID') OR
+     (AFieldName='NAZIV_TG') OR
+     (AFieldName='POGODBA_ID') OR
+     (AFieldName='PARTNER_ID') then begin
+
+    Id1 := sqlRezervREZERVACIJA_ID.AsInteger;
+    Id2 := sqlRezervDOLOCILO_ID.AsInteger;
+    if AFieldName='NazivPart' then
+      OrderByR := 'PARTNER_ID'
+    else
+      OrderByR := AFieldName;
+
+    PostaviPregledRezerv;
+    sqlRezerv.Locate('REZERVACIJA_ID;DOLOCILO_ID',VarArrayOf([Id1,Id2]),[]);
+  end;
+end;
+
+procedure TfrmRooming.DBGrid2CalcTitleAttributes(Sender: TObject;
+  AFieldName: String; AFont: TFont; ABrush: TBrush;
+  var ATitleAlignment: TAlignment);
+begin
+  if (AFieldName=OrderByR) OR
+     ((AFieldName='NazivPart') AND (OrderByR='PARTNER_ID')) then
+    AFont.Style := [fsBold]
+  else
+    AFont.Style := [];
+end;
+
+procedure TfrmRooming.DBGrid2CalcCellColors(Sender: TObject; Field: TField;
+  State: TGridDrawState; Highlight: Boolean; AFont: TFont; ABrush: TBrush);
+begin
+  if not Highlight then
+    if sqlRezervPROSTOR_ID.AsInteger > 0 then begin
+      if (sqlRezervCNT.AsInteger >= sqlRezervKOLIKO_SOB.AsInteger) then
+        AFont.Color := clRed
+      else
+        AFont.Color := clBlue;
+    end;
+end;
+
+end.

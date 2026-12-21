@@ -1,0 +1,1529 @@
+if exists (select * from sysobjects where id = object_id(N'[dbo].[AIKRONOLOG]') and OBJECTPROPERTY(id, N'IsUserTable') = 1)
+drop table [dbo].[AIKRONOLOG]
+GO
+
+if exists (select * from sysobjects where id = object_id(N'[dbo].[AUTOINC_KRON]') and OBJECTPROPERTY(id, N'IsUserTable') = 1)
+drop table [dbo].[AUTOINC_KRON]
+GO
+
+if exists (select * from sysobjects where id = object_id(N'[dbo].[AUTOINC_PRIJ]') and OBJECTPROPERTY(id, N'IsUserTable') = 1)
+drop table [dbo].[AUTOINC_PRIJ]
+GO
+
+if exists (select * from sysobjects where id = object_id(N'[dbo].[AUTOINC_RAC]') and OBJECTPROPERTY(id, N'IsUserTable') = 1)
+drop table [dbo].[AUTOINC_RAC]
+GO
+
+if exists (select * from sysobjects where id = object_id(N'[dbo].[AUTOINCCEN]') and OBJECTPROPERTY(id, N'IsUserTable') = 1)
+drop table [dbo].[AUTOINCCEN]
+GO
+
+if exists (select * from sysobjects where id = object_id(N'[dbo].[AUTOINCREZ]') and OBJECTPROPERTY(id, N'IsUserTable') = 1)
+drop table [dbo].[AUTOINCREZ]
+GO
+
+if exists (select * from sysobjects where id = object_id(N'[dbo].[BUJENJE]') and OBJECTPROPERTY(id, N'IsUserTable') = 1)
+drop table [dbo].[BUJENJE]
+GO
+
+if exists (select * from sysobjects where id = object_id(N'[dbo].[CENIK]') and OBJECTPROPERTY(id, N'IsUserTable') = 1)
+drop table [dbo].[CENIK]
+GO
+
+if exists (select * from sysobjects where id = object_id(N'[dbo].[CENIK_SEST]') and OBJECTPROPERTY(id, N'IsUserTable') = 1)
+drop table [dbo].[CENIK_SEST]
+GO
+
+if exists (select * from sysobjects where id = object_id(N'[dbo].[CENIK_SESTAV_VR]') and OBJECTPROPERTY(id, N'IsUserTable') = 1)
+drop table [dbo].[CENIK_SESTAV_VR]
+GO
+
+if exists (select * from sysobjects where id = object_id(N'[dbo].[CENIK_VR]') and OBJECTPROPERTY(id, N'IsUserTable') = 1)
+drop table [dbo].[CENIK_VR]
+GO
+
+if exists (select * from sysobjects where id = object_id(N'[dbo].[DEPO]') and OBJECTPROPERTY(id, N'IsUserTable') = 1)
+drop table [dbo].[DEPO]
+GO
+
+if exists (select * from sysobjects where id = object_id(N'[dbo].[DRZAVA]') and OBJECTPROPERTY(id, N'IsUserTable') = 1)
+drop table [dbo].[DRZAVA]
+GO
+
+if exists (select * from sysobjects where id = object_id(N'[dbo].[GOST]') and OBJECTPROPERTY(id, N'IsUserTable') = 1)
+drop table [dbo].[GOST]
+GO
+
+if exists (select * from sysobjects where id = object_id(N'[dbo].[IMPULZI]') and OBJECTPROPERTY(id, N'IsUserTable') = 1)
+drop table [dbo].[IMPULZI]
+GO
+
+if exists (select * from sysobjects where id = object_id(N'[dbo].[INVERTI]') and OBJECTPROPERTY(id, N'IsUserTable') = 1)
+drop table [dbo].[INVERTI]
+GO
+
+if exists (select * from sysobjects where id = object_id(N'[dbo].[JEZIKOVNA_SKUPINA]') and OBJECTPROPERTY(id, N'IsUserTable') = 1)
+drop table [dbo].[JEZIKOVNA_SKUPINA]
+GO
+
+if exists (select * from sysobjects where id = object_id(N'[dbo].[KARTPRIJ]') and OBJECTPROPERTY(id, N'IsUserTable') = 1)
+drop table [dbo].[KARTPRIJ]
+GO
+
+if exists (select * from sysobjects where id = object_id(N'[dbo].[KATEGORIJA]') and OBJECTPROPERTY(id, N'IsUserTable') = 1)
+drop table [dbo].[KATEGORIJA]
+GO
+
+if exists (select * from sysobjects where id = object_id(N'[dbo].[KRONOLOGIJA]') and OBJECTPROPERTY(id, N'IsUserTable') = 1)
+drop table [dbo].[KRONOLOGIJA]
+GO
+
+if exists (select * from sysobjects where id = object_id(N'[dbo].[OBRACUN]') and OBJECTPROPERTY(id, N'IsUserTable') = 1)
+drop table [dbo].[OBRACUN]
+GO
+
+if exists (select * from sysobjects where id = object_id(N'[dbo].[PLACILO]') and OBJECTPROPERTY(id, N'IsUserTable') = 1)
+drop table [dbo].[PLACILO]
+GO
+
+if exists (select * from sysobjects where id = object_id(N'[dbo].[POPUST]') and OBJECTPROPERTY(id, N'IsUserTable') = 1)
+drop table [dbo].[POPUST]
+GO
+
+if exists (select * from sysobjects where id = object_id(N'[dbo].[POSTA]') and OBJECTPROPERTY(id, N'IsUserTable') = 1)
+drop table [dbo].[POSTA]
+GO
+
+if exists (select * from sysobjects where id = object_id(N'[dbo].[POZABLJENI]') and OBJECTPROPERTY(id, N'IsUserTable') = 1)
+drop table [dbo].[POZABLJENI]
+GO
+
+if exists (select * from sysobjects where id = object_id(N'[dbo].[PREMESTITEV]') and OBJECTPROPERTY(id, N'IsUserTable') = 1)
+drop table [dbo].[PREMESTITEV]
+GO
+
+if exists (select * from sysobjects where id = object_id(N'[dbo].[PRIJAVA]') and OBJECTPROPERTY(id, N'IsUserTable') = 1)
+drop table [dbo].[PRIJAVA]
+GO
+
+if exists (select * from sysobjects where id = object_id(N'[dbo].[PRIJAVA_OBROKI]') and OBJECTPROPERTY(id, N'IsUserTable') = 1)
+drop table [dbo].[PRIJAVA_OBROKI]
+GO
+
+if exists (select * from sysobjects where id = object_id(N'[dbo].[PROSTOR]') and OBJECTPROPERTY(id, N'IsUserTable') = 1)
+drop table [dbo].[PROSTOR]
+GO
+
+if exists (select * from sysobjects where id = object_id(N'[dbo].[RACUN_PRIJAVE]') and OBJECTPROPERTY(id, N'IsUserTable') = 1)
+drop table [dbo].[RACUN_PRIJAVE]
+GO
+
+if exists (select * from sysobjects where id = object_id(N'[dbo].[RACUN_STORITVE]') and OBJECTPROPERTY(id, N'IsUserTable') = 1)
+drop table [dbo].[RACUN_STORITVE]
+GO
+
+if exists (select * from sysobjects where id = object_id(N'[dbo].[RACUNI]') and OBJECTPROPERTY(id, N'IsUserTable') = 1)
+drop table [dbo].[RACUNI]
+GO
+
+if exists (select * from sysobjects where id = object_id(N'[dbo].[RACUNI_PLACILA]') and OBJECTPROPERTY(id, N'IsUserTable') = 1)
+drop table [dbo].[RACUNI_PLACILA]
+GO
+
+if exists (select * from sysobjects where id = object_id(N'[dbo].[REZERV_DOLOCILA]') and OBJECTPROPERTY(id, N'IsUserTable') = 1)
+drop table [dbo].[REZERV_DOLOCILA]
+GO
+
+if exists (select * from sysobjects where id = object_id(N'[dbo].[REZERV_PROSTORI]') and OBJECTPROPERTY(id, N'IsUserTable') = 1)
+drop table [dbo].[REZERV_PROSTORI]
+GO
+
+if exists (select * from sysobjects where id = object_id(N'[dbo].[REZERV_STORITVE]') and OBJECTPROPERTY(id, N'IsUserTable') = 1)
+drop table [dbo].[REZERV_STORITVE]
+GO
+
+if exists (select * from sysobjects where id = object_id(N'[dbo].[REZERVACIJA]') and OBJECTPROPERTY(id, N'IsUserTable') = 1)
+drop table [dbo].[REZERVACIJA]
+GO
+
+if exists (select * from sysobjects where id = object_id(N'[dbo].[SINT_GOSTI]') and OBJECTPROPERTY(id, N'IsUserTable') = 1)
+drop table [dbo].[SINT_GOSTI]
+GO
+
+if exists (select * from sysobjects where id = object_id(N'[dbo].[SINT_PLACILA]') and OBJECTPROPERTY(id, N'IsUserTable') = 1)
+drop table [dbo].[SINT_PLACILA]
+GO
+
+if exists (select * from sysobjects where id = object_id(N'[dbo].[SINT_POPUSTI]') and OBJECTPROPERTY(id, N'IsUserTable') = 1)
+drop table [dbo].[SINT_POPUSTI]
+GO
+
+if exists (select * from sysobjects where id = object_id(N'[dbo].[SINT_PRIJAVE]') and OBJECTPROPERTY(id, N'IsUserTable') = 1)
+drop table [dbo].[SINT_PRIJAVE]
+GO
+
+if exists (select * from sysobjects where id = object_id(N'[dbo].[SINT_SOBE]') and OBJECTPROPERTY(id, N'IsUserTable') = 1)
+drop table [dbo].[SINT_SOBE]
+GO
+
+if exists (select * from sysobjects where id = object_id(N'[dbo].[SINT_STORITVE]') and OBJECTPROPERTY(id, N'IsUserTable') = 1)
+drop table [dbo].[SINT_STORITVE]
+GO
+
+if exists (select * from sysobjects where id = object_id(N'[dbo].[SPOROCILA]') and OBJECTPROPERTY(id, N'IsUserTable') = 1)
+drop table [dbo].[SPOROCILA]
+GO
+
+if exists (select * from sysobjects where id = object_id(N'[dbo].[STATUS_GOSTA]') and OBJECTPROPERTY(id, N'IsUserTable') = 1)
+drop table [dbo].[STATUS_GOSTA]
+GO
+
+if exists (select * from sysobjects where id = object_id(N'[dbo].[STORITEV]') and OBJECTPROPERTY(id, N'IsUserTable') = 1)
+drop table [dbo].[STORITEV]
+GO
+
+if exists (select * from sysobjects where id = object_id(N'[dbo].[STORITEV_NAZIVI]') and OBJECTPROPERTY(id, N'IsUserTable') = 1)
+drop table [dbo].[STORITEV_NAZIVI]
+GO
+
+if exists (select * from sysobjects where id = object_id(N'[dbo].[TIP_GOST]') and OBJECTPROPERTY(id, N'IsUserTable') = 1)
+drop table [dbo].[TIP_GOST]
+GO
+
+if exists (select * from sysobjects where id = object_id(N'[dbo].[TIP_PROSTOR]') and OBJECTPROPERTY(id, N'IsUserTable') = 1)
+drop table [dbo].[TIP_PROSTOR]
+GO
+
+if exists (select * from sysobjects where id = object_id(N'[dbo].[VRSTA_PROSTORA]') and OBJECTPROPERTY(id, N'IsUserTable') = 1)
+drop table [dbo].[VRSTA_PROSTORA]
+GO
+
+if exists (select * from sysobjects where id = object_id(N'[dbo].[VRSTA_STORITVE]') and OBJECTPROPERTY(id, N'IsUserTable') = 1)
+drop table [dbo].[VRSTA_STORITVE]
+GO
+
+if exists (select * from sysobjects where id = object_id(N'[dbo].[ZAKUP]') and OBJECTPROPERTY(id, N'IsUserTable') = 1)
+drop table [dbo].[ZAKUP]
+GO
+
+-----------------------------------
+
+CREATE TABLE [dbo].[AIKRONOLOG] (
+	[AI] [float] NULL 
+) ON [PRIMARY]
+GO
+
+CREATE TABLE [dbo].[AUTOINC_KRON] (
+	[ZAPOREDNA_STEVILKA] [float] NOT NULL ,
+	[KRONOLOG_AI] [float] NOT NULL 
+) ON [PRIMARY]
+GO
+
+CREATE TABLE [dbo].[AUTOINC_RAC] (
+	[ZAPOREDNA_STEVILKA] [float] NOT NULL ,
+	[CENIK_AI] [float] NOT NULL ,
+	[GOST_ID] [float] NOT NULL ,
+	[PRIJAVA_ID] [float] NOT NULL ,
+	[RACUN_ID] [float] NOT NULL ,
+	[SES_CENIK_AI] [float] NOT NULL ,
+	[MENJLIST_ID] [float] NOT NULL ,
+	[BLAGDNEVNIK_ID] [float] NOT NULL ,
+	[TECAJNICA_ID] [float] NOT NULL ,
+	[OSEBA_ID] [float] NOT NULL ,
+	[PARTNER_ID] [float] NOT NULL ,
+	[TEMELJNICA_ID] [float] NOT NULL ,
+	[OBRAVNAVA_ID] [float] NOT NULL ,
+	[REZERVACIJA_ID] [float] NULL ,
+	[DOLOCILO_ID] [float] NULL ,
+	[MENJALNICA_ID] [float] NULL ,
+	[FAKTURA_ID] [float] NULL ,
+	[FAKTVR_AI] [float] NULL ,
+	[FAKTVRS_AI] [varchar] (1) NULL ,
+	[POGODBA_ID] [float] NULL 
+) ON [PRIMARY]
+GO
+
+CREATE TABLE [dbo].[AUTOINCCEN] (
+	[ZAPOREDNA_STEVILKA] [float] NOT NULL ,
+	[CENIK_AI] [float] NOT NULL ,
+	[GOST_ID] [float] NOT NULL ,
+	[PRIJAVA_ID] [float] NOT NULL ,
+	[RACUN_ID] [float] NOT NULL ,
+	[SES_CENIK_AI] [float] NOT NULL ,
+	[MENJLIST_ID] [float] NOT NULL ,
+	[BLAGDNEVNIK_ID] [float] NOT NULL ,
+	[TECAJNICA_ID] [float] NOT NULL ,
+	[OSEBA_ID] [float] NOT NULL ,
+	[PARTNER_ID] [float] NOT NULL ,
+	[TEMELJNICA_ID] [float] NOT NULL ,
+	[OBRAVNAVA_ID] [float] NOT NULL ,
+	[REZERVACIJA_ID] [float] NULL ,
+	[DOLOCILO_ID] [float] NULL ,
+	[MENJALNICA_ID] [float] NULL ,
+	[FAKTURA_ID] [float] NULL ,
+	[FAKTVR_AI] [float] NULL ,
+	[FAKTVRS_AI] [varchar] (1) NULL ,
+	[POGODBA_ID] [float] NULL 
+) ON [PRIMARY]
+GO
+
+CREATE TABLE [dbo].[AUTOINCREZ] (
+	[ZAPOREDNA_STEVILKA] [float] NOT NULL ,
+	[CENIK_AI] [float] NOT NULL ,
+	[GOST_ID] [float] NOT NULL ,
+	[PRIJAVA_ID] [float] NOT NULL ,
+	[RACUN_ID] [float] NOT NULL ,
+	[SES_CENIK_AI] [float] NOT NULL ,
+	[MENJLIST_ID] [float] NOT NULL ,
+	[BLAGDNEVNIK_ID] [float] NOT NULL ,
+	[TECAJNICA_ID] [float] NOT NULL ,
+	[OSEBA_ID] [float] NOT NULL ,
+	[PARTNER_ID] [float] NOT NULL ,
+	[TEMELJNICA_ID] [float] NOT NULL ,
+	[OBRAVNAVA_ID] [float] NOT NULL ,
+	[REZERVACIJA_ID] [float] NULL ,
+	[DOLOCILO_ID] [float] NULL ,
+	[MENJALNICA_ID] [float] NULL ,
+	[FAKTURA_ID] [float] NULL ,
+	[FAKTVR_AI] [float] NULL ,
+	[FAKTVRS_AI] [varchar] (1) NULL ,
+	[POGODBA_ID] [float] NULL 
+) ON [PRIMARY]
+GO
+
+CREATE TABLE [dbo].[BUJENJE] (
+	[BUJENJE_AI] [float] NOT NULL ,
+	[OBRAT_ID] [float] NULL ,
+	[PRIJAVA_ID] [float] NULL ,
+	[PROSTOR_ID] [float] NULL ,
+	[DATUM_URA] [datetime] NULL ,
+	[OSEBA_ID] [float] NULL ,
+	[STATUS] [varchar] (1) NULL ,
+	[PRENOS] [varchar] (1) NULL 
+) ON [PRIMARY]
+GO
+
+CREATE TABLE [dbo].[CENIK] (
+	[POGODBA_ID] [float] NOT NULL ,
+	[OBRAT_ID] [float] NOT NULL ,
+	[DAT_VELJ_OD] [datetime] NOT NULL ,
+	[VRSTA_STORITVE] [float] NOT NULL ,
+	[STORITEV_ID] [float] NOT NULL ,
+	[NAZIV] [varchar] (30) NULL ,
+	[DAT_VELJ_DO] [datetime] NULL ,
+	[CENIK_AI] [float] NOT NULL 
+) ON [PRIMARY]
+GO
+
+CREATE TABLE [dbo].[CENIK_SEST] (
+	[CENIK_AI] [float] NOT NULL ,
+	[VRSTA_STORITVE] [float] NOT NULL ,
+	[STORITEV_ID] [float] NOT NULL ,
+	[KOLICINA] [float] NULL ,
+	[IZPIS_DANE] [float] NULL ,
+	[SES_CENIK_AI] [float] NOT NULL 
+) ON [PRIMARY]
+GO
+
+CREATE TABLE [dbo].[CENIK_SESTAV_VR] (
+	[SES_CENIK_AI] [float] NOT NULL ,
+	[VALUTA_ID] [float] NULL ,
+	[CENA] [float] NULL ,
+	[CENIK_AI] [float] NOT NULL 
+) ON [PRIMARY]
+GO
+
+CREATE TABLE [dbo].[CENIK_VR] (
+	[SES_CENIK_AI] [float] NOT NULL ,
+	[VALUTA_ID] [float] NULL ,
+	[CENA] [float] NULL 
+) ON [PRIMARY]
+GO
+
+CREATE TABLE [dbo].[DEPO] (
+	[DEPO_AI] [float] NOT NULL ,
+	[OBRAT_ID] [float] NULL ,
+	[IMEGOSTA] [varchar] (40) NOT NULL ,
+	[PROSTOR_ID] [float] NULL ,
+	[DATUM_URA] [datetime] NULL ,
+	[STATUS] [varchar] (1) NULL ,
+	[OPIS] [varchar] (150) NULL ,
+	[OSEBA_ID] [float] NULL 
+) ON [PRIMARY]
+GO
+
+CREATE TABLE [dbo].[DRZAVA] (
+	[DRZAVA_ID] [float] NOT NULL ,
+	[OZNAKA] [varchar] (5) NOT NULL ,
+	[NAZIV] [varchar] (40) NULL ,
+	[PRIVZET_JEZIK_SK] [float] NOT NULL ,
+	[VALUTA_ID] [float] NOT NULL ,
+	[DRZAVA_ID_SURS] [float] NULL ,
+	[NAZIV_SURS] [varchar] (40) NULL 
+) ON [PRIMARY]
+GO
+
+CREATE TABLE [dbo].[GOST] (
+	[GOST_ID] [float] NOT NULL ,
+	[TIP_GOST] [varchar] (1) NOT NULL ,
+	[STALNOST] [varchar] (1) NOT NULL ,
+	[NAZIV] [varchar] (50) NOT NULL ,
+	[SPOL] [varchar] (1) NULL ,
+	[DAT_ROJSTVA] [datetime] NULL ,
+	[EMSO] [varchar] (13) NULL ,
+	[KRAJ_ROJSTVA] [varchar] (30) NULL ,
+	[NAS_ULICA] [varchar] (30) NULL ,
+	[NAS_POSTA] [varchar] (9) NULL ,
+	[NAS_KRAJ] [varchar] (30) NULL ,
+	[OBCINA_ID] [float] NULL ,
+	[DRZAVA_ID] [float] NULL ,
+	[PODJETJE] [varchar] (40) NULL ,
+	[POKLIC_ID] [varchar] (2) NULL ,
+	[DEJAVNOST_ID] [varchar] (10) NULL ,
+	[STOPNJA_IZOB] [float] NULL ,
+	[STAN] [float] NULL ,
+	[TIP_OS_DOK] [varchar] (2) NULL ,
+	[ID_OS_DOK] [varchar] (15) NULL ,
+	[IZD_OS_DOK] [varchar] (25) NULL ,
+	[DAT_IZD_OS_DOK] [datetime] NULL ,
+	[DAT_VELJ_OS_DOK] [datetime] NULL ,
+	[SPOROCILA] [varchar] (1) NULL ,
+	[INTERES] [float] NULL ,
+	[OPOMBA] [varchar] (30) NULL ,
+	[STEVILO_BIVANJ] [float] NULL 
+) ON [PRIMARY]
+GO
+
+CREATE TABLE [dbo].[IMPULZI] (
+	[IMPULZI_AI] [float] NOT NULL ,
+	[SOBA_ID] [float] NULL ,
+	[TELEFON_ID] [float] NOT NULL ,
+	[KLICNA_ID] [varchar] (30) NOT NULL ,
+	[DATUM_KLICA] [datetime] NOT NULL ,
+	[IMPULZI] [float] NOT NULL ,
+	[URA_TRAJANJE] [datetime] NOT NULL ,
+	[URA_KONEC] [datetime] NOT NULL ,
+	[CENA] [float] NOT NULL ,
+	[STATUS] [float] NOT NULL ,
+	[DATUM_ZAPISA] [datetime] NOT NULL ,
+	[PRIJAVA_ID] [float] NULL ,
+	[RACUN_ID] [float] NULL ,
+	[RACUN_ZAP] [float] NULL 
+) ON [PRIMARY]
+GO
+
+CREATE TABLE [dbo].[INVERTI] (
+	[KLJUCNO_POLJE] [float] NOT NULL ,
+	[OBRAT_ID] [float] NOT NULL ,
+	[TIP_PROSTOR_ID] [float] NOT NULL ,
+	[PROSTOR_ID] [float] NOT NULL ,
+	[DATUM] [datetime] NOT NULL ,
+	[KAPACITETA] [float] NULL ,
+	[ZASEDENO] [float] NULL ,
+	[KAPACITETA_L] [float] NULL ,
+	[ZASEDENO_M] [float] NULL ,
+	[ZASEDENO_Z] [float] NULL ,
+	[REZERVIRANO] [float] NULL ,
+	[REZERVIRANO_M] [float] NULL ,
+	[REZERVIRANO_Z] [float] NULL ,
+	[POTRJENO] [float] NULL ,
+	[POTRJENO_M] [float] NULL ,
+	[POTRJENO_Z] [float] NULL 
+) ON [PRIMARY]
+GO
+
+CREATE TABLE [dbo].[JEZIKOVNA_SKUPINA] (
+	[JEZIKOVNA_SKUPINA] [float] NOT NULL ,
+	[NAZIV] [varchar] (30) NOT NULL 
+) ON [PRIMARY]
+GO
+
+CREATE TABLE [dbo].[KARTPRIJ] (
+	[KART_AI] [float] NOT NULL ,
+	[TIP_KART] [varchar] (1) NULL ,
+	[OBRAT_ID] [float] NULL ,
+	[PRIJAVA_ID] [float] NULL ,
+	[PLACNIK_ID] [float] NULL ,
+	[IMEGOSTA] [varchar] (50) NULL ,
+	[PROSTOR_ID] [float] NULL ,
+	[ST_KARTICE] [varchar] (20) NULL ,
+	[DAT_PRI] [datetime] NULL ,
+	[DAT_ODH] [datetime] NULL ,
+	[NAZIVSTORITVE] [varchar] (30) NULL ,
+	[CENIK_AI] [float] NULL ,
+	[ZAC_SALDO] [float] NULL ,
+	[SALDO] [float] NULL 
+) ON [PRIMARY]
+GO
+
+CREATE TABLE [dbo].[KATEGORIJA] (
+	[KATEGORIJA_ID] [float] NOT NULL ,
+	[NAZIV] [varchar] (30) NULL ,
+	[STROSKOVNO_MESTO] [float] NULL 
+) ON [PRIMARY]
+GO
+
+CREATE TABLE [dbo].[KRONOLOGIJA] (
+	[KRONOLOG_AI] [float] NOT NULL ,
+	[OBRAT_ID] [float] NULL ,
+	[DATUM_URA] [datetime] NULL ,
+	[OSEBA_ID] [float] NULL ,
+	[OPIS_OPERACIJE] [varchar] (100) NULL 
+) ON [PRIMARY]
+GO
+
+CREATE TABLE [dbo].[OBRACUN] (
+	[OBRAT_ID] [float] NOT NULL ,
+	[DATUM_URA_DO] [datetime] NOT NULL ,
+	[DATUM_URA_OD] [datetime] NULL ,
+	[DATUM] [datetime] NULL ,
+	[ZACETNI_SALDO] [float] NULL ,
+	[KONCNI_SALDO] [float] NULL ,
+	[OSEBA_ID] [float] NULL 
+) ON [PRIMARY]
+GO
+
+CREATE TABLE [dbo].[PLACILO] (
+	[TIP_PLACILO_ID] [float] NOT NULL ,
+	[TIP_PLACILO] [varchar] (20) NOT NULL ,
+	[KNJ_SIFRA] [varchar] (15) NOT NULL ,
+	[METODA] [float] NOT NULL ,
+	[TIP_PARTNER] [float] NULL ,
+	[ZAVEZANEC] [float] NULL 
+) ON [PRIMARY]
+GO
+
+CREATE TABLE [dbo].[POPUST] (
+	[POPUST_ID] [float] NOT NULL ,
+	[NAZIV] [varchar] (30) NOT NULL ,
+	[ODSTOTEK] [float] NULL ,
+	[ZNESEK] [float] NULL ,
+	[STATUS] [float] NULL 
+) ON [PRIMARY]
+GO
+
+CREATE TABLE [dbo].[POSTA] (
+	[POSTA_ID] [varchar] (9) NOT NULL ,
+	[NAZIVPOSTA] [varchar] (40) NULL ,
+	[DRZAVA_ID] [float] NULL 
+) ON [PRIMARY]
+GO
+
+CREATE TABLE [dbo].[POZABLJENI] (
+	[POZABLJENI_AI] [float] NOT NULL ,
+	[OBRAT_ID] [float] NULL ,
+	[IMEGOSTA] [varchar] (40) NOT NULL ,
+	[PROSTOR_ID] [float] NULL ,
+	[DATUM_URA] [datetime] NULL ,
+	[STATUS] [varchar] (1) NULL ,
+	[OPOMBA] [varchar] (40) NULL ,
+	[OPIS] [varchar] (150) NULL ,
+	[IMEDVIGNIL] [varchar] (40) NULL ,
+	[OSEBA_ID] [float] NULL 
+) ON [PRIMARY]
+GO
+
+CREATE TABLE [dbo].[PREMESTITEV] (
+	[PRIJAVA_ID] [float] NOT NULL ,
+	[PREMESTITEV_ID] [float] NOT NULL ,
+	[OBRAT_ID] [float] NULL ,
+	[VRSTA_PROSTORA] [float] NULL ,
+	[TIP_PROSTOR_ID] [float] NULL ,
+	[PROSTOR_ID] [float] NULL ,
+	[STATUS] [varchar] (1) NULL ,
+	[DAT_ZAC] [datetime] NULL ,
+	[DAT_KON] [datetime] NULL ,
+	[VRSTA_STORITVE] [float] NULL ,
+	[STORITEV_ID] [float] NULL ,
+	[CENIK_AI] [float] NULL ,
+	[CENA_SIT] [float] NULL ,
+	[CENA_VLT] [float] NULL ,
+	[JEZIKOVNA_SKUPINA] [float] NULL ,
+	[VALUTA_ID] [float] NULL ,
+	[POPUST_ID] [float] NULL ,
+	[POPUST_ODS] [float] NULL ,
+	[AG_POPUST_ID] [float] NULL ,
+	[AG_POPUST_ODS] [float] NULL ,
+	[DAT_PLACILO] [datetime] NULL ,
+	[PRIJAVLJEN] [varchar] (1) NULL ,
+	[KOLICINA] [float] NULL ,
+	[IZPIS_DANE] [float] NULL ,
+	[NAC_OBR_STORITEV] [float] NULL ,
+	[RACUN_ID_PLACILO] [float] NULL ,
+	[RACUN_ZAP_PLACILO] [float] NULL ,
+	[POGODBA_ID] [float] NULL ,
+	[OSEBA_ID] [float] NULL 
+) ON [PRIMARY]
+GO
+
+CREATE TABLE [dbo].[PRIJAVA] (
+	[OBRAT_ID] [float] NOT NULL ,
+	[PRIJAVA_ID] [float] NOT NULL ,
+	[GOST_ID] [float] NOT NULL ,
+	[SKUPINA_ID] [float] NULL ,
+	[TIP_GOST_ID] [float] NOT NULL ,
+	[REZERVACIJA_ID] [float] NULL ,
+	[POSTAVKA_ID] [float] NULL ,
+	[DAT_PRI] [datetime] NOT NULL ,
+	[DAT_ODH] [datetime] NULL ,
+	[TIP_OBROK_P] [varchar] (1) NULL ,
+	[TIP_OBROK_O] [varchar] (1) NULL ,
+	[ALI_ZASEDA_LEZ] [varchar] (1) NULL ,
+	[OSEBA_ID] [float] NULL ,
+	[PRIJAVLJEN] [varchar] (1) NULL ,
+	[FIKSNA_CENA] [varchar] (1) NULL 
+) ON [PRIMARY]
+GO
+
+CREATE TABLE [dbo].[PRIJAVA_OBROKI] (
+	[OBRAT_ID] [float] NOT NULL ,
+	[DATUM] [datetime] NOT NULL ,
+	[PRIJAVA_ID] [float] NOT NULL ,
+	[PROSTOR_ID] [float] NULL ,
+	[KOLICINA_Z] [float] NULL ,
+	[KOLICINA_K] [float] NULL ,
+	[KOLICINA_V] [float] NULL ,
+	[STORITEV_ID_Z] [float] NULL ,
+	[STORITEV_ID_K] [float] NULL ,
+	[STORITEV_ID_V] [float] NULL 
+) ON [PRIMARY]
+GO
+
+CREATE TABLE [dbo].[PROSTOR] (
+	[OBRAT_ID] [float] NOT NULL ,
+	[VRSTA_PROSTORA] [float] NOT NULL ,
+	[PROSTOR_ID] [float] NOT NULL ,
+	[TIP_PROSTOR_ID] [float] NOT NULL ,
+	[STATUS_PROSTOR] [float] NULL ,
+	[NADSTROPJE] [float] NULL ,
+	[OPIS_LEGE] [varchar] (30) NULL ,
+	[OPREMA] [varchar] (30) NULL ,
+	[BIVANJE] [float] NULL ,
+	[TEL] [float] NULL ,
+	[KAPACITETA] [float] NULL 
+) ON [PRIMARY]
+GO
+
+CREATE TABLE [dbo].[RACUN_PRIJAVE] (
+	[RACUN_ID] [float] NOT NULL ,
+	[PRIJAVA_ID] [float] NOT NULL ,
+	[PRISTOP_ZAP] [float] NULL ,
+	[STATUS] [float] NULL 
+) ON [PRIMARY]
+GO
+
+CREATE TABLE [dbo].[RACUN_STORITVE] (
+	[RACUN_ID] [float] NOT NULL ,
+	[RACUN_ZAP] [float] NOT NULL ,
+	[POZICIJA] [float] NOT NULL ,
+	[VRSTA_STORITVE] [float] NULL ,
+	[STORITEV_ID] [float] NULL ,
+	[CENA_SIT] [float] NULL ,
+	[CENA_VLT] [float] NULL ,
+	[KOLICINA] [float] NULL ,
+	[VALUTA_ID] [float] NULL ,
+	[CENA_TAKSE] [float] NULL ,
+	[OBRAT_ID] [float] NULL ,
+	[STATUS] [float] NULL ,
+	[TIP_PLACILO_ID] [float] NULL ,
+	[TARIFA_ID] [float] NULL ,
+	[DAVEK_PROC] [float] NULL ,
+	[VREDNOST_POPUSTA] [float] NULL ,
+	[CENIK_AI] [float] NULL 
+) ON [PRIMARY]
+GO
+
+CREATE TABLE [dbo].[RACUNI] (
+	[RACUN_ID] [float] NOT NULL ,
+	[RACUN_ZAP] [float] NOT NULL ,
+	[HOTEL_PROST] [float] NULL ,
+	[STATUS] [float] NULL ,
+	[PRIJAVA_ID] [float] NULL ,
+	[GOST_ID] [float] NULL ,
+	[OBRAT_ID] [float] NULL ,
+	[OSEBA_ID] [float] NULL ,
+	[DATUM_OD] [datetime] NULL ,
+	[DATUM_DO] [datetime] NULL ,
+	[DATUM_RACUNA] [datetime] NULL ,
+	[POPUST_ID_1] [float] NULL ,
+	[PROC_POPUST_1] [float] NULL ,
+	[VR_PROC_POPUST_1] [float] NULL ,
+	[ZNESEK_POPUST_1] [float] NULL ,
+	[POPUST_ID_2] [float] NULL ,
+	[PROC_POPUST_2] [float] NULL ,
+	[VR_PROC_POPUST_2] [float] NULL ,
+	[ZNESEK_POPUST_2] [float] NULL ,
+	[POPUST_ID_3] [float] NULL ,
+	[PROC_POPUST_3] [float] NULL ,
+	[VR_PROC_POPUST_3] [float] NULL ,
+	[ZNESEK_POPUST_3] [float] NULL ,
+	[POPUST_ID_4] [float] NULL ,
+	[PROC_POPUST_4] [float] NULL ,
+	[VR_PROC_POPUST_4] [float] NULL ,
+	[ZNESEK_POPUST_4] [float] NULL ,
+	[VRED_DAJATEV] [float] NULL ,
+	[STARI_DOLG] [float] NULL ,
+	[DOLG_RACUNA] [float] NULL ,
+	[ZNESEK_RACUNA] [float] NULL ,
+	[TIP_PLACILO_ID] [float] NULL 
+) ON [PRIMARY]
+GO
+
+CREATE TABLE [dbo].[RACUNI_PLACILA] (
+	[RACUN_ID] [float] NOT NULL ,
+	[RACUN_ZAP] [float] NOT NULL ,
+	[POZICIJA] [float] NOT NULL ,
+	[TIP_PLACILO_ID] [float] NULL ,
+	[PARTNER_ID] [float] NULL ,
+	[STEVILKA] [varchar] (30) NULL ,
+	[ZNESEK] [float] NULL ,
+	[NETO_ZNESEK] [float] NULL ,
+	[PROVIZIJA] [float] NULL ,
+	[STATUS] [float] NULL ,
+	[DATUM_PLAC] [datetime] NULL ,
+	[OBRAT_ID] [float] NULL ,
+	[OSEBA_ID] [float] NULL ,
+	[REZERVACIJA_ID] [float] NULL ,
+	[DEVIZNI_ZNESEK] [float] NULL ,
+	[VALUTA_ID] [float] NULL ,
+	[DATUM_UPDATE] [datetime] NULL 
+) ON [PRIMARY]
+GO
+
+CREATE TABLE [dbo].[REZERV_DOLOCILA] (
+	[REZERVACIJA_ID] [float] NOT NULL ,
+	[DOLOCILO_ID] [float] NOT NULL ,
+	[OBRAT_ID] [float] NULL ,
+	[DATUM_ZAC] [datetime] NULL ,
+	[DATUM_KON] [datetime] NULL ,
+	[PARTNER_ID] [float] NULL ,
+	[POGODBA_ID] [float] NULL ,
+	[GOST_ID] [float] NULL ,
+	[NAZIV_OSEBA] [varchar] (50) NULL ,
+	[ALI_ZASEDA_LEZ] [varchar] (1) NULL ,
+	[VRSTA_PROSTORA] [float] NULL ,
+	[TIP_PROSTORA] [float] NULL ,
+	[KOLIKO_SOB] [float] NULL ,
+	[KOLIKO_OSEB] [float] NULL ,
+	[KORISTI_OSEB] [float] NULL ,
+	[TIP_OBROK_P] [varchar] (1) NULL ,
+	[TIP_OBROK_O] [varchar] (1) NULL ,
+	[TIP_GOST_ID] [float] NULL ,
+	[POPUST_ID] [float] NULL ,
+	[POPUST_PROC] [float] NULL ,
+	[POPUST_ZNES] [float] NULL ,
+	[POP_VALUTA_ID] [float] NULL ,
+	[AKONTACIJA] [float] NULL ,
+	[AKONT_VALUTA_ID] [float] NULL ,
+	[DATUM_AKONT] [datetime] NULL ,
+	[TIP_PLACILO_ID] [float] NULL ,
+	[OSEBA_ID] [float] NULL ,
+	[OPOMBA] [varchar] (150) NULL ,
+	[STATUS] [varchar] (1) NULL ,
+	[SPOL] [varchar] (1) NULL ,
+	[DATUM_UPDATE] [datetime] NULL 
+) ON [PRIMARY]
+GO
+
+CREATE TABLE [dbo].[REZERV_PROSTORI] (
+	[REZERVACIJA_ID] [float] NOT NULL ,
+	[DOLOCILO_ID] [float] NOT NULL ,
+	[VRSTA_PROSTORA] [float] NULL ,
+	[TIP_PROSTOR_ID] [float] NULL ,
+	[PROSTOR_ID] [float] NULL ,
+	[KOLIKO_OSEB] [float] NULL ,
+	[KORISTI_OSEB] [float] NULL ,
+	[DATUM_UPDATE] [datetime] NULL 
+) ON [PRIMARY]
+GO
+
+CREATE TABLE [dbo].[REZERV_STORITVE] (
+	[REZERVACIJA_ID] [float] NOT NULL ,
+	[DOLOCILO_ID] [float] NOT NULL ,
+	[VRSTA_STORITVE] [float] NOT NULL ,
+	[STORITEV_ID] [float] NOT NULL ,
+	[DATUM_UPDATE] [datetime] NULL 
+) ON [PRIMARY]
+GO
+
+CREATE TABLE [dbo].[REZERVACIJA] (
+	[REZERVACIJA_ID] [float] NOT NULL ,
+	[OBRAT_ID] [float] NULL ,
+	[STATUS] [varchar] (1) NULL ,
+	[DAT_REZERVACIJA] [datetime] NULL ,
+	[DAT_OPCIJA] [datetime] NULL ,
+	[PARTNER_ID] [float] NULL ,
+	[POGODBA_ID] [float] NULL ,
+	[NAZIV_OSEBA] [varchar] (50) NULL ,
+	[NAS_ULICA] [varchar] (30) NULL ,
+	[POSTA_ID] [varchar] (9) NULL ,
+	[NAS_POSTA] [varchar] (30) NULL ,
+	[SPOL] [varchar] (1) NULL ,
+	[OSEBA_ID] [float] NULL ,
+	[OPOMBA] [varchar] (150) NULL ,
+	[NAC_OBRAC_PRO] [varchar] (3) NULL ,
+	[ZNE_PROVIZIJA1] [float] NULL ,
+	[ZNE_PROVIZIJA2] [float] NULL ,
+	[DATUM_UPDATE] [datetime] NULL 
+) ON [PRIMARY]
+GO
+
+CREATE TABLE [dbo].[SINT_GOSTI] (
+	[OBRAT_ID] [float] NOT NULL ,
+	[KATEGORIJA_ID] [float] NULL ,
+	[DATUM] [datetime] NULL ,
+	[DRZAVA_ID] [float] NULL ,
+	[TIP_GOST_ID] [float] NULL ,
+	[STEV_PRIJAV] [float] NULL ,
+	[STEV_NOCITEV] [float] NULL ,
+	[PROGRAM_ID] [float] NULL ,
+	[TIP_PROSTOR_ID] [float] NULL ,
+	[BIVANJE_ID] [float] NULL 
+) ON [PRIMARY]
+GO
+
+CREATE TABLE [dbo].[SINT_PLACILA] (
+	[OBRAT_ID] [float] NOT NULL ,
+	[DATUM] [datetime] NOT NULL ,
+	[TIP_PLACILO_ID] [float] NOT NULL ,
+	[ZNESEK] [float] NULL ,
+	[NETO_ZNESEK] [float] NULL 
+) ON [PRIMARY]
+GO
+
+CREATE TABLE [dbo].[SINT_POPUSTI] (
+	[OBRAT_ID] [float] NOT NULL ,
+	[DATUM] [datetime] NOT NULL ,
+	[POPUST_ID] [float] NOT NULL ,
+	[STEVILO_NOCITEV] [float] NULL ,
+	[ZNESEK] [float] NULL 
+) ON [PRIMARY]
+GO
+
+CREATE TABLE [dbo].[SINT_PRIJAVE] (
+	[OBRAT_ID] [float] NOT NULL ,
+	[DATUM] [datetime] NOT NULL ,
+	[PRIJAVA_ID] [float] NOT NULL ,
+	[PROSTOR_ID] [float] NULL ,
+	[PRIJAVLJEN] [varchar] (1) NULL ,
+	[KORISTI] [float] NULL ,
+	[PLACA] [float] NULL ,
+	[POPUST] [float] NULL ,
+	[DOLG] [float] NULL 
+) ON [PRIMARY]
+GO
+
+CREATE TABLE [dbo].[SINT_SOBE] (
+	[OBRAT_ID] [float] NOT NULL ,
+	[KATEGORIJA_ID] [float] NOT NULL ,
+	[DATUM] [datetime] NOT NULL ,
+	[ZASEDENE_SOBE] [float] NULL ,
+	[TIP_PROSTOR_ID] [float] NULL 
+) ON [PRIMARY]
+GO
+
+CREATE TABLE [dbo].[SINT_STORITVE] (
+	[OBRAT_ID] [float] NOT NULL ,
+	[DATUM] [datetime] NOT NULL ,
+	[POZICIJA] [float] NOT NULL ,
+	[DOMACI_TUJ] [float] NULL ,
+	[VRSTA_STORITVE] [float] NULL ,
+	[STORITEV_ID] [float] NULL ,
+	[KOLICINA] [float] NULL ,
+	[CENA] [float] NULL ,
+	[ZNESEK] [float] NULL ,
+	[TARIFA_ID] [float] NULL ,
+	[DAVEK_PROC] [float] NULL 
+) ON [PRIMARY]
+GO
+
+CREATE TABLE [dbo].[SPOROCILA] (
+	[SPOROCILA_AI] [float] NOT NULL ,
+	[OBRAT_ID] [float] NULL ,
+	[IMEGOSTA] [varchar] (40) NOT NULL ,
+	[PROSTOR_ID] [float] NULL ,
+	[DATUM_URA] [datetime] NULL ,
+	[STATUS] [varchar] (1) NULL ,
+	[OPIS] [varchar] (150) NULL ,
+	[OSEBA_ID] [float] NULL 
+) ON [PRIMARY]
+GO
+
+CREATE TABLE [dbo].[STATUS_GOSTA] (
+	[STATUS_GOSTA_ID] [varchar] (1) NOT NULL ,
+	[NAZIV] [varchar] (30) NOT NULL 
+) ON [PRIMARY]
+GO
+
+CREATE TABLE [dbo].[STORITEV] (
+	[VRSTA_STORITVE] [float] NOT NULL ,
+	[STORITEV_ID] [float] NOT NULL ,
+	[NAZIV] [varchar] (30) NOT NULL ,
+	[TIP_OBROK] [varchar] (1) NULL ,
+	[ZZZS_ID] [float] NULL ,
+	[CAS_NORM] [float] NULL ,
+	[VEZNASIFRA_ID] [varchar] (15) NULL ,
+	[KONTO_ID] [float] NULL ,
+	[STS_AKT] [varchar] (1) NOT NULL ,
+	[MAX_POPUST] [float] NULL ,
+	[PLANSKA_CENA] [float] NULL ,
+	[MINIMALNACENA] [float] NULL ,
+	[TARIFA_ID] [float] NULL 
+) ON [PRIMARY]
+GO
+
+CREATE TABLE [dbo].[STORITEV_NAZIVI] (
+	[JEZIKOVNA_SKUPINA] [float] NOT NULL ,
+	[VRSTA_STORITVE] [float] NOT NULL ,
+	[STORITEV_ID] [float] NOT NULL ,
+	[NAZIV] [varchar] (30) NOT NULL 
+) ON [PRIMARY]
+GO
+
+CREATE TABLE [dbo].[TIP_GOST] (
+	[TIP_GOST_ID] [float] NOT NULL ,
+	[NAZIV] [varchar] (30) NOT NULL ,
+	[NAC_OBR_STORITEV] [float] NULL ,
+	[VRSTA_CENIK] [float] NULL ,
+	[PREOBLACENJE] [float] NULL 
+) ON [PRIMARY]
+GO
+
+CREATE TABLE [dbo].[TIP_PROSTOR] (
+	[VRSTA_PROSTORA] [float] NOT NULL ,
+	[TIP_PROSTOR_ID] [float] NOT NULL ,
+	[NAZIV] [varchar] (30) NOT NULL ,
+	[ST_LEZISC] [float] NULL ,
+	[ST_POM_LEZISC] [float] NULL ,
+	[KATEGORIJA_ID] [float] NULL 
+) ON [PRIMARY]
+GO
+
+CREATE TABLE [dbo].[VRSTA_PROSTORA] (
+	[VRSTA_PROSTORA] [float] NOT NULL ,
+	[NAZIV] [varchar] (30) NULL 
+) ON [PRIMARY]
+GO
+
+CREATE TABLE [dbo].[VRSTA_STORITVE] (
+	[VRSTA_STORITVE] [float] NOT NULL ,
+	[NAZIV] [varchar] (30) NOT NULL 
+) ON [PRIMARY]
+GO
+
+CREATE TABLE [dbo].[ZAKUP] (
+	[POGODBA_ID] [float] NOT NULL ,
+	[DATUM_OD] [datetime] NULL ,
+	[OBRAT_ID] [float] NULL ,
+	[TIP_PROSTOR_ID] [float] NULL ,
+	[DATUM_DO] [datetime] NULL ,
+	[PARTNER_ID] [float] NULL ,
+	[STEVILO] [float] NULL 
+) ON [PRIMARY]
+GO
+
+----------------------------------------------------
+-----PRIMARY KEY
+
+ALTER TABLE [dbo].[CENIK_SEST] WITH NOCHECK ADD 
+	CONSTRAINT [PK_CENIK_SEST] PRIMARY KEY  NONCLUSTERED 
+	(
+		[CENIK_AI],
+		[VRSTA_STORITVE],
+		[STORITEV_ID],
+		[SES_CENIK_AI]
+	)  ON [PRIMARY] 
+GO
+
+ALTER TABLE [dbo].[CENIK_SESTAV_VR] WITH NOCHECK ADD 
+	CONSTRAINT [PK_CENIK_SESTAV_VR] PRIMARY KEY  NONCLUSTERED 
+	(
+		[SES_CENIK_AI]
+	)  ON [PRIMARY] 
+GO
+
+ALTER TABLE [dbo].[CENIK_VR] WITH NOCHECK ADD 
+	CONSTRAINT [PK_CENIK_VR] PRIMARY KEY  NONCLUSTERED 
+	(
+		[SES_CENIK_AI]
+	)  ON [PRIMARY] 
+GO
+
+ALTER TABLE [dbo].[DRZAVA] WITH NOCHECK ADD 
+	CONSTRAINT [PK_DRZAVA] PRIMARY KEY  NONCLUSTERED 
+	(
+		[DRZAVA_ID]
+	)  ON [PRIMARY] 
+GO
+
+ALTER TABLE [dbo].[GOST] WITH NOCHECK ADD 
+	CONSTRAINT [PK_GOST] PRIMARY KEY  NONCLUSTERED 
+	(
+		[GOST_ID]
+	)  ON [PRIMARY] 
+GO
+
+ALTER TABLE [dbo].[IMPULZI] WITH NOCHECK ADD 
+	CONSTRAINT [PK_IMPULZI] PRIMARY KEY  NONCLUSTERED 
+	(
+		[IMPULZI_AI]
+	)  ON [PRIMARY] 
+GO
+
+ALTER TABLE [dbo].[INVERTI] WITH NOCHECK ADD 
+	CONSTRAINT [PK_INVERTI] PRIMARY KEY  NONCLUSTERED 
+	(
+		[KLJUCNO_POLJE]
+	)  ON [PRIMARY] 
+GO
+
+ALTER TABLE [dbo].[KARTPRIJ] WITH NOCHECK ADD 
+	CONSTRAINT [PK_KARTPRIJ] PRIMARY KEY  NONCLUSTERED 
+	(
+		[KART_AI]
+	)  ON [PRIMARY] 
+GO
+
+ALTER TABLE [dbo].[KRONOLOGIJA] WITH NOCHECK ADD 
+	CONSTRAINT [PK_KRONOLOGIJA] PRIMARY KEY  NONCLUSTERED 
+	(
+		[KRONOLOG_AI]
+	)  ON [PRIMARY] 
+GO
+
+ALTER TABLE [dbo].[OBRACUN] WITH NOCHECK ADD 
+	CONSTRAINT [PK_OBRACUN] PRIMARY KEY  NONCLUSTERED 
+	(
+		[OBRAT_ID],
+		[DATUM_URA_DO]
+	)  ON [PRIMARY] 
+GO
+
+ALTER TABLE [dbo].[PLACILO] WITH NOCHECK ADD 
+	CONSTRAINT [PK_PLACILO] PRIMARY KEY  NONCLUSTERED 
+	(
+		[TIP_PLACILO_ID]
+	)  ON [PRIMARY] 
+GO
+
+ALTER TABLE [dbo].[POSTA] WITH NOCHECK ADD 
+	CONSTRAINT [PK_POSTA] PRIMARY KEY  NONCLUSTERED 
+	(
+		[POSTA_ID]
+	)  ON [PRIMARY] 
+GO
+
+ALTER TABLE [dbo].[PREMESTITEV] WITH NOCHECK ADD 
+	CONSTRAINT [PK_PREMESTITEV] PRIMARY KEY  NONCLUSTERED 
+	(
+		[PRIJAVA_ID],
+		[PREMESTITEV_ID]
+	)  ON [PRIMARY] 
+GO
+
+ALTER TABLE [dbo].[PRIJAVA] WITH NOCHECK ADD 
+	CONSTRAINT [PK_PRIJAVA] PRIMARY KEY  NONCLUSTERED 
+	(
+		[OBRAT_ID],
+		[PRIJAVA_ID],
+		[GOST_ID]
+	)  ON [PRIMARY] 
+GO
+
+ALTER TABLE [dbo].[PROSTOR] WITH NOCHECK ADD 
+	CONSTRAINT [PK_PROSTOR] PRIMARY KEY  NONCLUSTERED 
+	(
+		[OBRAT_ID],
+		[VRSTA_PROSTORA],
+		[PROSTOR_ID],
+		[TIP_PROSTOR_ID]
+	)  ON [PRIMARY] 
+GO
+
+ALTER TABLE [dbo].[RACUN_PRIJAVE] WITH NOCHECK ADD 
+	CONSTRAINT [PK_RACUN_PRIJAVE] PRIMARY KEY  NONCLUSTERED 
+	(
+		[RACUN_ID],
+		[PRIJAVA_ID]
+	)  ON [PRIMARY] 
+GO
+
+ALTER TABLE [dbo].[RACUN_STORITVE] WITH NOCHECK ADD 
+	CONSTRAINT [PK_RACUN_STORITVE] PRIMARY KEY  NONCLUSTERED 
+	(
+		[RACUN_ID],
+		[RACUN_ZAP],
+		[POZICIJA]
+	)  ON [PRIMARY] 
+GO
+
+ALTER TABLE [dbo].[RACUNI] WITH NOCHECK ADD 
+	CONSTRAINT [PK_RACUNI] PRIMARY KEY  NONCLUSTERED 
+	(
+		[RACUN_ID],
+		[RACUN_ZAP]
+	)  ON [PRIMARY] 
+GO
+
+ALTER TABLE [dbo].[RACUNI_PLACILA] WITH NOCHECK ADD 
+	CONSTRAINT [PK_RACUNI_PLACILA] PRIMARY KEY  NONCLUSTERED 
+	(
+		[RACUN_ID],
+		[RACUN_ZAP],
+		[POZICIJA]
+	)  ON [PRIMARY] 
+GO
+
+ALTER TABLE [dbo].[REZERV_DOLOCILA] WITH NOCHECK ADD 
+	CONSTRAINT [PK_REZERV_DOLOCILA] PRIMARY KEY  NONCLUSTERED 
+	(
+		[REZERVACIJA_ID],
+		[DOLOCILO_ID]
+	)  ON [PRIMARY] 
+GO
+
+ALTER TABLE [dbo].[REZERV_PROSTORI] WITH NOCHECK ADD 
+	CONSTRAINT [PK_REZERV_PROSTORI] PRIMARY KEY  NONCLUSTERED 
+	(
+		[REZERVACIJA_ID],
+		[DOLOCILO_ID]
+	)  ON [PRIMARY] 
+GO
+
+ALTER TABLE [dbo].[REZERV_STORITVE] WITH NOCHECK ADD 
+	CONSTRAINT [PK_REZERV_STORITVE] PRIMARY KEY  NONCLUSTERED 
+	(
+		[REZERVACIJA_ID],
+		[DOLOCILO_ID],
+		[VRSTA_STORITVE],
+		[STORITEV_ID]
+	)  ON [PRIMARY] 
+GO
+
+ALTER TABLE [dbo].[REZERVACIJA] WITH NOCHECK ADD 
+	CONSTRAINT [PK_REZERVACIJA] PRIMARY KEY  NONCLUSTERED 
+	(
+		[REZERVACIJA_ID]
+	)  ON [PRIMARY] 
+GO
+
+ALTER TABLE [dbo].[STORITEV] WITH NOCHECK ADD 
+	CONSTRAINT [PK_STORITEV] PRIMARY KEY  NONCLUSTERED 
+	(
+		[VRSTA_STORITVE],
+		[STORITEV_ID]
+	)  ON [PRIMARY] 
+GO
+
+ALTER TABLE [dbo].[STORITEV_NAZIVI] WITH NOCHECK ADD 
+	CONSTRAINT [PK_STORITEV_NAZIVI] PRIMARY KEY  NONCLUSTERED 
+	(
+		[JEZIKOVNA_SKUPINA],
+		[VRSTA_STORITVE],
+		[STORITEV_ID]
+	)  ON [PRIMARY] 
+GO
+
+ALTER TABLE [dbo].[TIP_GOST] WITH NOCHECK ADD 
+	CONSTRAINT [PK_TIP_GOST] PRIMARY KEY  NONCLUSTERED 
+	(
+		[TIP_GOST_ID]
+	)  ON [PRIMARY] 
+GO
+
+ALTER TABLE [dbo].[TIP_PROSTOR] WITH NOCHECK ADD 
+	CONSTRAINT [PK_TIP_PROSTOR] PRIMARY KEY  NONCLUSTERED 
+	(
+		[VRSTA_PROSTORA],
+		[TIP_PROSTOR_ID]
+	)  ON [PRIMARY] 
+GO
+
+ALTER TABLE [dbo].[VRSTA_PROSTORA] WITH NOCHECK ADD 
+	CONSTRAINT [PK_VRSTA_PROSTORA] PRIMARY KEY  NONCLUSTERED 
+	(
+		[VRSTA_PROSTORA]
+	)  ON [PRIMARY] 
+GO
+
+ALTER TABLE [dbo].[VRSTA_STORITVE] WITH NOCHECK ADD 
+	CONSTRAINT [PK_VRSTA_STORITVE] PRIMARY KEY  NONCLUSTERED 
+	(
+		[VRSTA_STORITVE]
+	)  ON [PRIMARY] 
+GO
+
+ALTER TABLE [dbo].[ZAKUP] WITH NOCHECK ADD 
+	CONSTRAINT [PK_ZAKUP] PRIMARY KEY  NONCLUSTERED 
+	(
+		[POGODBA_ID]
+	)  ON [PRIMARY] 
+GO
+
+----------------------------------------------------------
+-------- INDEKSI
+
+ CREATE  UNIQUE  INDEX [IN00_AIKRONOLOG] ON [dbo].[AIKRONOLOG]([AI]) ON [PRIMARY]
+GO
+
+ CREATE  UNIQUE  INDEX [IN00_AUTOINC_KRON] ON [dbo].[AUTOINC_KRON]([ZAPOREDNA_STEVILKA]) ON [PRIMARY]
+GO
+
+ CREATE  UNIQUE  INDEX [IN00_AUTOINC_PRIJ] ON [dbo].[AUTOINC_PRIJ]([ZAPOREDNA_STEVILKA]) ON [PRIMARY]
+GO
+
+ CREATE  UNIQUE  INDEX [IN00_AUTOINC_RAC] ON [dbo].[AUTOINC_RAC]([ZAPOREDNA_STEVILKA]) ON [PRIMARY]
+GO
+
+ CREATE  UNIQUE  INDEX [IN00_AUTOINCCEN] ON [dbo].[AUTOINCCEN]([ZAPOREDNA_STEVILKA]) ON [PRIMARY]
+GO
+
+ CREATE  UNIQUE  INDEX [IN00_AUTOINCREZ] ON [dbo].[AUTOINCREZ]([ZAPOREDNA_STEVILKA]) ON [PRIMARY]
+GO
+
+ CREATE  UNIQUE  INDEX [IN00_BUJENJE] ON [dbo].[BUJENJE]([BUJENJE_AI]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN01_BUJENJE] ON [dbo].[BUJENJE]([OBRAT_ID], [DATUM_URA], [PROSTOR_ID]) ON [PRIMARY]
+GO
+
+ CREATE  UNIQUE  INDEX [IN00_CENIK] ON [dbo].[CENIK]([POGODBA_ID], [OBRAT_ID], [DAT_VELJ_OD], [VRSTA_STORITVE], [STORITEV_ID]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN01_CENIK] ON [dbo].[CENIK]([CENIK_AI]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN02_CENIK] ON [dbo].[CENIK]([POGODBA_ID], [OBRAT_ID], [DAT_VELJ_OD], [NAZIV]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN03_CENIK] ON [dbo].[CENIK]([POGODBA_ID], [OBRAT_ID], [DAT_VELJ_OD], [VRSTA_STORITVE], [NAZIV]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN04_CENIK] ON [dbo].[CENIK]([POGODBA_ID], [NAZIV], [DAT_VELJ_OD]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN05_CENIK] ON [dbo].[CENIK]([POGODBA_ID], [VRSTA_STORITVE], [NAZIV], [DAT_VELJ_OD]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN06_CENIK] ON [dbo].[CENIK]([POGODBA_ID], [OBRAT_ID], [VRSTA_STORITVE], [STORITEV_ID], [DAT_VELJ_OD]) ON [PRIMARY]
+GO
+
+ CREATE  UNIQUE  INDEX [IN00_CENIK_SEST] ON [dbo].[CENIK_SEST]([CENIK_AI], [VRSTA_STORITVE], [STORITEV_ID]) ON [PRIMARY]
+GO
+
+ CREATE  UNIQUE  INDEX [IN00_CENIK_SESTAV_VR] ON [dbo].[CENIK_SESTAV_VR]([SES_CENIK_AI], [VALUTA_ID]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN01_CENIK_SESTAV_VR] ON [dbo].[CENIK_SESTAV_VR]([CENIK_AI], [VALUTA_ID]) ON [PRIMARY]
+GO
+
+ CREATE  UNIQUE  INDEX [IN00_CENIK_VR] ON [dbo].[CENIK_VR]([SES_CENIK_AI], [VALUTA_ID]) ON [PRIMARY]
+GO
+
+ CREATE  UNIQUE  INDEX [IN00_DEPO] ON [dbo].[DEPO]([DEPO_AI]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN01_DEPO] ON [dbo].[DEPO]([OBRAT_ID], [IMEGOSTA]) ON [PRIMARY]
+GO
+
+ CREATE  UNIQUE  INDEX [IN00_DRZAVA] ON [dbo].[DRZAVA]([DRZAVA_ID]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN01_DRZAVA] ON [dbo].[DRZAVA]([NAZIV]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN02_DRZAVA] ON [dbo].[DRZAVA]([DRZAVA_ID], [NAZIV]) ON [PRIMARY]
+GO
+
+ CREATE  UNIQUE  INDEX [IN00_GOST] ON [dbo].[GOST]([GOST_ID]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN01_GOST] ON [dbo].[GOST]([NAZIV]) ON [PRIMARY]
+GO
+
+ CREATE  UNIQUE  INDEX [IMPULZI0] ON [dbo].[IMPULZI]([IMPULZI_AI]) ON [PRIMARY]
+GO
+
+ CREATE  UNIQUE  INDEX [IN00_INVERTI] ON [dbo].[INVERTI]([KLJUCNO_POLJE]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN01_INVERTI] ON [dbo].[INVERTI]([OBRAT_ID], [TIP_PROSTOR_ID], [PROSTOR_ID], [DATUM]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN02_INVERTI] ON [dbo].[INVERTI]([OBRAT_ID], [DATUM], [TIP_PROSTOR_ID], [PROSTOR_ID]) ON [PRIMARY]
+GO
+
+ CREATE  UNIQUE  INDEX [IN00_JEZIKOVNA_SKUPINA] ON [dbo].[JEZIKOVNA_SKUPINA]([JEZIKOVNA_SKUPINA]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN01_JEZIKOVNA_SKUPINA] ON [dbo].[JEZIKOVNA_SKUPINA]([NAZIV]) ON [PRIMARY]
+GO
+
+ CREATE  UNIQUE  INDEX [IN00_KARTPRIJ] ON [dbo].[KARTPRIJ]([KART_AI]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN01_KARTPRIJ] ON [dbo].[KARTPRIJ]([TIP_KART], [PROSTOR_ID]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN02_KARTPRIJ] ON [dbo].[KARTPRIJ]([TIP_KART], [IMEGOSTA]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN03_KARTPRIJ] ON [dbo].[KARTPRIJ]([ST_KARTICE]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN04_KARTPRIJ] ON [dbo].[KARTPRIJ]([PRIJAVA_ID]) ON [PRIMARY]
+GO
+
+ CREATE  UNIQUE  INDEX [IN00_KATEGORIJA] ON [dbo].[KATEGORIJA]([KATEGORIJA_ID]) ON [PRIMARY]
+GO
+
+ CREATE  UNIQUE  INDEX [IN00_KRONOLOGIJA] ON [dbo].[KRONOLOGIJA]([KRONOLOG_AI]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN01_OBRACUN] ON [dbo].[OBRACUN]([OBRAT_ID], [DATUM]) ON [PRIMARY]
+GO
+
+ CREATE  UNIQUE  INDEX [PK00_OBRACUN] ON [dbo].[OBRACUN]([OBRAT_ID], [DATUM_URA_DO]) ON [PRIMARY]
+GO
+
+ CREATE  UNIQUE  INDEX [IN00_PLACILO] ON [dbo].[PLACILO]([TIP_PLACILO_ID]) ON [PRIMARY]
+GO
+
+ CREATE  UNIQUE  INDEX [IN00_POPUST] ON [dbo].[POPUST]([POPUST_ID]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN01_POPUST] ON [dbo].[POPUST]([NAZIV]) ON [PRIMARY]
+GO
+
+ CREATE  UNIQUE  INDEX [IN00_POZABLJENI] ON [dbo].[POZABLJENI]([POZABLJENI_AI]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN01_POZABLJENI] ON [dbo].[POZABLJENI]([OBRAT_ID], [IMEGOSTA]) ON [PRIMARY]
+GO
+
+ CREATE  UNIQUE  INDEX [IN00_PREMESTITEV] ON [dbo].[PREMESTITEV]([PRIJAVA_ID], [PREMESTITEV_ID]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN01_PREMESTITEV] ON [dbo].[PREMESTITEV]([OBRAT_ID], [VRSTA_STORITVE], [PRIJAVLJEN], [STATUS], [PROSTOR_ID]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN02_PREMESTITEV] ON [dbo].[PREMESTITEV]([OBRAT_ID], [VRSTA_STORITVE], [STATUS], [DAT_KON]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN03_PREMESTITEV] ON [dbo].[PREMESTITEV]([OBRAT_ID], [DAT_ZAC]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN04_PREMESTITEV] ON [dbo].[PREMESTITEV]([PRIJAVA_ID], [VRSTA_STORITVE], [PREMESTITEV_ID]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN05_PREMESTITEV] ON [dbo].[PREMESTITEV]([OBRAT_ID], [VRSTA_PROSTORA], [TIP_PROSTOR_ID], [PROSTOR_ID]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN06_PREMESTITEV] ON [dbo].[PREMESTITEV]([OBRAT_ID], [VRSTA_STORITVE], [PROSTOR_ID], [DAT_KON]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN07_PREMESTITEV] ON [dbo].[PREMESTITEV]([OBRAT_ID], [PRIJAVA_ID], [VRSTA_STORITVE], [STATUS]) ON [PRIMARY]
+GO
+
+ CREATE  UNIQUE  INDEX [IN00_PRIJAVA] ON [dbo].[PRIJAVA]([OBRAT_ID], [PRIJAVA_ID]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN01_PRIJAVA] ON [dbo].[PRIJAVA]([OBRAT_ID], [DAT_ODH]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN02_PRIJAVA] ON [dbo].[PRIJAVA]([OBRAT_ID], [DAT_PRI]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN03_PRIJAVA] ON [dbo].[PRIJAVA]([PRIJAVLJEN], [GOST_ID]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN04_PRIJAVA] ON [dbo].[PRIJAVA]([OBRAT_ID], [PRIJAVLJEN]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN05_PRIJAVA] ON [dbo].[PRIJAVA]([OBRAT_ID], [SKUPINA_ID], [REZERVACIJA_ID]) ON [PRIMARY]
+GO
+
+ CREATE  UNIQUE  INDEX [IN00_PRIJAVA_OBROKI] ON [dbo].[PRIJAVA_OBROKI]([OBRAT_ID], [DATUM], [PRIJAVA_ID]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN01_PRIJAVA_OBROKI] ON [dbo].[PRIJAVA_OBROKI]([OBRAT_ID], [DATUM], [PROSTOR_ID]) ON [PRIMARY]
+GO
+
+ CREATE  UNIQUE  INDEX [IN00_PROSTOR] ON [dbo].[PROSTOR]([OBRAT_ID], [VRSTA_PROSTORA], [PROSTOR_ID]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN01_PROSTOR] ON [dbo].[PROSTOR]([OBRAT_ID], [VRSTA_PROSTORA], [STATUS_PROSTOR], [PROSTOR_ID]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN02_PROSTOR] ON [dbo].[PROSTOR]([OBRAT_ID], [VRSTA_PROSTORA], [TIP_PROSTOR_ID], [PROSTOR_ID]) ON [PRIMARY]
+GO
+
+ CREATE  UNIQUE  INDEX [IN00_RACUN_PRIJAVE] ON [dbo].[RACUN_PRIJAVE]([RACUN_ID], [PRIJAVA_ID]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN01_RACUN_PRIJAVE] ON [dbo].[RACUN_PRIJAVE]([PRIJAVA_ID], [STATUS]) ON [PRIMARY]
+GO
+
+ CREATE  UNIQUE  INDEX [IN00_RACUN_STORITVE] ON [dbo].[RACUN_STORITVE]([RACUN_ID], [RACUN_ZAP], [POZICIJA]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN01_RACUN_STORITVE] ON [dbo].[RACUN_STORITVE]([RACUN_ID], [VRSTA_STORITVE], [STORITEV_ID], [CENA_SIT]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN02_RACUN_STORITVE] ON [dbo].[RACUN_STORITVE]([RACUN_ID], [RACUN_ZAP], [VRSTA_STORITVE], [STORITEV_ID], [CENA_SIT]) ON [PRIMARY]
+GO
+
+ CREATE  UNIQUE  INDEX [IN00_RACUNI] ON [dbo].[RACUNI]([RACUN_ID], [RACUN_ZAP]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN01_RACUNI] ON [dbo].[RACUNI]([OBRAT_ID], [DATUM_RACUNA]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN02_RACUNI] ON [dbo].[RACUNI]([HOTEL_PROST], [PRIJAVA_ID], [STATUS], [RACUN_ID], [RACUN_ZAP]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN03_RACUNI] ON [dbo].[RACUNI]([OBRAT_ID], [RACUN_ID], [RACUN_ZAP]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN04_RACUNI] ON [dbo].[RACUNI]([PRIJAVA_ID], [RACUN_ID], [RACUN_ZAP]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN05_RACUNI] ON [dbo].[RACUNI]([OBRAT_ID], [STATUS], [RACUN_ID], [RACUN_ZAP]) ON [PRIMARY]
+GO
+
+ CREATE  UNIQUE  INDEX [IN00_RACUNI_PLACILA] ON [dbo].[RACUNI_PLACILA]([RACUN_ID], [RACUN_ZAP], [POZICIJA]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN01_RACUNI_PLACILA] ON [dbo].[RACUNI_PLACILA]([RACUN_ID], [TIP_PLACILO_ID], [PARTNER_ID]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN02_RACUNI_PLACILA] ON [dbo].[RACUNI_PLACILA]([OBRAT_ID], [DATUM_PLAC], [TIP_PLACILO_ID], [PARTNER_ID]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN03_RACUNI_PLACILA] ON [dbo].[RACUNI_PLACILA]([RACUN_ID], [RACUN_ZAP], [TIP_PLACILO_ID], [PARTNER_ID]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN04_RACUNI_PLACILA] ON [dbo].[RACUNI_PLACILA]([OBRAT_ID], [TIP_PLACILO_ID], [DATUM_PLAC]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN05_RACUNI_PLACILA] ON [dbo].[RACUNI_PLACILA]([REZERVACIJA_ID]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN06_RACUNI_PLACILA] ON [dbo].[RACUNI_PLACILA]([OBRAT_ID], [OSEBA_ID], [TIP_PLACILO_ID], [DATUM_PLAC]) ON [PRIMARY]
+GO
+
+ CREATE  UNIQUE  INDEX [IN00_REZERV_DOLOCILA] ON [dbo].[REZERV_DOLOCILA]([REZERVACIJA_ID], [DOLOCILO_ID]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN01_REZERV_DOLOCILA] ON [dbo].[REZERV_DOLOCILA]([OBRAT_ID], [DATUM_ZAC], [NAZIV_OSEBA]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN02_REZERV_DOLOCILA] ON [dbo].[REZERV_DOLOCILA]([OBRAT_ID], [NAZIV_OSEBA]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN03_REZERV_DOLOCILA] ON [dbo].[REZERV_DOLOCILA]([OBRAT_ID], [REZERVACIJA_ID], [DOLOCILO_ID]) ON [PRIMARY]
+GO
+
+ CREATE  UNIQUE  INDEX [IN00_REZERV_PROSTORI] ON [dbo].[REZERV_PROSTORI]([REZERVACIJA_ID], [DOLOCILO_ID], [VRSTA_PROSTORA], [TIP_PROSTOR_ID], [PROSTOR_ID]) ON [PRIMARY]
+GO
+
+ CREATE  UNIQUE  INDEX [IN00_REZERV_STORITVE] ON [dbo].[REZERV_STORITVE]([REZERVACIJA_ID], [DOLOCILO_ID], [VRSTA_STORITVE], [STORITEV_ID]) ON [PRIMARY]
+GO
+
+ CREATE  UNIQUE  INDEX [IN00_REZERVACIJA] ON [dbo].[REZERVACIJA]([REZERVACIJA_ID]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN01_REZERVACIJA] ON [dbo].[REZERVACIJA]([OBRAT_ID], [REZERVACIJA_ID]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN02_REZERVACIJA] ON [dbo].[REZERVACIJA]([POGODBA_ID], [REZERVACIJA_ID]) ON [PRIMARY]
+GO
+
+ CREATE  UNIQUE  INDEX [IN00_SINT_GOSTI] ON [dbo].[SINT_GOSTI]([OBRAT_ID], [KATEGORIJA_ID], [DATUM], [DRZAVA_ID], [TIP_GOST_ID], [PROGRAM_ID], [TIP_PROSTOR_ID], [BIVANJE_ID]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN01_SINT_GOSTI] ON [dbo].[SINT_GOSTI]([OBRAT_ID], [DATUM], [DRZAVA_ID]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN02_SINT_GOSTI] ON [dbo].[SINT_GOSTI]([OBRAT_ID], [DRZAVA_ID], [DATUM]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN03_SINT_GOSTI] ON [dbo].[SINT_GOSTI]([OBRAT_ID], [KATEGORIJA_ID], [DRZAVA_ID], [DATUM]) ON [PRIMARY]
+GO
+
+ CREATE  UNIQUE  INDEX [IN00_SINT_PLACILA] ON [dbo].[SINT_PLACILA]([OBRAT_ID], [DATUM], [TIP_PLACILO_ID]) ON [PRIMARY]
+GO
+
+ CREATE  UNIQUE  INDEX [IN00_SINT_POPUSTI] ON [dbo].[SINT_POPUSTI]([OBRAT_ID], [DATUM], [POPUST_ID]) ON [PRIMARY]
+GO
+
+ CREATE  UNIQUE  INDEX [IN00_SINT_PRIJAVE] ON [dbo].[SINT_PRIJAVE]([OBRAT_ID], [DATUM], [PRIJAVA_ID]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN01_SINT_PRIJAVE] ON [dbo].[SINT_PRIJAVE]([OBRAT_ID], [DATUM], [PROSTOR_ID], [PRIJAVA_ID]) ON [PRIMARY]
+GO
+
+ CREATE  UNIQUE  INDEX [IN00_SINT_SOBE] ON [dbo].[SINT_SOBE]([OBRAT_ID], [KATEGORIJA_ID], [DATUM], [TIP_PROSTOR_ID]) ON [PRIMARY]
+GO
+
+ CREATE  UNIQUE  INDEX [IN00_SINT_STORITVE] ON [dbo].[SINT_STORITVE]([OBRAT_ID], [DATUM], [POZICIJA]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN01_SINT_STORITVE] ON [dbo].[SINT_STORITVE]([OBRAT_ID], [DATUM], [DOMACI_TUJ], [VRSTA_STORITVE], [STORITEV_ID], [CENA]) ON [PRIMARY]
+GO
+
+ CREATE  UNIQUE  INDEX [IN00_SPOROCILA] ON [dbo].[SPOROCILA]([SPOROCILA_AI]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN01_SPOROCILA] ON [dbo].[SPOROCILA]([OBRAT_ID], [IMEGOSTA]) ON [PRIMARY]
+GO
+
+ CREATE  UNIQUE  INDEX [IN00_STATUS_GOSTA] ON [dbo].[STATUS_GOSTA]([STATUS_GOSTA_ID]) ON [PRIMARY]
+GO
+
+ CREATE  UNIQUE  INDEX [IN00_STORITEV] ON [dbo].[STORITEV]([VRSTA_STORITVE], [STORITEV_ID]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN01_STORITEV] ON [dbo].[STORITEV]([NAZIV]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN02_STORITEV] ON [dbo].[STORITEV]([VRSTA_STORITVE], [NAZIV]) ON [PRIMARY]
+GO
+
+ CREATE  UNIQUE  INDEX [IN00_STORITEV_NAZIVI] ON [dbo].[STORITEV_NAZIVI]([JEZIKOVNA_SKUPINA], [VRSTA_STORITVE], [STORITEV_ID]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN01_STORITEV_NAZIVI] ON [dbo].[STORITEV_NAZIVI]([JEZIKOVNA_SKUPINA], [NAZIV]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN02_STORITEV_NAZIVI] ON [dbo].[STORITEV_NAZIVI]([JEZIKOVNA_SKUPINA], [STORITEV_ID]) ON [PRIMARY]
+GO
+
+ CREATE  UNIQUE  INDEX [IN00_TIP_GOST] ON [dbo].[TIP_GOST]([TIP_GOST_ID]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN01_TIP_GOST] ON [dbo].[TIP_GOST]([NAZIV]) ON [PRIMARY]
+GO
+
+ CREATE  UNIQUE  INDEX [IN00_TIP_PROSTOR] ON [dbo].[TIP_PROSTOR]([VRSTA_PROSTORA], [TIP_PROSTOR_ID]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN01_TIP_PROSTOR] ON [dbo].[TIP_PROSTOR]([VRSTA_PROSTORA], [NAZIV]) ON [PRIMARY]
+GO
+
+ CREATE  UNIQUE  INDEX [IN00_VRSTA_PROSTORA] ON [dbo].[VRSTA_PROSTORA]([VRSTA_PROSTORA]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN01_VRSTA_PROSTORA] ON [dbo].[VRSTA_PROSTORA]([NAZIV]) ON [PRIMARY]
+GO
+
+ CREATE  UNIQUE  INDEX [IN00_VRSTA_STORITVE] ON [dbo].[VRSTA_STORITVE]([VRSTA_STORITVE]) ON [PRIMARY]
+GO
+
+ CREATE  INDEX [IN01_VRSTA_STORITVE] ON [dbo].[VRSTA_STORITVE]([NAZIV]) ON [PRIMARY]
+GO
+
+ CREATE  UNIQUE  INDEX [IN00_ZAKUP] ON [dbo].[ZAKUP]([POGODBA_ID]) ON [PRIMARY]
+GO
+
+

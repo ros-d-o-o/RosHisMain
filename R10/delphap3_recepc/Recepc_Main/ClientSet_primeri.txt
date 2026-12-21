@@ -1,0 +1,216 @@
+
+
+Function TdmReceptVr.ZC(strm,nivo4,vo:Integer):Double;
+// vo = 1 load from file , vo = 0 create
+// tblzc je objekt v dm brez povezav na karkoli
+begin
+  inherited;
+  try
+     if vo=0 then
+        tblZC.Active:=false
+     else Begin
+       if not tblZC.Active  then Begin
+         tblZC.LoadFromFile('zadnjacena.cds');
+         tblZC.Active:=true;
+       end;
+     end;
+  except
+  end;
+  if not tblZC.Active then Begin
+     dmSql.Query('SELECT DISTINCT NIVO4_ID FROM MATE_VR WHERE LETO='+IntToStr(TekoceLeto)+' AND PREVZEM_IZDAJA=''P'' AND VRSTA_PROMETA_ID=1','GASTRO');
+     try
+      with tblZC do
+      begin
+        with FieldDefs.AddFieldDef do
+        begin
+          DataType := ftInteger;
+          Name := 'NIVO4_ID';
+        end;
+        with FieldDefs.AddFieldDef do
+        begin
+          DataType := ftInteger;
+          Name := 'STRM_ID';
+        end;
+        with FieldDefs.AddFieldDef do
+        begin
+          DataType := ftFloat;
+          Name := 'VHODNA_CENA';
+        end;
+        with IndexDefs.AddIndexDef do
+        begin
+          Fields := 'STRM_ID;NIVO4_ID';
+          Name := 'STRM';
+        end;
+        with IndexDefs.AddIndexDef do
+        begin
+          Fields := 'NIVO4_ID';
+          Name := 'NIVO4';
+        end;
+        CreateDataSet;
+      end;
+      except
+      end;
+     tblZC.Active:=True;
+     tblZC.IndexFieldnames:='STRM_ID;NIVO4_ID';
+     While not dmSql.Sql.Eof do Begin
+         sqlZadnjaCena.Close;
+         sqlZadnjaCena.ParamByName('Datod').AsDateTime:=Date-DniNazajKalk;
+         sqlZadnjaCena.ParamByName('strm').AsInteger:=strm;
+         sqlZadnjaCena.ParamByName('nivo4').AsInteger:=dmSql.SQL.FieldByName('NIVO4_ID').AsInteger;
+         sqlZadnjaCena.Open;
+         tblZC.Insert;
+         tblZC.FieldByName('STRM_ID').Asinteger:=strm;
+         tblZC.FieldByName('NIVO4_ID').Asinteger:=dmSql.SQL.FieldByName('NIVO4_ID').AsInteger;
+         tblZC.FieldByName('VHODNA_CENA').AsFloat:=sqlZadnjaCena.fieldbyname('VHODNA_CENA').AsFloat;
+         tblZC.Post;
+         dmSql.Sql.next;
+     end;
+     try
+       tblZC.SaveToFile('zadnjacena.cds');
+     except
+     end;
+  end;
+  result:=0;
+  if tblZC.Locate('STRM_ID;NIVO4_ID',VarArrayof([strm,nivo4]),[]) then
+     result:=tblZC.fieldByName('VHODNA_CENA').AsFloat
+  else
+    if tblZC.Locate('NIVO4_ID',nivo4,[]) then
+       result:=tblZC.fieldByName('VHODNA_CENA').AsFloat
+    else
+      result:=0;
+end;
+
+
+// splošno kloniranje
+
+      Result := TClientDataSet.Create(Original.Owner);
+      (Result as TClientDataSet).CloneCursor(Original as TClientDataSet,False);
+
+
+procedure TdmReceptGl.tblReceptGlBeforeGetRecords(Sender: TObject;
+  var OwnerData: OleVariant);
+var
+  LastValue: OleVariant;
+  CDSClone:TWWClientDataSet;
+begin
+  inherited;
+  if tblReceptGl.Active then
+  begin
+    CDSClone := TWWClientDataSet.Create(dmReceptGl);
+    try
+      CDSClone.CloneCursor(tblReceptGl, True);
+      { turn off FetchOnDemand so that the clone only fetches
+        the last LOCAL record }
+      CDSClone.FetchOnDemand := False;
+      CDSClone.Last;
+      LastValue := CDSClone.Fields[0].AsString;
+      CDSClone.Close;
+
+    finally
+      CDSClone.Free;
+    end;
+  end else
+    LastValue := NULL;
+  OwnerData := VarArrayOf([LastValue]);
+
+end;
+
+procedure TfrmTecajnica.UvozteajnicInterno1Click(Sender: TObject);
+Var
+  CloneTab:TwwclientDataset;
+  Name:String;
+begin
+  inherited;
+  OpenDialog.FilterIndex := 1;
+  OpenDialog.FileName:='TECAJ.CDS';
+  if OpenDialog.Execute then
+  begin
+    CloneTab:=TwwclientDataset.create(dmTecajnica.tblTecajnica);
+    CloneTab.LoadFromFile(OpenDialog.FileName);
+    CloneTab.Last;
+    dmTecajnica.tblTecajnica.Insert;
+    dmTecajnica.tblTecajnicaDAT_VELJ_OD.AsDateTime:=cloneTab.fieldbyname('DAT_VELJ_OD').AsDateTime;
+    dmTecajnica.tblTecajnicaDAT_VELJ_DO.AsDateTime:=cloneTab.fieldbyname('DAT_VELJ_DO').AsDateTime;
+    dmTecajnica.tblTecajnicaTECAJNICABANKE.AsString:=cloneTab.fieldbyname('TECAJNICABANKE').AsString;
+    dmTecajnica.tblTecajnicaOPOMBA.AsString:=cloneTab.fieldbyname('OPOMBA').AsString;
+    try
+      dmTecajnica.tblTecajnica.post;
+    except
+    end;
+    CloneTab:=Nil;
+    CloneTab.Free;
+    name:=OpenDialog.filename;
+    system.insert('VR',name,Length(name)-3);
+    CloneTab:=TwwclientDataset.create(dmTecaji.tbltecaji);
+    dmTecaji.tabela.odpri;
+    CloneTab.LoadFromFile(name);
+    While not CloneTab.Eof Do Begin
+      dmTecaji.tbltecaji.Insert;
+      try
+        dmTecaji.tblTecajiVALUTA_ID.AsInteger:=cloneTab.fieldbyname('VALUTA_ID').AsInteger;
+        dmTecaji.tblTecajiEM.AsInteger:=cloneTab.fieldbyname('EM').AsInteger;
+        dmTecaji.tblTecajiNAK_TEC_EFE.AsFloat:=cloneTab.fieldbyname('NAK_TEC_EFE').AsFloat;
+        dmTecaji.tblTecajiSRE_TEC.AsFloat:=cloneTab.fieldbyname('SRE_TEC').AsFloat;
+        dmTecaji.tblTecajiPRO_TEC_EFE.AsFloat:=cloneTab.fieldbyname('PRO_TEC_EFE').AsFloat;
+        dmTecaji.tblTecajiNAK_TEC_CEK.AsFloat:=cloneTab.fieldbyname('NAK_TEC_CEK').AsFloat;
+        dmTecaji.tbltecaji.post;
+      except
+      end;
+      CloneTab.next;
+    end;
+
+  end;
+end;
+
+
+procedure TdmReceptVr.tblReceptVrCalcFields(DataSet: TDataSet);
+var pomst:string;
+begin
+  inherited;
+  pomst:= VRSTACENE;
+//  if (Fcene) and (tblReceptVrCena.AsFloat=0) then Begin {gremo po cene}
+  IF tblReceptVr.State in [dsEdit,dsInsert,dsOpening,dsSetKey] then
+     exit;
+  TRY
+  if tblReceptVrNaprodaje2.AsString='' then Begin
+      case tblReceptVrNaprodaje.AsInteger of
+        0: tblReceptVrNaprodaje2.AsString:='Neznan';
+        1: tblReceptVrNaprodaje2.AsString:='Vina in pivo';
+        2: tblReceptVrNaprodaje2.AsString:='Žgane pijaèe';
+        3: tblReceptVrNaprodaje2.AsString:='Brezalkoholne pijaèe';
+        4: tblReceptVrNaprodaje2.AsString:='Toèene pijaèe';
+        5: tblReceptVrNaprodaje2.AsString:='Prodaja po KG';
+        6: tblReceptVrNaprodaje2.AsString:='Prodaja po kosih';
+        7: tblReceptVrNaprodaje2.AsString:='Dozatorji';
+        8: tblReceptVrNaprodaje2.AsString:='Šankomat';
+        9: tblReceptVrNaprodaje2.AsString:='Delne porcije';
+      end;
+  end;
+  if tblReceptVrNazEM.AsString='' then
+     tblReceptVrNazEM.AsString:=dmEm.NazivEnote(tblReceptVrEM.AsInteger);
+  if  dmReceptVr.Resort then
+      tblReceptVrSort.AsInteger:=tblReceptVrSTATUS.AsInteger;
+//  IF (tblReceptVr.State=dsInternalCalc)   then exit;
+//  exit; // 24.03.2002 - samo za MARJAN TEST
+//  if (tblReceptVr.State=dsCalcFields)  then Begin
+  if (tblReceptVr.State=dsInternalCalc)  then Begin
+  if KalkulacijaCene Then Begin
+     pomsif:=dmNivo4LookUp.VrniSifroRecepture(tblReceptVrNIVO4_ID.AsInteger);
+     if pomsif > 0 then begin
+         if pomsif > 0 then begin
+//            if tblReceptVrCena.AsFloat< 1 then
+               tblReceptVrCena.AsFloat:=dmReceptVr.CenaRecepture(pomsif);
+         end
+     END
+     else Begin
+//      if tblReceptVrCena.AsFloat< 1 then
+         tblReceptVrCena.AsFloat:=dmReceptVr.Cena(tblReceptVrNIVO4_ID.AsInteger);
+     end;
+     end; // calcfields
+     tblReceptVrZnesek.AsFloat:=tblReceptVrCena.AsFloat*tblReceptVrKOLICINA.AsFloat;
+  end;
+  VRSTACENE:=pomst;
+  EXCEPT
+  VRSTACENE:=pomst;
+  END;
+end;

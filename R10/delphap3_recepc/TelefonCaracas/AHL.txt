@@ -1,0 +1,579 @@
+05.02.2007  15:11:24 - |------------------------------------------------------------------|
+05.02.2007  15:11:24 - Startup: AHL Client v1.0.0 b 31.1.2007
+05.02.2007  15:11:24 - AHL Create Log
+05.02.2007  15:11:27 - Connect to: 192.168.3.50:5001
+05.02.2007  15:11:28 - Connection failed.
+05.02.2007  15:11:31 - Connect to: 192.168.3.50:5001
+05.02.2007  15:11:32 - Connection failed.
+05.02.2007  15:11:35 - Connect to: 192.168.3.50:5001
+05.02.2007  15:11:36 - Connection failed.
+05.02.2007  15:11:39 - Connect to: 192.168.3.50:5001
+05.02.2007  15:11:40 - Connection failed.
+05.02.2007  15:11:41 - Shut Down.
+05.02.2007  15:15:18 - |------------------------------------------------------------------|
+05.02.2007  15:15:18 - Startup: AHL Client v1.0.0 b 31.1.2007
+05.02.2007  15:15:18 - AHL Create Log
+05.02.2007  15:15:21 - Connect to: 192.168.3.50:5001
+05.02.2007  15:15:22 - Connection failed.
+05.02.2007  15:15:25 - Connect to: 192.168.3.50:5001
+05.02.2007  15:15:26 - Connection failed.
+05.02.2007  15:15:29 - Connect to: 192.168.3.50:5001
+05.02.2007  15:15:30 - Connection failed.
+05.02.2007  15:15:33 - Connect to: 192.168.3.50:5001
+05.02.2007  15:15:34 - Connection failed.
+05.02.2007  15:15:37 - Connect to: 192.168.3.50:5001
+05.02.2007  15:15:38 - Connection failed.
+05.02.2007  15:15:41 - Connect to: 192.168.3.50:5001
+05.02.2007  15:15:42 - Connection failed.
+05.02.2007  15:15:45 - Connect to: 192.168.3.50:5001
+05.02.2007  15:15:46 - Connection failed.
+05.02.2007  15:15:46 - Shut Down.
+01.08.2007  22:23:25 - |------------------------------------------------------------------|
+01.08.2007  22:23:25 - Startup: AHL Client v1.0.0 b 31.1.2007
+01.08.2007  22:23:25 - AHL Create Log
+01.08.2007  22:23:27 - Connect to: 192.168.3.50:5001
+01.08.2007  22:23:28 - Connection failed.
+01.08.2007  22:23:31 - Connect to: 192.168.3.50:5001
+01.08.2007  22:23:32 - Connection failed.
+01.08.2007  22:23:33 - Shut Down.
+01.08.2007  22:23:50 - |------------------------------------------------------------------|
+01.08.2007  22:23:50 - Startup: AHL Client v1.0.0 b 31.1.2007
+01.08.2007  22:23:50 - AHL Create Log
+01.08.2007  22:23:52 - Connect to: 192.168.3.50:5001
+01.08.2007  22:23:53 - Connection failed.
+01.08.2007  22:23:56 - Connect to: 192.168.3.50:5001
+01.08.2007  22:23:57 - Connection failed.
+01.08.2007  22:24:00 - Connect to: 192.168.3.50:5001
+01.08.2007  22:24:01 - Connection failed.
+01.08.2007  22:24:04 - Connect to: 192.168.3.50:5001
+01.08.2007  22:24:05 - Connection failed.
+01.08.2007  22:24:08 - Connect to: 192.168.3.50:5001
+01.08.2007  22:24:09 - Connection failed.
+01.08.2007  22:24:12 - Connect to: 192.168.3.50:5001
+01.08.2007  22:24:13 - Connection failed.
+01.08.2007  22:24:16 - Connect to: 192.168.3.50:5001
+01.08.2007  22:24:17 - Connection failed.
+01.08.2007  22:24:20 - Connect to: 192.168.3.50:5001
+01.08.2007  22:24:21 - Connection failed.
+01.08.2007  22:24:24 - Connect to: 192.168.3.50:5001
+01.08.2007  22:24:25 - Connection failed.
+01.08.2007  22:24:28 - Connect to: 192.168.3.50:5001
+01.08.2007  22:24:29 - Connection failed.
+01.08.2007  22:24:32 - Connect to: 192.168.3.50:5001
+01.08.2007  22:24:33 - Connection failed.
+01.08.2007  22:24:36 - Connect to: 192.168.3.50:5001
+01.08.2007  22:24:37 - Connection failed.
+01.08.2007  22:24:40 - Connect to: 192.168.3.50:5001
+01.08.2007  22:24:41 - Connection failed.
+01.08.2007  22:24:44 - Connect to: 192.168.3.50:5001
+01.08.2007  22:24:45 - Connection failed.
+01.08.2007  22:24:48 - Connect to: 192.168.3.50:5001
+01.08.2007  22:24:49 - Connection failed.
+01.08.2007  22:24:52 - Connect to: 192.168.3.50:5001
+01.08.2007  22:24:53 - Connection failed.
+01.08.2007  22:24:56 - Connect to: 192.168.3.50:5001
+01.08.2007  22:24:57 - Connection failed.
+01.08.2007  22:25:00 - Connect to: 192.168.3.50:5001
+01.08.2007  22:25:01 - Connection failed.
+01.08.2007  22:25:04 - Connect to: 192.168.3.50:5001
+01.08.2007  22:25:05 - Connection failed.
+01.08.2007  22:25:08 - Connect to: 192.168.3.50:5001
+01.08.2007  22:25:09 - Connection failed.
+01.08.2007  22:25:12 - Connect to: 192.168.3.50:5001
+01.08.2007  22:25:13 - Connection failed.
+01.08.2007  22:25:16 - Connect to: 192.168.3.50:5001
+01.08.2007  22:25:17 - Connection failed.
+01.08.2007  22:25:20 - Connect to: 192.168.3.50:5001
+01.08.2007  22:25:21 - Connection failed.
+01.08.2007  22:25:24 - Connect to: 192.168.3.50:5001
+01.08.2007  22:25:25 - Connection failed.
+01.08.2007  22:25:28 - Connect to: 192.168.3.50:5001
+01.08.2007  22:25:29 - Connection failed.
+01.08.2007  22:25:32 - Connect to: 192.168.3.50:5001
+01.08.2007  22:25:33 - Connection failed.
+01.08.2007  22:25:36 - Connect to: 192.168.3.50:5001
+01.08.2007  22:25:37 - Connection failed.
+01.08.2007  22:25:40 - Connect to: 192.168.3.50:5001
+01.08.2007  22:25:41 - Connection failed.
+01.08.2007  22:25:44 - Connect to: 192.168.3.50:5001
+01.08.2007  22:25:45 - Connection failed.
+01.08.2007  22:25:48 - Connect to: 192.168.3.50:5001
+01.08.2007  22:25:49 - Connection failed.
+01.08.2007  22:25:52 - Connect to: 192.168.3.50:5001
+01.08.2007  22:25:53 - Connection failed.
+01.08.2007  22:25:56 - Connect to: 192.168.3.50:5001
+01.08.2007  22:25:57 - Connection failed.
+01.08.2007  22:26:00 - Connect to: 192.168.3.50:5001
+01.08.2007  22:26:01 - Connection failed.
+01.08.2007  22:26:04 - Connect to: 192.168.3.50:5001
+01.08.2007  22:26:05 - Connection failed.
+01.08.2007  22:26:08 - Connect to: 192.168.3.50:5001
+01.08.2007  22:26:09 - Connection failed.
+01.08.2007  22:26:12 - Connect to: 192.168.3.50:5001
+01.08.2007  22:26:13 - Connection failed.
+01.08.2007  22:26:16 - Connect to: 192.168.3.50:5001
+01.08.2007  22:26:17 - Connection failed.
+01.08.2007  22:26:20 - Connect to: 192.168.3.50:5001
+01.08.2007  22:26:21 - Connection failed.
+01.08.2007  22:26:24 - Connect to: 192.168.3.50:5001
+01.08.2007  22:26:25 - Connection failed.
+01.08.2007  22:26:28 - Connect to: 192.168.3.50:5001
+01.08.2007  22:26:29 - Connection failed.
+01.08.2007  22:26:32 - Connect to: 192.168.3.50:5001
+01.08.2007  22:26:33 - Connection failed.
+01.08.2007  22:26:36 - Connect to: 192.168.3.50:5001
+01.08.2007  22:26:37 - Connection failed.
+01.08.2007  22:26:40 - Connect to: 192.168.3.50:5001
+01.08.2007  22:26:41 - Connection failed.
+01.08.2007  22:26:44 - Connect to: 192.168.3.50:5001
+01.08.2007  22:26:45 - Connection failed.
+01.08.2007  22:26:48 - Connect to: 192.168.3.50:5001
+01.08.2007  22:26:49 - Connection failed.
+01.08.2007  22:26:51 - Shut Down.
+22.10.2007  19:54:30 - |------------------------------------------------------------------|
+22.10.2007  19:54:30 - Startup: AHL Client v1.0.0 b 31.1.2007
+22.10.2007  19:54:30 - AHL Create Log
+22.10.2007  19:54:32 - Connect to: 192.168.65.9:2561
+22.10.2007  19:54:33 - Connected.
+22.10.2007  19:54:34 - PMS <-- <ACK>
+22.10.2007  19:54:34 - Received: $0001
+22.10.2007  19:54:34 - PMS <-- <ACK>
+22.10.2007  19:54:39 - PMS Send Idle string : $FFFF
+22.10.2007  19:54:44 - PMS Send Idle string : $FFFF
+22.10.2007  19:54:49 - PMS Send Idle string : $FFFF
+22.10.2007  19:54:54 - PMS Send Idle string : $FFFF
+22.10.2007  19:54:59 - PMS Send Idle string : $FFFF
+22.10.2007  19:55:04 - PMS Send Idle string : $FFFF
+22.10.2007  19:55:04 - Received: $0001
+22.10.2007  19:55:04 - PMS <-- <ACK>
+22.10.2007  19:55:09 - PMS Send Idle string : $FFFF
+22.10.2007  19:55:14 - PMS Send Idle string : $FFFF
+22.10.2007  19:55:19 - PMS Send Idle string : $FFFF
+22.10.2007  19:55:24 - PMS Send Idle string : $FFFF
+22.10.2007  19:55:29 - PMS Send Idle string : $FFFF
+22.10.2007  19:55:34 - Received: $0001
+22.10.2007  19:55:34 - PMS <-- <ACK>
+22.10.2007  19:55:39 - PMS Send Idle string : $FFFF
+22.10.2007  19:55:44 - PMS Send Idle string : $FFFF
+22.10.2007  19:55:49 - PMS Send Idle string : $FFFF
+22.10.2007  19:55:54 - PMS Send Idle string : $FFFF
+22.10.2007  19:55:59 - PMS Send Idle string : $FFFF
+22.10.2007  19:56:04 - Received: $0001
+22.10.2007  19:56:04 - PMS <-- <ACK>
+22.10.2007  19:56:09 - PMS Send Idle string : $FFFF
+22.10.2007  19:56:14 - PMS Send Idle string : $FFFF
+22.10.2007  19:56:19 - PMS Send Idle string : $FFFF
+22.10.2007  19:56:24 - PMS Send Idle string : $FFFF
+22.10.2007  19:56:29 - PMS Send Idle string : $FFFF
+22.10.2007  19:56:34 - PMS Send Idle string : $FFFF
+22.10.2007  19:56:34 - Received: $0001
+22.10.2007  19:56:34 - PMS <-- <ACK>
+22.10.2007  19:56:39 - PMS Send Idle string : $FFFF
+22.10.2007  19:56:44 - PMS Send Idle string : $FFFF
+22.10.2007  19:56:49 - PMS Send Idle string : $FFFF
+22.10.2007  19:56:54 - PMS Send Idle string : $FFFF
+22.10.2007  19:56:59 - PMS Send Idle string : $FFFF
+22.10.2007  19:57:04 - PMS Send Idle string : $FFFF
+22.10.2007  19:57:04 - Received: $0001
+22.10.2007  19:57:04 - PMS <-- <ACK>
+22.10.2007  19:57:09 - PMS Send Idle string : $FFFF
+22.10.2007  19:57:14 - PMS Send Idle string : $FFFF
+22.10.2007  19:57:19 - PMS Send Idle string : $FFFF
+22.10.2007  19:57:24 - PMS Send Idle string : $FFFF
+22.10.2007  19:57:29 - PMS Send Idle string : $FFFF
+22.10.2007  19:57:34 - PMS Send Idle string : $FFFF
+22.10.2007  19:57:34 - Received: $0001
+22.10.2007  19:57:34 - PMS <-- <ACK>
+22.10.2007  19:57:39 - PMS Send Idle string : $FFFF
+22.10.2007  19:57:44 - PMS Send Idle string : $FFFF
+22.10.2007  19:57:49 - PMS Send Idle string : $FFFF
+22.10.2007  19:57:54 - PMS Send Idle string : $FFFF
+22.10.2007  19:57:59 - PMS Send Idle string : $FFFF
+22.10.2007  19:58:04 - PMS Send Idle string : $FFFF
+22.10.2007  19:58:04 - Received: $0001
+22.10.2007  19:58:04 - PMS <-- <ACK>
+22.10.2007  19:58:09 - PMS Send Idle string : $FFFF
+22.10.2007  19:58:14 - PMS Send Idle string : $FFFF
+22.10.2007  19:58:19 - PMS Send Idle string : $FFFF
+22.10.2007  19:58:24 - PMS Send Idle string : $FFFF
+22.10.2007  19:58:29 - PMS Send Idle string : $FFFF
+22.10.2007  19:58:34 - PMS Send Idle string : $FFFF
+22.10.2007  19:58:34 - Received: $0001
+22.10.2007  19:58:34 - PMS <-- <ACK>
+22.10.2007  19:58:39 - PMS Send Idle string : $FFFF
+22.10.2007  19:58:44 - PMS Send Idle string : $FFFF
+22.10.2007  19:58:49 - PMS Send Idle string : $FFFF
+22.10.2007  19:58:54 - PMS Send Idle string : $FFFF
+22.10.2007  19:58:59 - PMS Send Idle string : $FFFF
+22.10.2007  19:59:04 - PMS Send Idle string : $FFFF
+22.10.2007  19:59:04 - Received: $0001
+22.10.2007  19:59:04 - PMS <-- <ACK>
+22.10.2007  19:59:09 - PMS Send Idle string : $FFFF
+22.10.2007  19:59:14 - PMS Send Idle string : $FFFF
+22.10.2007  19:59:19 - PMS Send Idle string : $FFFF
+22.10.2007  19:59:24 - PMS Send Idle string : $FFFF
+22.10.2007  19:59:29 - PMS Send Idle string : $FFFF
+22.10.2007  19:59:33 - Received: $0001
+22.10.2007  19:59:33 - PMS <-- <ACK>
+22.10.2007  19:59:38 - PMS Send Idle string : $FFFF
+22.10.2007  19:59:43 - PMS Send Idle string : $FFFF
+22.10.2007  19:59:48 - PMS Send Idle string : $FFFF
+22.10.2007  19:59:53 - PMS Send Idle string : $FFFF
+22.10.2007  19:59:58 - PMS Send Idle string : $FFFF
+22.10.2007  20:00:03 - PMS Send Idle string : $FFFF
+22.10.2007  20:00:03 - Received: $0001
+22.10.2007  20:00:03 - PMS <-- <ACK>
+22.10.2007  20:00:08 - PMS Send Idle string : $FFFF
+22.10.2007  20:00:13 - PMS Send Idle string : $FFFF
+22.10.2007  20:00:18 - PMS Send Idle string : $FFFF
+22.10.2007  20:00:24 - PMS Send Idle string : $FFFF
+22.10.2007  20:00:29 - PMS Send Idle string : $FFFF
+22.10.2007  20:00:34 - PMS Send Idle string : $FFFF
+22.10.2007  20:00:34 - Received: $0001
+22.10.2007  20:00:34 - PMS <-- <ACK>
+22.10.2007  20:00:39 - PMS Send Idle string : $FFFF
+22.10.2007  20:00:44 - PMS Send Idle string : $FFFF
+22.10.2007  20:00:49 - PMS Send Idle string : $FFFF
+22.10.2007  20:00:54 - PMS Send Idle string : $FFFF
+22.10.2007  20:00:59 - PMS Send Idle string : $FFFF
+22.10.2007  20:01:04 - PMS Send Idle string : $FFFF
+22.10.2007  20:01:04 - Received: $0001
+22.10.2007  20:01:04 - PMS <-- <ACK>
+22.10.2007  20:01:09 - PMS Send Idle string : $FFFF
+22.10.2007  20:01:14 - PMS Send Idle string : $FFFF
+22.10.2007  20:01:19 - PMS Send Idle string : $FFFF
+22.10.2007  20:01:24 - PMS Send Idle string : $FFFF
+22.10.2007  20:01:29 - PMS Send Idle string : $FFFF
+22.10.2007  20:01:34 - PMS Send Idle string : $FFFF
+22.10.2007  20:01:34 - Received: $0001
+22.10.2007  20:01:34 - PMS <-- <ACK>
+22.10.2007  20:01:39 - PMS Send Idle string : $FFFF
+22.10.2007  20:01:44 - PMS Send Idle string : $FFFF
+22.10.2007  20:01:49 - PMS Send Idle string : $FFFF
+22.10.2007  20:01:54 - PMS Send Idle string : $FFFF
+22.10.2007  20:01:59 - PMS Send Idle string : $FFFF
+22.10.2007  20:02:04 - Received: $0001
+22.10.2007  20:02:04 - PMS <-- <ACK>
+22.10.2007  20:02:09 - PMS Send Idle string : $FFFF
+22.10.2007  20:02:14 - PMS Send Idle string : $FFFF
+22.10.2007  20:02:19 - PMS Send Idle string : $FFFF
+22.10.2007  20:02:24 - PMS Send Idle string : $FFFF
+22.10.2007  20:02:29 - PMS Send Idle string : $FFFF
+22.10.2007  20:02:34 - Received: $0001
+22.10.2007  20:02:34 - PMS <-- <ACK>
+22.10.2007  20:02:39 - PMS Send Idle string : $FFFF
+22.10.2007  20:02:44 - WsError errCode: 10053
+22.10.2007  20:02:44 - WsDisconnect
+22.10.2007  20:02:47 - Connect to: 192.168.65.9:2561
+22.10.2007  20:03:09 - WsError errCode: 10060
+22.10.2007  20:05:24 - Connect to: 192.168.65.9:2561
+22.10.2007  20:06:26 - WsError errCode: 10060
+22.10.2007  20:07:48 - Connect to: 192.168.65.9:2561
+22.10.2007  20:08:50 - WsError errCode: 10060
+22.10.2007  20:09:51 - Connect to: 192.168.65.9:2561
+22.10.2007  20:10:53 - WsError errCode: 10060
+22.10.2007  20:11:35 - Connect to: 192.168.65.9:2561
+29.10.2007  19:38:29 - |------------------------------------------------------------------|
+29.10.2007  19:38:29 - Startup: AHL Client v1.0.0 b 31.1.2007
+29.10.2007  19:38:29 - AHL Create Log
+29.10.2007  19:38:32 - Connect to: 192.168.65.9:2561
+29.10.2007  19:38:32 - Connected.
+29.10.2007  19:38:32 - PMS Send Idle string : $FFFF
+29.10.2007  19:38:32 - PMS <-- <ACK>
+29.10.2007  19:38:33 - Received: $0001
+29.10.2007  19:38:33 - PMS <-- <ACK>
+29.10.2007  19:38:38 - PMS Send Idle string : $FFFF
+29.10.2007  19:38:43 - PMS Send Idle string : $FFFF
+29.10.2007  19:38:48 - PMS Send Idle string : $FFFF
+29.10.2007  19:38:53 - PMS Send Idle string : $FFFF
+29.10.2007  19:38:58 - PMS Send Idle string : $FFFF
+29.10.2007  19:39:03 - PMS Send Idle string : $FFFF
+29.10.2007  19:39:03 - Received: $0001
+29.10.2007  19:39:03 - PMS <-- <ACK>
+29.10.2007  19:39:08 - PMS Send Idle string : $FFFF
+29.10.2007  19:39:13 - PMS Send Idle string : $FFFF
+29.10.2007  19:39:18 - PMS Send Idle string : $FFFF
+29.10.2007  19:39:23 - PMS Send Idle string : $FFFF
+29.10.2007  19:39:28 - PMS Send Idle string : $FFFF
+29.10.2007  19:39:33 - PMS Send Idle string : $FFFF
+29.10.2007  19:39:33 - Received: $0001
+29.10.2007  19:39:33 - PMS <-- <ACK>
+29.10.2007  19:39:38 - PMS Send Idle string : $FFFF
+29.10.2007  19:39:43 - PMS Send Idle string : $FFFF
+29.10.2007  19:39:48 - PMS Send Idle string : $FFFF
+29.10.2007  19:39:53 - PMS Send Idle string : $FFFF
+29.10.2007  19:39:58 - PMS Send Idle string : $FFFF
+29.10.2007  19:40:03 - PMS Send Idle string : $FFFF
+29.10.2007  19:40:03 - Received: $0001
+29.10.2007  19:40:03 - PMS <-- <ACK>
+29.10.2007  19:40:08 - PMS Send Idle string : $FFFF
+29.10.2007  19:40:13 - PMS Send Idle string : $FFFF
+29.10.2007  19:40:18 - PMS Send Idle string : $FFFF
+29.10.2007  19:40:23 - PMS Send Idle string : $FFFF
+29.10.2007  19:40:28 - PMS Send Idle string : $FFFF
+29.10.2007  19:40:33 - PMS Send Idle string : $FFFF
+29.10.2007  19:40:33 - Received: $0001
+29.10.2007  19:40:33 - PMS <-- <ACK>
+29.10.2007  19:40:38 - PMS Send Idle string : $FFFF
+29.10.2007  19:40:43 - PMS Send Idle string : $FFFF
+29.10.2007  19:40:48 - PMS Send Idle string : $FFFF
+29.10.2007  19:40:53 - PMS Send Idle string : $FFFF
+29.10.2007  19:40:58 - PMS Send Idle string : $FFFF
+29.10.2007  19:41:03 - PMS Send Idle string : $FFFF
+29.10.2007  19:41:03 - Received: $0001
+29.10.2007  19:41:03 - PMS <-- <ACK>
+29.10.2007  19:41:08 - PMS Send Idle string : $FFFF
+29.10.2007  19:41:13 - PMS Send Idle string : $FFFF
+29.10.2007  19:41:18 - PMS Send Idle string : $FFFF
+29.10.2007  19:41:23 - PMS Send Idle string : $FFFF
+29.10.2007  19:41:28 - PMS Send Idle string : $FFFF
+29.10.2007  19:41:32 - Received: $0001
+29.10.2007  19:41:32 - PMS <-- <ACK>
+29.10.2007  19:41:37 - PMS Send Idle string : $FFFF
+29.10.2007  19:41:42 - SendSL
+29.10.2007  19:41:42 - SendRaw
+29.10.2007  19:41:42 - PMS --> A 7104NJAN  JOZICA         1    7104 3     0.00      072
+29.10.2007  19:41:42 - PMS --> A 7104NJAN  JOZICA         1    7104 3     0.00      0
+29.10.2007  19:41:42 - PMS <-- <ACK>
+29.10.2007  19:41:43 - PMS --> ACK
+29.10.2007  19:41:43 - Reply: JG za: 7104
+29.10.2007  19:41:48 - PMS Send Idle string : $FFFF
+29.10.2007  19:41:53 - PMS Send Idle string : $FFFF
+29.10.2007  19:41:58 - PMS Send Idle string : $FFFF
+29.10.2007  19:42:03 - PMS Send Idle string : $FFFF
+29.10.2007  19:42:03 - Received: $0001
+29.10.2007  19:42:03 - PMS <-- <ACK>
+29.10.2007  19:42:08 - PMS Send Idle string : $FFFF
+29.10.2007  19:42:13 - PMS Send Idle string : $FFFF
+29.10.2007  19:42:18 - PMS Send Idle string : $FFFF
+29.10.2007  19:42:23 - PMS Send Idle string : $FFFF
+29.10.2007  19:42:28 - PMS Send Idle string : $FFFF
+29.10.2007  19:42:33 - PMS Send Idle string : $FFFF
+29.10.2007  19:42:33 - Received: $0001
+29.10.2007  19:42:33 - PMS <-- <ACK>
+29.10.2007  19:42:38 - PMS Send Idle string : $FFFF
+29.10.2007  19:42:43 - PMS Send Idle string : $FFFF
+29.10.2007  19:42:48 - PMS Send Idle string : $FFFF
+29.10.2007  19:42:53 - PMS Send Idle string : $FFFF
+29.10.2007  19:42:58 - PMS Send Idle string : $FFFF
+29.10.2007  19:43:02 - Received: $0001
+29.10.2007  19:43:02 - PMS <-- <ACK>
+29.10.2007  19:43:07 - PMS Send Idle string : $FFFF
+29.10.2007  19:43:12 - PMS Send Idle string : $FFFF
+29.10.2007  19:43:14 - WsDisconnect
+29.10.2007  19:43:14 - WsDisconnect error: Access violation at address 00000000. Read of address 00000000
+29.10.2007  19:43:14 - Shut Down.
+24.11.2007  07:12:23 - |------------------------------------------------------------------|
+24.11.2007  07:12:23 - Startup: AHL Client v1.0.0 b 31.1.2007
+24.11.2007  07:12:23 - AHL Create Log
+24.11.2007  07:12:26 - Connect to: 192.168.65.9:2561
+24.11.2007  07:12:47 - WsError errCode: 10060
+24.11.2007  07:12:50 - Connect to: 192.168.65.9:2561
+24.11.2007  07:13:11 - WsError errCode: 10060
+24.11.2007  07:13:14 - Connect to: 192.168.65.9:2561
+24.11.2007  07:13:35 - WsError errCode: 10060
+24.11.2007  07:13:36 - Shut Down.
+24.11.2007  07:42:36 - |------------------------------------------------------------------|
+24.11.2007  07:42:36 - Startup: AHL Client v1.0.0 b 31.1.2007
+24.11.2007  07:42:36 - AHL Create Log
+24.11.2007  07:42:39 - Connect to: 192.168.65.9:2561
+24.11.2007  07:42:59 - WsError errCode: 10060
+24.11.2007  07:43:03 - Connect to: 192.168.65.9:2561
+24.11.2007  07:43:24 - WsError errCode: 10060
+24.11.2007  07:43:27 - Connect to: 192.168.65.9:2561
+24.11.2007  07:43:48 - WsError errCode: 10060
+24.11.2007  07:43:51 - Connect to: 192.168.65.9:2561
+24.11.2007  07:44:06 - Shut Down.
+26.11.2007  21:52:04 - |------------------------------------------------------------------|
+26.11.2007  21:52:04 - Startup: AHL Client v1.0.0 b 31.1.2007
+26.11.2007  21:52:04 - AHL Create Log
+26.11.2007  21:52:06 - Connect to: 192.168.65.9:2561
+26.11.2007  21:52:27 - WsError errCode: 10060
+26.11.2007  21:52:30 - Connect to: 192.168.65.9:2561
+26.11.2007  21:52:51 - WsError errCode: 10060
+26.11.2007  21:52:54 - Connect to: 192.168.65.9:2561
+26.11.2007  21:53:15 - WsError errCode: 10060
+26.11.2007  21:53:18 - Connect to: 192.168.65.9:2561
+26.11.2007  21:53:39 - WsError errCode: 10060
+26.11.2007  21:53:42 - Connect to: 192.168.65.9:2561
+26.11.2007  21:54:03 - WsError errCode: 10060
+26.11.2007  21:54:06 - Connect to: 192.168.65.9:2561
+26.11.2007  21:54:27 - WsError errCode: 10060
+26.11.2007  21:54:30 - Connect to: 192.168.65.9:2561
+26.11.2007  21:54:51 - WsError errCode: 10060
+26.11.2007  21:54:54 - Connect to: 192.168.65.9:2561
+26.11.2007  21:55:15 - WsError errCode: 10060
+26.11.2007  21:55:18 - Connect to: 192.168.65.9:2561
+26.11.2007  21:55:39 - WsError errCode: 10060
+26.11.2007  21:55:42 - Connect to: 192.168.65.9:2561
+26.11.2007  21:56:03 - WsError errCode: 10060
+26.11.2007  21:56:06 - Connect to: 192.168.65.9:2561
+26.11.2007  21:56:27 - WsError errCode: 10060
+26.11.2007  21:56:30 - Connect to: 192.168.65.9:2561
+26.11.2007  21:56:51 - WsError errCode: 10060
+26.11.2007  21:56:54 - Connect to: 192.168.65.9:2561
+26.11.2007  21:57:15 - WsError errCode: 10060
+26.11.2007  21:57:18 - Connect to: 192.168.65.9:2561
+26.11.2007  21:57:24 - Shut Down.
+10.01.2008  12:50:21 - |------------------------------------------------------------------|
+10.01.2008  12:50:21 - Startup: AHL Client v1.0.0 b 31.1.2007
+10.01.2008  12:50:21 - AHL Create Log
+10.01.2008  12:50:23 - Connect to: 192.168.65.9:2561
+10.01.2008  12:50:46 - WsError errCode: 10060
+10.01.2008  12:50:49 - Connect to: 192.168.65.9:2561
+10.01.2008  12:51:10 - WsError errCode: 10060
+10.01.2008  12:51:13 - Connect to: 192.168.65.9:2561
+10.01.2008  12:51:36 - WsError errCode: 10060
+10.01.2008  12:51:39 - Connect to: 192.168.65.9:2561
+10.01.2008  12:52:00 - WsError errCode: 10060
+10.01.2008  12:52:03 - Connect to: 192.168.65.9:2561
+10.01.2008  12:52:24 - WsError errCode: 10060
+10.01.2008  12:52:27 - Connect to: 192.168.65.9:2561
+10.01.2008  12:52:48 - WsError errCode: 10060
+10.01.2008  12:52:51 - Connect to: 192.168.65.9:2561
+10.01.2008  12:53:12 - WsError errCode: 10060
+10.01.2008  12:53:15 - Connect to: 192.168.65.9:2561
+10.01.2008  12:53:36 - WsError errCode: 10060
+10.01.2008  12:53:39 - Connect to: 192.168.65.9:2561
+10.01.2008  12:54:00 - WsError errCode: 10060
+10.01.2008  12:54:04 - Connect to: 192.168.65.9:2561
+10.01.2008  12:54:25 - WsError errCode: 10060
+10.01.2008  12:54:28 - Connect to: 192.168.65.9:2561
+10.01.2008  12:54:49 - WsError errCode: 10060
+10.01.2008  12:54:52 - Connect to: 192.168.65.9:2561
+10.01.2008  12:55:13 - WsError errCode: 10060
+10.01.2008  12:55:16 - Connect to: 192.168.65.9:2561
+10.01.2008  12:55:37 - WsError errCode: 10060
+10.01.2008  12:55:40 - Connect to: 192.168.65.9:2561
+10.01.2008  12:56:01 - WsError errCode: 10060
+10.01.2008  12:56:04 - Connect to: 192.168.65.9:2561
+10.01.2008  12:56:25 - WsError errCode: 10060
+10.01.2008  12:56:28 - Connect to: 192.168.65.9:2561
+10.01.2008  12:56:49 - WsError errCode: 10060
+10.01.2008  12:56:53 - Connect to: 192.168.65.9:2561
+10.01.2008  12:57:14 - WsError errCode: 10060
+10.01.2008  12:57:17 - Connect to: 192.168.65.9:2561
+10.01.2008  12:57:38 - WsError errCode: 10060
+10.01.2008  12:57:41 - Connect to: 192.168.65.9:2561
+10.01.2008  12:58:02 - WsError errCode: 10060
+10.01.2008  12:58:05 - Connect to: 192.168.65.9:2561
+10.01.2008  12:58:27 - WsError errCode: 10060
+10.01.2008  12:58:30 - Connect to: 192.168.65.9:2561
+10.01.2008  12:58:51 - WsError errCode: 10060
+10.01.2008  12:58:54 - Connect to: 192.168.65.9:2561
+10.01.2008  12:59:15 - WsError errCode: 10060
+10.01.2008  12:59:18 - Connect to: 192.168.65.9:2561
+10.01.2008  12:59:39 - WsError errCode: 10060
+10.01.2008  12:59:42 - Connect to: 192.168.65.9:2561
+10.01.2008  13:00:03 - WsError errCode: 10060
+10.01.2008  13:00:06 - Connect to: 192.168.65.9:2561
+10.01.2008  13:00:27 - WsError errCode: 10060
+10.01.2008  13:00:30 - Connect to: 192.168.65.9:2561
+10.01.2008  13:00:51 - WsError errCode: 10060
+10.01.2008  13:00:54 - Connect to: 192.168.65.9:2561
+10.01.2008  13:01:15 - WsError errCode: 10060
+10.01.2008  13:01:18 - Connect to: 192.168.65.9:2561
+10.01.2008  13:01:39 - WsError errCode: 10060
+10.01.2008  13:01:42 - Connect to: 192.168.65.9:2561
+10.01.2008  13:02:03 - WsError errCode: 10060
+10.01.2008  13:02:06 - Connect to: 192.168.65.9:2561
+10.01.2008  13:02:27 - WsError errCode: 10060
+10.01.2008  13:02:30 - Connect to: 192.168.65.9:2561
+10.01.2008  13:02:51 - WsError errCode: 10060
+10.01.2008  13:02:54 - Connect to: 192.168.65.9:2561
+10.01.2008  13:03:15 - WsError errCode: 10060
+10.01.2008  13:03:18 - Connect to: 192.168.65.9:2561
+10.01.2008  13:03:39 - WsError errCode: 10060
+10.01.2008  13:03:42 - Connect to: 192.168.65.9:2561
+10.01.2008  13:04:03 - WsError errCode: 10060
+10.01.2008  13:04:06 - Connect to: 192.168.65.9:2561
+10.01.2008  13:04:27 - WsError errCode: 10060
+10.01.2008  13:04:30 - Connect to: 192.168.65.9:2561
+10.01.2008  13:04:51 - WsError errCode: 10060
+10.01.2008  13:04:54 - Connect to: 192.168.65.9:2561
+10.01.2008  13:05:15 - WsError errCode: 10060
+10.01.2008  13:05:18 - Connect to: 192.168.65.9:2561
+10.01.2008  13:05:39 - WsError errCode: 10060
+10.01.2008  13:05:42 - Connect to: 192.168.65.9:2561
+10.01.2008  13:06:03 - WsError errCode: 10060
+10.01.2008  13:06:07 - Connect to: 192.168.65.9:2561
+10.01.2008  13:06:28 - WsError errCode: 10060
+10.01.2008  13:06:31 - Connect to: 192.168.65.9:2561
+10.01.2008  13:06:52 - WsError errCode: 10060
+10.01.2008  13:06:55 - Connect to: 192.168.65.9:2561
+10.01.2008  13:07:16 - WsError errCode: 10060
+10.01.2008  13:07:19 - Connect to: 192.168.65.9:2561
+10.01.2008  13:07:40 - WsError errCode: 10060
+10.01.2008  13:07:43 - Connect to: 192.168.65.9:2561
+10.01.2008  13:08:04 - WsError errCode: 10060
+10.01.2008  13:08:07 - Connect to: 192.168.65.9:2561
+10.01.2008  13:08:28 - WsError errCode: 10060
+10.01.2008  13:08:31 - Connect to: 192.168.65.9:2561
+10.01.2008  13:08:52 - WsError errCode: 10060
+10.01.2008  13:08:55 - Connect to: 192.168.65.9:2561
+10.01.2008  13:09:16 - WsError errCode: 10060
+10.01.2008  13:09:19 - Connect to: 192.168.65.9:2561
+10.01.2008  13:09:40 - WsError errCode: 10060
+10.01.2008  13:09:43 - Connect to: 192.168.65.9:2561
+10.01.2008  13:10:04 - WsError errCode: 10060
+10.01.2008  13:10:07 - Connect to: 192.168.65.9:2561
+10.01.2008  13:10:28 - WsError errCode: 10060
+10.01.2008  13:10:31 - Connect to: 192.168.65.9:2561
+10.01.2008  13:11:40 - WsError errCode: 10060
+10.01.2008  13:11:43 - Connect to: 192.168.65.9:2561
+10.01.2008  13:12:04 - WsError errCode: 10060
+10.01.2008  13:12:07 - Connect to: 192.168.65.9:2561
+10.01.2008  13:12:28 - WsError errCode: 10060
+10.01.2008  13:12:31 - Connect to: 192.168.65.9:2561
+10.01.2008  13:12:52 - WsError errCode: 10060
+10.01.2008  13:12:55 - Connect to: 192.168.65.9:2561
+10.01.2008  13:13:16 - WsError errCode: 10060
+10.01.2008  13:13:19 - Connect to: 192.168.65.9:2561
+10.01.2008  13:13:40 - WsError errCode: 10060
+10.01.2008  13:13:44 - Connect to: 192.168.65.9:2561
+10.01.2008  13:14:05 - WsError errCode: 10060
+10.01.2008  13:14:08 - Connect to: 192.168.65.9:2561
+10.01.2008  13:14:29 - WsError errCode: 10060
+10.01.2008  13:14:32 - Connect to: 192.168.65.9:2561
+10.01.2008  13:14:52 - WsError errCode: 10060
+10.01.2008  13:14:55 - Connect to: 192.168.65.9:2561
+10.01.2008  13:15:17 - WsError errCode: 10060
+10.01.2008  13:15:20 - Connect to: 192.168.65.9:2561
+10.01.2008  13:15:41 - WsError errCode: 10060
+10.01.2008  13:15:44 - Connect to: 192.168.65.9:2561
+10.01.2008  13:16:04 - WsError errCode: 10060
+10.01.2008  13:16:07 - Connect to: 192.168.65.9:2561
+10.01.2008  13:16:29 - WsError errCode: 10060
+10.01.2008  13:16:32 - Connect to: 192.168.65.9:2561
+10.01.2008  13:16:53 - WsError errCode: 10060
+10.01.2008  13:16:56 - Connect to: 192.168.65.9:2561
+10.01.2008  13:17:16 - WsError errCode: 10060
+10.01.2008  13:17:19 - Connect to: 192.168.65.9:2561
+10.01.2008  13:17:41 - WsError errCode: 10060
+10.01.2008  13:17:45 - Connect to: 192.168.65.9:2561
+10.01.2008  13:18:06 - WsError errCode: 10060
+10.01.2008  13:18:09 - Connect to: 192.168.65.9:2561
+10.01.2008  13:18:30 - WsError errCode: 10060
+10.01.2008  13:18:33 - Connect to: 192.168.65.9:2561
+10.01.2008  13:18:54 - WsError errCode: 10060
+10.01.2008  13:18:57 - Connect to: 192.168.65.9:2561
+10.01.2008  13:19:18 - WsError errCode: 10060
+10.01.2008  13:19:21 - Connect to: 192.168.65.9:2561
+10.01.2008  13:19:42 - WsError errCode: 10060
+10.01.2008  13:19:45 - Connect to: 192.168.65.9:2561
+10.01.2008  13:20:06 - WsError errCode: 10060
+10.01.2008  13:20:09 - Connect to: 192.168.65.9:2561
+10.01.2008  13:20:30 - WsError errCode: 10060
+10.01.2008  13:20:33 - Connect to: 192.168.65.9:2561
+10.01.2008  13:20:54 - WsError errCode: 10060
+10.01.2008  13:20:57 - Connect to: 192.168.65.9:2561
+10.01.2008  13:21:18 - WsError errCode: 10060
+10.01.2008  13:21:21 - Connect to: 192.168.65.9:2561
+10.01.2008  13:21:42 - WsError errCode: 10060
+10.01.2008  13:21:45 - Connect to: 192.168.65.9:2561
+10.01.2008  13:22:06 - WsError errCode: 10060
+10.01.2008  13:22:09 - Connect to: 192.168.65.9:2561
+10.01.2008  13:22:30 - WsError errCode: 10060
+10.01.2008  13:22:33 - Connect to: 192.168.65.9:2561
+10.01.2008  13:22:54 - WsError errCode: 10060
+10.01.2008  13:22:57 - Connect to: 192.168.65.9:2561

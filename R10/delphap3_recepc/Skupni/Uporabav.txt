@@ -1,0 +1,70 @@
+program menjalnica;
+
+uses
+  Forms,
+  Main in 'MAIN.PAS' {MainForm},
+  udatamenjalnica in 'udatamenjalnica.pas' {Datamenjalnica: TDataModule},
+  DataAI in 'DataAI.pas' {dmAI: TDataModule},
+  UTECAJNICA in 'UTECAJNICA.pas' {dmtecajnica},
+  uvaluta in 'uvaluta.pas' {formvaluta},
+  umenj in 'umenj.pas' {Menj},
+  uvrprometa in 'uvrprometa.pas' {FormVRPROMETA},
+  utransakcije in 'utransakcije.pas' {FormTransakcije},
+  uobracun in 'uobracun.pas' {Obracun},
+  ureportmenjlist in 'ureportmenjlist.pas' {QRformmenjlist},
+  ureporttecajnica in 'ureporttecajnica.pas' {QRTecajnica},
+  utecajnicacopy in 'utecajnicacopy.pas' {Tecajnicacopy},
+  uosebje in 'uosebje.pas' {Formosebje},
+  uQRtemeljnica in 'uQRtemeljnica.pas' {QRFormTemeljnica},
+  umenjalnicaini in 'umenjalnicaini.pas' {FormMenjalnicaINI},
+  uizpisiNEW in 'uizpisiNEW.pas' {FormIzpisiNEW},
+  UDMIzpisi in 'UDMIzpisi.pas' {DMIzpisi: TDataModule},
+  utabak in 'utabak.pas' {QRListFormTabak},
+  ustanjeblagajne in 'ustanjeblagajne.pas' {FormStanjeBlagajne},
+  UIZPblagajna in 'UIZPblagajna.pas' {QRListFormBlagajna},
+  UIZPblagstanje in 'UIZPblagstanje.pas' {QRBlagstanjeForm},
+  DBMASTER in 'DBMASTER.pas' {DBrecepc: TDataModule},
+  uDMblagstanje in 'uDMblagstanje.pas' {DMblagstanje: TDataModule},
+  DfVizitk in '\delphap2\skupni\Dfvizitk.pas' {frmVizitka},
+  uDBlokal in 'uDBlokal.pas' {DMlokal: TDataModule},
+  uQRporocilo in 'uQRporocilo.pas' {QRporocilobanki},
+  uceki in 'uceki.pas' {FormCeki};
+
+{$R *.RES}
+
+begin
+  Application.Title := 'Menjalnica';
+  Vizitka := TfrmVizitka.Create(Application);
+  Vizitka.Show;
+  Vizitka.Update;
+  Application.CreateForm(TMainForm, MainForm);
+  Application.CreateForm(TDMlokal, DMlokal);
+  Application.CreateForm(TDBrecepc, DBrecepc);
+  Application.CreateForm(TDMblagstanje, DMblagstanje);
+  Application.CreateForm(TDatamenjalnica, Datamenjalnica);
+  Application.CreateForm(TdmAI, dmAI);
+  Application.CreateForm(TDMIzpisi, DMIzpisi);
+  Application.CreateForm(TMenj, Menj);
+  Application.CreateForm(TFormTransakcije, FormTransakcije);
+  Application.CreateForm(Tdmtecajnica, dmtecajnica);
+  Application.CreateForm(Tformvaluta, formvaluta);
+  Application.CreateForm(TFormVRPROMETA, FormVRPROMETA);
+  Application.CreateForm(TObracun, Obracun);
+  Application.CreateForm(TQRformmenjlist, QRformmenjlist);
+  Application.CreateForm(TQRTecajnica, QRTecajnica);
+  Application.CreateForm(TTecajnicacopy, Tecajnicacopy);
+  Application.CreateForm(TFormosebje, Formosebje);
+  Application.CreateForm(TQRFormTemeljnica, QRFormTemeljnica);
+  Application.CreateForm(TFormMenjalnicaINI, FormMenjalnicaINI);
+  Application.CreateForm(TFormIzpisiNEW, FormIzpisiNEW);
+  Application.CreateForm(TQRListFormTabak, QRListFormTabak);
+  Application.CreateForm(TFormStanjeBlagajne, FormStanjeBlagajne);
+  Application.CreateForm(TQRListFormBlagajna, QRListFormBlagajna);
+  Application.CreateForm(TQRBlagstanjeForm, QRBlagstanjeForm);
+  Application.CreateForm(TQRporocilobanki, QRporocilobanki);
+  Application.CreateForm(TFormCeki, FormCeki);
+  Vizitka.Hide;
+  Vizitka.Free;
+  Vizitka := nil;
+  Application.Run;
+end.

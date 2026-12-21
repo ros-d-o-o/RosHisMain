@@ -1,0 +1,109 @@
+Kamp: 14000
+Sobe: 3491, 5xxx, 5xxxx
+-----------------------
+
+
+
+select prostor_id, 
+case when prostor_id = 3491  then prostor_id+3000 
+	 when prostor_id > 50000 then prostor_id+10000
+	 else prostor_id+1000 end as P_ID  
+from prostor
+where obrat_id=14000
+
+
+update prostor set prostor_id= 
+case when prostor_id = 3491  then prostor_id+3000 
+	 when prostor_id > 50000 then prostor_id+10000
+	 else prostor_id+1000 end  
+where obrat_id=14000
+
+----------------------------------------------------
+
+select prostor_id, 
+case when prostor_id = 3491  then prostor_id+3000 
+	 when prostor_id > 50000 then prostor_id+10000
+	 else prostor_id+1000 end as P_ID,
+KLJUCNO_POLJE,	   
+case when prostor_id = 3491  then KLJUCNO_POLJE+30000000 
+	 when prostor_id > 50000 then KLJUCNO_POLJE+100000000
+	 else KLJUCNO_POLJE+10000000 end as KP  
+from inverti
+where obrat_id=14000 and prostor_id<>0
+  and datum='24-apr-07'
+
+
+update inverti set prostor_id= 
+case when prostor_id = 3491  then prostor_id+3000 
+	 when prostor_id > 50000 then prostor_id+10000
+	 else prostor_id+1000 end
+,KLJUCNO_POLJE=	   
+case when prostor_id = 3491  then KLJUCNO_POLJE+30000000 
+	 when prostor_id > 50000 then KLJUCNO_POLJE+100000000
+	 else KLJUCNO_POLJE+10000000 end  
+from inverti
+where obrat_id=14000 and prostor_id<>0
+  
+----------------------------------------------------
+  
+select prostor_id, 
+case when prostor_id = 3491  then prostor_id+3000 
+	 when prostor_id > 50000 then prostor_id+10000
+	 else prostor_id+1000 end as P_ID  
+from PREMESTITEV
+where obrat_id=14000
+  and nvl(prostor_id,0)<>0
+
+
+update PREMESTITEV set prostor_id= 
+case when prostor_id = 3491  then prostor_id+3000 
+	 when prostor_id > 50000 then prostor_id+10000
+	 else prostor_id+1000 end  
+where obrat_id=14000
+  and nvl(prostor_id,0)<>0
+
+----------------------------------------------------
+
+select prostor_id, 
+case when prostor_id = 3491  then prostor_id+3000 
+	 when prostor_id > 50000 then prostor_id+10000
+	 else prostor_id+1000 end as P_ID  
+from RACUNI
+where obrat_id=14000
+  and nvl(prostor_id,0)<>0
+
+
+update RACUNI set prostor_id= 
+case when prostor_id = 3491  then prostor_id+3000 
+	 when prostor_id > 50000 then prostor_id+10000
+	 else prostor_id+1000 end  
+where obrat_id=14000
+  and nvl(prostor_id,0)<>0
+
+----------------------------------------------------
+  
+select prostor_id, 
+case when prostor_id = 3491  then prostor_id+3000 
+	 when prostor_id > 50000 then prostor_id+10000
+	 else prostor_id+1000 end as P_ID  
+from SINT_PRIJAVE
+where obrat_id=14000
+  and nvl(prostor_id,0)<>0
+
+
+update SINT_PRIJAVE set prostor_id= 
+case when prostor_id = 3491  then prostor_id+3000 
+	 when prostor_id > 50000 then prostor_id+10000
+	 else prostor_id+1000 end  
+where obrat_id=14000
+  and nvl(prostor_id,0)<>0
+
+----------------------------------------------------
+
+
+update kartprij set prostor_id= 
+case when prostor_id = 3491  then prostor_id+3000 
+	 when prostor_id > 50000 then prostor_id+10000
+	 else prostor_id+1000 end  
+where obrat_id=14000
+  and nvl(prostor_id,0)<>0

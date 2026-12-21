@@ -1,0 +1,335 @@
+unit FormRecpMainHotel;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,  dbtables,
+  StdCtrls, ComCtrls, Menus, ExtCtrls, Buttons;
+
+
+type
+  TfrmRecpMain = class(TForm)
+    StatusBar1: TStatusBar;
+    btnPrijava: TButton;
+    btnOdjava: TButton;
+    btnRezervac: TButton;
+    btnObracun: TButton;
+    btnRecListe: TButton;
+    MainMenu: TMainMenu;
+    miPrijava: TMenuItem;
+    miOdjava: TMenuItem;
+    pnlReceptor: TPanel;
+    Receptor: TLabel;
+    btnStatistika: TButton;
+    btnBelezke: TButton;
+    btnHotel: TBitBtn;
+    btnPlahta: TBitBtn;
+    SpeedButton2: TSpeedButton;
+    Pomo1: TMenuItem;
+    Spremembagesla1: TMenuItem;
+    Button1: TButton;
+    procedure btnOdjavaClick(Sender: TObject);
+    procedure btnObracunClick(Sender: TObject);
+    procedure btnRecListeClick(Sender: TObject);
+    procedure btnPrijavaClick(Sender: TObject);
+    procedure miPrijavaClick(Sender: TObject);
+    procedure miOdjavaClick(Sender: TObject);
+    procedure UpostevajUporabnika;
+    procedure FormShow(Sender: TObject);
+    procedure FormActivate(Sender: TObject);
+    procedure btnRezervacClick(Sender: TObject);
+    procedure btnStatistikaClick(Sender: TObject);
+    procedure btnBelezkeClick(Sender: TObject);
+    procedure btnHotelClick(Sender: TObject);
+    procedure btnPlahtaClick(Sender: TObject);
+    procedure FormCloseQuery(Sender: TObject; var CanClose: Boolean);
+    procedure FormCreate(Sender: TObject);
+    procedure SpeedButton2Click(Sender: TObject);
+    procedure Spremembagesla1Click(Sender: TObject);
+    procedure Button1Click(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  frmRecpMain: TfrmRecpMain;
+
+implementation
+
+uses IniFiles,DataPrijava,
+     {InitOdjava, InitObracun, InitStatistika, InitPrijava, InitRec_liste, InitBelezke,}
+     Rezervacije, MenuRezv,
+     UnitKonvertSQL, DialogHotel, Global_params, DialogPlahta, FormOdjava,
+  FormObracun, FormStatistikaMain, FormRecListe, Main, FormBelezke, Onity,
+  lcc_enc_test_d3_main, BazeROS, AppGlob, UnitListeREC, UnitPrivilegiji,
+  DataKartPrij, UnitPrevod;
+
+{$R *.DFM}
+
+procedure TfrmRecpMain.btnOdjavaClick(Sender: TObject);
+begin
+  frmOdjava.ShowModal;
+  {ZazeniOdjava;}
+end;
+
+procedure TfrmRecpMain.btnObracunClick(Sender: TObject);
+begin
+  frmObracun.ShowModal;
+  {ZazeniObracun;}
+end;
+
+procedure TfrmRecpMain.btnStatistikaClick(Sender: TObject);
+begin
+  frmStatistikaMain.ShowModal;
+  {ZazeniStatistiko;}
+end;
+
+procedure TfrmRecpMain.btnRecListeClick(Sender: TObject);
+begin
+  frmRecListe.ShowModal;
+  {ZazeniRec_liste;}
+end;
+
+procedure TfrmRecpMain.btnPrijavaClick(Sender: TObject);
+begin
+  mainform.showmodal;
+  {ZazeniPrijavo;}
+end;
+
+procedure TfrmRecpMain.btnRezervacClick(Sender: TObject);
+begin
+  frmMenuRcp.ShowModal;
+end;
+
+procedure TfrmRecpMain.btnBelezkeClick(Sender: TObject);
+begin
+  frmBelezke.ShowModal;
+  {ZazeniBelezke;}
+end;
+
+procedure TfrmRecpMain.UpostevajUporabnika;
+var
+  Vidno : Boolean;
+
+  function PrivilegijOK : boolean;
+  begin
+    Result := true;
+
+    if CheckUporabnik_prm then begin
+      Result := false;
+
+      if dmPrijava.Privilegiji <> '' then
+        Result := dmPrijava.Privilegiji[1] = 'X'
+    end
+    else if Prioriteta_prm then begin
+      Result := false;
+
+      if dmPrijava.Privilegiji <> '' then
+        Result := (dmPrijava.Privilegiji[1] = 'X') OR
+                  (dmPrijava.Privilegiji[1] = 'L') OR
+                  (dmPrijava.Privilegiji[1] = 'M');
+    end;
+  end;
+
+  function PrivilegijXX_OK : boolean;
+  begin
+    Result := false;
+
+    if dmPrijava.Privilegiji <> '' then
+      Result := (dmPrijava.Privilegiji[1] = 'X') AND (dmPrijava.Privilegiji[2] = 'X');
+  end;
+
+begin
+  Vidno := dmPrijava.Uporabnik>0;
+
+  if Vidno then
+    Receptor.Caption := dmPrijava.tblPrijava['NAZIV']
+  else
+    Receptor.Caption := '';
+
+  {miPrijava.Visible := not Vidno;}
+
+  btnPrijava.Enabled := Vidno;
+  btnOdjava.Enabled := Vidno;
+  btnRezervac.Enabled := Vidno;
+  btnObracun.Enabled := Vidno;
+  btnRecListe.Enabled := Vidno;
+  btnStatistika.Enabled := Vidno and PrivilegijOK;
+  btnBelezke.Enabled := Vidno;
+  btnHotel.Enabled := Vidno;
+  btnPlahta.Enabled := Vidno;
+
+
+  if dlgHotel.Visible then
+    dlgHotel.Close;
+  if dlgPlahta.Visible then
+    dlgPlahta.Close;
+
+  if not Plahta_Main_prm then
+    btnPlahta.Visible := PrivilegijXX_OK;
+
+  if PisiMetra_prm AND Metra_ocx_prm then begin
+    SpeedButton2.Visible := Vidno;  {AND (UpperCase(dmPrijava.UporabniskoIme) = 'ROS');}
+  end;
+
+  Glob_DeleteGost := false;
+  Glob_ZamenjajGosta := false;
+  Glob_SpremembaBivRac := false;
+  Glob_NeuporabnaSoba := true;
+  Glob_StatusSobe := true;
+  Glob_KK_Gost := false;
+
+  Glob_Napaka_insert := true;
+  Glob_Napaka_delete := false;
+  try
+    privilegiji.Nastavi_Menije(true,MainMenu,dmPrijava.Uporabnik,60);
+    Glob_DeleteGost      := privilegiji.dovoljeno(False,'Brisanje_gosta');
+    Glob_ZamenjajGosta   := privilegiji.dovoljeno(False,'Zamenjava_gosta');
+    Glob_SpremembaBivRac := privilegiji.dovoljeno(False,'Sprememba_bivanja_racun');
+    Glob_KK_Gost         := privilegiji.dovoljeno(False,'Kreditna_kartica_gosta');
+    Glob_Napaka_insert   := privilegiji.dovoljeno(False,'Napaka_sobe_nova');
+    Glob_Napaka_delete   := privilegiji.dovoljeno(False,'Napaka_sobe_bisi');
+    if (Recepcija_prm='HIT') and (not Prevedi_prm) then
+      Glob_NeuporabnaSoba := privilegiji.dovoljeno(False,'Postavitev_sobe_neuporabna');
+
+    if (Recepcija_prm='PALACE') and (not Prevedi_prm) and (not PrevediAll_prm) then begin
+      Glob_NeuporabnaSoba := privilegiji.dovoljeno(False,'Postavitev_sobe_neuporabna');
+      Glob_StatusSobe := privilegiji.dovoljeno(False,'Postavitev_statusa_sobe');
+    end;
+  except
+  end;
+
+  miPrijava.Enabled := true;
+  miOdjava.Enabled := true;
+  Pomo1.Enabled := Vidno;
+  Spremembagesla1.Enabled := Vidno;
+
+end;
+
+procedure TfrmRecpMain.miPrijavaClick(Sender: TObject);
+begin
+  if dmPrijava.Prijava then
+    UpostevajUporabnika;
+end;
+
+procedure TfrmRecpMain.miOdjavaClick(Sender: TObject);
+begin
+  dmPrijava.Odjava;
+  UpostevajUporabnika;
+end;
+
+procedure TfrmRecpMain.FormShow(Sender: TObject);
+begin
+  with TIniFile.Create(IniFileName) do begin
+    if PrenosEuro_prm AND (VodilnaValuta_prm=705) AND (Now > EuroDatum_prm+EncodeTime(BlokadaMejUre_prm,0,0,0)) AND
+       Je_v_EvroObdobju(TekociObratPTT,Now) then begin
+      VodilnaValuta_prm := 978;
+      TekocaValuta      := VodilnaValuta_prm;
+      EuroAktiven_prm   := true;
+      SIT_str           := 'EUR';
+      DevizniPrikaz_prm := false;
+      UpostevajVLT_CPT_prm := false;
+
+      WriteInteger('PARAMETRI','VODILNA VALUTA', VodilnaValuta_prm);
+      WriteBool('PARAMETRI','EuroAktiven',EuroAktiven_prm);
+      WriteString('PARAMETRI','OZNAKA VALUTE',SIT_str);
+
+      WriteBool('PARAMETRI','DEVIZNI PRIKAZ RACUNA',DevizniPrikaz_prm);
+      WriteBool('PARAMETRI','UPOSTEVAJ TUJO VALUTO',UpostevajVLT_CPT_prm);
+    end;
+  end;
+
+  Receptor.Caption := dmPrijava.tblPrijava['NAZIV'];
+  UpostevajUporabnika;
+
+  KonvertSQL.debug := false;
+  KonvertSQL.Zapisi_SQL_Stavke_v_objekte('');
+
+//KonvertSQL.Zapisi_SQL_Stavke;
+
+
+
+  if PisiMetra_prm AND Metra_ocx_prm then begin
+    try
+      Form_Main:=TForm_Main.create(self);
+
+      Form_Main.Inicializiraj;
+
+    except
+    end;
+  end;
+
+  RegistrirajVCV;
+end;
+
+procedure TfrmRecpMain.FormActivate(Sender: TObject);
+begin
+  Screen.Cursor := crArrow;
+end;
+
+procedure TfrmRecpMain.btnHotelClick(Sender: TObject);
+begin
+  dlgHotel.Show;
+end;
+
+procedure TfrmRecpMain.btnPlahtaClick(Sender: TObject);
+begin
+  dlgPlahta.Oblika_rec_rez := 1;
+  dlgPlahta.Show;
+end;
+
+procedure TfrmRecpMain.FormCloseQuery(Sender: TObject;
+  var CanClose: Boolean);
+var
+  Tekst : string;
+begin
+  if Prevedi_prm then
+    Tekst := 'POTVRDI PREKID PROGRAMA?'
+  else
+    Tekst := 'POTRDI PREKINITEV PROGRAMA?';
+  CanClose := MessageDlg(PrevedenTekst(Tekst),mtConfirmation,[mbYes,mbNo],0)=mrYes;
+
+  if canclose then Begin
+    try
+     if  dmBazeros.dbrecepcija.intransaction then
+         dmBazeros.dbrecepcija.commit;
+    except
+    end;
+    try
+     dmBazeros.dbrecepcija.CloseDatasets;
+     dmBazeros.dbrecepcija.connected:=false;
+    except
+  end;
+end;
+  
+end;
+
+procedure TfrmRecpMain.FormCreate(Sender: TObject);
+begin
+  InicializirajGlobalneParametre;
+
+  if PdoxUsrs_prm <> '' then begin
+    Session.NetFileDir := PdoxUsrs_prm;
+//    Session.PrivateDir := PdoxUsrs_prm;
+  end;
+end;
+
+procedure TfrmRecpMain.SpeedButton2Click(Sender: TObject);
+begin
+  Form_Main.PowerUser := UpperCase(dmPrijava.UporabniskoIme) = 'ROS';
+  Form_Main.show;
+end;
+
+procedure TfrmRecpMain.Spremembagesla1Click(Sender: TObject);
+begin
+  dmPrijava.SpremembaGesla(True,True);
+end;
+
+procedure TfrmRecpMain.Button1Click(Sender: TObject);
+begin
+  RegistrirajVCV;
+end;
+
+end.

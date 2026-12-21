@@ -1,0 +1,110 @@
+Create Table Prijava_Odjava
+ ( PRIJAVA_ID		number( 7 )		not null,
+   PRIJAVA_ID_ODJ	number( 7 )		not null,
+   STATUS		number( 7 )		null  ) tablespace rcp0_data
+
+
+create unique index IN00_Prijava_Odjava on Prijava_Odjava
+ ( Prijava_id,Prijava_id_odj ) tablespace rcp0_indx
+
+
+----------------------------------------
+
+ALTER TABLE REZERV_DOLOCILA ADD (DIETA varchar2(1) null, FLAMBE varchar2(1) null)
+
+UPDATE REZERV_DOLOCILA PP
+SET PP.FLAMBE=
+(
+     SELECT MAX(STORITEV.STS_AKT)
+     FROM CENIK_SEST,STORITEV,REZERV_STORITVE 
+     WHERE CENIK_SEST.VRSTA_STORITVE = 2
+	   AND CENIK_SEST.VRSTA_STORITVE=STORITEV.VRSTA_STORITVE(+) 
+	   AND CENIK_SEST.STORITEV_ID=STORITEV.STORITEV_ID(+) 
+	   AND STORITEV.TIP_OBROK(+) = 'Z'
+       AND CENIK_SEST.CENIK_AI=REZERV_STORITVE.CENIK_AI
+	   and REZERV_STORITVE.VRSTA_STORITVE = 3
+	   and REZERV_STORITVE.REZERVACIJA_ID = PP.REZERVACIJA_ID
+	   and REZERV_STORITVE.DOLOCILO_ID = PP.DOLOCILO_ID)
+
+update rezerv_dolocila set dieta='0'
+
+update rezerv_dolocila set flambe='0' where flambe is null
+
+------------------------------------------------
+ALTER TABLE PRIJAVA_OBROKI ADD (DIETA varchar2(1) null, FLAMBE varchar2(1) null)
+
+
+UPDATE PRIJAVA_OBROKI PP
+SET PP.FLAMBE=
+(SELECT STS_AKT FROM STORITEV 
+                WHERE VRSTA_STORITVE = 2 
+  				and STORITEV_ID=PP.STORITEV_ID_Z)
+
+update PRIJAVA_OBROKI set flambe='0' where flambe is null
+
+update PRIJAVA_OBROKI set dieta='0'
+
+---------------------------------------
+
+Create Table Prostor_tel
+ ( Obrat_Id			number( 7 )		not null,
+   Vrsta_Prostora		number( 2 )		not null,
+   Prostor_Id			number( 7 )		not null,
+   Tel				number( 7 )		not null ) tablespace RCP0_DATA;
+
+
+create unique index IN00_Prostor_tel on Prostor_tel
+ ( Obrat_Id, Vrsta_Prostora, Prostor_Id, Tel ) tablespace RCP0_INDX;
+
+-----------------------------------------
+
+ALTER TABLE REZERV_STORITVE ADD (OBRAT_ID NUMBER(7) null);
+
+UPDATE REZERV_STORITVE PP
+SET PP.OBRAT_ID=
+(SELECT OBRAT_ID FROM REZERV_DOLOCILA 
+                WHERE REZERV_DOLOCILA.REZERVACIJA_ID = PP.REZERVACIJA_ID 
+  				and REZERV_DOLOCILA.DOLOCILO_ID=PP.DOLOCILO_ID)
+
+---------------------------------------------------------------
+
+ALTER TABLE KARTPRIJ ADD (REZERVACIJA_ID NUMBER(7) null, DOLOCILO_ID NUMBER(7) null)
+
+----------------------------------------------------------------
+Create Table Napotnica
+( NAPOTNICA_ID			NUMBER( 7 )			NOT NULL,
+  STATUS			VARCHAR2( 1 )			NULL,  
+  DAT_PREJEM			DATE				NULL,  
+  DAT_IZDAJE			DATE				NULL,  
+  PARTNER_ID			NUMBER( 12 )			NULL,  
+  GOST_ID			NUMBER( 7 )			NULL,  
+  NAZIV_OSEBA			VARCHAR2( 50 )			NULL,  
+  NAS_ULICA			VARCHAR2( 30 )			NULL,  
+  POSTA_ID			VARCHAR2( 9 )			NULL,  
+  NAS_POSTA			VARCHAR2( 30 )			NULL,  
+  DRZAVA_ID 			NUMBER(7) 			NULL,
+  SPOL				VARCHAR2( 1 )			NULL,  
+  OPOMBA			VARCHAR2( 150 )			NULL,  
+  ZZZS_ZDRAV 			VARCHAR2(1) 			NULL,
+  STAT_ZDRAV 			VARCHAR2(1) 			NULL, 
+  OPIS_ZDRAV 			VARCHAR2(12) 			NULL, 
+  PARTICIPAC 			VARCHAR2(1) 			NULL,
+  STEVILO_DNI 			VARCHAR2(15) 			NULL,
+  DEL_FAKT_1 			VARCHAR2(1) 			NULL,
+  DEL_FAKT_2 			VARCHAR2(1) 			NULL, 
+  DEL_FAKT_3 			VARCHAR2(1) 			NULL, 
+  KONC_FAKT 			VARCHAR2(1) 			NULL) tablespace RCP0_DATA;
+
+
+create unique index IN00_Napotnica on Napotnica
+ ( NAPOTNICA_ID ) tablespace RCP0_INDX;
+
+-----------------------------------
+
+CREATE TABLE AUTOINCNAPOT ( 
+  ZAPOREDNA_STEVILKA  NUMBER (7)    NOT NULL, 
+  NAPOTNICA_ID          NUMBER (7)    NOT NULL ) tablespace rcp0_data;
+
+CREATE UNIQUE INDEX IN00_AUTOINCNAPOT ON 
+  AUTOINCNAPOT(ZAPOREDNA_STEVILKA) tablespace rcp0_indx;
+

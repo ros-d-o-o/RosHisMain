@@ -1,0 +1,46 @@
+Ver 2.0,QBE - Integra Visual Database Builder,0, 10, 1600, 1162,,,,,
+ , , - Distinct & Quote,,,,,
+    3, - Number of Tables,-1, -1, 567, 394, 559, 177,,,,
+REZERV_DOLOCILA,REZERV_DOLOCILA,239, 9, 356, 134,,,,,
+REZERVACIJA,REZERVACIJA,20, 10, 137, 135,,,,,
+PARTNER,PARTNER,410, 12, 527, 137,,,,,
+    7, - Number of Columns,,,,,,
+REZERVACIJA_ID,REZERV_DOLOCILA,                  65,     , ,,1,
+     , - Number of Criteria,,,,,,
+DOLOCILO_ID,REZERV_DOLOCILA,                    ,     , ,,,
+     , - Number of Criteria,,,,,,
+OBRAT_ID,REZERV_DOLOCILA,                   1,     , ,,,
+    1, - Number of Criteria,,,,,,
+= :TEKOCIOBRAT,    6,,,,,,
+NAZIV,PARTNER,                   1,     , ,,,
+     , - Number of Criteria,,,,,,
+DATUM_ZAC,REZERV_DOLOCILA,                   1,     , ,,,
+     , - Number of Criteria,,,,,,
+DATUM_KON,REZERV_DOLOCILA,                   1,     , ,,,
+     , - Number of Criteria,,,,,,
+NAZIV_OSEBA,REZERV_DOLOCILA,                   1,     , ,,,
+     , - Number of Criteria,,,,,,
+    2, - Number of Joins,,,,,,
+REZERVACIJA_ID,REZERVACIJA,REZERVACIJA_ID,REZERV_DOLOCILA,          ,          ,,
+POGODBA_ID,REZERVACIJA,PARTNER_ID,PARTNER,          ,          ,,
+
+"SELECT Statement"
+,,,,,,,
+SELECT	REZERV_DOLOCILA."REZERVACIJA_ID" , 
+	REZERV_DOLOCILA."OBRAT_ID" , 
+	PARTNER."NAZIV" , 
+	REZERV_DOLOCILA."DATUM_ZAC" , 
+	REZERV_DOLOCILA."DATUM_KON" , 
+	REZERV_DOLOCILA."NAZIV_OSEBA"
+FROM	"REZERV_DOLOCILA" REZERV_DOLOCILA , "REZERVACIJA" REZERVACIJA , 
+	"PARTNER" PARTNER
+WHERE	( REZERVACIJA.REZERVACIJA_ID = REZERV_DOLOCILA.REZERVACIJA_ID )
+		AND
+	( REZERVACIJA.POGODBA_ID = PARTNER.PARTNER_ID )
+		AND
+	(
+	( REZERV_DOLOCILA."OBRAT_ID" = :TEKOCIOBRAT )
+	)
+ORDER BY
+	REZERV_DOLOCILA."REZERV,,,,,,,
+ACIJA_ID",,,,,,,

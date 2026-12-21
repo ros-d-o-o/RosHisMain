@@ -1,0 +1,29 @@
+OPIS POLJ POTRDITEV REZERVACIJ
+
+
+#01	--	NAZIV_OSEBA
+#02	--	NAS_ULICA
+#03	--	POSTA_ID + NAS_POSTA
+#04	--	Nagovor (Spoštovani gospod/ -a)
+#05	--	Datum
+#06	--	št rez. - dol
+#07	--	št. naziv tipa prostora,....
+#08	--	naziv obrata
+#09	--	DATUM_ZAC
+#10	--	DATUM_KON
+#11	--	naziv bivanja
+#12	--	cena bivanja
+#13	--	cena takse
+#14	--	glava rezervacije OPOMBA
+#15	--	''
+#16	--	šifra SM iz kategorije
+#17	--	št.rez
+#18	--	glava rezervacije DAT_OPCIJA
+#19	--	telefon
+#20	--	telefax
+#21	--	E-mail
+#22	--	Gospod/Gospa
+#23	--	naziv partnerja
+#24	--	število dni
+#25	--	naèin zdravljenja
+#26	--	participacija

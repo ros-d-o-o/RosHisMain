@@ -1,0 +1,1776 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <ProjectGuid>{09ce5803-bc2b-464b-8b82-d3714d714939}</ProjectGuid>
+    <MainSource>RecpMain.dpr</MainSource>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <DCC_DCCCompiler>DCC32</DCC_DCCCompiler>
+    <DCC_DependencyCheckOutputName>..\BUILD\RecpMain.exe</DCC_DependencyCheckOutputName>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <Version>7.0</Version>
+    <DCC_Alignment>1</DCC_Alignment>
+    <DCC_WriteableConstants>True</DCC_WriteableConstants>
+    <DCC_SymbolReferenceInfo>0</DCC_SymbolReferenceInfo>
+    <DCC_Hints>False</DCC_Hints>
+    <DCC_Warnings>False</DCC_Warnings>
+    <DCC_StackSize>393216,6640480</DCC_StackSize>
+    <DCC_UnitSearchPath>f:\delphap3_recepc\recp_skupni;f:\delphap3_recepc\KartPrij;f:\delphap3_recepc\Odjava;f:\delphap3_recepc\Obracun;f:\delphap3_recepc\Rec_liste;f:\delphap3_recepc\Prijava;f:\delphap3_recepc\Recepcija;f:\delphap3_recepc\RosEis;f:\delphap3_recepc\Belezke;f:\delphap3_recepc\Telefon;f:\delphap3_recepc\lib;f:\delphap3_recepc\skupni</DCC_UnitSearchPath>
+    <DCC_ResourcePath>f:\delphap3_recepc\recp_skupni;f:\delphap3_recepc\KartPrij;f:\delphap3_recepc\Odjava;f:\delphap3_recepc\Obracun;f:\delphap3_recepc\Rec_liste;f:\delphap3_recepc\Prijava;f:\delphap3_recepc\Recepcija;f:\delphap3_recepc\RosEis;f:\delphap3_recepc\Belezke;f:\delphap3_recepc\Telefon;f:\delphap3_recepc\lib;f:\delphap3_recepc\skupni</DCC_ResourcePath>
+    <DCC_ObjPath>f:\delphap3_recepc\recp_skupni;f:\delphap3_recepc\KartPrij;f:\delphap3_recepc\Odjava;f:\delphap3_recepc\Obracun;f:\delphap3_recepc\Rec_liste;f:\delphap3_recepc\Prijava;f:\delphap3_recepc\Recepcija;f:\delphap3_recepc\RosEis;f:\delphap3_recepc\Belezke;f:\delphap3_recepc\Telefon;f:\delphap3_recepc\lib;f:\delphap3_recepc\skupni</DCC_ObjPath>
+    <DCC_IncludePath>f:\delphap3_recepc\recp_skupni;f:\delphap3_recepc\KartPrij;f:\delphap3_recepc\Odjava;f:\delphap3_recepc\Obracun;f:\delphap3_recepc\Rec_liste;f:\delphap3_recepc\Prijava;f:\delphap3_recepc\Recepcija;f:\delphap3_recepc\RosEis;f:\delphap3_recepc\Belezke;f:\delphap3_recepc\Telefon;f:\delphap3_recepc\lib;f:\delphap3_recepc\skupni</DCC_IncludePath>
+    <DCC_Define>RELEASE;EUREKALOG;EUREKALOG_VER6</DCC_Define>
+    <DCC_MapFile>3</DCC_MapFile>
+    <DCC_ExeOutput>F:\delphap3_recepc\BUILD</DCC_ExeOutput>
+    <DCC_GenerateStackFrames>True</DCC_GenerateStackFrames>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <Version>7.0</Version>
+    <DCC_WriteableConstants>True</DCC_WriteableConstants>
+    <DCC_StackSize>393216,6640480</DCC_StackSize>
+    <DCC_UnitSearchPath>f:\delphap3_recepc\recp_skupni;f:\delphap3_recepc\KartPrij;f:\delphap3_recepc\Odjava;f:\delphap3_recepc\Obracun;f:\delphap3_recepc\Rec_liste;f:\delphap3_recepc\Prijava;f:\delphap3_recepc\Recepcija;f:\delphap3_recepc\RosEis;f:\delphap3_recepc\Belezke;f:\delphap3_recepc\Telefon;f:\delphap3_recepc\lib;f:\delphap3_recepc\skupni</DCC_UnitSearchPath>
+    <DCC_ResourcePath>f:\delphap3_recepc\recp_skupni;f:\delphap3_recepc\KartPrij;f:\delphap3_recepc\Odjava;f:\delphap3_recepc\Obracun;f:\delphap3_recepc\Rec_liste;f:\delphap3_recepc\Prijava;f:\delphap3_recepc\Recepcija;f:\delphap3_recepc\RosEis;f:\delphap3_recepc\Belezke;f:\delphap3_recepc\Telefon;f:\delphap3_recepc\lib;f:\delphap3_recepc\skupni</DCC_ResourcePath>
+    <DCC_ObjPath>f:\delphap3_recepc\recp_skupni;f:\delphap3_recepc\KartPrij;f:\delphap3_recepc\Odjava;f:\delphap3_recepc\Obracun;f:\delphap3_recepc\Rec_liste;f:\delphap3_recepc\Prijava;f:\delphap3_recepc\Recepcija;f:\delphap3_recepc\RosEis;f:\delphap3_recepc\Belezke;f:\delphap3_recepc\Telefon;f:\delphap3_recepc\lib;f:\delphap3_recepc\skupni</DCC_ObjPath>
+    <DCC_IncludePath>f:\delphap3_recepc\recp_skupni;f:\delphap3_recepc\KartPrij;f:\delphap3_recepc\Odjava;f:\delphap3_recepc\Obracun;f:\delphap3_recepc\Rec_liste;f:\delphap3_recepc\Prijava;f:\delphap3_recepc\Recepcija;f:\delphap3_recepc\RosEis;f:\delphap3_recepc\Belezke;f:\delphap3_recepc\Telefon;f:\delphap3_recepc\lib;f:\delphap3_recepc\skupni</DCC_IncludePath>
+    <DCC_Define>DEBUG;EUREKALOG;EUREKALOG_VER6</DCC_Define>
+    <DCC_ExeOutput>F:\delphap3_recepc\BUILD</DCC_ExeOutput>
+    <DCC_MapFile>3</DCC_MapFile>
+    <DCC_GenerateStackFrames>True</DCC_GenerateStackFrames>
+  </PropertyGroup>
+  <ProjectExtensions>
+    <Borland.Personality>Delphi.Personality</Borland.Personality>
+    <Borland.ProjectType>VCLApplication</Borland.ProjectType>
+    <BorlandProject>
+<BorlandProject><Delphi.Personality><Parameters><Parameters Name="RunParams">Ini_HIT.ini</Parameters><Parameters Name="UseLauncher">False</Parameters><Parameters Name="LoadAllSymbols">True</Parameters><Parameters Name="LoadUnspecifiedSymbols">False</Parameters></Parameters><VersionInfo><VersionInfo Name="IncludeVerInfo">True</VersionInfo><VersionInfo Name="AutoIncBuild">True</VersionInfo><VersionInfo Name="MajorVer">2</VersionInfo><VersionInfo Name="MinorVer">0</VersionInfo><VersionInfo Name="Release">0</VersionInfo><VersionInfo Name="Build">37</VersionInfo><VersionInfo Name="Debug">False</VersionInfo><VersionInfo Name="PreRelease">False</VersionInfo><VersionInfo Name="Special">False</VersionInfo><VersionInfo Name="Private">False</VersionInfo><VersionInfo Name="DLL">False</VersionInfo><VersionInfo Name="Locale">1060</VersionInfo><VersionInfo Name="CodePage">1250</VersionInfo></VersionInfo><VersionInfoKeys><VersionInfoKeys Name="CompanyName">ROS</VersionInfoKeys><VersionInfoKeys Name="FileDescription"></VersionInfoKeys><VersionInfoKeys Name="FileVersion">2.0.0.37</VersionInfoKeys><VersionInfoKeys Name="InternalName"></VersionInfoKeys><VersionInfoKeys Name="LegalCopyright"></VersionInfoKeys><VersionInfoKeys Name="LegalTrademarks"></VersionInfoKeys><VersionInfoKeys Name="OriginalFilename"></VersionInfoKeys><VersionInfoKeys Name="ProductName"></VersionInfoKeys><VersionInfoKeys Name="ProductVersion">1.0.0.0</VersionInfoKeys><VersionInfoKeys Name="Comments"></VersionInfoKeys></VersionInfoKeys><Source><Source Name="MainSource">RecpMain.dpr</Source></Source></Delphi.Personality></BorlandProject></BorlandProject>
+  </ProjectExtensions>
+  <Import Project="$(MSBuildBinPath)\Borland.Delphi.Targets" />
+  <ItemGroup>
+    <DelphiCompile Include="RecpMain.dpr">
+      <MainSource>MainSource</MainSource>
+    </DelphiCompile>
+    <DCCReference Include="..\Belezke\DataAutoincBuj.pas">
+      <Form>dmAIBujenje</Form>
+      <DesignClass>TDataModule</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Belezke\DataAutoincDepo.pas">
+      <Form>dmAIDepo</Form>
+      <DesignClass>TDataModule</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Belezke\DataAutoincPozab.pas">
+      <Form>dmAIPozab</Form>
+      <DesignClass>TDataModule</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Belezke\DataAutoincSporoc.pas">
+      <Form>dmAISporoc</Form>
+      <DesignClass>TDataModule</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Belezke\DataBelezke.pas">
+      <Form>dmBelezke</Form>
+      <DesignClass>TDataModule</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Belezke\FormBelezke.pas">
+      <Form>frmBelezke</Form>
+    </DCCReference>
+    <DCCReference Include="..\Belezke\FormBujenje.pas">
+      <Form>frmBujenje</Form>
+    </DCCReference>
+    <DCCReference Include="..\Belezke\FormDepo.pas">
+      <Form>frmDepo</Form>
+    </DCCReference>
+    <DCCReference Include="..\Belezke\FormDodajBujenje.pas">
+      <Form>frmDodajBujenje</Form>
+    </DCCReference>
+    <DCCReference Include="..\Belezke\FormDodajDepo.pas">
+      <Form>frmDodajDepo</Form>
+    </DCCReference>
+    <DCCReference Include="..\Belezke\FormDodajNapakeSob.pas">
+      <Form>frmDodajNapakeSob</Form>
+    </DCCReference>
+    <DCCReference Include="..\Belezke\FormDodajPozabljeni.pas">
+      <Form>frmDodajPozabljeni</Form>
+    </DCCReference>
+    <DCCReference Include="..\Belezke\FormDodajSporocila.pas">
+      <Form>frmDodajSporocila</Form>
+    </DCCReference>
+    <DCCReference Include="..\Belezke\FormNapakeSob.pas">
+      <Form>frmNapakeSob</Form>
+    </DCCReference>
+    <DCCReference Include="..\Belezke\FormPozabljeni.pas">
+      <Form>frmPozabljeni</Form>
+    </DCCReference>
+    <DCCReference Include="..\Belezke\FormQR_Depo.pas">
+      <Form>QR_Depo</Form>
+      <DesignClass>TQuickRep</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Belezke\FormQR_ListaBujenja.pas">
+      <Form>QR_ListaBujenja</Form>
+      <DesignClass>TQuickRep</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Belezke\FormQR_NapakeSob.pas">
+      <Form>QRNapakeSob</Form>
+    </DCCReference>
+    <DCCReference Include="..\Belezke\FormQR_Pozabljeni.pas">
+      <Form>QR_Pozabljeni</Form>
+      <DesignClass>TQuickRep</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Belezke\FormQR_Sporocila.pas">
+      <Form>QR_Sporocila</Form>
+      <DesignClass>TQuickRep</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Belezke\FormSporocila.pas">
+      <Form>frmSporocila</Form>
+    </DCCReference>
+    <DCCReference Include="..\Belezke\FormSporocilaPyTV.pas">
+      <Form>frmSporocilaPyTV</Form>
+    </DCCReference>
+    <DCCReference Include="..\KartPrij\DataAutoincKP.pas">
+      <Form>dmAIKartPrij</Form>
+      <DesignClass>TDataModule</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\KartPrij\DataKartPrij.pas">
+      <Form>dmKartPrij</Form>
+      <DesignClass>TDataModule</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\KartPrij\FormDodajPripravaKartPrij.pas">
+      <Form>frmDodajPripravo</Form>
+    </DCCReference>
+    <DCCReference Include="..\KartPrij\FormPripravaKartPrij.pas">
+      <Form>frmPripravaKartPrij</Form>
+    </DCCReference>
+    <DCCReference Include="..\KartPrij\lcc_enc_test_d3_main.pas">
+      <Form>Form_Main</Form>
+    </DCCReference>
+    <DCCReference Include="..\KartPrij\lcc_enc_TLB.pas" />
+    <DCCReference Include="..\KartPrij\lcc_web_xxxx0007_TLB.pas" />
+    <DCCReference Include="..\lib\Appglob.pas" />
+    <DCCReference Include="..\lib\DataOsnova.pas">
+      <Form>dmOsnova</Form>
+      <DesignClass>TDataModule</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\lib\DataReta.pas">
+      <Form>dmReta</Form>
+      <DesignClass>TDataModule</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\lib\DataSQL.pas">
+      <Form>dmSQL</Form>
+      <DesignClass>TDataModule</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\lib\DecisionCubeBugWorkaround.pas" />
+    <DCCReference Include="..\lib\DIALOGOSNOVA.PAS">
+      <Form>dlgOsnova</Form>
+    </DCCReference>
+    <DCCReference Include="..\lib\EmaConst.pas" />
+    <DCCReference Include="..\lib\FORMIZPISSIFRANTOV.PAS">
+      <Form>frmIzpisSifrantov</Form>
+    </DCCReference>
+    <DCCReference Include="..\lib\FormOsnova.pas">
+      <Form>frmOsnova</Form>
+    </DCCReference>
+    <DCCReference Include="..\lib\FormPrazna.pas">
+      <Form>frmPrazna</Form>
+    </DCCReference>
+    <DCCReference Include="..\lib\FormSQL.pas">
+      <Form>frmSQL</Form>
+    </DCCReference>
+    <DCCReference Include="..\lib\recerror.pas">
+      <Form>ReconcileErrorForm</Form>
+    </DCCReference>
+    <DCCReference Include="..\lib\StrFunc.pas" />
+    <DCCReference Include="..\lib\TMDataM.pas">
+      <Form>MDataModule</Form>
+      <DesignClass>TDataModule</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\lib\UnitKonvertSQL.pas" />
+    <DCCReference Include="..\Obracun\DataObracun.pas">
+      <Form>dmObracun</Form>
+      <DesignClass>TDataModule</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormAnaliticniRacuni.pas">
+      <Form>frmAnaliticniRacuni</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormAnalizaProdSob.pas">
+      <Form>frmAnalizaProdSob</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormAnalizaSob.pas">
+      <Form>frmAnalizaSob</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormAnaliza_kreditor.pas">
+      <Form>frmAnaliza_kreditor</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormAvansi.pas">
+      <Form>frmAvansi</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormAvansniRacuni.pas">
+      <Form>frmAvansniRacuni</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormBonus_posredniki.pas">
+      <Form>frmBonus_posredniki</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormDelovniNalogi.pas">
+      <Form>frmDelovniNalogi</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormDinamika_noc.pas">
+      <Form>frmDinamika_noc</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormFlash.pas">
+      <Form>frmFlash</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormGosti_kreditor.pas">
+      <Form>frmGosti_kreditor</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormInternaReal.pas">
+      <Form>frmInternaReal</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormIzbiraDatuma.pas">
+      <Form>frmDatumObr</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormIzbiraOdDoDatuma.pas">
+      <Form>frmOdDoDatum</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormIzpisIztrzka.pas">
+      <Form>QRIztrzek</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormIzpisObracuna.pas">
+      <Form>QRDnevniObrac</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormIztrzek.pas">
+      <Form>frmIztrzek</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormIztrzekReceptor.pas">
+      <Form>frmIztrzekReceptor</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormKronolog.pas">
+      <Form>frmKronologija</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormNeplacStor.pas">
+      <Form>frmNeplacStor</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormNocitve_tukaj.pas">
+      <Form>frmNocitve_tukaj</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormNocitve_tukaj_TG_TP.pas">
+      <Form>frmNuc_tukaj_TG_TP</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormObracun.pas">
+      <Form>frmObracun</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormPlacAnalizaSob.pas">
+      <Form>frmPlacAnalizaSob</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormPrijave_Rezerv.pas">
+      <Form>frmPrijave_Rezerv</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormPromet_gosti.pas">
+      <Form>frmPrometGosti</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormPromet_osebje.pas">
+      <Form>frmPrometOsebje</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormPromet_TG_TP.pas">
+      <Form>frmPromet_TG_TP</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormPromet_tipi_gostov.pas">
+      <Form>frmPromet_tipi_gostov</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormPromet_vrsta_plac.pas">
+      <Form>frmPromet_vrsta_plac</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormProm_kreditor.pas">
+      <Form>frmProm_kreditor</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormProm_PZDU.pas">
+      <Form>frmProm_PZDU</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormQRPrijave_Rezerv.pas">
+      <Form>QRPrijave_Rezerv</Form>
+      <DesignClass>TQuickRep</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormQRSestavljen.pas">
+      <Form>QRSestavljen</Form>
+      <DesignClass>TQuickRep</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormQR_AnaliticniRacuni.pas">
+      <Form>frmQR_AnaliticniRacuni</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormQR_AnalitPlacaneStor.pas">
+      <Form>QRAnalitPlacaneStor</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormQR_AnalizaPlacSob.pas">
+      <Form>QR_AnalizaPlacSob</Form>
+      <DesignClass>TQuickRep</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormQR_AnalizaProdSob.pas">
+      <Form>QR_AnalizaProdSob</Form>
+      <DesignClass>TQuickRep</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormQR_AnalizaSalda.pas">
+      <Form>QR_AnalizaSalda</Form>
+      <DesignClass>TQuickRep</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormQR_AnalizaSob.pas">
+      <Form>QR_AnalizaSob</Form>
+      <DesignClass>TQuickRep</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormQR_Analiza_kreditor.pas">
+      <Form>QR_Analiza_kreditor</Form>
+      <DesignClass>TQuickRep</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormQR_Avansi.pas">
+      <Form>frmIzpisAvansov</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormQR_AvansniRacuni.pas">
+      <Form>frmQR_AvansniRacuni</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormQR_BlagDnev.pas">
+      <Form>QR_BlagDnev</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormQR_Bonus_posredniki.pas">
+      <Form>QR_Bonus_posredniki</Form>
+      <DesignClass>TQuickRep</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormQR_DelovniNalog.pas">
+      <Form>frmQR_DerlovniNalog</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormQR_FinPromet.pas">
+      <Form>QR_FinPromet</Form>
+      <DesignClass>TQuickRep</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormQR_Flash.pas">
+      <Form>QR_Flash</Form>
+      <DesignClass>TQuickRep</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormQR_InternaReal.pas">
+      <Form>frmQR_InternaReal</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormQR_IztrReceptor.pas">
+      <Form>QRIztrzekReceptor</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormQR_IztrzekReceptorjev.pas">
+      <Form>QRIztrzekReceprotjev</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormQR_NeplacStor.pas">
+      <Form>frmIzpisNeplacStor</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormQR_Nocitve_tukaj.pas">
+      <Form>QR_Nocitve_tukaj</Form>
+      <DesignClass>TQuickRep</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormQR_Nocitve_tukaj_TG_TP.pas">
+      <Form>QR_Noc_tukaj_TG_TP</Form>
+      <DesignClass>TQuickRep</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormQR_ObracPenzObr.pas">
+      <Form>QR_ObracPenzObr</Form>
+      <DesignClass>TQuickRep</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormQR_ObracunApart.pas">
+      <Form>QRObracunApart</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormQR_ObracunGast.pas">
+      <Form>QR_ObracunGast</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormQR_PeriodObrac.pas">
+      <Form>QRPeriodObrac</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormQR_PeriodObracApart.pas">
+      <Form>QR_PeriodObrApart</Form>
+      <DesignClass>TQuickRep</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormQR_PeriodObracKat.pas">
+      <Form>QR_PeriodObrKat</Form>
+      <DesignClass>TQuickRep</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormQR_PeriodRealizac.pas">
+      <Form>QR_PeriodRealizac</Form>
+      <DesignClass>TQuickRep</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormQR_PeriodTaks.pas">
+      <Form>QRPeriodTaks</Form>
+      <DesignClass>TQuickRep</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormQR_PlacaneStor.pas">
+      <Form>QRPlacaneStor</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormQR_PlacStorPoPlacilih.pas">
+      <Form>QRPlacStorPoPlacilih</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormQR_Prijava_popusti.pas">
+      <Form>QR_Prijava_popusti</Form>
+      <DesignClass>TQuickRep</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormQR_Promet_gosti.pas">
+      <Form>QR_Promet_gosti</Form>
+      <DesignClass>TQuickRep</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormQR_Promet_osebje.pas">
+      <Form>QR_Promet_osebje</Form>
+      <DesignClass>TQuickRep</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormQR_Promet_TG_TP.pas">
+      <Form>QR_Promet_TG_TP</Form>
+      <DesignClass>TQuickRep</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormQR_Prom_kreditor.pas">
+      <Form>QR_Prom_kreditor</Form>
+      <DesignClass>TQuickRep</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormQR_Prom_PZDU.pas">
+      <Form>QR_Prom_PZDU</Form>
+      <DesignClass>TQuickRep</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormQR_Prom_tipi_gostov.pas">
+      <Form>QR_Prom_tipi_gostov</Form>
+      <DesignClass>TQuickRep</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormQR_Prom_vrsta_plac.pas">
+      <Form>QR_Prom_vrsta_plac</Form>
+      <DesignClass>TQuickRep</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormQR_RacuniDolg.pas">
+      <Form>QR_RacuniDolg</Form>
+      <DesignClass>TQuickRep</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormQR_RacuniMirovanje.pas">
+      <Form>QR_RacuniMirovanje</Form>
+      <DesignClass>TQuickRep</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormQR_RacuniStorno.pas">
+      <Form>QR_RacuniStorno</Form>
+      <DesignClass>TQuickRep</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormQR_RacuniStorno_Vred.pas">
+      <Form>QR_RacuniStorno_Vred</Form>
+      <DesignClass>TQuickRep</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormQR_Racuni_DZ.pas">
+      <Form>QR_Racuni_DZ</Form>
+      <DesignClass>TQuickRep</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormQR_Racuni_popusti.pas">
+      <Form>QR_Racuni_popusti</Form>
+      <DesignClass>TQuickRep</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormQR_Racuni_popusti_skupine.pas">
+      <Form>QR_Racuni_popusti_skupine</Form>
+      <DesignClass>TQuickRep</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormQR_Racuni_Reprezent.pas">
+      <Form>QR_Racuni_Reprezent</Form>
+      <DesignClass>TQuickRep</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormQR_Realizacija_kreditor.pas">
+      <Form>QR_Realizacija_kreditor</Form>
+      <DesignClass>TQuickRep</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormQR_Rezerv_kreditor.pas">
+      <Form>QR_Rezerv_kreditor</Form>
+      <DesignClass>TQuickRep</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormQR_SintetPlacaneStor.pas">
+      <Form>QRSintetPlacaneStor</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormQR_Sobe_tukaj_TG_TP.pas">
+      <Form>QR_Sobe_tukaj_TG_TP</Form>
+      <DesignClass>TQuickRep</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormQR_StanjeGostov.pas">
+      <Form>QRStanjeGostov</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormQR_Statistika.pas">
+      <Form>QRStatistika</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormQR_Statist_SURS.pas">
+      <Form>frmQRStat_SURS</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormQR_Statist_SURS_obrati.pas">
+      <Form>frmQRStat_SURS_obr</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormQR_Stat_Gosti.pas">
+      <Form>QR_Stat_gosti</Form>
+      <DesignClass>TQuickRep</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormQR_Stat_rezerv.pas">
+      <Form>QR_Stat_rezerv</Form>
+      <DesignClass>TQuickRep</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormQR_Stat_starost_skup.pas">
+      <Form>QR_Stat_starost_skup</Form>
+      <DesignClass>TQuickRep</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormQR_Stat_TG_TP.pas">
+      <Form>QR_Stat_tipi_TG_TP</Form>
+      <DesignClass>TQuickRep</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormQR_Stat_tipi_gostov.pas">
+      <Form>QR_Stat_tipi_gostov</Form>
+      <DesignClass>TQuickRep</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormQR_ZapadlostCekov.pas">
+      <Form>QR_ZapadlostCekov</Form>
+      <DesignClass>TQuickRep</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormQR_Zasedenost_noci.pas">
+      <Form>QRZasedenost_noci</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormQR_Zasedenost_sobe.pas">
+      <Form>QRZasedenost_sobe</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormQR_ZbirKartic.pas">
+      <Form>QRZbirKartic</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormQR_ZbirKred.pas">
+      <Form>QRZbirKred</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormQR_ZbirnikRac.pas">
+      <Form>frmQR_ZbirnikRac</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormQR_ZbirnikRacZZZS.pas">
+      <Form>frmQR_ZbirnikRacZZZS</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormQR_ZbirWebPlacil.pas">
+      <Form>QRZbirWebPlacil</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormRealizacija_kreditor.pas">
+      <Form>frmRealizacija_kreditor</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormRezerv_kreditor.pas">
+      <Form>frmRezerv_kreditor</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormSestavljenIzpis.pas">
+      <Form>frmSestavljenIzpis</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormSobe_tukaj_TG_TP.pas">
+      <Form>frmSobe_tukaj_TG_TP</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormStanjeGostov.pas">
+      <Form>frmStanjeGostov</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormStatistika.pas">
+      <Form>frmStatistika</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormStatistikaMain.pas">
+      <Form>frmStatistikaMain</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormStat_gosti.pas">
+      <Form>frmStat_gosti</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormStat_ProstoriStoritve.pas">
+      <Form>frmStat_ProstoriStoritve</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormStat_rezerv.pas">
+      <Form>frmStat_rezerv</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormStat_starost_skup.pas">
+      <Form>frmStat_starost_skupine</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormStat_TG_TP.pas">
+      <Form>frmStat_TG_TP</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormStat_tipi_gostov.pas">
+      <Form>frmStat_tipi_gostov</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormZasedenost_noci.pas">
+      <Form>frmZasedenost_N</Form>
+    </DCCReference>
+    <DCCReference Include="..\Obracun\FormZasedenost_sobe.pas">
+      <Form>frmZasedenost_S</Form>
+    </DCCReference>
+    <DCCReference Include="..\Odjava\DataAI_Rac.pas">
+      <Form>dmAI_Rac</Form>
+      <DesignClass>TDataModule</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Odjava\DataOdjava.pas">
+      <Form>dmOdjava</Form>
+      <DesignClass>TDataModule</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Odjava\FormBallyGost.pas">
+      <Form>frmBallyGost</Form>
+    </DCCReference>
+    <DCCReference Include="..\Odjava\FormBallyPriloga.pas">
+      <Form>frmQR_BallyPriloga</Form>
+    </DCCReference>
+    <DCCReference Include="..\Odjava\FormDelitev.pas">
+      <Form>frmDelitev</Form>
+    </DCCReference>
+    <DCCReference Include="..\Odjava\FormDodajPartner.pas">
+      <Form>frmDodajPartner</Form>
+    </DCCReference>
+    <DCCReference Include="..\Odjava\FormDodajStoritev.pas">
+      <Form>frmDodajStor</Form>
+    </DCCReference>
+    <DCCReference Include="..\Odjava\FormDodaj_Placilo.pas">
+      <Form>frmDodaj_Placilo</Form>
+    </DCCReference>
+    <DCCReference Include="..\Odjava\FormGostjeVSobi.pas">
+      <Form>frmGostjeVSobi</Form>
+    </DCCReference>
+    <DCCReference Include="..\Odjava\FormImpulzi.pas">
+      <Form>frmImpulzi</Form>
+    </DCCReference>
+    <DCCReference Include="..\Odjava\FormIzbiraRacuna.pas">
+      <Form>frmRacuni</Form>
+    </DCCReference>
+    <DCCReference Include="..\Odjava\FormIzbiraStoritev.pas">
+      <Form>frmIzbiraStoritev</Form>
+    </DCCReference>
+    <DCCReference Include="..\Odjava\FormIzpisDeliRac_U.pas">
+      <Form>QRDeliRacForm</Form>
+    </DCCReference>
+    <DCCReference Include="..\Odjava\FormIzpisRac_IT.pas">
+      <Form>QRListFormIT</Form>
+    </DCCReference>
+    <DCCReference Include="..\Odjava\FormIzpisRac_U.pas">
+      <Form>QRListForm</Form>
+    </DCCReference>
+    <DCCReference Include="..\Odjava\FormListaRacunov.pas">
+      <Form>frmListaRacunov</Form>
+    </DCCReference>
+    <DCCReference Include="..\Odjava\FormNosilec.pas">
+      <Form>frmNosilec</Form>
+    </DCCReference>
+    <DCCReference Include="..\Odjava\FormObroki.pas">
+      <Form>frmObroki</Form>
+    </DCCReference>
+    <DCCReference Include="..\Odjava\FormOdjava.pas">
+      <Form>frmOdjava</Form>
+    </DCCReference>
+    <DCCReference Include="..\Odjava\FormOpomba.pas">
+      <Form>frmOpomba</Form>
+    </DCCReference>
+    <DCCReference Include="..\Odjava\FormOpraviTiskanje.pas">
+      <Form>frmOpraviTiskanje</Form>
+    </DCCReference>
+    <DCCReference Include="..\Odjava\FormPlacila.pas">
+      <Form>frmPlacila</Form>
+    </DCCReference>
+    <DCCReference Include="..\Odjava\FormPovezave.pas">
+      <Form>frmPovezave</Form>
+    </DCCReference>
+    <DCCReference Include="..\Odjava\FormQR_Impulzi.pas">
+      <Form>QR_Impulzi</Form>
+      <DesignClass>TQuickRep</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Odjava\FormQR_Povezave.pas">
+      <Form>QR_Povezave</Form>
+      <DesignClass>TQuickRep</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Odjava\FormRacunToReta.pas">
+      <Form>frmRacunToReta</Form>
+    </DCCReference>
+    <DCCReference Include="..\Odjava\FormTermini_GF.pas">
+      <Form>frmTermini_GF</Form>
+    </DCCReference>
+    <DCCReference Include="..\Odjava\FormZnekPopust.pas">
+      <Form>frmZnekPopust</Form>
+    </DCCReference>
+    <DCCReference Include="..\Odjava\KasaTiskalnik.pas" />
+    <DCCReference Include="..\Odjava\tiskalnik.pas" />
+    <DCCReference Include="..\Opombe\DataOpombe.pas">
+      <Form>dmOpombe</Form>
+      <DesignClass>TDataModule</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Opombe\DialogOpombe.pas">
+      <Form>dlgOpombe</Form>
+    </DCCReference>
+    <DCCReference Include="..\prijava\DataPremestitve.pas">
+      <Form>dmPremestitve</Form>
+      <DesignClass>TDataModule</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\prijava\DataPrijava.pas">
+      <Form>dmPrijave</Form>
+      <DesignClass>TDataModule</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\prijava\DialogDodajStoritev.pas">
+      <Form>DlgDodajStoritev</Form>
+    </DCCReference>
+    <DCCReference Include="..\prijava\DialogDodatneStoritve.pas">
+      <Form>DlgDodatneStoritve</Form>
+    </DCCReference>
+    <DCCReference Include="..\prijava\DialogObroki.pas">
+      <Form>DlgObroki</Form>
+    </DCCReference>
+    <DCCReference Include="..\prijava\DialogPrijavaDogodka.pas">
+      <Form>dlgPrijavaDogodka</Form>
+    </DCCReference>
+    <DCCReference Include="..\prijava\DialogPrijave.pas">
+      <Form>dlgPrijave</Form>
+    </DCCReference>
+    <DCCReference Include="..\prijava\DialogSelitevObrata.pas">
+      <Form>dlgSelitevObrata</Form>
+    </DCCReference>
+    <DCCReference Include="..\prijava\FormGostPonudbe.pas">
+      <Form>frmGostPonudbe</Form>
+    </DCCReference>
+    <DCCReference Include="..\prijava\FormImpulziDS.pas">
+      <Form>frmImpulziDS</Form>
+    </DCCReference>
+    <DCCReference Include="..\prijava\FormListaGostov.pas">
+      <Form>frmListaGostov</Form>
+    </DCCReference>
+    <DCCReference Include="..\prijava\FormPrenosNPL.pas">
+      <Form>frmPrenos</Form>
+    </DCCReference>
+    <DCCReference Include="..\prijava\FormPrenosREZ.pas">
+      <Form>frmPrenosREZ</Form>
+    </DCCReference>
+    <DCCReference Include="..\prijava\FormPrijavaTipi.pas">
+      <Form>frmPrijavaTipi</Form>
+    </DCCReference>
+    <DCCReference Include="..\prijava\FormQR_CrmIzjava.pas">
+      <Form>frmCrmIzjava</Form>
+    </DCCReference>
+    <DCCReference Include="..\prijava\FormQR_ImpulziDS.pas">
+      <Form>QR_ImpulziDS</Form>
+      <DesignClass>TQuickRep</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\prijava\FormQR_Obrazec_Morje.pas">
+      <Form>QR_Obrazec_Morje</Form>
+      <DesignClass>TQuickRep</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\prijava\FormQR_Obrazec_Sava.pas">
+      <Form>QR_Obrazec_Sava</Form>
+      <DesignClass>TQuickRep</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\prijava\FormQR_Potrdilo.pas">
+      <Form>QR_Potrdilo</Form>
+      <DesignClass>TQuickRep</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\prijava\FormQR_PripravaKartPrij.pas">
+      <Form>QR_PripravaKartPrij</Form>
+      <DesignClass>TQuickRep</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\prijava\FormRooming.pas">
+      <Form>frmRooming</Form>
+    </DCCReference>
+    <DCCReference Include="..\prijava\FormScanDokumenti.pas">
+      <Form>frmScanDokumenti</Form>
+    </DCCReference>
+    <DCCReference Include="..\prijava\FormSeznamRez.pas">
+      <Form>frmSeznamRez</Form>
+    </DCCReference>
+    <DCCReference Include="..\prijava\MAIN.PAS">
+      <Form>MainForm</Form>
+    </DCCReference>
+    <DCCReference Include="..\QrPrev\qr4const_SLO.pas" />
+    <DCCReference Include="..\QrPrev\qrprev.pas">
+      <Form>QRStandardPreview</Form>
+    </DCCReference>
+    <DCCReference Include="..\recepcija\DataAIPogodbe.pas">
+      <Form>dmAIPogodbe</Form>
+      <DesignClass>TDataModule</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\recepcija\DataAIRezervacije.pas">
+      <Form>dmAIRezervacije</Form>
+      <DesignClass>TDataModule</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\recepcija\DataAutoincBlokirane.pas">
+      <Form>dmAIBlokirane</Form>
+      <DesignClass>TDataModule</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\recepcija\DataBlokirane.pas">
+      <Form>dmBlokirane</Form>
+      <DesignClass>TDataModule</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\recepcija\DataCeneCenika.pas">
+      <Form>dmCeneCenika</Form>
+      <DesignClass>TDataModule</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\recepcija\DataCeneEnostavneStoritve.pas" />
+    <DCCReference Include="..\recepcija\DataCeneOsnova.pas">
+      <Form>dmCeneOsnova</Form>
+      <DesignClass>TDataModule</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\recepcija\DataCeneSestave.pas">
+      <Form>dmCeneSestave</Form>
+      <DesignClass>TDataModule</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\recepcija\DataCenikOsnova.pas">
+      <Form>dmCenikOsnova</Form>
+      <DesignClass>TDataModule</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\recepcija\DataDolocila.pas">
+      <Form>dmDolocila</Form>
+      <DesignClass>TDataModule</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\recepcija\DataDolocilaOsnova.pas">
+      <Form>dmDolocilaOsnova</Form>
+      <DesignClass>TDataModule</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\recepcija\DataGostiIzbira.pas">
+      <Form>dmGostiIzbira</Form>
+      <DesignClass>TDataModule</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\recepcija\DataImena.pas">
+      <Form>dmImena</Form>
+      <DesignClass>TDataModule</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\recepcija\DataJezikovneSkupine.pas">
+      <Form>dmJS</Form>
+      <DesignClass>TDataModule</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\recepcija\DataPlacilaRez.pas">
+      <Form>dmPlacilaRez</Form>
+      <DesignClass>TDataModule</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\recepcija\DataPogodbe.pas">
+      <Form>dmPogodbe</Form>
+      <DesignClass>TDataModule</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\recepcija\DataPogodbeOsnova.pas">
+      <Form>dmPogodbeOsnova</Form>
+      <DesignClass>TDataModule</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\recepcija\DataRezervacije.pas">
+      <Form>dmGlaveRezervacij</Form>
+      <DesignClass>TDataModule</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\recepcija\DataSestava.pas">
+      <Form>dmSestava</Form>
+      <DesignClass>TDataModule</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\recepcija\DataSestavaOsnova.pas">
+      <Form>dmSestavaOsnova</Form>
+      <DesignClass>TDataModule</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\recepcija\DataSobeRezervacije.pas">
+      <Form>dmSobeRezervacije</Form>
+      <DesignClass>TDataModule</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\recepcija\DataStoritveRezervacije.pas">
+      <Form>dmStoritveRezervacije</Form>
+      <DesignClass>TDataModule</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\recepcija\DataTipiProstorov.pas">
+      <Form>dmTipiProstorov</Form>
+      <DesignClass>TDataModule</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\recepcija\DataValutaIzbira.pas">
+      <Form>dmValutaIzbira</Form>
+      <DesignClass>TDataModule</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\recepcija\DialogDolocila.pas">
+      <Form>dlgDolocila</Form>
+    </DCCReference>
+    <DCCReference Include="..\recepcija\DialogKriterijRezervacije.pas">
+      <Form>dlgKriterijRezervacije</Form>
+    </DCCReference>
+    <DCCReference Include="..\recepcija\DialogRezervacije.pas">
+      <Form>dlgRezervacije</Form>
+    </DCCReference>
+    <DCCReference Include="..\recepcija\DialogRezerv_obroki.pas">
+      <Form>dlgRezerv_obroki</Form>
+    </DCCReference>
+    <DCCReference Include="..\recepcija\DialogSobeRezervacije.pas">
+      <Form>dlgSobeRezervacije</Form>
+    </DCCReference>
+    <DCCReference Include="..\recepcija\FormBlokirane.pas">
+      <Form>frmBlokirane</Form>
+    </DCCReference>
+    <DCCReference Include="..\recepcija\FormDodajBlokirano.pas">
+      <Form>frmDodajBlokirano</Form>
+    </DCCReference>
+    <DCCReference Include="..\recepcija\FormHitraStoritev.pas">
+      <Form>frmHitraStoritev</Form>
+    </DCCReference>
+    <DCCReference Include="..\recepcija\FormIzbiraDokumenta.pas">
+      <Form>frmIzbiraDokumenta</Form>
+    </DCCReference>
+    <DCCReference Include="..\recepcija\FormIzbiraProstora.pas">
+      <Form>frmIzbiraProstora</Form>
+    </DCCReference>
+    <DCCReference Include="..\recepcija\FormIzpisAvRacuna.pas">
+      <Form>frmIzpisAvRacuna</Form>
+    </DCCReference>
+    <DCCReference Include="..\recepcija\FormIzpisRezervacij.pas">
+      <Form>frmIzpisRezervacij</Form>
+    </DCCReference>
+    <DCCReference Include="..\recepcija\FormPlacilaRez.pas">
+      <Form>frmPlacilaRez</Form>
+    </DCCReference>
+    <DCCReference Include="..\recepcija\FormPogodbeniCenik.pas">
+      <Form>frmPogodbeniCenik</Form>
+    </DCCReference>
+    <DCCReference Include="..\recepcija\FormPogPopust.pas">
+      <Form>frmPogPopust</Form>
+    </DCCReference>
+    <DCCReference Include="..\recepcija\FormQR_Delfin_poloznica_upn.pas">
+      <Form>QR_Delfin_Poloznica_upn</Form>
+      <DesignClass>TQuickRep</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\recepcija\FormRezervacije.pas">
+      <Form>frmRezervacije</Form>
+    </DCCReference>
+    <DCCReference Include="..\recepcija\RecpGlob.pas">
+      <Form>dmRecpGlob</Form>
+      <DesignClass>TDataModule</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\recepcija\RecpWord.pas" />
+    <DCCReference Include="..\recepcija\Rezervacije.pas" />
+    <DCCReference Include="..\recp_base\FormDodajPartnerPopusti.pas">
+      <Form>frmDodajPartner_P</Form>
+    </DCCReference>
+    <DCCReference Include="..\recp_base\FormDodajProstor_telefon.pas">
+      <Form>frmDodajSoba_tel</Form>
+    </DCCReference>
+    <DCCReference Include="..\recp_base\FormPartnerPopusti.pas">
+      <Form>frmPartnerPopusti</Form>
+    </DCCReference>
+    <DCCReference Include="..\recp_base\FormProstor_telefon.pas">
+      <Form>frmProstor_telefon</Form>
+    </DCCReference>
+    <DCCReference Include="..\recp_base\FormQRPartnerPopusti.pas">
+      <Form>QRPartnerPopust</Form>
+    </DCCReference>
+    <DCCReference Include="..\Recp_skupni\AsciiStandard.pas" />
+    <DCCReference Include="..\Recp_skupni\DataAITelPrij.pas">
+      <Form>dmAITelPrij</Form>
+      <DesignClass>TDataModule</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Recp_skupni\DataCheckPTT.pas">
+      <Form>dmCheckPTT</Form>
+      <DesignClass>TDataModule</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Recp_skupni\DataPartner.pas">
+      <Form>dmPartner</Form>
+      <DesignClass>TDataModule</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Recp_skupni\DataPrevod.pas">
+      <Form>dmPrevod</Form>
+      <DesignClass>TDataModule</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Recp_skupni\DataProstori.pas">
+      <Form>dmProstori</Form>
+      <DesignClass>TDataModule</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Recp_skupni\DataRec_init.pas">
+      <Form>dmRec_init</Form>
+      <DesignClass>TDataModule</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Recp_skupni\DataStor_Cenik.pas">
+      <Form>dmStor_Cenik</Form>
+      <DesignClass>TDataModule</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Recp_skupni\DataTecaji.pas">
+      <Form>dmTecaji</Form>
+      <DesignClass>TDataModule</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Recp_skupni\DataWIFI.pas">
+      <Form>dmWIFI</Form>
+      <DesignClass>TDataModule</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Recp_skupni\DialogPrioritete_Sifrant.pas">
+      <Form>Prioritete</Form>
+    </DCCReference>
+    <DCCReference Include="..\Recp_skupni\fidKeyCard.pas">
+      <Form>frmFidKC</Form>
+    </DCCReference>
+    <DCCReference Include="..\Recp_skupni\FormDelamPozor.pas">
+      <Form>frmDelamPozor</Form>
+    </DCCReference>
+    <DCCReference Include="..\Recp_skupni\FormHIToseba_nalepka.pas">
+      <Form>frmHIToseba_nalepka</Form>
+    </DCCReference>
+    <DCCReference Include="..\Recp_skupni\FormIzbiraBox.pas">
+      <Form>frmIzbiraBox</Form>
+    </DCCReference>
+    <DCCReference Include="..\Recp_skupni\FormListek.pas">
+      <Form>frmListek</Form>
+    </DCCReference>
+    <DCCReference Include="..\Recp_skupni\FormPosta.pas">
+      <Form>frmPosta</Form>
+    </DCCReference>
+    <DCCReference Include="..\Recp_skupni\FormPotrdiBox.pas">
+      <Form>frmPotrdiBox</Form>
+    </DCCReference>
+    <DCCReference Include="..\Recp_skupni\FormPrioritete_Sifrant.pas">
+      <Form>FrmPrioritete_Sifrant</Form>
+    </DCCReference>
+    <DCCReference Include="..\Recp_skupni\FormVoucher.pas">
+      <Form>frmVocher</Form>
+    </DCCReference>
+    <DCCReference Include="..\Recp_skupni\FormWIFI_kupon.pas">
+      <Form>frmWIFI_kupon</Form>
+    </DCCReference>
+    <DCCReference Include="..\Recp_skupni\Global_params.pas" />
+    <DCCReference Include="..\Recp_skupni\inhova.pas" />
+    <DCCReference Include="..\Recp_skupni\IzvozPodatkov.pas" />
+    <DCCReference Include="..\Recp_skupni\messaging.pas">
+      <Form>frmMessaging</Form>
+    </DCCReference>
+    <DCCReference Include="..\Recp_skupni\MetraTCPIP.pas" />
+    <DCCReference Include="..\Recp_skupni\OdjavaGlob.pas" />
+    <DCCReference Include="..\Recp_skupni\Onity.pas">
+      <Form>Onity_connect</Form>
+    </DCCReference>
+    <DCCReference Include="..\Recp_skupni\UnitPrevod.pas" />
+    <DCCReference Include="..\Recp_skupni\UnitPrivilegiji.pas" />
+    <DCCReference Include="..\Recp_skupni\VingCard.pas" />
+    <DCCReference Include="..\Rec_liste\DataListe.pas">
+      <Form>dmListe</Form>
+      <DesignClass>TDataModule</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Rec_liste\FormAktivneRezervacije.pas">
+      <Form>frmAktivneRezervacije</Form>
+    </DCCReference>
+    <DCCReference Include="..\Rec_liste\FormBlokiraneSobe.pas">
+      <Form>frmBlokiraneSobe</Form>
+    </DCCReference>
+    <DCCReference Include="..\Rec_liste\FormGibanjeZased.pas">
+      <Form>frmGibanjeZased</Form>
+    </DCCReference>
+    <DCCReference Include="..\Rec_liste\FormGostiABC.pas">
+      <Form>frmGostiABC</Form>
+    </DCCReference>
+    <DCCReference Include="..\Rec_liste\FormGosti_KK.pas">
+      <Form>frmGosti_KK</Form>
+    </DCCReference>
+    <DCCReference Include="..\Rec_liste\FormKnjigaGostov.pas">
+      <Form>frmKnjigaGostov</Form>
+    </DCCReference>
+    <DCCReference Include="..\Rec_liste\FormKuhinja.pas">
+      <Form>frmKuhinja</Form>
+    </DCCReference>
+    <DCCReference Include="..\Rec_liste\FormListaPrispeli.pas">
+      <Form>frmListaPrispeli</Form>
+    </DCCReference>
+    <DCCReference Include="..\Rec_liste\FormListaRezerv.pas">
+      <Form>frmListaRezerv</Form>
+    </DCCReference>
+    <DCCReference Include="..\Rec_liste\FormListaStoritve.pas">
+      <Form>frmListaStoritve</Form>
+    </DCCReference>
+    <DCCReference Include="..\Rec_liste\FormNapovedKuhinji.pas">
+      <Form>frmNapovedKuhinji</Form>
+    </DCCReference>
+    <DCCReference Include="..\Rec_liste\FormOdhodi.pas">
+      <Form>frmOdhodi</Form>
+    </DCCReference>
+    <DCCReference Include="..\Rec_liste\FormOdhodiRezervacije.pas">
+      <Form>frmOdhodiRezervacije</Form>
+    </DCCReference>
+    <DCCReference Include="..\Rec_liste\FormOdhodiSaldo.pas">
+      <Form>frmOdhodiSaldo</Form>
+    </DCCReference>
+    <DCCReference Include="..\Rec_liste\FormPredcasniOdh.pas">
+      <Form>frmPredcasniOdh</Form>
+    </DCCReference>
+    <DCCReference Include="..\Rec_liste\FormProsteSobe.pas">
+      <Form>frmProsteSobe</Form>
+    </DCCReference>
+    <DCCReference Include="..\Rec_liste\FormQR_aktivneRezrevacije.pas">
+      <Form>frmQR_aktivneRezervacije</Form>
+    </DCCReference>
+    <DCCReference Include="..\Rec_liste\FormQR_BlokiraneSobe.pas">
+      <Form>QRBlokiraneSobe</Form>
+    </DCCReference>
+    <DCCReference Include="..\Rec_liste\FormQR_GibanjeZased.pas">
+      <Form>QRGibanjeZased</Form>
+    </DCCReference>
+    <DCCReference Include="..\Rec_liste\FormQR_GostiABC.pas">
+      <Form>QRGostiABC</Form>
+    </DCCReference>
+    <DCCReference Include="..\Rec_liste\FormQR_KnjigaGostov.pas">
+      <Form>QRKnjigaGostov</Form>
+    </DCCReference>
+    <DCCReference Include="..\Rec_liste\FormQR_KnjigaGostovH.pas">
+      <Form>QRKnjigaGostovH</Form>
+    </DCCReference>
+    <DCCReference Include="..\Rec_liste\FormQR_KnjigaGostov_obrTT.pas">
+      <Form>QRKnjigaGostov_obrTT</Form>
+    </DCCReference>
+    <DCCReference Include="..\Rec_liste\FormQR_Kuhinja.pas">
+      <Form>QRKuhinja</Form>
+    </DCCReference>
+    <DCCReference Include="..\Rec_liste\FormQR_KuhinjaPregled.pas">
+      <Form>QRKuhinjaPregled</Form>
+    </DCCReference>
+    <DCCReference Include="..\Rec_liste\FormQR_Kuhinja_obr.pas">
+      <Form>QRKuhinja_obr</Form>
+    </DCCReference>
+    <DCCReference Include="..\Rec_liste\FormQR_Kuhinja_ZKV.pas">
+      <Form>QRKuhinja_ZKV</Form>
+    </DCCReference>
+    <DCCReference Include="..\Rec_liste\FormQR_Kuh_Stolpic.pas">
+      <Form>QRKuh_stolpic</Form>
+    </DCCReference>
+    <DCCReference Include="..\Rec_liste\FormQR_ListaPrispeli.pas">
+      <Form>QRListaPrispeli</Form>
+    </DCCReference>
+    <DCCReference Include="..\Rec_liste\FormQR_ListaRezerv.pas">
+      <Form>QRListRezerv</Form>
+    </DCCReference>
+    <DCCReference Include="..\Rec_liste\FormQR_ListaStoritve.pas">
+      <Form>QRListaStoritve</Form>
+    </DCCReference>
+    <DCCReference Include="..\Rec_liste\FormQR_ListaUNZ.pas">
+      <Form>QRListaUNZ</Form>
+    </DCCReference>
+    <DCCReference Include="..\Rec_liste\FormQR_NapovedKuhinji.pas">
+      <Form>QRNapovedKuh</Form>
+    </DCCReference>
+    <DCCReference Include="..\Rec_liste\FormQR_ObracTT.pas">
+      <Form>QR_ObracunTT</Form>
+      <DesignClass>TQuickRep</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Rec_liste\FormQR_Odhodi.pas">
+      <Form>QROdhodi</Form>
+    </DCCReference>
+    <DCCReference Include="..\Rec_liste\FormQR_OdhodiRezervacije.pas">
+      <Form>QROdhodiRezervacije</Form>
+    </DCCReference>
+    <DCCReference Include="..\Rec_liste\FormQR_OdhodiSaldo.pas">
+      <Form>QROdhodiSaldo</Form>
+    </DCCReference>
+    <DCCReference Include="..\Rec_liste\FormQR_PredcasniOdh.pas">
+      <Form>QRPredcasniOdh</Form>
+    </DCCReference>
+    <DCCReference Include="..\Rec_liste\FormQR_PregledSob.pas">
+      <Form>QRPregledSob</Form>
+    </DCCReference>
+    <DCCReference Include="..\Rec_liste\FormQR_ProsteSobe.pas">
+      <Form>QRListProsteSobe</Form>
+    </DCCReference>
+    <DCCReference Include="..\Rec_liste\FormQR_SeznamProstih.pas">
+      <Form>QRSeznamProstih</Form>
+    </DCCReference>
+    <DCCReference Include="..\Rec_liste\FormQR_SeznamSob.pas">
+      <Form>QR_SeznamSob</Form>
+    </DCCReference>
+    <DCCReference Include="..\Rec_liste\FormQR_Sobarice.pas">
+      <Form>QRSobarice</Form>
+    </DCCReference>
+    <DCCReference Include="..\Rec_liste\FormQR_StatusiGostov.pas">
+      <Form>QRStatusiGostov</Form>
+    </DCCReference>
+    <DCCReference Include="..\Rec_liste\FormQR_ZasedTipi.pas">
+      <Form>QRZasedTipi</Form>
+    </DCCReference>
+    <DCCReference Include="..\Rec_liste\FormRecListe.pas">
+      <Form>frmRecListe</Form>
+    </DCCReference>
+    <DCCReference Include="..\Rec_liste\FormSobarice.pas">
+      <Form>frmSobarice</Form>
+    </DCCReference>
+    <DCCReference Include="..\Rec_liste\FormStatusiGostov.pas">
+      <Form>frmStatusiGostov</Form>
+    </DCCReference>
+    <DCCReference Include="..\Rec_liste\FormUNZ.pas">
+      <Form>frmUNZ</Form>
+    </DCCReference>
+    <DCCReference Include="..\Rec_liste\FormZasedTipi.pas">
+      <Form>frmZasedTipi</Form>
+    </DCCReference>
+    <DCCReference Include="..\Skupni\BazeROS.pas">
+      <Form>dmBazeROS</Form>
+      <DesignClass>TDataModule</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Skupni\DataAIGosti.pas">
+      <Form>dmAIGosti</Form>
+      <DesignClass>TDataModule</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Skupni\DataAIOsnova.pas">
+      <Form>dmAIOsnova</Form>
+      <DesignClass>TDataModule</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Skupni\DataAIOsnovaSeq.pas">
+      <Form>dmAIOsnovaSeq</Form>
+      <DesignClass>TDataModule</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Skupni\DataAIOsnovaSeqRCP.pas">
+      <Form>dmAIOsnovaSeqRCP</Form>
+      <DesignClass>TDataModule</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Skupni\DataGosti.pas">
+      <Form>dmGosti</Form>
+      <DesignClass>TDataModule</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Skupni\DataKronologija.pas">
+      <Form>dmKronologija</Form>
+      <DesignClass>TDataModule</DesignClass>
+    </DCCReference>
+    <DCCReference Include="..\Skupni\DelphiZXIngQRCode.pas" />
+    <DCCReference Include="..\Skupni\DialogGosti.pas">
+      <Form>dlgGosti</Form>
+    </DCCReference>
+    <DCCReference Include="..\Skupni\DialogGostiHitro.pas">
+      <Form>dlgGostiHitro</Form>
+    </DCCReference>
+    <DCCReference Include="..\Skupni\DialogSpoli.pas">
+      <Form>DlgSpoli</Form>
+    </DCCReference>
+    <DCCReference Include="..\Skupni\FormCitanjeOsebe.pas">
+      <Form>FrmCitanjeOsebe</Form>
+    </DCCReference>
+    <DCCReference Include="..\Skupni\FormCitanjeOsebeAd.pas">
+      <Form>FrmCitanjeOsebeAd</Form>
+    </DCCReference>
+    <DCCReference Include="..\Skupni\FormSpremeniGeslo.pas">
+      <Form>frmSpremeniGeslo</Form>
+    </DCCReference>
+    <DCCReference Include="..\Skupni\FrmPartnerOracle.pas">
+      <Form>FrmPartnerSQL</Form>
+    </DCCReference>
+    <DCCReference Include="..\Skupni\Globals.pas" />
+    <DCCReference Include="..\Skupni\UnitListeREC.pas" />
+    <DCCReference Include="..\Telefon\MailSlotUtils.pas" />
+    <DCCReference Include="DataZasedenost.pas">
+      <Form>dmZasedenost</Form>
+      <DesignClass>TDataModule</DesignClass>
+    </DCCReference>
+    <DCCReference Include="Dfvizitk.pas">
+      <Form>frmVizitka</Form>
+    </DCCReference>
+    <DCCReference Include="DialogBarve.pas">
+      <Form>dlgBarveTabela</Form>
+    </DCCReference>
+    <DCCReference Include="DialogHotel.pas">
+      <Form>dlgHotel</Form>
+    </DCCReference>
+    <DCCReference Include="DialogPlahta.pas">
+      <Form>dlgPlahta</Form>
+    </DCCReference>
+    <DCCReference Include="DialogPlahta_DP.pas">
+      <Form>dlgPlahta_DP</Form>
+    </DCCReference>
+    <DCCReference Include="DialogStatSobe.pas">
+      <Form>dlgStatSobe</Form>
+    </DCCReference>
+    <DCCReference Include="FormCNS.pas">
+      <Form>frmCNS</Form>
+    </DCCReference>
+    <DCCReference Include="FormInfoBon.pas">
+      <Form>frmInfoBon</Form>
+    </DCCReference>
+    <DCCReference Include="FormIzpisPlahta.pas">
+      <Form>FrmIzpisPlahta</Form>
+    </DCCReference>
+    <DCCReference Include="FormMailToPayTV.pas">
+      <Form>frmMailToPayTV</Form>
+    </DCCReference>
+    <DCCReference Include="FormOpombeCrmGost.pas">
+      <Form>frmOpombeCRMGost</Form>
+    </DCCReference>
+    <DCCReference Include="FormPonudbe.pas">
+      <Form>frmPonudbe</Form>
+    </DCCReference>
+    <DCCReference Include="FormPrenosCrm.pas">
+      <Form>frmPrenosCRM</Form>
+    </DCCReference>
+    <DCCReference Include="FormQR_SaldoSobe.pas">
+      <Form>QRSaldoSobe</Form>
+    </DCCReference>
+    <DCCReference Include="FormQR_StoritveGostov.pas">
+      <Form>QRStoritveGostov</Form>
+    </DCCReference>
+    <DCCReference Include="FormRecpMainHotel.pas">
+      <Form>frmRecpMain</Form>
+    </DCCReference>
+    <DCCReference Include="FormSaldoSobe.pas">
+      <Form>frmPodatkiSobe</Form>
+    </DCCReference>
+    <DCCReference Include="FormSobeRajoni.pas">
+      <Form>frmSobeRajoni</Form>
+    </DCCReference>
+    <DCCReference Include="FormSprememba.pas">
+      <Form>frmSprememba</Form>
+    </DCCReference>
+    <DCCReference Include="FormStatSobe.pas">
+      <Form>frmStatSobe</Form>
+    </DCCReference>
+    <DCCReference Include="FormZasedenostSobe.pas">
+      <Form>frmZasedenostSobe</Form>
+    </DCCReference>
+    <DCCReference Include="FormZgodovinaGosta.pas">
+      <Form>frmZgodovinaGosta</Form>
+    </DCCReference>
+    <DCCReference Include="MenuRezv.pas">
+      <Form>frmMenuRcp</Form>
+    </DCCReference>
+    <None Include="..\BUILD\IniRCPS.ini" />
+  </ItemGroup>
+</Project>
+<!-- EurekaLog First Line
+[Exception Log]
+EurekaLog Version=6104
+Activate=1
+Activate Handle=0
+Save Log File=1
+Foreground Tab=0
+Freeze Activate=0
+Freeze Timeout=1
+SMTP From=eurekalog@email.com
+SMTP Host=
+SMTP Port=25
+SMTP UserID=
+SMTP Password=
+Append to Log=0
+TerminateBtn Operation=2
+Errors Number=32
+Errors Terminate=3
+Email Address=
+Email Object=
+Email Send Options=0
+Output Path=
+Encrypt Password=
+AutoCloseDialogSecs=0
+WebSendMode=4
+SupportULR=
+HTMLLayout Count=15
+HTMLLine0="%3Chtml%3E"
+HTMLLine1="  %3Chead%3E"
+HTMLLine2="  %3C/head%3E"
+HTMLLine3="  %3Cbody TopMargin=10 LeftMargin=10%3E"
+HTMLLine4="    %3Ctable width="100%%" border="0"%3E"
+HTMLLine5="      %3Ctr%3E"
+HTMLLine6="        %3Ctd nowrap%3E"
+HTMLLine7="          %3Cfont face="Lucida Console, Courier" size="2"%3E"
+HTMLLine8="            %3C%%HTML_TAG%%%3E"
+HTMLLine9="          %3C/font%3E"
+HTMLLine10="        %3C/td%3E"
+HTMLLine11="      %3C/tr%3E"
+HTMLLine12="    %3C/table%3E"
+HTMLLine13="  %3C/body%3E"
+HTMLLine14="%3C/html%3E"
+AutoCrashOperation=2
+AutoCrashNumber=10
+AutoCrashMinutes=1
+WebURL=http://bug.ros.si/
+WebUserID=
+WebPassword=
+WebPort=80
+AttachedFiles=
+ProxyURL=
+ProxyUser=
+ProxyPassword=
+ProxyPort=8080
+TrakerUser=branko.lukman@ros.si
+TrakerPassword=pr1v4cy
+TrakerAssignTo=branko.lukman@ros.si
+TrakerProject=RECEPCIJA
+TrakerCategory=NAPAKE
+TrakerTrialID=
+ZipPassword=
+PreBuildEvent=
+PostSuccessfulBuildEvent=
+PostFailureBuildEvent=
+ExceptionDialogType=3
+Count=0
+EMail Message Line Count=0
+loNoDuplicateErrors=0
+loAppendReproduceText=0
+loDeleteLogAtVersionChange=0
+loAddComputerNameInLogFileName=0
+loSaveModulesAndProcessesSections=1
+loSaveAssemblerAndCPUSections=1
+soAppStartDate=1
+soAppName=1
+soAppVersionNumber=1
+soAppParameters=1
+soAppCompilationDate=1
+soAppUpTime=1
+soExcDate=1
+soExcAddress=1
+soExcModuleName=1
+soExcModuleVersion=1
+soExcType=1
+soExcMessage=1
+soExcID=1
+soExcCount=1
+soExcStatus=1
+soExcNote=1
+soUserID=1
+soUserName=1
+soUserEmail=1
+soUserPrivileges=1
+soUserCompany=1
+soActCtlsFormClass=1
+soActCtlsFormText=1
+soActCtlsControlClass=1
+soActCtlsControlText=1
+soCmpName=1
+soCmpTotalMemory=1
+soCmpFreeMemory=1
+soCmpTotalDisk=1
+soCmpFreeDisk=1
+soCmpSysUpTime=1
+soCmpProcessor=1
+soCmpDisplayMode=1
+soCmpDisplayDPI=1
+soCmpVideoCard=1
+soCmpPrinter=1
+soOSType=1
+soOSBuildN=1
+soOSUpdate=1
+soOSLanguage=1
+soOSCharset=1
+soNetIP=1
+soNetSubmask=1
+soNetGateway=1
+soNetDNS1=1
+soNetDNS2=1
+soNetDHCP=1
+soCustomData=1
+sndShowSendDialog=1
+sndShowSuccessFailureMsg=0
+sndSendEntireLog=0
+sndSendXMLLogCopy=0
+sndSendScreenshot=1
+sndUseOnlyActiveWindow=0
+sndSendLastHTMLPage=1
+sndSendInSeparatedThread=0
+sndAddDateInFileName=0
+sndAddComputerNameInFileName=0
+edoSendErrorReportChecked=0
+edoAttachScreenshotChecked=1
+edoShowCopyToClipOption=1
+edoShowDetailsButton=1
+edoShowInDetailedMode=0
+edoShowInTopMostMode=0
+edoUseEurekaLogLookAndFeel=0
+edoShowSendErrorReportOption=1
+edoShowAttachScreenshotOption=1
+edoShowCustomButton=0
+csoShowDLLs=1
+csoShowBPLs=1
+csoShowBorlandThreads=1
+csoShowWindowsThreads=1
+csoDoNotStoreProcNames=0
+boPauseBorlandThreads=0
+boDoNotPauseMainThread=0
+boPauseWindowsThreads=0
+boUseMainModuleOptions=1
+boCopyLogInCaseOfError=1
+boSaveCompressedCopyInCaseOfError=0
+boHandleSafeCallExceptions=1
+boCallRTLExceptionEvent=0
+boCatchHandledExceptions=0
+loCatchLeaks=0
+loGroupsSonLeaks=1
+loHideBorlandLeaks=1
+loFreeAllLeaks=1
+loCatchLeaksExceptions=1
+cfoReduceFileSize=1
+cfoCheckFileCorruption=0
+cfoUseEL7=0
+Count mtInformationMsgCaption=1
+mtInformationMsgCaption0="Information."
+Count mtQuestionMsgCaption=1
+mtQuestionMsgCaption0="Question."
+Count mtErrorMsgCaption=1
+mtErrorMsgCaption0="Error."
+Count mtDialog_Caption=1
+mtDialog_Caption0="Error occurred"
+Count mtDialog_ErrorMsgCaption=2
+mtDialog_ErrorMsgCaption0="An error has occurred during program execution."
+mtDialog_ErrorMsgCaption1="Please read the following information for further details."
+Count mtDialog_GeneralCaption=1
+mtDialog_GeneralCaption0="General"
+Count mtDialog_GeneralHeader=1
+mtDialog_GeneralHeader0="General Information"
+Count mtDialog_CallStackCaption=1
+mtDialog_CallStackCaption0="Call Stack"
+Count mtDialog_CallStackHeader=1
+mtDialog_CallStackHeader0="Call Stack Information"
+Count mtDialog_ModulesCaption=1
+mtDialog_ModulesCaption0="Modules"
+Count mtDialog_ModulesHeader=1
+mtDialog_ModulesHeader0="Modules Information"
+Count mtDialog_ProcessesCaption=1
+mtDialog_ProcessesCaption0="Processes"
+Count mtDialog_ProcessesHeader=1
+mtDialog_ProcessesHeader0="Processes Information"
+Count mtDialog_AsmCaption=1
+mtDialog_AsmCaption0="Assembler"
+Count mtDialog_AsmHeader=1
+mtDialog_AsmHeader0="Assembler Information"
+Count mtDialog_CPUCaption=1
+mtDialog_CPUCaption0="CPU"
+Count mtDialog_CPUHeader=1
+mtDialog_CPUHeader0="CPU Information"
+Count mtDialog_OKButtonCaption=1
+mtDialog_OKButtonCaption0="%26OK"
+Count mtDialog_TerminateButtonCaption=1
+mtDialog_TerminateButtonCaption0="%26Terminate"
+Count mtDialog_RestartButtonCaption=1
+mtDialog_RestartButtonCaption0="%26Restart"
+Count mtDialog_DetailsButtonCaption=1
+mtDialog_DetailsButtonCaption0="%26Details"
+Count mtDialog_CustomButtonCaption=1
+mtDialog_CustomButtonCaption0="%26Help"
+Count mtDialog_SendMessage=1
+mtDialog_SendMessage0="%26Send this error via Internet"
+Count mtDialog_ScreenshotMessage=1
+mtDialog_ScreenshotMessage0="%26Attach a Screenshot image"
+Count mtDialog_CopyMessage=1
+mtDialog_CopyMessage0="%26Copy to Clipboard"
+Count mtDialog_SupportMessage=1
+mtDialog_SupportMessage0="Go to the Support Page"
+Count mtMSDialog_ErrorMsgCaption=1
+mtMSDialog_ErrorMsgCaption0="The application has encountered a problem. We are sorry for the inconvenience."
+Count mtMSDialog_RestartCaption=1
+mtMSDialog_RestartCaption0="Restart application."
+Count mtMSDialog_TerminateCaption=1
+mtMSDialog_TerminateCaption0="Terminate application."
+Count mtMSDialog_PleaseCaption=1
+mtMSDialog_PleaseCaption0="Please tell us about this problem."
+Count mtMSDialog_DescriptionCaption=1
+mtMSDialog_DescriptionCaption0="We have created an error report that you can send to us. We will treat this report as confidential and anonymous."
+Count mtMSDialog_SeeDetailsCaption=1
+mtMSDialog_SeeDetailsCaption0="To see what data the error report contains,"
+Count mtMSDialog_SeeClickCaption=1
+mtMSDialog_SeeClickCaption0="click here."
+Count mtMSDialog_HowToReproduceCaption=1
+mtMSDialog_HowToReproduceCaption0="What were you doing when the problem happened (optional)?"
+Count mtMSDialog_EmailCaption=1
+mtMSDialog_EmailCaption0="Email address (optional):"
+Count mtMSDialog_SendButtonCaption=1
+mtMSDialog_SendButtonCaption0="%26Send Error Report"
+Count mtMSDialog_NoSendButtonCaption=1
+mtMSDialog_NoSendButtonCaption0="%26Don't Send"
+Count mtLog_AppHeader=1
+mtLog_AppHeader0="Application"
+Count mtLog_AppStartDate=1
+mtLog_AppStartDate0="Start Date"
+Count mtLog_AppName=1
+mtLog_AppName0="Name/Description"
+Count mtLog_AppVersionNumber=1
+mtLog_AppVersionNumber0="Version Number"
+Count mtLog_AppParameters=1
+mtLog_AppParameters0="Parameters"
+Count mtLog_AppCompilationDate=1
+mtLog_AppCompilationDate0="Compilation Date"
+Count mtLog_AppUpTime=1
+mtLog_AppUpTime0="Up Time"
+Count mtLog_ExcHeader=1
+mtLog_ExcHeader0="Exception"
+Count mtLog_ExcDate=1
+mtLog_ExcDate0="Date"
+Count mtLog_ExcAddress=1
+mtLog_ExcAddress0="Address"
+Count mtLog_ExcModuleName=1
+mtLog_ExcModuleName0="Module Name"
+Count mtLog_ExcModuleVersion=1
+mtLog_ExcModuleVersion0="Module Version"
+Count mtLog_ExcType=1
+mtLog_ExcType0="Type"
+Count mtLog_ExcMessage=1
+mtLog_ExcMessage0="Message"
+Count mtLog_ExcID=1
+mtLog_ExcID0="ID"
+Count mtLog_ExcCount=1
+mtLog_ExcCount0="Count"
+Count mtLog_ExcStatus=1
+mtLog_ExcStatus0="Status"
+Count mtLog_ExcNote=1
+mtLog_ExcNote0="Note"
+Count mtLog_UserHeader=1
+mtLog_UserHeader0="User"
+Count mtLog_UserID=1
+mtLog_UserID0="ID"
+Count mtLog_UserName=1
+mtLog_UserName0="Name"
+Count mtLog_UserEmail=1
+mtLog_UserEmail0="Email"
+Count mtLog_UserCompany=1
+mtLog_UserCompany0="Company"
+Count mtLog_UserPrivileges=1
+mtLog_UserPrivileges0="Privileges"
+Count mtLog_ActCtrlsHeader=1
+mtLog_ActCtrlsHeader0="Active Controls"
+Count mtLog_ActCtrlsFormClass=1
+mtLog_ActCtrlsFormClass0="Form Class"
+Count mtLog_ActCtrlsFormText=1
+mtLog_ActCtrlsFormText0="Form Text"
+Count mtLog_ActCtrlsControlClass=1
+mtLog_ActCtrlsControlClass0="Control Class"
+Count mtLog_ActCtrlsControlText=1
+mtLog_ActCtrlsControlText0="Control Text"
+Count mtLog_CmpHeader=1
+mtLog_CmpHeader0="Computer"
+Count mtLog_CmpName=1
+mtLog_CmpName0="Name"
+Count mtLog_CmpTotalMemory=1
+mtLog_CmpTotalMemory0="Total Memory"
+Count mtLog_CmpFreeMemory=1
+mtLog_CmpFreeMemory0="Free Memory"
+Count mtLog_CmpTotalDisk=1
+mtLog_CmpTotalDisk0="Total Disk"
+Count mtLog_CmpFreeDisk=1
+mtLog_CmpFreeDisk0="Free Disk"
+Count mtLog_CmpSystemUpTime=1
+mtLog_CmpSystemUpTime0="System Up Time"
+Count mtLog_CmpProcessor=1
+mtLog_CmpProcessor0="Processor"
+Count mtLog_CmpDisplayMode=1
+mtLog_CmpDisplayMode0="Display Mode"
+Count mtLog_CmpDisplayDPI=1
+mtLog_CmpDisplayDPI0="Display DPI"
+Count mtLog_CmpVideoCard=1
+mtLog_CmpVideoCard0="Video Card"
+Count mtLog_CmpPrinter=1
+mtLog_CmpPrinter0="Printer"
+Count mtLog_OSHeader=1
+mtLog_OSHeader0="Operating System"
+Count mtLog_OSType=1
+mtLog_OSType0="Type"
+Count mtLog_OSBuildN=1
+mtLog_OSBuildN0="Build #"
+Count mtLog_OSUpdate=1
+mtLog_OSUpdate0="Update"
+Count mtLog_OSLanguage=1
+mtLog_OSLanguage0="Language"
+Count mtLog_OSCharset=1
+mtLog_OSCharset0="Charset"
+Count mtLog_NetHeader=1
+mtLog_NetHeader0="Network"
+Count mtLog_NetIP=1
+mtLog_NetIP0="IP Address"
+Count mtLog_NetSubmask=1
+mtLog_NetSubmask0="Submask"
+Count mtLog_NetGateway=1
+mtLog_NetGateway0="Gateway"
+Count mtLog_NetDNS1=1
+mtLog_NetDNS10="DNS 1"
+Count mtLog_NetDNS2=1
+mtLog_NetDNS20="DNS 2"
+Count mtLog_NetDHCP=1
+mtLog_NetDHCP0="DHCP"
+Count mtLog_CustInfoHeader=1
+mtLog_CustInfoHeader0="Custom Information"
+Count mtCallStack_Address=1
+mtCallStack_Address0="Address"
+Count mtCallStack_Name=1
+mtCallStack_Name0="Module"
+Count mtCallStack_Unit=1
+mtCallStack_Unit0="Unit"
+Count mtCallStack_Class=1
+mtCallStack_Class0="Class"
+Count mtCallStack_Procedure=1
+mtCallStack_Procedure0="Procedure/Method"
+Count mtCallStack_Line=1
+mtCallStack_Line0="Line"
+Count mtCallStack_MainThread=1
+mtCallStack_MainThread0="Main"
+Count mtCallStack_ExceptionThread=1
+mtCallStack_ExceptionThread0="Exception Thread"
+Count mtCallStack_RunningThread=1
+mtCallStack_RunningThread0="Running Thread"
+Count mtCallStack_CallingThread=1
+mtCallStack_CallingThread0="Calling Thread"
+Count mtCallStack_ThreadID=1
+mtCallStack_ThreadID0="ID"
+Count mtCallStack_ThreadPriority=1
+mtCallStack_ThreadPriority0="Priority"
+Count mtCallStack_ThreadClass=1
+mtCallStack_ThreadClass0="Class"
+Count mtCallStack_LeakCaption=1
+mtCallStack_LeakCaption0="Memory Leak"
+Count mtCallStack_LeakData=1
+mtCallStack_LeakData0="Data"
+Count mtCallStack_LeakType=1
+mtCallStack_LeakType0="Type"
+Count mtCallStack_LeakSize=1
+mtCallStack_LeakSize0="Total size"
+Count mtCallStack_LeakCount=1
+mtCallStack_LeakCount0="Count"
+Count mtSendDialog_Caption=1
+mtSendDialog_Caption0="Send."
+Count mtSendDialog_Message=1
+mtSendDialog_Message0="Message"
+Count mtSendDialog_Resolving=1
+mtSendDialog_Resolving0="Resolving DNS..."
+Count mtSendDialog_Login=1
+mtSendDialog_Login0="Login..."
+Count mtSendDialog_Connecting=1
+mtSendDialog_Connecting0="Connecting with server..."
+Count mtSendDialog_Connected=1
+mtSendDialog_Connected0="Connected with server."
+Count mtSendDialog_Sending=1
+mtSendDialog_Sending0="Sending message..."
+Count mtSendDialog_Sent=1
+mtSendDialog_Sent0="Message sent."
+Count mtSendDialog_SelectProject=1
+mtSendDialog_SelectProject0="Select project..."
+Count mtSendDialog_Searching=1
+mtSendDialog_Searching0="Searching..."
+Count mtSendDialog_Modifying=1
+mtSendDialog_Modifying0="Modifying..."
+Count mtSendDialog_Disconnecting=1
+mtSendDialog_Disconnecting0="Disconnecting..."
+Count mtSendDialog_Disconnected=1
+mtSendDialog_Disconnected0="Disconnected."
+Count mtReproduceDialog_Caption=1
+mtReproduceDialog_Caption0="Request"
+Count mtReproduceDialog_Request=1
+mtReproduceDialog_Request0="Please describe the steps to reproduce the error:"
+Count mtReproduceDialog_OKButtonCaption=1
+mtReproduceDialog_OKButtonCaption0="%26OK"
+Count mtModules_Handle=1
+mtModules_Handle0="Handle"
+Count mtModules_Name=1
+mtModules_Name0="Name"
+Count mtModules_Description=1
+mtModules_Description0="Description"
+Count mtModules_Version=1
+mtModules_Version0="Version"
+Count mtModules_Size=1
+mtModules_Size0="Size"
+Count mtModules_LastModified=1
+mtModules_LastModified0="Modified"
+Count mtModules_Path=1
+mtModules_Path0="Path"
+Count mtProcesses_ID=1
+mtProcesses_ID0="ID"
+Count mtProcesses_Name=1
+mtProcesses_Name0="Name"
+Count mtProcesses_Description=1
+mtProcesses_Description0="Description"
+Count mtProcesses_Version=1
+mtProcesses_Version0="Version"
+Count mtProcesses_Memory=1
+mtProcesses_Memory0="Memory"
+Count mtProcesses_Priority=1
+mtProcesses_Priority0="Priority"
+Count mtProcesses_Threads=1
+mtProcesses_Threads0="Threads"
+Count mtProcesses_Path=1
+mtProcesses_Path0="Path"
+Count mtCPU_Registers=1
+mtCPU_Registers0="Registers"
+Count mtCPU_Stack=1
+mtCPU_Stack0="Stack"
+Count mtCPU_MemoryDump=1
+mtCPU_MemoryDump0="Memory Dump"
+Count mtSend_SuccessMsg=1
+mtSend_SuccessMsg0="The message was sent successfully."
+Count mtSend_FailureMsg=1
+mtSend_FailureMsg0="Sorry, sending the message didn't work."
+Count mtSend_BugClosedMsg=2
+mtSend_BugClosedMsg0="These BUG is just closed."
+mtSend_BugClosedMsg1="Contact the program support to obtain an update."
+Count mtSend_UnknownErrorMsg=1
+mtSend_UnknownErrorMsg0="Unknown error."
+Count mtSend_InvalidLoginMsg=1
+mtSend_InvalidLoginMsg0="Invalid login request."
+Count mtSend_InvalidSearchMsg=1
+mtSend_InvalidSearchMsg0="Invalid search request."
+Count mtSend_InvalidSelectionMsg=1
+mtSend_InvalidSelectionMsg0="Invalid selection request."
+Count mtSend_InvalidInsertMsg=1
+mtSend_InvalidInsertMsg0="Invalid insert request."
+Count mtSend_InvalidModifyMsg=1
+mtSend_InvalidModifyMsg0="Invalid modify request."
+Count mtFileCrackedMsg=2
+mtFileCrackedMsg0="This file is cracked."
+mtFileCrackedMsg1="The application will be closed."
+Count mtException_LeakMultiFree=1
+mtException_LeakMultiFree0="Multi Free memory leak."
+Count mtException_LeakMemoryOverrun=1
+mtException_LeakMemoryOverrun0="Memory Overrun leak."
+Count mtException_AntiFreeze=1
+mtException_AntiFreeze0="The application seems to be frozen."
+Count mtInvalidEmailMsg=1
+mtInvalidEmailMsg0="Invalid email."
+TextsCollection=
+EurekaLog Last Line -->

@@ -1,0 +1,31 @@
+Ver 2.0,QBE - Integra Visual Database Builder,0, 0, 1600, 1162,,,,,
+ , , - Distinct & Quote,,,,,
+    2, - Number of Tables,-1, -1, 808, 600, 800, 268,,,,
+REZERV_DOLOCILA,REZERV_DOLOCILA,20, 10, 137, 216,,,,,
+REZERV_STORITVE,REZERV_STORITVE,157, 10, 274, 214,,,,,
+    5, - Number of Columns,,,,,,
+TIP_PROSTORA,REZERV_DOLOCILA,                   1,     , ,,,
+     , - Number of Criteria,,,,,,
+STORITEV_ID,REZERV_STORITVE,                   1,     , ,,,
+     , - Number of Criteria,,,,,,
+DATUM_ZAC,REZERV_DOLOCILA,                   1,     , ,,,
+     , - Number of Criteria,,,,,,
+KOLIKO_SOB,REZERV_DOLOCILA,                   1,     , ,,,
+     , - Number of Criteria,,,,,,
+KOLIKO_OSEB,REZERV_DOLOCILA,                   1,     , ,,,
+     , - Number of Criteria,,,,,,
+    2, - Number of Joins,,,,,,
+REZERVACIJA_ID,REZERV_DOLOCILA,REZERVACIJA_ID,REZERV_STORITVE,          ,          ,,
+DOLOCILO_ID,REZERV_DOLOCILA,DOLOCILO_ID,REZERV_STORITVE,          ,          ,,
+
+"SELECT Statement"
+,,,,,,,
+SELECT	REZERV_DOLOCILA."TIP_PROSTORA" , 
+	REZERV_STORITVE."STORITEV_ID" , 
+	REZERV_DOLOCILA."DATUM_ZAC" , 
+	REZERV_DOLOCILA."KOLIKO_SOB" , 
+	REZERV_DOLOCILA."KOLIKO_OSEB"
+FROM	"REZERV_DOLOCILA" REZERV_DOLOCILA , "REZERV_STORITVE" REZERV_STORITVE
+WHERE	( REZERV_DOLOCILA.REZERVACIJA_ID = REZERV_STORITVE.REZERVACIJA_ID )
+		AND
+	( REZERV_DOLOCILA.DOLOCILO_ID = REZERV_STORITVE.DOLOCILO_ID ),,,,,,,

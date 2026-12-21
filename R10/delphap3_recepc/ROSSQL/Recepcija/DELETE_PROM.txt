@@ -1,0 +1,30 @@
+delete from PRIJAVA_ODJAVA where PRIJAVA_ID in
+(select PRIJAVA_ID from PRIJAVA where OBRAT_ID in (1811,1831))
+
+delete from Prijava where OBRAT_ID in (1811,1831);
+delete from Premestitev where OBRAT_ID in (1811,1831);
+delete from prijava_obroki where OBRAT_ID in (1811,1831);
+
+delete from KartPrij where OBRAT_ID in (1811,1831);
+
+delete from Racun_prijave where RACUN_ID in
+(select RACUN_ID from RACUNI where OBRAT_ID in ())
+
+
+
+delete from Racuni where OBRAT_ID in (1811,1831);
+delete from Racun_storitve where OBRAT_ID in (1811,1831);
+delete from racuni_placila where OBRAT_ID in (1811,1831);
+
+
+delete from Obracun where OBRAT_ID in (1811,1831);
+delete from sint_gosti where OBRAT_ID in (1811,1831);
+delete from sint_placila where OBRAT_ID in (1811,1831);
+delete from sint_popusti where OBRAT_ID in (1811,1831);
+delete from sint_prijave where OBRAT_ID in (1811,1831);
+delete from sint_sobe where OBRAT_ID in (1811,1831);
+delete from sint_storitve where OBRAT_ID in (1811,1831);
+delete from PLACANE_STOR where OBRAT_ID in (1811,1831);
+
+
+Update RACUN_DOKUM_ID set AI=0 where;

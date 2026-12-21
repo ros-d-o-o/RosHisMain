@@ -1,0 +1,26 @@
+Drop Table Storitev_kriterij;
+
+Create Table Storitev_kriterij
+( Skupina_id			number( 2 )			not null,
+  Kriterij_id			number( 7 )			not null,
+  Naziv				varchar2( 30 )			not null,
+  Str_mesto_id			number( 8 )			null) tablespace rcp0_data;
+
+
+create unique index IN00_Storitev_kriterij on Storitev_kriterij
+ ( Skupina_id, Kriterij_id ) tablespace rcp0_indx;
+
+ALTER TABLE Storitev_kriterij ADD (Str_mesto_id number(8) null);
+
+
+ALTER TABLE STORITEV ADD (KRITERIJ_ID_1	number(4) null, KRITERIJ_ID_2 number(4) null, KRITERIJ_ID_3 number(4) null, KRITERIJ_ID_4 number(4) null);
+
+----------------------------------------------------
+
+ALTER TABLE CENIK_SEST ADD (DOVOLJEN_POPUST number(1) null);
+
+update CENIK_SEST set DOVOLJEN_POPUST=0;
+
+;update CENIK_SEST set DOVOLJEN_POPUST=1 where VRSTA_STORITVE=2 and STORITEV_ID>1;
+
+update CENIK_SEST set DOVOLJEN_POPUST=1 where VRSTA_STORITVE=4;

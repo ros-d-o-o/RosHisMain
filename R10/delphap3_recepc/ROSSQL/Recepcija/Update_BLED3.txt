@@ -1,0 +1,42 @@
+ALTER TABLE STORITEV_KRITERIJ ADD (KONTO_ID VARCHAR2(7),PROMET_DA_NE  VARCHAR2 (2))
+
+-----------------------------------------------------------
+
+ALTER TABLE STORITEV_KRITERIJ MODIFY (KONTO_ID VARCHAR2(20))
+
+ALTER TABLE STORITEV_KRITERIJ ADD (OBRAT_ID NUMBER(7))
+
+Drop Index IN00_Storitev_kriterij;
+
+CREATE UNIQUE INDEX IN00_STORITEV_KRITERIJ ON STORITEV_KRITERIJ 
+(SKUPINA_ID,KRITERIJ_ID,OBRAT_ID);
+
+
+UPDATE STORITEV_KRITERIJ SET OBRAT_ID=0
+
+alter table PREMESTITEV modify (POPUST_ODS number(8,5))
+
+alter table REZERV_STORITVE modify (AG_POPUST_ODS number(8,5))
+
+ALTER TABLE STORITEV ADD (POPUST_VRSTA VARCHAR2(1));
+
+update STORITEV set POPUST_VRSTA=VRSTA_STORITVE;
+
+-----------------------------
+
+Create Table Prijava_Posrednik
+( PRIJAVA_ID	   	number( 7 )			not null,
+  REZERVACIJA_ID	number( 7 )			not null,
+  GOST_ID		number( 7 )			not null,
+CONSTRAINT PK01_Prijava_Posrednik
+  PRIMARY KEY ( PRIJAVA_ID,REZERVACIJA_ID,GOST_ID ) ) tablespace RCP0_DATA;
+
+-----------------------------
+
+
+ALTER TABLE GOST ADD (BONUS NUMBER(14,2) null);
+
+
+ALTER TABLE REZERV_DOLOCILA MODIFY (OPOMBA varchar2(255));
+
+ALTER TABLE PROSTOR ADD (OPOMBA varchar2( 100 ) null);

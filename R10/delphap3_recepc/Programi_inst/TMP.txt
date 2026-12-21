@@ -1,0 +1,290 @@
+select * from (
+SELECT RACUN_STORITVE.VRSTA_STORITVE ,
+       decode(nvl(GOST.TIP_GOST,'D'),'D',0,1) as DOMACI_TUJ,
+       RACUN_STORITVE.STORITEV_ID ,
+       STORITEV.NAZIV ,
+       RACUN_STORITVE.DAVEK_PROC ,
+       sum(RACUN_STORITVE.KOLICINA) as Kolicina,
+       sum(RACUN_STORITVE.KOLICINA * RACUN_STORITVE.CENA_SIT) as Znesek,
+       RACUN_STORITVE.OBRAT_ID
+FROM RACUNI, RACUN_STORITVE, STORITEV, GOST
+WHERE RACUNI.RACUN_ID=RACUN_STORITVE.RACUN_ID and
+      RACUNI.RACUN_ZAP=RACUN_STORITVE.RACUN_ZAP and
+      RACUN_STORITVE.VRSTA_STORITVE = STORITEV.VRSTA_STORITVE(+) AND
+      RACUN_STORITVE.STORITEV_ID = STORITEV.STORITEV_ID(+) AND
+      RACUNI.GOST_ID = GOST.GOST_ID(+) AND
+      RACUNI.OBRAT_ID = :OBRAT AND
+      RACUNI.DATUM_RACUNA >= :DATUMOD AND
+      RACUNI.DATUM_RACUNA <= :DATUMDO AND
+      RACUNI.STATUS between 1 and 2
+GROUP BY
+      RACUN_STORITVE.VRSTA_STORITVE ,
+      decode(nvl(GOST.TIP_GOST,'D'),'D',0,1),
+      RACUN_STORITVE.STORITEV_ID ,
+      STORITEV.NAZIV ,
+      RACUN_STORITVE.DAVEK_PROC ,
+      RACUN_STORITVE.OBRAT_ID
+)R,
+(select STORITEV.VRSTA_STORITVE,STORITEV.STORITEV_ID from STORITEV where STORITEV.KRITERIJ_ID_1 in (
+        select distinct STORITEV.KRITERIJ_ID_1 from STORITEV where STORITEV.VRSTA_STORITVE=4
+        minus
+        select distinct STORITEV.KRITERIJ_ID_1 from STORITEV where STORITEV.VRSTA_STORITVE=4 AND STORITEV_ID=:ZAVAROVANJE
+        )
+) S
+where
+  R.VRSTA_STORITVE = S.VRSTA_STORITVE and
+  R.STORITEV_ID = S.STORITEV_ID
+ORDER BY
+      R.DOMACI_TUJ, R.VRSTA_STORITVE, 
+      R.STORITEV_ID, R.DAVEK_PROC
+------------------
+
+
+select * 
+from gost left outer join 
+   (SELECT   gost_id, SUM (n) n
+       FROM (SELECT   gost_id, COUNT (*) AS n
+                 FROM prijava
+             GROUP BY gost_id
+             UNION ALL
+             SELECT   gost_id, COUNT (*)
+                 FROM racuni
+             GROUP BY gost_id
+             UNION ALL
+             SELECT   gost_id, COUNT (*)
+                 FROM rezerv_dolocila
+             GROUP BY gost_id
+             UNION ALL
+             SELECT   gost_id, COUNT (*)
+                 FROM rezerv_prostori
+             GROUP BY gost_id
+             )
+   GROUP BY gost_id) T on T.gost_id = gost.gost_id
+where nvl(t.n,0) = 0   
+
+
+select distinct obcina_id from gost
+
+create table ARH_GOST as
+(
+select * 
+from GOST G
+where not exists ( select null from
+  (SELECT   gost_id, SUM (n) n
+       FROM (SELECT   gost_id, COUNT (*) AS n
+                 FROM prijava
+             GROUP BY gost_id
+             UNION ALL
+             SELECT   gost_id, COUNT (*)
+                 FROM racuni
+             GROUP BY gost_id
+             UNION ALL
+             SELECT   gost_id, COUNT (*)
+                 FROM rezerv_dolocila
+             GROUP BY gost_id
+             UNION ALL
+             SELECT   gost_id, COUNT (*)
+                 FROM rezerv_prostori
+             GROUP BY gost_id
+             )
+   GROUP BY gost_id)  GG where GG.GOST_ID = G.GOST_ID)
+);
+
+
+------------------------
+CREATE OR REPLACE PROCEDURE SYSTEM.ZDRUZI IS
+  cursor cur is select * from rcp.crm_zdruzitev where status is null;
+  zzzsstev1 varchar2(20);
+  zzzsstev2 varchar2(20);
+  x integer;
+BEGIN
+  --Ti ki imajo ZZZS stevilko se NE smejo zdruzevat !!!
+  --Ce prvi gost ZZZSSTEV  is null drugi pa ne lahko prvega zdruzimo v drugega !
+
+  for rec in cur loop
+    select count(*) into x from rcp.gost where gost_id in (rec.old, rec.new);
+    
+    if (x=2) then
+      update rcp.crm_zdruzitev set status = -1, datum=sysdate where new = rec.new and old = rec.old;
+      commit; 
+       
+      select zzzsstev into zzzsstev1 from rcp.gost where gost_id = rec.old;
+      select zzzsstev into zzzsstev2 from rcp.gost where gost_id = rec.new;
+      
+      if zzzsstev1 is not null and zzzsstev2 is not null then
+        -- set status to 2
+        update rcp.crm_zdruzitev set status = 0, datum=sysdate where new = rec.new and old = rec.old;
+      else
+
+      --HIS
+      update rcp.PRIJAVA set GOST_ID = rec.new where gost_id = rec.old;
+      update rcp.RACUNI set GOST_ID = rec.new where gost_id = rec.old;
+      update rcp.REZERV_DOLOCILA set GOST_ID = rec.new where gost_id = rec.old;
+      update rcp.REZERV_PROSTORI set GOST_ID = rec.new where gost_id = rec.old;
+      
+      --update rcp0.GOST_PONUDBE set GOST_ID = rec.new where gost_id = rec.old;
+      --update rcp1.GOST_PONUDBE set GOST_ID = rec.new where gost_id = rec.old;
+      --update rcp2.GOST_PONUDBE set GOST_ID = rec.new where gost_id = rec.old;
+      --update rcp3.GOST_PONUDBE set GOST_ID = rec.new where gost_id = rec.old;
+      --update rcp4.GOST_PONUDBE set GOST_ID = rec.new where gost_id = rec.old;
+
+      --ZDR
+      update zdr0.OBRAVzAV set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr1.OBRAVzAV set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr2.OBRAVzAV set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr3.OBRAVzAV set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr0w.OBRAVzAV set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr3w.OBRAVzAV set GOST_ID = rec.new where gost_id = rec.old;
+
+      update zdr0.OBRAVNAV set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr1.OBRAVNAV set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr2.OBRAVNAV set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr3.OBRAVNAV set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr0w.OBRAVNAV set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr3w.OBRAVNAV set GOST_ID = rec.new where gost_id = rec.old;
+       
+      update zdr0.osn_urn set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr1.osn_urn set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr2.osn_urn set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr3.osn_urn set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr0w.osn_urn set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr3w.osn_urn set GOST_ID = rec.new where gost_id = rec.old;
+
+      update zdr0.racuni set pacient = rec.new where pacient = rec.old;
+      update zdr1.racuni set pacient = rec.new where pacient = rec.old;
+      update zdr2.racuni set pacient = rec.new where pacient = rec.old;
+      update zdr3.racuni set pacient = rec.new where pacient = rec.old;
+      update zdr0w.racuni set pacient = rec.new where pacient = rec.old;
+      update zdr3w.racuni set pacient = rec.new where pacient = rec.old;
+
+      update zdr0.urnikter set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr1.urnikter set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr2.urnikter set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr3.urnikter set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr0w.urnikter set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr3w.urnikter set GOST_ID = rec.new where gost_id = rec.old;
+
+      update zdr0.urnikter_del set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr1.urnikter_del set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr2.urnikter_del set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr3.urnikter_del set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr0w.urnikter_del set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr3w.urnikter_del set GOST_ID = rec.new where gost_id = rec.old;
+
+      update zdr0.zakljuci set pacient = rec.new where pacient = rec.old;
+      update zdr1.zakljuci set pacient = rec.new where pacient = rec.old;
+      update zdr2.zakljuci set pacient = rec.new where pacient = rec.old;
+      update zdr3.zakljuci set pacient = rec.new where pacient = rec.old;
+      update zdr0w.zakljuci set pacient = rec.new where pacient = rec.old;
+      update zdr3w.zakljuci set pacient = rec.new where pacient = rec.old;
+
+      update zdr0.dod_rez set oseba_id = rec.new where osebA_id = rec.old;
+      update zdr1.dod_rez set oseba_id = rec.new where osebA_id = rec.old;
+      update zdr2.dod_rez set oseba_id = rec.new where osebA_id = rec.old;
+      update zdr3.dod_rez set oseba_id = rec.new where osebA_id = rec.old;
+      update zdr0w.dod_rez set oseba_id = rec.new where osebA_id = rec.old;
+      update zdr3w.dod_rez set oseba_id = rec.new where osebA_id = rec.old;
+
+      update zdr0.zasedba set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr1.zasedba set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr2.zasedba set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr3.zasedba set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr0w.zasedba set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr3w.zasedba set GOST_ID = rec.new where gost_id = rec.old;
+
+      update zdr0.mtp_narocilnice set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr1.mtp_narocilnice set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr2.mtp_narocilnice set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr3.mtp_narocilnice set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr0w.mtp_narocilnice set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr3w.mtp_narocilnice set GOST_ID = rec.new where gost_id = rec.old;
+
+      update zdr0.preverjanje_kzz set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr1.preverjanje_kzz set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr2.preverjanje_kzz set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr3.preverjanje_kzz set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr0w.preverjanje_kzz set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr3w.preverjanje_kzz set GOST_ID = rec.new where gost_id = rec.old;
+
+      update zdr0.erecept set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr1.erecept set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr2.erecept set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr3.erecept set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr0w.erecept set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr3w.erecept set GOST_ID = rec.new where gost_id = rec.old;
+
+      update zdr0.ez_napotnica set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr1.ez_napotnica set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr2.ez_napotnica set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr3.ez_napotnica set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr0w.ez_napotnica set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr3w.ez_napotnica set GOST_ID = rec.new where gost_id = rec.old;
+
+      update zdr0.ez_priloge set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr1.ez_priloge set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr2.ez_priloge set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr3.ez_priloge set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr0w.ez_priloge set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr3w.ez_priloge set GOST_ID = rec.new where gost_id = rec.old;
+
+      update zdr0.mtp_narocilnice set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr1.mtp_narocilnice set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr2.mtp_narocilnice set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr3.mtp_narocilnice set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr0w.mtp_narocilnice set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr3w.mtp_narocilnice set GOST_ID = rec.new where gost_id = rec.old;
+
+      update zdr0.nosecnost set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr1.nosecnost set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr2.nosecnost set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr3.nosecnost set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr0w.nosecnost set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr3w.nosecnost set GOST_ID = rec.new where gost_id = rec.old;
+
+      update zdr0.ZDR_OBRAVNAV set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr1.ZDR_OBRAVNAV set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr2.ZDR_OBRAVNAV set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr3.ZDR_OBRAVNAV set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr0w.ZDR_OBRAVNAV set GOST_ID = rec.new where gost_id = rec.old;
+      update zdr3w.ZDR_OBRAVNAV set GOST_ID = rec.new where gost_id = rec.old;
+
+      update zdr0.zzstat set GOSTID = rec.new where gostid = rec.old;
+      update zdr1.zzstat set GOSTID = rec.new where gostid = rec.old;
+      update zdr2.zzstat set GOSTID = rec.new where gostid = rec.old;
+      update zdr3.zzstat set GOSTID = rec.new where gostid = rec.old;
+      update zdr0w.zzstat set GOSTID = rec.new where gostid = rec.old;
+      update zdr3w.zzstat set GOSTID = rec.new where gostid = rec.old;
+
+      update rcp.crm_gost_opombe set crm_id = rec.new where crm_id = rec.old;
+      update rcp.crm_gost_otroci set crm_id = rec.new where crm_id = rec.old;
+      update rcp.crm_gost_transakcija set crm_id = rec.new where crm_id = rec.old;
+      
+      update rcp.gost set stanje = 0, skupaj_tocke = 0, koriscene_tocke = 0 where gost_id = rec.new;
+      update rcp.gost g set skupaj_tocke = nvl((select sum(st_tock) from rcp.crm_gost_transakcija a where a.crm_id = g.gost_id and tip_transakcije <> 'K'),0) where gost_id = rec.new;
+      update rcp.gost g set koriscene_tocke = nvl((select sum(-1*st_tock) from rcp.crm_gost_transakcija a where a.crm_id = g.gost_id and tip_transakcije = 'K'),0) where gost_id = rec.new;
+      update rcp.gost set stanje = skupaj_tocke - koriscene_tocke where gost_id = rec.new;
+
+      insert into rcp.crm_gost_zdruzen select * from rcp.gost where gost_id =  rec.old;
+
+      if zzzsstev1 is not null and zzzsstev2 is null then
+        -- prepi?i zzzs podatek iz old na new
+        update rcp.gost x 
+        set   (x.zzzsstev, x.naziv, x.dat_rojstva, x.spol, x.kraj_rojstva, x.nas_ulica, x.nas_posta) = 
+              (select y.zzzsstev, y.naziv, y.dat_rojstva, y.spol, y.kraj_rojstva, x.nas_ulica, y.nas_posta from rcp.gost y where y.gost_id = rec.old) 
+        where x.gost_id = rec.new;
+        
+        update rcp.crm_zdruzitev set status = 2, datum=sysdate where new = rec.new and old = rec.old;
+      else
+        update rcp.crm_zdruzitev set status = 1, datum=sysdate where new = rec.new and old = rec.old;
+      end if;      
+
+      delete from rcp.gost where gost_id = rec.old;
+    end if;
+    
+    commit; 
+    end if;
+  end loop;
+  
+  -- pobrisi old iz gost tabele
+END;
+/

@@ -1,0 +1,717 @@
+27.03.2017  14:44:06 - |------------------------------------------------------------------|
+27.03.2017  14:44:06 - Startup: SALTO Module
+27.03.2017  14:45:24 - Poskus povezave na SALTO server: 192.168.1.176:8200
+27.03.2017  14:45:29 - Timeout pri povezavi na SALTO server po 5 sekundah.
+27.03.2017  14:45:34 - Timeout pri povezavi na SALTO server po 5 sekundah.
+27.03.2017  14:45:39 - Timeout pri povezavi na SALTO server po 5 sekundah.
+27.03.2017  14:45:44 - Timeout pri povezavi na SALTO server po 5 sekundah.
+27.03.2017  14:45:45 - SocketException : 10060 - A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected host has failed to respond
+27.03.2017  14:46:01 - Disconnected iz SALTO Servera.
+27.03.2017  14:46:02 - Disconnected iz SALTO Servera.
+27.03.2017  14:46:03 - Disconnected iz SALTO Servera.
+27.03.2017  14:46:03 - Disconnected iz SALTO Servera.
+27.03.2017  14:46:03 - Disconnected iz SALTO Servera.
+27.03.2017  14:46:45 - Poskus povezave na SALTO server: 192.168.1.176:8200
+27.03.2017  14:46:50 - Timeout pri povezavi na SALTO server po 5 sekundah.
+27.03.2017  14:46:52 - Disconnected iz SALTO Servera.
+27.03.2017  14:46:52 - Disconnected iz SALTO Servera.
+27.03.2017  14:47:22 - SocketException : 10060 - A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected host has failed to respond
+27.03.2017  14:48:45 - Poskus povezave na SALTO server: 192.168.1.176:8200
+27.03.2017  14:48:50 - Timeout pri povezavi na SALTO server po 5 sekundah.
+27.03.2017  14:48:51 - Disconnected iz SALTO Servera.
+27.03.2017  14:48:51 - Disconnected iz SALTO Servera.
+27.03.2017  14:59:06 - |------------------------------------------------------------------|
+27.03.2017  14:59:06 - Startup: SALTO Module
+27.03.2017  14:59:31 - Poskus povezave na SALTO server: 192.168.1.176:8200
+27.03.2017  14:59:31 - Uspešno vzpostavljena povezava na SALTO Server.
+27.03.2017  14:59:31 - PMS -> SALTO : 
+27.03.2017  14:59:31 - PMS <-- SALTO : 
+27.03.2017  14:59:31 - PMS -> SALTO : ³CN³ENCODER_1³E³HGOLF_101³³³³³³1459210317³1100280317³PMS³³³³1³
+27.03.2017  14:59:31 - PMS <-- SALTO : 
+27.03.2017  14:59:53 - PMS <-- SALTO : ³CN³ENCODER_1³04E4786A8A4C80³?
+27.03.2017  14:59:53 - Disconnected iz SALTO Servera.
+27.03.2017  15:10:19 - |------------------------------------------------------------------|
+27.03.2017  15:10:19 - Startup: SALTO Module
+27.03.2017  15:14:43 - Poskus povezave na SALTO server: 192.168.1.176:8200
+27.03.2017  15:14:43 - Uspešno vzpostavljena povezava na SALTO Server.
+27.03.2017  15:14:43 - PMS -> SALTO : 
+27.03.2017  15:14:43 - PMS <-- SALTO : 
+27.03.2017  15:14:43 - PMS -> SALTO : ³CN³ENCODER_1³E³HGOLF_101³³³³³³1514210317³1100280317³PMS³³³³1³
+27.03.2017  15:14:43 - PMS <-- SALTO : 
+27.03.2017  15:14:55 - PMS <-- SALTO : ³CN³ENCODER_1³04E4786A8A4C80³?
+27.03.2017  15:14:55 - Disconnected iz SALTO Servera.
+28.03.2017  14:33:28 - |------------------------------------------------------------------|
+28.03.2017  14:33:28 - Startup: SALTO Module
+29.03.2017  12:57:48 - |------------------------------------------------------------------|
+29.03.2017  12:57:48 - Startup: SALTO Module
+29.03.2017  13:01:26 - |------------------------------------------------------------------|
+29.03.2017  13:01:26 - Startup: SALTO Module
+29.03.2017  13:11:04 - |------------------------------------------------------------------|
+29.03.2017  13:11:04 - Startup: SALTO Module
+29.03.2017  13:16:29 - |------------------------------------------------------------------|
+29.03.2017  13:16:29 - Startup: SALTO Module
+29.03.2017  13:28:58 - |------------------------------------------------------------------|
+29.03.2017  13:28:58 - Startup: SALTO Module
+29.03.2017  14:08:10 - |------------------------------------------------------------------|
+29.03.2017  14:08:10 - Startup: SALTO Module
+29.03.2017  14:28:09 - |------------------------------------------------------------------|
+29.03.2017  14:28:09 - Startup: SALTO Module
+29.03.2017  14:30:18 - |------------------------------------------------------------------|
+29.03.2017  14:30:18 - Startup: SALTO Module
+29.03.2017  14:31:21 - Poskus povezave na SALTO server: 192.168.1.176:8200
+29.03.2017  14:31:21 - Uspešno vzpostavljena povezava na SALTO Server.
+29.03.2017  14:31:21 - PMS -> SALTO : 
+29.03.2017  14:31:21 - PMS <-- SALTO : 
+29.03.2017  14:31:21 - PMS -> SALTO : ³CO³0³HGOLF_102³
+29.03.2017  14:31:21 - PMS <-- SALTO : 
+29.03.2017  14:31:21 - PMS <-- SALTO : ³CO³0³Œ
+29.03.2017  14:31:21 - Disconnected iz SALTO Servera.
+29.03.2017  14:33:28 - Poskus povezave na SALTO server: 192.168.1.176:8200
+29.03.2017  14:33:28 - Uspešno vzpostavljena povezava na SALTO Server.
+29.03.2017  14:33:28 - PMS -> SALTO : 
+29.03.2017  14:33:28 - PMS <-- SALTO : 
+29.03.2017  14:33:28 - PMS -> SALTO : ³CO³0³HGOLF_203³
+29.03.2017  14:33:28 - PMS <-- SALTO : 
+29.03.2017  14:33:28 - PMS <-- SALTO : ³TD³0³
+29.03.2017  14:33:28 - Before <STX>: Œ
+29.03.2017  14:33:28 - Disconnected iz SALTO Servera.
+29.03.2017  14:34:04 - Poskus povezave na SALTO server: 192.168.1.176:8200
+29.03.2017  14:34:04 - Uspešno vzpostavljena povezava na SALTO Server.
+29.03.2017  14:34:04 - PMS -> SALTO : 
+29.03.2017  14:34:04 - PMS <-- SALTO : 
+29.03.2017  14:34:04 - PMS -> SALTO : ³CO³0³HGOLF_203³
+29.03.2017  14:34:04 - PMS <-- SALTO : 
+29.03.2017  14:34:04 - PMS <-- SALTO : ³TD³0³
+29.03.2017  14:34:04 - Before <STX>: 
+29.03.2017  14:34:04 - Disconnected iz SALTO Servera.
+29.03.2017  14:34:13 - Poskus povezave na SALTO server: 192.168.1.176:8200
+29.03.2017  14:34:13 - Uspešno vzpostavljena povezava na SALTO Server.
+29.03.2017  14:34:13 - PMS -> SALTO : 
+29.03.2017  14:34:13 - PMS <-- SALTO : 
+29.03.2017  14:34:13 - PMS -> SALTO : ³CO³0³HGOLF_203³
+29.03.2017  14:34:13 - PMS <-- SALTO : 
+29.03.2017  14:34:14 - PMS <-- SALTO : ³TD³0³
+29.03.2017  14:34:14 - Before <STX>: 
+29.03.2017  14:34:14 - Disconnected iz SALTO Servera.
+29.03.2017  14:35:55 - Poskus povezave na SALTO server: 192.168.1.176:8200
+29.03.2017  14:35:55 - Uspešno vzpostavljena povezava na SALTO Server.
+29.03.2017  14:35:55 - PMS -> SALTO : 
+29.03.2017  14:35:55 - PMS <-- SALTO : 
+29.03.2017  14:35:55 - PMS -> SALTO : ³CO³0³HGOLF_102³
+29.03.2017  14:35:55 - PMS <-- SALTO : 
+29.03.2017  14:35:55 - PMS <-- SALTO : ³CO³0³Œ
+29.03.2017  14:35:55 - Before <STX>: 
+29.03.2017  14:35:55 - Disconnected iz SALTO Servera.
+29.03.2017  14:36:56 - |------------------------------------------------------------------|
+29.03.2017  14:36:56 - Startup: SALTO Module
+29.03.2017  14:42:40 - Poskus povezave na SALTO server: 192.168.1.176:8200
+29.03.2017  14:42:40 - Uspešno vzpostavljena povezava na SALTO Server.
+29.03.2017  14:42:40 - PMS -> SALTO : 
+29.03.2017  14:42:41 - PMS <-- SALTO : 
+29.03.2017  14:42:41 - PMS -> SALTO : ³CO³0³HGOLF_204³
+29.03.2017  14:42:41 - PMS <-- SALTO : 
+29.03.2017  14:42:41 - PMS <-- SALTO : ³TD³0³
+29.03.2017  14:42:41 - Disconnected iz SALTO Servera.
+29.03.2017  14:46:06 - |------------------------------------------------------------------|
+29.03.2017  14:46:06 - Startup: SALTO Module
+29.03.2017  14:46:47 - Poskus povezave na SALTO server: 192.168.1.176:8200
+29.03.2017  14:46:47 - Uspešno vzpostavljena povezava na SALTO Server.
+29.03.2017  14:46:47 - PMS -> SALTO : 
+29.03.2017  14:46:47 - PMS <-- SALTO : 
+29.03.2017  14:46:47 - PMS -> SALTO : ³CO³0³HGOLF_102³
+29.03.2017  14:46:47 - PMS <-- SALTO : 
+29.03.2017  14:46:47 - PMS <-- SALTO : ³CO³0³Œ
+29.03.2017  14:46:47 - Disconnected iz SALTO Servera.
+29.03.2017  14:47:45 - Poskus povezave na SALTO server: 192.168.1.176:8200
+29.03.2017  14:47:45 - Uspešno vzpostavljena povezava na SALTO Server.
+29.03.2017  14:47:45 - PMS -> SALTO : 
+29.03.2017  14:47:45 - PMS <-- SALTO : 
+29.03.2017  14:47:45 - PMS -> SALTO : ³CO³0³HGOLF_204³
+29.03.2017  14:47:45 - PMS <-- SALTO : 
+29.03.2017  14:47:45 - PMS <-- SALTO : ³TD³0³
+29.03.2017  14:47:45 - Before <STX>: Œ
+29.03.2017  14:47:45 - Disconnected iz SALTO Servera.
+29.03.2017  14:48:00 - Poskus povezave na SALTO server: 192.168.1.176:8200
+29.03.2017  14:48:00 - Uspešno vzpostavljena povezava na SALTO Server.
+29.03.2017  14:48:00 - PMS -> SALTO : 
+29.03.2017  14:48:01 - PMS <-- SALTO : 
+29.03.2017  14:48:01 - PMS -> SALTO : ³CN³ENCODER_1³E³HGOLF_102³³³³³³1447290317³1100290317³PMS³³³³1³
+29.03.2017  14:48:01 - PMS <-- SALTO : 
+29.03.2017  14:48:01 - PMS <-- SALTO : ³ES³ENCODER_1³œ
+29.03.2017  14:48:01 - Before <STX>: 
+29.03.2017  14:48:01 - Disconnected iz SALTO Servera.
+29.03.2017  14:55:19 - Poskus povezave na SALTO server: 192.168.1.176:8200
+29.03.2017  14:55:20 - Uspešno vzpostavljena povezava na SALTO Server.
+29.03.2017  14:55:20 - PMS -> SALTO : 
+29.03.2017  14:55:20 - PMS <-- SALTO : 
+29.03.2017  14:55:20 - PMS -> SALTO : ³CN³ENCODER_1³E³HGOLF_102³³³³³³1455290317³1100300317³PMS³³³³1³
+29.03.2017  14:55:20 - PMS <-- SALTO : 
+29.03.2017  14:55:50 - PMS <-- SALTO : ³ED³ENCODER_1³‹
+29.03.2017  14:55:50 - Before <STX>: œ
+29.03.2017  14:55:50 - Disconnected iz SALTO Servera.
+29.03.2017  14:57:26 - Poskus povezave na SALTO server: 192.168.1.176:8200
+29.03.2017  14:57:26 - Uspešno vzpostavljena povezava na SALTO Server.
+29.03.2017  14:57:27 - PMS -> SALTO : 
+29.03.2017  14:57:27 - PMS <-- SALTO : 
+29.03.2017  14:57:27 - PMS -> SALTO : ³CN³ENCODER_1³E³HGOLF_102³³³³³³1456290317³1100290317³PMS³³³³1³
+29.03.2017  14:57:27 - PMS <-- SALTO : 
+29.03.2017  14:57:27 - PMS <-- SALTO : ³ES³ENCODER_1³œ
+29.03.2017  14:57:27 - Before <STX>: ‹
+29.03.2017  14:57:27 - Disconnected iz SALTO Servera.
+29.03.2017  14:58:28 - Poskus povezave na SALTO server: 192.168.1.176:8200
+29.03.2017  14:58:28 - Uspešno vzpostavljena povezava na SALTO Server.
+29.03.2017  14:58:28 - PMS -> SALTO : 
+29.03.2017  14:58:28 - PMS <-- SALTO : 
+29.03.2017  14:58:28 - PMS -> SALTO : ³CN³ENCODER_1³E³HGOLF_102³³³³³³1458290317³1600290317³PMS³³³³1³
+29.03.2017  14:58:28 - PMS <-- SALTO : 
+29.03.2017  14:58:58 - PMS <-- SALTO : ³ED³ENCODER_1³‹
+29.03.2017  14:58:58 - Before <STX>: œ
+29.03.2017  14:58:58 - Disconnected iz SALTO Servera.
+29.03.2017  15:05:45 - |------------------------------------------------------------------|
+29.03.2017  15:05:45 - Startup: SALTO Module
+29.03.2017  15:06:17 - Poskus povezave na SALTO server: 192.168.1.176:8200
+29.03.2017  15:06:17 - Uspešno vzpostavljena povezava na SALTO Server.
+29.03.2017  15:06:17 - PMS -> SALTO : 
+29.03.2017  15:06:17 - PMS <-- SALTO : 
+29.03.2017  15:06:17 - PMS -> SALTO : ³CN³ENCODER_1³E³HGOLF_102³³³³³³³³PMS³³³³1³
+29.03.2017  15:06:18 - PMS <-- SALTO : 
+29.03.2017  15:06:25 - PMS <-- SALTO : ³CN³ENCODER_1³04E4786A8A4C80³?
+29.03.2017  15:06:25 - Disconnected iz SALTO Servera.
+29.03.2017  15:16:18 - |------------------------------------------------------------------|
+29.03.2017  15:16:18 - Startup: SALTO Module
+29.03.2017  15:17:11 - Poskus povezave na SALTO server: 192.168.1.176:8200
+29.03.2017  15:17:11 - Uspešno vzpostavljena povezava na SALTO Server.
+29.03.2017  15:17:11 - PMS -> SALTO : 
+29.03.2017  15:17:11 - PMS <-- SALTO : 
+29.03.2017  15:17:11 - PMS -> SALTO : ³CN³ENCODER_1³E³HGOLF_101³³³³³³1517060716³1100300317³PMS³³³³1³
+29.03.2017  15:17:11 - PMS <-- SALTO : 
+29.03.2017  15:17:18 - PMS <-- SALTO : ³CN³ENCODER_1³0455A26A8A4C80³2
+29.03.2017  15:17:18 - Disconnected iz SALTO Servera.
+29.03.2017  15:17:34 - Poskus povezave na SALTO server: 192.168.1.176:8200
+29.03.2017  15:17:34 - Uspešno vzpostavljena povezava na SALTO Server.
+29.03.2017  15:17:34 - PMS -> SALTO : 
+29.03.2017  15:17:34 - PMS <-- SALTO : 
+29.03.2017  15:17:34 - PMS -> SALTO : ³CC³ENCODER_1³E³HGOLF_101³³³³³³1517060716³1100300317³PMS³³³³1³
+29.03.2017  15:17:34 - PMS <-- SALTO : 
+29.03.2017  15:17:40 - PMS <-- SALTO : ³CC³ENCODER_1³04E4786A8A4C80³2
+29.03.2017  15:17:40 - Before <STX>: 2
+29.03.2017  15:17:40 - Disconnected iz SALTO Servera.
+29.03.2017  15:17:58 - Poskus povezave na SALTO server: 192.168.1.176:8200
+29.03.2017  15:17:58 - Uspešno vzpostavljena povezava na SALTO Server.
+29.03.2017  15:17:59 - PMS -> SALTO : 
+29.03.2017  15:17:59 - PMS <-- SALTO : 
+29.03.2017  15:17:59 - PMS -> SALTO : ³CO³0³HGOLF_203³
+29.03.2017  15:17:59 - PMS <-- SALTO : 
+29.03.2017  15:17:59 - PMS <-- SALTO : ³TD³0³
+29.03.2017  15:17:59 - Before <STX>: 2
+29.03.2017  15:17:59 - Disconnected iz SALTO Servera.
+29.03.2017  15:18:09 - Poskus povezave na SALTO server: 192.168.1.176:8200
+29.03.2017  15:18:09 - Uspešno vzpostavljena povezava na SALTO Server.
+29.03.2017  15:18:09 - PMS -> SALTO : 
+29.03.2017  15:18:09 - PMS <-- SALTO : 
+29.03.2017  15:18:09 - PMS -> SALTO : ³CC³ENCODER_1³E³HGOLF_101³³³³³³1518060716³1100300317³PMS³³³³1³
+29.03.2017  15:18:09 - PMS <-- SALTO : 
+29.03.2017  15:18:17 - PMS <-- SALTO : ³CC³ENCODER_1³04E4786A8A4C80³2
+29.03.2017  15:18:17 - Before <STX>: 
+29.03.2017  15:18:17 - Disconnected iz SALTO Servera.
+30.03.2017  12:25:50 - |------------------------------------------------------------------|
+30.03.2017  12:25:50 - Startup: SALTO Module
+30.03.2017  12:35:11 - |------------------------------------------------------------------|
+30.03.2017  12:35:11 - Startup: SALTO Module
+30.03.2017  12:39:23 - |------------------------------------------------------------------|
+30.03.2017  12:39:23 - Startup: SALTO Module
+30.03.2017  12:46:56 - |------------------------------------------------------------------|
+30.03.2017  12:46:56 - Startup: SALTO Module
+30.03.2017  12:50:23 - |------------------------------------------------------------------|
+30.03.2017  12:50:23 - Startup: SALTO Module
+31.03.2017  09:34:00 - |------------------------------------------------------------------|
+31.03.2017  09:34:00 - Startup: SALTO Module
+31.03.2017  09:34:56 - |------------------------------------------------------------------|
+31.03.2017  09:34:56 - Startup: SALTO Module
+31.03.2017  12:11:48 - |------------------------------------------------------------------|
+31.03.2017  12:11:48 - Startup: SALTO Module
+31.03.2017  12:21:49 - |------------------------------------------------------------------|
+31.03.2017  12:21:49 - Startup: SALTO Module
+31.03.2017  12:47:03 - |------------------------------------------------------------------|
+31.03.2017  12:47:03 - Startup: SALTO Module
+31.03.2017  13:19:51 - |------------------------------------------------------------------|
+31.03.2017  13:19:51 - Startup: SALTO Module
+31.03.2017  13:30:28 - |------------------------------------------------------------------|
+31.03.2017  13:30:28 - Startup: SALTO Module
+31.03.2017  14:01:33 - |------------------------------------------------------------------|
+31.03.2017  14:01:33 - Startup: SALTO Module
+03.04.2017  11:47:57 - |------------------------------------------------------------------|
+03.04.2017  11:47:57 - Startup: SALTO Module
+03.04.2017  11:49:15 - Poskus povezave na SALTO server: 192.168.1.176:8200
+03.04.2017  11:49:16 - Uspešno vzpostavljena povezava na SALTO Server.
+03.04.2017  11:49:16 - PMS -> SALTO : 
+03.04.2017  11:49:16 - PMS <-- SALTO : 
+03.04.2017  11:49:16 - PMS -> SALTO : ³CC³ENCODER_1³E³HGOLF_101³³³³³³1149310317³1100050417³PMS³³³³1³
+03.04.2017  11:49:16 - PMS <-- SALTO : 
+03.04.2017  11:49:33 - PMS <-- SALTO : ³CC³ENCODER_1³04E4786A8A4C80³2
+03.04.2017  11:49:33 - Disconnected iz SALTO Servera.
+03.04.2017  11:50:16 - Poskus povezave na SALTO server: 192.168.1.176:8200
+03.04.2017  11:50:16 - Uspešno vzpostavljena povezava na SALTO Server.
+03.04.2017  11:50:16 - PMS -> SALTO : 
+03.04.2017  11:50:16 - PMS <-- SALTO : 
+03.04.2017  11:50:16 - PMS -> SALTO : ³CC³ENCODER_1³E³HGOLF_101³³³³³³1150310317³1100050417³PMS³³³³1³
+03.04.2017  11:50:16 - PMS <-- SALTO : 
+03.04.2017  11:50:25 - PMS <-- SALTO : ³CC³ENCODER_1³04DC776A8A4C80³K
+03.04.2017  11:50:25 - Before <STX>: 2
+03.04.2017  11:50:25 - Disconnected iz SALTO Servera.
+03.04.2017  11:51:26 - Poskus povezave na SALTO server: 192.168.1.176:8200
+03.04.2017  11:51:26 - Uspešno vzpostavljena povezava na SALTO Server.
+03.04.2017  11:51:26 - PMS -> SALTO : 
+03.04.2017  11:51:27 - PMS <-- SALTO : 
+03.04.2017  11:51:27 - PMS -> SALTO : ³CC³ENCODER_1³E³HGOLF_101A³³³³³³1151310317³1100050417³PMS³³³³1³
+03.04.2017  11:51:27 - PMS <-- SALTO : 
+03.04.2017  11:51:27 - PMS <-- SALTO : ³TD³ENCODER_1³š
+03.04.2017  11:51:27 - Before <STX>: K
+03.04.2017  11:51:27 - Disconnected iz SALTO Servera.
+03.04.2017  11:51:43 - Poskus povezave na SALTO server: 192.168.1.176:8200
+03.04.2017  11:51:43 - Uspešno vzpostavljena povezava na SALTO Server.
+03.04.2017  11:51:43 - PMS -> SALTO : 
+03.04.2017  11:51:43 - PMS <-- SALTO : 
+03.04.2017  11:51:43 - PMS -> SALTO : ³CC³ENCODER_1³E³HGOLF_101A³³³³³³1151310317³1100050417³PMS³³³³1³
+03.04.2017  11:51:43 - PMS <-- SALTO : 
+03.04.2017  11:51:43 - PMS <-- SALTO : ³TD³ENCODER_1³š
+03.04.2017  11:51:43 - Before <STX>: š
+03.04.2017  11:51:43 - Disconnected iz SALTO Servera.
+04.04.2017  12:31:39 - |------------------------------------------------------------------|
+04.04.2017  12:31:39 - Startup: SALTO Module
+04.04.2017  12:33:12 - Poskus povezave na SALTO server: 192.168.1.176:8200
+04.04.2017  12:33:12 - Uspešno vzpostavljena povezava na SALTO Server.
+04.04.2017  12:33:12 - PMS -> SALTO : 
+04.04.2017  12:33:12 - PMS <-- SALTO : 
+04.04.2017  12:33:12 - PMS -> SALTO : ³CO³0³HGOLF_102³
+04.04.2017  12:33:12 - PMS <-- SALTO : 
+04.04.2017  12:33:12 - PMS <-- SALTO : ³CO³0³Œ
+04.04.2017  12:33:12 - Disconnected iz SALTO Servera.
+04.04.2017  12:33:38 - Poskus povezave na SALTO server: 192.168.1.176:8200
+04.04.2017  12:33:38 - Uspešno vzpostavljena povezava na SALTO Server.
+04.04.2017  12:33:38 - PMS -> SALTO : 
+04.04.2017  12:33:38 - PMS <-- SALTO : 
+04.04.2017  12:33:38 - PMS -> SALTO : ³CO³0³HGOLF_101³
+04.04.2017  12:33:38 - PMS <-- SALTO : 
+04.04.2017  12:33:39 - PMS <-- SALTO : ³CO³0³Œ
+04.04.2017  12:33:39 - Before <STX>: Œ
+04.04.2017  12:33:39 - Disconnected iz SALTO Servera.
+04.04.2017  12:34:40 - Poskus povezave na SALTO server: 192.168.1.176:8200
+04.04.2017  12:34:40 - Uspešno vzpostavljena povezava na SALTO Server.
+04.04.2017  12:34:40 - PMS -> SALTO : 
+04.04.2017  12:34:40 - PMS <-- SALTO : 
+04.04.2017  12:34:40 - PMS -> SALTO : ³CN³ENCODER_1³E³HGOLF_101³³³³³³1300040417³1100080417³PMS³³³³1³
+04.04.2017  12:34:40 - PMS <-- SALTO : 
+04.04.2017  12:34:48 - Uporabnik je veèkrat poskušal poslati sporoèilo naenkrat. Sporoèilo, ki je bilo željeno ampak zavrnjeno zaradi že obstojeèega : 
+04.04.2017  12:34:49 - PMS <-- SALTO : ³CN³ENCODER_1³04E4786A8A4C80³?
+04.04.2017  12:34:49 - Before <STX>: Œ
+04.04.2017  12:34:49 - Disconnected iz SALTO Servera.
+04.04.2017  12:37:20 - Poskus povezave na SALTO server: 192.168.1.176:8200
+04.04.2017  12:37:21 - Uspešno vzpostavljena povezava na SALTO Server.
+04.04.2017  12:37:21 - PMS -> SALTO : 
+04.04.2017  12:37:21 - PMS <-- SALTO : 
+04.04.2017  12:37:21 - PMS -> SALTO : ³CN³ENCODER_1³E³HGOLF_101³³³³³³1300040417³1100080417³PMS³³³³1³
+04.04.2017  12:37:21 - PMS <-- SALTO : 
+04.04.2017  12:37:32 - PMS <-- SALTO : ³CN³ENCODER_1³04DC776A8A4C80³F
+04.04.2017  12:37:32 - Before <STX>: ?
+04.04.2017  12:37:32 - Disconnected iz SALTO Servera.
+04.04.2017  12:38:26 - Poskus povezave na SALTO server: 192.168.1.176:8200
+04.04.2017  12:38:26 - Uspešno vzpostavljena povezava na SALTO Server.
+04.04.2017  12:38:26 - PMS -> SALTO : 
+04.04.2017  12:38:26 - PMS <-- SALTO : 
+04.04.2017  12:38:26 - PMS -> SALTO : ³CN³ENCODER_1³E³HGOLF_101³³³³³³1300040417³1100080417³PMS³³³³1³
+04.04.2017  12:38:26 - PMS <-- SALTO : 
+04.04.2017  12:38:32 - Uporabnik je veèkrat poskušal poslati sporoèilo naenkrat. Sporoèilo, ki je bilo željeno ampak zavrnjeno zaradi že obstojeèega : 
+04.04.2017  12:38:56 - PMS <-- SALTO : ³ED³ENCODER_1³‹
+04.04.2017  12:38:56 - Before <STX>: F
+04.04.2017  12:38:56 - Disconnected iz SALTO Servera.
+04.04.2017  12:47:22 - Poskus povezave na SALTO server: 192.168.1.176:8200
+04.04.2017  12:47:23 - Uspešno vzpostavljena povezava na SALTO Server.
+04.04.2017  12:47:23 - PMS -> SALTO : 
+04.04.2017  12:47:23 - PMS <-- SALTO : 
+04.04.2017  12:47:23 - PMS -> SALTO : ³CN³ENCODER_1³E³HGOLF_101³³³³³³1300040417³1100080417³PMS³³³³1³
+04.04.2017  12:47:23 - PMS <-- SALTO : 
+04.04.2017  12:47:53 - PMS <-- SALTO : ³ED³ENCODER_1³‹
+04.04.2017  12:47:53 - Before <STX>: ‹
+04.04.2017  12:48:13 - Message from SALTO was ACK, but no message recieved within 50 seconds.
+04.04.2017  12:49:51 - Disconnected iz SALTO Servera.
+04.04.2017  12:51:23 - Poskus povezave na SALTO server: 192.168.1.176:8200
+04.04.2017  12:51:23 - Uspešno vzpostavljena povezava na SALTO Server.
+04.04.2017  12:51:23 - PMS -> SALTO : 
+04.04.2017  12:51:24 - PMS <-- SALTO : 
+04.04.2017  12:51:24 - PMS -> SALTO : ³CN³ENCODER_1³E³HGOLF_101³³³³³³1300040417³1100080417³PMS³³³³1³
+04.04.2017  12:51:24 - PMS <-- SALTO : 
+04.04.2017  12:51:53 - PMS <-- SALTO : ³CN³ENCODER_1³04E4786A8A4C80³?
+04.04.2017  12:51:53 - Before <STX>: ‹
+04.04.2017  12:52:18 - Message from SALTO was ACK, but no message recieved within 50 seconds.
+04.04.2017  12:52:25 - Uporabnik je veèkrat poskušal poslati sporoèilo naenkrat. Sporoèilo, ki je bilo željeno ampak zavrnjeno zaradi že obstojeèega : 
+04.04.2017  12:52:26 - Disconnected iz SALTO Servera.
+04.04.2017  12:53:06 - Poskus povezave na SALTO server: 192.168.1.176:8200
+04.04.2017  12:53:06 - Uspešno vzpostavljena povezava na SALTO Server.
+04.04.2017  12:53:06 - PMS -> SALTO : 
+04.04.2017  12:53:06 - PMS <-- SALTO : 
+04.04.2017  12:53:06 - PMS -> SALTO : ³CN³ENCODER_1³E³HGOLF_101³³³³³³1300040417³1100080417³PMS³³³³1³
+04.04.2017  12:53:06 - PMS <-- SALTO : 
+04.04.2017  12:53:25 - Uporabnik je veèkrat poskušal poslati sporoèilo naenkrat. Sporoèilo, ki je bilo željeno ampak zavrnjeno zaradi že obstojeèega : 
+04.04.2017  12:53:36 - PMS <-- SALTO : ³ED³ENCODER_1³‹
+04.04.2017  12:53:36 - Before <STX>: ?
+04.04.2017  12:53:36 - Disconnected iz SALTO Servera.
+04.04.2017  12:55:50 - Poskus povezave na SALTO server: 192.168.1.176:8200
+04.04.2017  12:55:50 - Uspešno vzpostavljena povezava na SALTO Server.
+04.04.2017  12:55:51 - PMS -> SALTO : 
+04.04.2017  12:55:51 - PMS <-- SALTO : 
+04.04.2017  12:55:51 - PMS -> SALTO : ³CN³ENCODER_1³E³HGOLF_101³³³³³³1300040417³1100080417³PMS³³³³1³
+04.04.2017  12:55:51 - PMS <-- SALTO : 
+04.04.2017  12:56:00 - PMS <-- SALTO : ³CN³ENCODER_1³044476828A4C80³=
+04.04.2017  12:56:00 - Before <STX>: ‹
+04.04.2017  12:56:00 - Disconnected iz SALTO Servera.
+04.04.2017  13:00:51 - Poskus povezave na SALTO server: 192.168.1.176:8200
+04.04.2017  13:00:51 - Uspešno vzpostavljena povezava na SALTO Server.
+04.04.2017  13:00:51 - PMS -> SALTO : 
+04.04.2017  13:00:51 - PMS <-- SALTO : 
+04.04.2017  13:00:51 - PMS -> SALTO : ³CN³ENCODER_1³E³HGOLF_102³³³³³³1300310317³1100050417³PMS³³³³1³
+04.04.2017  13:00:51 - PMS <-- SALTO : 
+04.04.2017  13:01:00 - PMS <-- SALTO : ³CN³ENCODER_1³044476828A4C80³=
+04.04.2017  13:01:00 - Before <STX>: =
+04.04.2017  13:01:08 - Uporabnik je veèkrat poskušal poslati sporoèilo naenkrat. Sporoèilo, ki je bilo željeno ampak zavrnjeno zaradi že obstojeèega : 
+04.04.2017  13:01:19 - Uporabnik je veèkrat poskušal poslati sporoèilo naenkrat. Sporoèilo, ki je bilo željeno ampak zavrnjeno zaradi že obstojeèega : 
+04.04.2017  13:01:27 - Uporabnik je veèkrat poskušal poslati sporoèilo naenkrat. Sporoèilo, ki je bilo željeno ampak zavrnjeno zaradi že obstojeèega : 
+04.04.2017  13:01:35 - Disconnected iz SALTO Servera.
+04.04.2017  13:15:13 - |------------------------------------------------------------------|
+04.04.2017  13:15:13 - Startup: SALTO Module
+04.04.2017  13:15:37 - Poskus povezave na SALTO server: 192.168.1.176:8200
+04.04.2017  13:15:37 - Uspešno vzpostavljena povezava na SALTO Server.
+04.04.2017  13:15:37 - PMS -> SALTO : 
+04.04.2017  13:15:37 - PMS <-- SALTO : 
+04.04.2017  13:15:37 - PMS -> SALTO : ³CN³ENCODER_1³E³HGOLF_101³³³³³³1300040417³1100080417³PMS³³³³1³
+04.04.2017  13:15:37 - PMS <-- SALTO : 
+04.04.2017  13:15:47 - PMS <-- SALTO : ³CN³ENCODER_1³044476828A4C80³=
+04.04.2017  13:15:47 - Disconnected iz SALTO Servera.
+04.04.2017  13:15:58 - Poskus povezave na SALTO server: 192.168.1.176:8200
+04.04.2017  13:15:58 - Uspešno vzpostavljena povezava na SALTO Server.
+04.04.2017  13:15:58 - PMS -> SALTO : 
+04.04.2017  13:15:58 - PMS <-- SALTO : 
+04.04.2017  13:15:58 - PMS -> SALTO : ³CC³ENCODER_1³E³HGOLF_101³³³³³³1300040417³1100080417³PMS³³³³1³
+04.04.2017  13:15:58 - PMS <-- SALTO : 
+04.04.2017  13:16:07 - PMS <-- SALTO : ³CC³ENCODER_1³044476828A4C80³0
+04.04.2017  13:16:07 - Before <STX>: =
+04.04.2017  13:16:07 - Disconnected iz SALTO Servera.
+05.04.2017  09:12:16 - |------------------------------------------------------------------|
+05.04.2017  09:12:16 - Startup: SALTO Module
+05.04.2017  09:13:32 - Poskus povezave na SALTO server: 192.168.1.176:8200
+05.04.2017  09:13:32 - Uspešno vzpostavljena povezava na SALTO Server.
+05.04.2017  09:13:32 - PMS -> SALTO : 
+05.04.2017  09:13:33 - PMS <-- SALTO : 
+05.04.2017  09:13:33 - PMS -> SALTO : ³CN³ENCODER_1³E³HGOLF_101³³³³³³1300050417³1100090417³PMS³³³³1³
+05.04.2017  09:13:33 - PMS <-- SALTO : 
+05.04.2017  09:14:01 - PMS <-- SALTO : ³CN³ENCODER_1³0455A26A8A4C80³2
+05.04.2017  09:14:01 - Disconnected iz SALTO Servera.
+05.04.2017  09:14:13 - Poskus povezave na SALTO server: 192.168.1.176:8200
+05.04.2017  09:14:13 - Uspešno vzpostavljena povezava na SALTO Server.
+05.04.2017  09:14:13 - PMS -> SALTO : 
+05.04.2017  09:14:13 - PMS <-- SALTO : 
+05.04.2017  09:14:13 - PMS -> SALTO : ³CC³ENCODER_1³E³HGOLF_101³³³³³³1300050417³1100090417³PMS³³³³1³
+05.04.2017  09:14:13 - PMS <-- SALTO : 
+05.04.2017  09:14:24 - PMS <-- SALTO : ³CC³ENCODER_1³04E4786A8A4C80³2
+05.04.2017  09:14:24 - Before <STX>: 2
+05.04.2017  09:14:24 - Disconnected iz SALTO Servera.
+05.04.2017  09:49:11 - |------------------------------------------------------------------|
+05.04.2017  09:49:11 - Startup: SALTO Module
+05.04.2017  09:49:41 - Poskus povezave na SALTO server: 192.168.1.176:8200
+05.04.2017  09:49:41 - Uspešno vzpostavljena povezava na SALTO Server.
+05.04.2017  09:49:41 - PMS -> SALTO : 
+05.04.2017  09:49:41 - PMS <-- SALTO : 
+05.04.2017  09:49:41 - PMS -> SALTO : ³CN³ENCODER_1³E³HGOLF_101³³³³³³1300050417³1100090417³PMS³³³³1³
+05.04.2017  09:49:41 - PMS <-- SALTO : 
+05.04.2017  09:49:49 - PMS <-- SALTO : ³CN³ENCODER_1³0455A26A8A4C80³2
+05.04.2017  09:49:49 - Disconnected iz SALTO Servera.
+05.04.2017  09:50:09 - Poskus povezave na SALTO server: 192.168.1.176:8200
+05.04.2017  09:50:09 - Uspešno vzpostavljena povezava na SALTO Server.
+05.04.2017  09:50:09 - PMS -> SALTO : 
+05.04.2017  09:50:09 - PMS <-- SALTO : 
+05.04.2017  09:50:09 - PMS -> SALTO : ³CC³ENCODER_1³E³HGOLF_101³³³³³³1300050417³1100090417³PMS³³³³1³
+05.04.2017  09:50:09 - PMS <-- SALTO : 
+05.04.2017  09:50:40 - PMS <-- SALTO : ³ED³ENCODER_1³‹
+05.04.2017  09:50:40 - Before <STX>: 2
+05.04.2017  09:50:40 - Disconnected iz SALTO Servera.
+05.04.2017  09:58:36 - |------------------------------------------------------------------|
+05.04.2017  09:58:36 - Startup: SALTO Module
+05.04.2017  09:59:05 - Poskus povezave na SALTO server: 192.168.1.176:8200
+05.04.2017  09:59:05 - Uspešno vzpostavljena povezava na SALTO Server.
+05.04.2017  09:59:05 - PMS -> SALTO : 
+05.04.2017  09:59:05 - PMS <-- SALTO : 
+05.04.2017  09:59:05 - PMS -> SALTO : ³CN³ENCODER_1³E³HGOLF_101³³³³³³1300050417³1100090417³PMS³³³³1³
+05.04.2017  09:59:06 - PMS <-- SALTO : 
+05.04.2017  09:59:36 - PMS <-- SALTO : ³ED³ENCODER_1³‹
+05.04.2017  09:59:36 - Disconnected iz SALTO Servera.
+05.04.2017  10:00:52 - |------------------------------------------------------------------|
+05.04.2017  10:00:52 - Startup: SALTO Module
+05.04.2017  10:09:52 - |------------------------------------------------------------------|
+05.04.2017  10:09:52 - Startup: SALTO Module
+05.04.2017  10:12:19 - |------------------------------------------------------------------|
+05.04.2017  10:12:19 - Startup: SALTO Module
+05.04.2017  10:12:36 - Poskus povezave na SALTO server: 192.168.1.176:8200
+05.04.2017  10:12:37 - Uspešno vzpostavljena povezava na SALTO Server.
+05.04.2017  10:12:37 - PMS -> SALTO : 
+05.04.2017  10:12:37 - PMS <-- SALTO : 
+05.04.2017  10:12:37 - PMS -> SALTO : ³CN³ENCODER_1³E³HGOLF_101³³³³³³1300050417³1100090417³PMS³³³³1³
+05.04.2017  10:12:37 - PMS <-- SALTO : 
+05.04.2017  10:12:49 - PMS <-- SALTO : ³CN³ENCODER_1³048D8D6A8A4C80³A
+05.04.2017  10:12:49 - Disconnected iz SALTO Servera.
+05.04.2017  10:13:11 - Poskus povezave na SALTO server: 192.168.1.176:8200
+05.04.2017  10:13:11 - Uspešno vzpostavljena povezava na SALTO Server.
+05.04.2017  10:13:11 - PMS -> SALTO : 
+05.04.2017  10:13:11 - PMS <-- SALTO : 
+05.04.2017  10:13:11 - PMS -> SALTO : ³CC³ENCODER_1³E³HGOLF_101³³³³³³1300050417³1100090417³PMS³³³³1³
+05.04.2017  10:13:11 - PMS <-- SALTO : 
+05.04.2017  10:13:42 - PMS <-- SALTO : ³ED³ENCODER_1³‹
+05.04.2017  10:13:42 - Before <STX>: A
+05.04.2017  10:13:42 - Disconnected iz SALTO Servera.
+05.04.2017  10:18:47 - |------------------------------------------------------------------|
+05.04.2017  10:18:47 - Startup: SALTO Module
+05.04.2017  10:19:09 - Poskus povezave na SALTO server: 192.168.1.176:8200
+05.04.2017  10:19:09 - Uspešno vzpostavljena povezava na SALTO Server.
+05.04.2017  10:19:09 - PMS -> SALTO : 
+05.04.2017  10:19:09 - PMS <-- SALTO : 
+05.04.2017  10:19:09 - PMS -> SALTO : ³CC³ENCODER_1³E³HGOLF_101³³³³³³1300050417³1100090417³PMS³³³³1³
+05.04.2017  10:19:09 - PMS <-- SALTO : 
+05.04.2017  10:19:40 - PMS <-- SALTO : ³ED³ENCODER_1³‹
+05.04.2017  10:19:40 - Disconnected iz SALTO Servera.
+05.04.2017  11:09:39 - |------------------------------------------------------------------|
+05.04.2017  11:09:39 - Startup: SALTO Module
+05.04.2017  11:10:18 - Poskus povezave na SALTO server: 192.168.1.176:8200
+05.04.2017  11:10:18 - Uspešno vzpostavljena povezava na SALTO Server.
+05.04.2017  11:10:18 - PMS -> SALTO : 
+05.04.2017  11:10:19 - PMS <-- SALTO : 
+05.04.2017  11:10:19 - PMS -> SALTO : ³CN³ENCODER_1³E³HGOLF_101³³³³³³1300050417³1100090417³PMS³³³³1³
+05.04.2017  11:10:19 - PMS <-- SALTO : 
+05.04.2017  11:10:49 - PMS <-- SALTO : ³ED³ENCODER_1³‹
+05.04.2017  11:10:49 - Disconnected iz SALTO Servera.
+05.04.2017  11:30:29 - |------------------------------------------------------------------|
+05.04.2017  11:30:29 - Startup: SALTO Module
+05.04.2017  11:30:49 - Poskus povezave na SALTO server: 192.168.1.176:8200
+05.04.2017  11:30:49 - Uspešno vzpostavljena povezava na SALTO Server.
+05.04.2017  11:30:49 - PMS -> SALTO : 
+05.04.2017  11:30:49 - PMS <-- SALTO : 
+05.04.2017  11:30:49 - PMS -> SALTO : ³CN³ENCODER_1³E³HGOLF_101³³³³³³1300050417³1100090417³PMS³³³³1³
+05.04.2017  11:30:49 - PMS <-- SALTO : 
+05.04.2017  11:31:20 - PMS <-- SALTO : ³ED³ENCODER_1³‹
+05.04.2017  11:31:20 - Disconnected iz SALTO Servera.
+05.04.2017  11:31:28 - Poskus povezave na SALTO server: 192.168.1.176:8200
+05.04.2017  11:31:28 - Uspešno vzpostavljena povezava na SALTO Server.
+05.04.2017  11:31:28 - PMS -> SALTO : 
+05.04.2017  11:31:28 - PMS <-- SALTO : 
+05.04.2017  11:31:28 - PMS -> SALTO : ³CN³ENCODER_1³E³HGOLF_101³³³³³³1300050417³1100090417³PMS³³³³1³
+05.04.2017  11:31:28 - PMS <-- SALTO : 
+05.04.2017  11:31:40 - PMS <-- SALTO : ³CN³ENCODER_1³04E4786A8A4C80³?
+05.04.2017  11:31:40 - Before <STX>: ‹
+05.04.2017  11:31:40 - Disconnected iz SALTO Servera.
+05.04.2017  12:58:44 - |------------------------------------------------------------------|
+05.04.2017  12:58:44 - Startup: SALTO Module
+05.04.2017  14:00:45 - |------------------------------------------------------------------|
+05.04.2017  14:00:45 - Startup: SALTO Module
+06.04.2017  09:05:07 - |------------------------------------------------------------------|
+06.04.2017  09:05:07 - Startup: SALTO Module
+06.04.2017  09:05:39 - Poskus povezave na SALTO server: 192.168.1.176:8200
+06.04.2017  09:05:39 - Uspešno vzpostavljena povezava na SALTO Server.
+06.04.2017  09:05:39 - PMS -> SALTO : 
+06.04.2017  09:05:39 - PMS <-- SALTO : 
+06.04.2017  09:05:39 - PMS -> SALTO : ³LT³ENCODER_1³E³
+06.04.2017  09:05:39 - PMS <-- SALTO : 
+06.04.2017  09:06:06 - PMS <-- SALTO : ³LT³ENCODER_1³HGOLF_101³HGOLF_S1³³³CO³1³³³1100080417³³÷
+06.04.2017  09:06:06 - Disconnected iz SALTO Servera.
+06.04.2017  09:35:50 - |------------------------------------------------------------------|
+06.04.2017  09:35:50 - Startup: SALTO Module
+06.04.2017  09:36:08 - Poskus povezave na SALTO server: 192.168.1.176:8200
+06.04.2017  09:36:08 - Uspešno vzpostavljena povezava na SALTO Server.
+06.04.2017  09:36:08 - PMS -> SALTO : 
+06.04.2017  09:36:08 - PMS <-- SALTO : 
+06.04.2017  09:36:08 - PMS -> SALTO : ³LT³ENCODER_1³E³
+06.04.2017  09:36:08 - PMS <-- SALTO : 
+06.04.2017  09:36:17 - PMS <-- SALTO : ³LT³ENCODER_1³HGOLF_101³HGOLF_S1³³³CO³1³³³1100080417³³÷
+06.04.2017  09:36:17 - Disconnected iz SALTO Servera.
+06.04.2017  09:44:42 - |------------------------------------------------------------------|
+06.04.2017  09:44:42 - Startup: SALTO Module
+06.04.2017  09:44:53 - Poskus povezave na SALTO server: 192.168.1.176:8200
+06.04.2017  09:44:53 - Uspešno vzpostavljena povezava na SALTO Server.
+06.04.2017  09:44:53 - PMS -> SALTO : 
+06.04.2017  09:44:53 - PMS <-- SALTO : 
+06.04.2017  09:44:53 - PMS -> SALTO : ³LT³ENCODER_1³E³
+06.04.2017  09:44:53 - PMS <-- SALTO : 
+06.04.2017  09:45:02 - PMS <-- SALTO : ³LT³ENCODER_1³HGOLF_101³HGOLF_S1³³³CO³1³³³1100080417³³÷
+06.04.2017  09:45:02 - Disconnected iz SALTO Servera.
+06.04.2017  09:48:40 - |------------------------------------------------------------------|
+06.04.2017  09:48:40 - Startup: SALTO Module
+06.04.2017  09:52:09 - Poskus povezave na SALTO server: 192.168.1.176:8200
+06.04.2017  09:52:10 - Uspešno vzpostavljena povezava na SALTO Server.
+06.04.2017  09:52:10 - PMS -> SALTO : 
+06.04.2017  09:52:10 - PMS <-- SALTO : 
+06.04.2017  09:52:10 - PMS -> SALTO : ³LT³ENCODER_1³E³
+06.04.2017  09:52:10 - PMS <-- SALTO : 
+06.04.2017  09:52:18 - PMS <-- SALTO : ³LT³ENCODER_1³HGOLF_101³HGOLF_S1³³³CO³1³³³1100080417³³÷
+06.04.2017  09:52:18 - Disconnected iz SALTO Servera.
+06.04.2017  09:53:43 - Poskus povezave na SALTO server: 192.168.1.176:8200
+06.04.2017  09:53:43 - Uspešno vzpostavljena povezava na SALTO Server.
+06.04.2017  09:53:43 - PMS -> SALTO : 
+06.04.2017  09:53:43 - PMS <-- SALTO : 
+06.04.2017  09:53:43 - PMS -> SALTO : ³LT³ENCODER_1³E³
+06.04.2017  09:53:43 - PMS <-- SALTO : 
+06.04.2017  09:53:52 - PMS <-- SALTO : ³LT³ENCODER_1³HGOLF_101³HGOLF_S1³³³CI³0³³³1100090417³³ñ
+06.04.2017  09:53:52 - Before <STX>: ÷
+06.04.2017  09:53:52 - Disconnected iz SALTO Servera.
+06.04.2017  09:56:55 - Poskus povezave na SALTO server: 192.168.1.176:8200
+06.04.2017  09:56:55 - Uspešno vzpostavljena povezava na SALTO Server.
+06.04.2017  09:56:55 - PMS -> SALTO : 
+06.04.2017  09:56:56 - PMS <-- SALTO : 
+06.04.2017  09:56:56 - PMS -> SALTO : ³LT³ENCODER_1³E³
+06.04.2017  09:56:56 - PMS <-- SALTO : 
+06.04.2017  09:57:04 - PMS <-- SALTO : ³LT³ENCODER_1³HGOLF_101³HGOLF_S1³³³CI³0³³³1100090417³³ñ
+06.04.2017  09:57:04 - Before <STX>: ñ
+06.04.2017  09:57:04 - Disconnected iz SALTO Servera.
+06.04.2017  09:58:42 - |------------------------------------------------------------------|
+06.04.2017  09:58:42 - Startup: SALTO Module
+06.04.2017  09:59:39 - Poskus povezave na SALTO server: 192.168.1.176:8200
+06.04.2017  09:59:39 - Uspešno vzpostavljena povezava na SALTO Server.
+06.04.2017  09:59:39 - PMS -> SALTO : 
+06.04.2017  09:59:39 - PMS <-- SALTO : 
+06.04.2017  09:59:39 - PMS -> SALTO : ³LT³ENCODER_1³R³
+06.04.2017  09:59:39 - PMS <-- SALTO : 
+06.04.2017  09:59:40 - PMS <-- SALTO : ³LT³ENCODER_1³HGOLF_101³HGOLF_S1³³³CI³0³³³1100090417³³ñ
+06.04.2017  09:59:40 - Disconnected iz SALTO Servera.
+06.04.2017  13:06:09 - |------------------------------------------------------------------|
+06.04.2017  13:06:09 - Startup: SALTO Module
+06.04.2017  13:12:10 - |------------------------------------------------------------------|
+06.04.2017  13:12:10 - Startup: SALTO Module
+06.04.2017  13:21:46 - |------------------------------------------------------------------|
+06.04.2017  13:21:46 - Startup: SALTO Module
+07.04.2017  12:33:56 [IRD2007RECEPC] - |------------------------------------------------------------------|
+07.04.2017  12:33:56 [IRD2007RECEPC] - Startup: SALTO Module
+07.04.2017  12:34:27 [IRD2007RECEPC] - Poskus povezave na SALTO server: 192.168.1.176:8200
+07.04.2017  12:34:27 [IRD2007RECEPC] - Uspešno vzpostavljena povezava na SALTO Server.
+07.04.2017  12:34:27 [IRD2007RECEPC] - PMS -> SALTO : 
+07.04.2017  12:34:27 [IRD2007RECEPC] - PMS <-- SALTO : 
+07.04.2017  12:34:27 [IRD2007RECEPC] - PMS -> SALTO : ³CC³ENCODER_1³E³HGOLF_102³³³³³³1234310317³1100080417³PMS³³³³1³
+07.04.2017  12:34:27 [IRD2007RECEPC] - PMS <-- SALTO : 
+07.04.2017  12:34:36 [IRD2007RECEPC] - PMS <-- SALTO : ³CC³ENCODER_1³04E4786A8A4C80³2
+07.04.2017  12:34:36 [IRD2007RECEPC] - Disconnected iz SALTO Servera.
+07.04.2017  12:34:42 [IRD2007RECEPC] - Poskus povezave na SALTO server: 192.168.1.176:8200
+07.04.2017  12:34:42 [IRD2007RECEPC] - Uspešno vzpostavljena povezava na SALTO Server.
+07.04.2017  12:34:42 [IRD2007RECEPC] - PMS -> SALTO : 
+07.04.2017  12:34:42 [IRD2007RECEPC] - PMS <-- SALTO : 
+07.04.2017  12:34:42 [IRD2007RECEPC] - PMS -> SALTO : ³CC³ENCODER_1³E³HGOLF_102³³³³³³1234310317³1100080417³PMS³³³³1³
+07.04.2017  12:34:42 [IRD2007RECEPC] - PMS <-- SALTO : 
+07.04.2017  12:34:51 [IRD2007RECEPC] - PMS <-- SALTO : ³CC³ENCODER_1³04E4786A8A4C80³2
+07.04.2017  12:34:51 [IRD2007RECEPC] - Before <STX>:  
+07.04.2017  12:34:51 [IRD2007RECEPC] - Disconnected iz SALTO Servera.
+07.04.2017  14:04:44 [IRD2007RECEPC] - |------------------------------------------------------------------|
+07.04.2017  14:04:44 [IRD2007RECEPC] - Startup: SALTO Module
+07.04.2017  14:31:34 [IRD2007RECEPC] - |------------------------------------------------------------------|
+07.04.2017  14:31:34 [IRD2007RECEPC] - Startup: SALTO Module
+07.04.2017  14:39:23 [IRD2007RECEPC] - |------------------------------------------------------------------|
+07.04.2017  14:39:23 [IRD2007RECEPC] - Startup: SALTO Module
+10.04.2017  09:14:16 [IRD2007RECEPC] - |------------------------------------------------------------------|
+10.04.2017  09:14:16 [IRD2007RECEPC] - Startup: SALTO Module
+10.04.2017  09:35:04 [IRD2007RECEPC] - |------------------------------------------------------------------|
+10.04.2017  09:35:04 [IRD2007RECEPC] - Startup: SALTO Module
+10.04.2017  14:34:09 [IRD2007RECEPC] - |------------------------------------------------------------------|
+10.04.2017  14:34:09 [IRD2007RECEPC] - Startup: SALTO Module
+11.04.2017  13:23:18 [IRD2007RECEPC] - |------------------------------------------------------------------|
+11.04.2017  13:23:18 [IRD2007RECEPC] - Startup: SALTO Module
+14.04.2017  09:59:11 [IRD2007RECEPC] - |------------------------------------------------------------------|
+14.04.2017  09:59:11 [IRD2007RECEPC] - Startup: SALTO Module
+14.04.2017  13:10:09 [IRD2007RECEPC] - |------------------------------------------------------------------|
+14.04.2017  13:10:09 [IRD2007RECEPC] - Startup: SALTO Module
+14.04.2017  13:22:07 [IRD2007RECEPC] - Poskus povezave na SALTO server: 192.168.1.176:8200
+14.04.2017  13:22:12 [IRD2007RECEPC] - Timeout pri povezavi na SALTO server po 5 sekundah.
+14.04.2017  13:22:17 [IRD2007RECEPC] - Timeout pri povezavi na SALTO server po 5 sekundah.
+14.04.2017  13:22:22 [IRD2007RECEPC] - Timeout pri povezavi na SALTO server po 5 sekundah.
+14.04.2017  13:22:27 [IRD2007RECEPC] - Timeout pri povezavi na SALTO server po 5 sekundah.
+14.04.2017  13:22:28 [IRD2007RECEPC] - SocketException : 10060 - A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected host has failed to respond
+14.04.2017  13:23:03 [IRD2007RECEPC] - Disconnected iz SALTO Servera.
+14.04.2017  13:23:06 [IRD2007RECEPC] - Disconnected iz SALTO Servera.
+14.04.2017  13:23:07 [IRD2007RECEPC] - Disconnected iz SALTO Servera.
+14.04.2017  13:23:07 [IRD2007RECEPC] - Disconnected iz SALTO Servera.
+14.04.2017  13:23:07 [IRD2007RECEPC] - Disconnected iz SALTO Servera.
+14.04.2017  13:23:21 [IRD2007RECEPC] - Poskus povezave na SALTO server: 192.168.1.176:8200
+14.04.2017  13:23:26 [IRD2007RECEPC] - Timeout pri povezavi na SALTO server po 5 sekundah.
+14.04.2017  13:23:31 [IRD2007RECEPC] - Timeout pri povezavi na SALTO server po 5 sekundah.
+14.04.2017  13:23:36 [IRD2007RECEPC] - Timeout pri povezavi na SALTO server po 5 sekundah.
+14.04.2017  13:23:41 [IRD2007RECEPC] - Timeout pri povezavi na SALTO server po 5 sekundah.
+14.04.2017  13:23:42 [IRD2007RECEPC] - SocketException : 10060 - A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected host has failed to respond
+14.04.2017  13:29:28 [IRD2007RECEPC] - Disconnected iz SALTO Servera.
+14.04.2017  13:29:29 [IRD2007RECEPC] - Disconnected iz SALTO Servera.
+14.04.2017  13:29:30 [IRD2007RECEPC] - Disconnected iz SALTO Servera.
+14.04.2017  13:29:30 [IRD2007RECEPC] - Disconnected iz SALTO Servera.
+14.04.2017  13:29:30 [IRD2007RECEPC] - Disconnected iz SALTO Servera.
+14.04.2017  14:48:13 [IRD2007RECEPC] - Startup: SALTO Module
+14.04.2017  15:00:19 [IRD2007RECEPC] - Startup: SALTO Module
+18.04.2017  09:40:49 [IRD2007RECEPC] - Startup: SALTO Module
+18.04.2017  10:01:12 [IRD2007RECEPC] - Startup: SALTO Module
+18.04.2017  10:14:28 [IRD2007RECEPC] - Startup: SALTO Module
+18.04.2017  14:20:26 [IRD2007RECEPC] - Startup: SALTO Module
+19.04.2017  09:24:47 [IRD2007RECEPC] - Startup: SALTO Module
+19.04.2017  09:31:41 [IRD2007RECEPC] - Startup: SALTO Module
+19.04.2017  09:46:21 [IRD2007RECEPC] - Startup: SALTO Module
+19.04.2017  10:13:12 - |------------------------------------------------------------------|
+19.04.2017  10:13:12 - Startup: SALTO Module
+20.04.2017  10:06:54 [IRD2007RECEPC] - Startup: SALTO Module
+20.04.2017  10:58:59 [IRD2007RECEPC] - Startup: SALTO Module
+20.04.2017  15:04:05 [IRD2007RECEPC] - Startup: SALTO Module
+21.04.2017  09:17:14 [IRD2007RECEPC] - Startup: SALTO Module
+21.04.2017  10:16:04 [IRD2007RECEPC] - Startup: SALTO Module
+21.04.2017  10:23:04 [IRD2007RECEPC] - Startup: SALTO Module
+21.04.2017  10:26:01 [IRD2007RECEPC] - Startup: SALTO Module
+21.04.2017  10:35:09 [IRD2007RECEPC] - Startup: SALTO Module
+24.04.2017  14:39:49 [IRD2007RECEPC] - Startup: SALTO Module
+25.04.2017  10:50:34 [IRD2007RECEPC] - Startup: SALTO Module
+25.04.2017  11:09:17 [IRD2007RECEPC] - Startup: SALTO Module
+25.04.2017  11:11:42 [IRD2007RECEPC] - Startup: SALTO Module
+25.04.2017  11:17:44 [IRD2007RECEPC] - Startup: SALTO Module
+25.04.2017  11:25:53 [IRD2007RECEPC] - Startup: SALTO Module
+25.04.2017  12:32:46 [IRD2007RECEPC] - Startup: SALTO Module
+25.04.2017  13:03:39 [IRD2007RECEPC] - Startup: SALTO Module
+25.04.2017  13:13:09 [IRD2007RECEPC] - Startup: SALTO Module
+25.04.2017  13:40:12 [IRD2007RECEPC] - Startup: SALTO Module
+25.04.2017  13:43:23 [IRD2007RECEPC] - Startup: SALTO Module
+25.04.2017  13:45:32 [IRD2007RECEPC] - Startup: SALTO Module
+25.04.2017  13:59:20 [IRD2007RECEPC] - Startup: SALTO Module
+25.04.2017  14:15:15 [IRD2007RECEPC] - Startup: SALTO Module
+25.04.2017  14:19:41 [IRD2007RECEPC] - Startup: SALTO Module
+25.04.2017  14:44:48 [IRD2007RECEPC] - Startup: SALTO Module
+25.04.2017  14:57:30 [IRD2007RECEPC] - Startup: SALTO Module
+26.04.2017  13:49:10 [IRD2007RECEPC] - Startup: SALTO Module
+26.04.2017  14:01:05 [IRD2007RECEPC] - Startup: SALTO Module
+26.04.2017  14:02:53 [IRD2007RECEPC] - Startup: SALTO Module
+26.04.2017  14:32:41 [IRD2007RECEPC] - Startup: SALTO Module
+26.04.2017  14:37:04 [IRD2007RECEPC] - Startup: SALTO Module
+28.04.2017  11:36:57 [IRD2007RECEPC] - Startup: SALTO Module
+04.05.2017  11:27:10 [IRD2007RECEPC] - Startup: SALTO Module
+04.05.2017  12:47:50 [IRD2007RECEPC] - Startup: SALTO Module
+04.05.2017  12:51:08 [IRD2007RECEPC] - Startup: SALTO Module
+05.05.2017  12:13:58 [IRD2007RECEPC] - Startup: SALTO Module
+05.05.2017  12:16:49 [IRD2007RECEPC] - Startup: SALTO Module
+05.05.2017  12:23:01 [IRD2007RECEPC] - Startup: SALTO Module
+05.05.2017  12:27:36 [IRD2007RECEPC] - Startup: SALTO Module
+05.05.2017  12:35:11 [IRD2007RECEPC] - Startup: SALTO Module
+05.05.2017  12:45:18 [IRD2007RECEPC] - Startup: SALTO Module
+09.05.2017  08:54:06 [IRD2007RECEPC] - Startup: SALTO Module
+09.05.2017  09:42:07 [IRD2007RECEPC] - Startup: SALTO Module
+09.05.2017  12:15:41 [IRD2007RECEPC] - Startup: SALTO Module
+10.05.2017  08:48:08 [IRD2007RECEPC] - Startup: SALTO Module
+15.05.2017  11:23:39 [IANRCPDEV] - Startup: SALTO Module
+15.05.2017  13:43:40 [IANRCPDEV] - Startup: SALTO Module
+15.05.2017  14:06:27 [IANRCPDEV] - Startup: SALTO Module
+15.05.2017  14:07:12 [IANRCPDEV] - Startup: SALTO Module
+15.05.2017  14:11:09 [IANRCPDEV] - Startup: SALTO Module
+15.05.2017  14:21:32 [IANRCPDEV] - Startup: SALTO Module
+15.05.2017  14:31:24 [IANRCPDEV] - Startup: SALTO Module
+15.05.2017  14:36:46 [IANRCPDEV] - Startup: SALTO Module
+16.05.2017  09:40:22 [IANRCPDEV] - Startup: SALTO Module
+16.05.2017  09:56:32 [IANRCPDEV] - Startup: SALTO Module
+16.05.2017  13:12:20 [IANRCPDEV] - Startup: SALTO Module
+16.05.2017  13:23:15 [IANRCPDEV] - Startup: SALTO Module
+18.05.2017  10:52:42 [IANRCPDEV] - Startup: SALTO Module
+18.05.2017  11:07:38 [IANRCPDEV] - Startup: SALTO Module
+18.05.2017  12:57:27 [IANRCPDEV] - Startup: SALTO Module
+18.05.2017  13:30:43 [IANRCPDEV] - Startup: SALTO Module
+18.05.2017  13:37:42 [IANRCPDEV] - Startup: SALTO Module

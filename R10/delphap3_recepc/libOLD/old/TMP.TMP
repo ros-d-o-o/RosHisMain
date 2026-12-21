@@ -1,0 +1,571 @@
+Primerjanje datotek Alignedt.pas in h:Alignedt.pas
+FC: ni razlik
+
+Primerjanje datotek Arr2Ext.pas in h:Arr2Ext.pas
+FC: ni razlik
+
+Primerjanje datotek FORMIZPISSIFRANTOV.PAS in h:FORMIZPISSIFRANTOV.PAS
+FC: ni razlik
+
+Primerjanje datotek DataOsnova.pas in h:DataOsnova.pas
+****** DataOsnova.pas
+    FTekociSort    : Integer;
+
+****** h:DataOsnova.pas
+    FTekociSort    : Integer;
+    FDodatniSegmentiPrikaza : Integer;
+
+******
+
+****** DataOsnova.pas
+          D := VarArrayHighBound(FTekociPrikaz,1);
+          for I:=0 to D do
+            Tabela.IndexFields[I].Value := FTekociPrikaz[I];
+          Tabela.KeyFieldCount := D+1;
+****** h:DataOsnova.pas
+          D := VarArrayHighBound(FTekociPrikaz,1);
+          for I:=FDodatniSegmentiPrikaza to D do
+            Tabela.IndexFields[I-FDodatniSegmentiPrikaza].Value := FTekociPrikaz[I];
+          Tabela.KeyFieldCount := D+1;
+******
+
+****** DataOsnova.pas
+        begin
+          Tabela.IndexFields[0].Value := FTekociPrikaz;
+          Tabela.KeyFieldCount := 1;
+        end;
+****** h:DataOsnova.pas
+        begin
+          if FDodatniSegmentiPrikaza=0 then
+            begin
+              Tabela.IndexFields[0].Value := FTekociPrikaz;
+              Tabela.KeyFieldCount := 1;
+            end
+          else
+            Tabela.KeyFieldCount := 0;
+        end;
+******
+
+****** DataOsnova.pas
+        I := 0
+      else if not VarIsArray(FTekociPrikaz) then
+        I := 1
+      else
+        I := VarArrayHighBound(FTekociPrikaz,1)+1;
+      Result := Tabela.IndexFields[I].DataType<>ftString;
+****** h:DataOsnova.pas
+        I := 0
+      else
+        begin
+          if not VarIsArray(FTekociPrikaz) then
+            I := 1
+          else
+            I := VarArrayHighBound(FTekociPrikaz,1)+1;
+          if I>FDodatniSegmentiPrikaza then
+            I := I-FDodatniSegmentiPrikaza
+          else
+            I := 0;
+        end;
+      Result := Tabela.IndexFields[I].DataType<>ftString;
+******
+
+
+Primerjanje datotek Appglob.pas in h:Appglob.pas
+FC: ni razlik
+
+Primerjanje datotek FormPrikazOsnova.pas in h:FormPrikazOsnova.pas
+FC: ni razlik
+
+Primerjanje datotek DATASIFRANTIOSNOVA.PAS in h:DATASIFRANTIOSNOVA.PAS
+FC: ni razlik
+
+Primerjanje datotek FormOsnova.pas in h:FormOsnova.pas
+****** FormOsnova.pas
+
+var
+****** h:FormOsnova.pas
+
+function PoveziFrmEx(var FForma:TfrmOsnova;const BaznoIme:string;Own:TComponent;Nacin: Integer):Boolean;
+{ Poveze in po potrebi kreira Frm. Vrne True, ce je bil kreiran dinamicno. }
+procedure PrikaziFrmEx(var DM:TdmOsnova;var Forma:TfrmOsnova;const BaznoIme:string;Own:TComponent;Modalno:Boolean);
+{ Poveze in po potrebi kreira Frm ter klice prikaz. }
+
+var
+******
+
+****** FormOsnova.pas
+
+{ TfrmOsnova }
+
+procedure TfrmOsnova.PoveziZDMinDlg;
+begin
+  FDataModule := PoisciPodatkovniModul('dm'+BaznoIme) as TdmOsnova;
+  if FDataModule<>nil then
+    FTabela := FDataModule.Tabela
+  else
+    FTabela := nil;
+  FDialog     := PoisciFormo('dlg'+BaznoIme) as TdlgOsnova;
+end;
+****** h:FormOsnova.pas
+
+
+function PoveziFrmEx(var FForma:TfrmOsnova;const BaznoIme:string;Own:TComponent;Nacin: Integer):Boolean;
+{ Poveze in po potrebi kreira Frm. Vrne True, ce je bil kreiran dinamicno. }
+
+var
+  Razred   : TComponentClass;
+begin
+  Result := False; { ni bil dinamicno skreiran }
+  if FForma<>nil then Exit;
+  { najprej preverimo ali je bil modul kreiran kje drugje }
+  FForma := PoisciFormo('frm'+BaznoIme) as TfrmOsnova;
+  if not Assigned(FForma) then { modula nismo nasli - poskusamo ga kreirati }
+    begin
+      Razred := TComponentClass(GetClass('Tfrm'+BaznoIme));
+      if Razred=nil then
+        raise Exception.Create('Za '+Own.Name+' ne najdem razreda za Frm'+
+                               BaznoIme+' !')
+      else
+        begin
+          TObject(FForma) := Razred.NewInstance;
+          try
+            FForma.Create(nil);
+            FForma.NacinUnicenja := Nacin;
+            case FForma.NacinUnicenja of
+              nuNeUnici : Application.InsertComponent(FForma);
+              nuUniciZFormo : Own.InsertComponent(FForma);
+              nuUniciTakoj : FForma.Kreator := @FForma;
+            end;
+          except
+            FForma.Free;
+            FForma:= nil;
+            raise Exception.Create('Za '+Own.Name+
+                     ' ne morem kreirati povezave na Frm !')
+          end;
+        end;
+      Result := True;
+    end;
+end;
+******
+
+****** FormOsnova.pas
+
+procedure TfrmOsnova.PripraviZaslon(TipPrikaza:Integer);
+{ Osnovna metoda, klice spodnji dve. TipPrikaza: 0 - normalni vnos,
+  1 - izbira brez moznosti spreminjanja, 2 - izbira s spreminjanjem }
+begin
+  FIzvajamoIzbiro := TipPrikaza>0;
+  pnlIzbira.Visible := FIzvajamoIzbiro;
+  btnNew.Visible := TipPrikaza<>1;
+  btnEdit.Visible := TipPrikaza<>1;
+  btnDelete.Visible := TipPrikaza<>1;
+  PoazurirajGumbe;
+  PoazurirajSortnoPanelo;
+  ActiveControl := grd;
+end;
+****** h:FormOsnova.pas
+
+
+procedure PrikaziFrmEx(var DM:TdmOsnova;var Forma:TfrmOsnova;const BaznoIme:string;Own:TComponent;Modalno:Boolean);
+{ Poveze in po potrebi kreira Frm ter klice prikaz. }
+var
+  Dinamicno : Boolean;
+begin
+  Screen.Cursor := crHourglass;                 { Show hourglass cursor }
+  try
+    Dinamicno := False;
+    if DM=nil then
+      Dinamicno := PoveziDM(DM,BaznoIme,Own);
+    PoveziFrm(Forma,BaznoIme,Own);
+    if Forma<>nil then
+      begin
+        if Dinamicno then
+          begin
+            Forma.FDMKreiranDinamicno := True;
+            Forma.Kreator := @DM;
+          end;
+        Forma.PrikaziModalno := Modalno;
+        Forma.Prikaz;
+      end;
+  finally
+    Screen.Cursor := crDefault;                  { Always restore to normal }
+  end;
+end;
+******
+
+****** FormOsnova.pas
+
+procedure TfrmOsnova.PoazurirajSortnoPanelo;
+begin
+  edSearch.Clear;
+  if FDataModule.SteviloSortov>0 then
+    begin
+      pnlSort.Visible := True;
+      btnIzbiraKljuca.Enabled := FDataModule.SteviloSortov>1;
+      lblImeSorta.Caption := FDataModule.ImeTekocegaSorta;
+    end
+  else
+    begin
+      pnlSort.Visible := False;
+      btnIzbiraKljuca.Enabled := False;
+      lblImeSorta.Caption := '';
+    end
+end;
+****** h:FormOsnova.pas
+
+{ TfrmOsnova }
+
+procedure TfrmOsnova.PoveziZDMinDlg;
+begin
+  FDataModule := PoisciPodatkovniModul('dm'+BaznoIme) as TdmOsnova;
+  if FDataModule<>nil then
+    FTabela := FDataModule.Tabela
+  else
+    FTabela := nil;
+  FDialog := PoisciFormo('dlg'+BaznoIme) as TdlgOsnova;
+end;
+******
+
+****** FormOsnova.pas
+
+procedure TfrmOsnova.PoazurirajGumbe;
+var
+  Prazna : Boolean;
+begin
+  Prazna := FDataModule.Tabela.EOF and FDataModule.Tabela.BOF;
+  btnEdit.Enabled   := not Prazna and FDataModule.LahkoEditiramoTekociZapis(False);
+  btnDelete.Enabled := not Prazna and FDataModule.LahkoBrisemoTekociZapis(False);
+  pnlEdit.Repaint;
+end;
+****** h:FormOsnova.pas
+
+procedure TfrmOsnova.PripraviZaslon(TipPrikaza:Integer);
+{ Osnovna metoda, klice spodnji dve. TipPrikaza: 0 - normalni vnos,
+  1 - izbira brez moznosti spreminjanja, 2 - izbira s spreminjanjem }
+begin
+  FIzvajamoIzbiro := TipPrikaza>0;
+  pnlIzbira.Visible := FIzvajamoIzbiro;
+  btnNew.Visible := TipPrikaza<>1;
+  btnEdit.Visible := TipPrikaza<>1;
+  btnDelete.Visible := TipPrikaza<>1;
+  PoazurirajGumbe;
+  PoazurirajSortnoPanelo;
+  ActiveControl := grd;
+end;
+******
+
+****** FormOsnova.pas
+
+procedure TfrmOsnova.DataSourceDataChange(Sender: TObject; Field: TField);
+begin
+  if Assigned(FOldOnDataChange) then
+    FOldOnDataChange(Sender,Field);
+  if Field=nil then
+    PoazurirajGumbe;
+end;
+****** h:FormOsnova.pas
+
+procedure TfrmOsnova.PoazurirajSortnoPanelo;
+begin
+  edSearch.Clear;
+  if FDataModule.SteviloSortov>0 then
+    begin
+      pnlSort.Visible := True;
+      btnIzbiraKljuca.Enabled := FDataModule.SteviloSortov>1;
+      lblImeSorta.Caption := FDataModule.ImeTekocegaSorta;
+    end
+  else
+    begin
+      pnlSort.Visible := False;
+      btnIzbiraKljuca.Enabled := False;
+      lblImeSorta.Caption := '';
+    end
+end;
+******
+
+****** FormOsnova.pas
+
+procedure TfrmOsnova.PreveriPovezavoZDM;
+{ Preveri ce je DM definiran. Ce ni, ga skusa definirati. }
+begin
+  if not Assigned(FDataModule) then
+    begin
+      FDMKreiranDinamicno := DataOsnova.PoveziDM(FDataModule,BaznoIme,Self);
+      PostaviPovezavoZDM;
+    end;
+end;
+****** h:FormOsnova.pas
+
+procedure TfrmOsnova.PoazurirajGumbe;
+var
+  Prazna : Boolean;
+begin
+  Prazna := FDataModule.Tabela.EOF and FDataModule.Tabela.BOF;
+  btnEdit.Enabled   := not Prazna and FDataModule.LahkoEditiramoTekociZapis(False);
+  btnDelete.Enabled := not Prazna and FDataModule.LahkoBrisemoTekociZapis(False);
+  pnlEdit.Repaint;
+end;
+******
+
+****** FormOsnova.pas
+
+procedure TfrmOsnova.PostaviPovezavoZDM;
+begin
+  if FDataModule=nil then Exit;
+  FOldOnDataChange := FDataModule.DataSource.OnDataChange;
+  FDataModule.DataSource.OnDataChange := DataSourceDataChange;
+  dbn.DataSource := FDataModule.DataSource;
+  grd.DataSource := FDataModule.DataSource;
+  if FDataModule<>nil then
+    FTabela := FDataModule.Tabela;
+end;
+****** h:FormOsnova.pas
+
+procedure TfrmOsnova.DataSourceDataChange(Sender: TObject; Field: TField);
+begin
+  if Assigned(FOldOnDataChange) then
+    FOldOnDataChange(Sender,Field);
+  if Field=nil then
+    PoazurirajGumbe;
+end;
+******
+
+****** FormOsnova.pas
+
+procedure TfrmOsnova.PrekiniPovezavoZDM;
+begin
+  if FDataModule=nil then Exit; { je ze prekinjena }
+  FDataModule.DataSource.OnDataChange := FOldOnDataChange;
+  dbn.DataSource := nil;
+  grd.DataSource := nil;
+end;
+****** h:FormOsnova.pas
+
+procedure TfrmOsnova.PreveriPovezavoZDM;
+{ Preveri ce je DM definiran. Ce ni, ga skusa definirati. }
+begin
+  if not Assigned(FDataModule) then
+    begin
+      FDMKreiranDinamicno := DataOsnova.PoveziDM(FDataModule,BaznoIme,Self);
+      PostaviPovezavoZDM;
+    end;
+end;
+******
+
+****** FormOsnova.pas
+
+procedure TfrmOsnova.PreveriPovezavoZDLG;
+{ Preveri ce je Dlg definiran. Ce ni, ga skusa definirati. }
+begin
+  if not Assigned(FDialog) then
+    PoveziDlg(FDialog,BaznoIme,Self);
+end;
+****** h:FormOsnova.pas
+
+procedure TfrmOsnova.PostaviPovezavoZDM;
+begin
+  if FDataModule=nil then Exit;
+  FOldOnDataChange := FDataModule.DataSource.OnDataChange;
+  FDataModule.DataSource.OnDataChange := DataSourceDataChange;
+  dbn.DataSource := FDataModule.DataSource;
+  grd.DataSource := FDataModule.DataSource;
+  if FDataModule<>nil then
+    FTabela := FDataModule.Tabela;
+end;
+******
+
+****** FormOsnova.pas
+
+procedure TfrmOsnova.FormCreate(Sender: TObject);
+****** h:FormOsnova.pas
+
+procedure TfrmOsnova.PrekiniPovezavoZDM;
+begin
+  if FDataModule=nil then Exit; { je ze prekinjena }
+  FDataModule.DataSource.OnDataChange := FOldOnDataChange;
+  dbn.DataSource := nil;
+  grd.DataSource := nil;
+end;
+
+procedure TfrmOsnova.PreveriPovezavoZDLG;
+{ Preveri ce je Dlg definiran. Ce ni, ga skusa definirati. }
+begin
+  if not Assigned(FDialog) then
+    PoveziDlg(FDialog,BaznoIme,Self);
+end;
+
+procedure TfrmOsnova.FormCreate(Sender: TObject);
+******
+
+****** FormOsnova.pas
+  dialog obstaja. Ce ne obstaja, ga kreira in po operaciji unici. }
+begin
+****** h:FormOsnova.pas
+  dialog obstaja. Ce ne obstaja, ga kreira in po operaciji unici. }
+var
+  NacinUnicenjaDialoga : Integer;
+begin
+******
+
+****** FormOsnova.pas
+  PreveriPovezavoZDlg;
+  Result  := FDialog.IzvediOperacijo(VrstaOperacije);
+end;
+****** h:FormOsnova.pas
+  PreveriPovezavoZDlg;
+  NacinUnicenjaDialoga := FDialog.NacinUnicenja;
+  Result  := FDialog.IzvediOperacijo(VrstaOperacije);
+  if NacinUnicenjaDialoga=nuUniciTakoj then { dialog se je zbrisal }
+    FDialog := nil;
+end;
+******
+
+
+Primerjanje datotek PrenosiRecepcija.pas in h:PrenosiRecepcija.pas
+FC: ni razlik
+
+Primerjanje datotek MIPSSTRS.PAS in h:MIPSSTRS.PAS
+FC: ni razlik
+
+Primerjanje datotek MIPSUTILS.PAS in h:MIPSUTILS.PAS
+FC: ni razlik
+
+Primerjanje datotek FormPogojiOsnova.pas in h:FormPogojiOsnova.pas
+FC: ni razlik
+
+Primerjanje datotek FORMOSNOVAGRID2.PAS in h:FORMOSNOVAGRID2.PAS
+FC: ni razlik
+
+Primerjanje datotek DialogOsnova.pas in h:DialogOsnova.pas
+****** DialogOsnova.pas
+{ Poveze in po potrebi kreira Dlg. Vrne True, ce je bil kreiran dinamicno. }
+
+****** h:DialogOsnova.pas
+{ Poveze in po potrebi kreira Dlg. Vrne True, ce je bil kreiran dinamicno. }
+function PoveziDlgEx(var FDialog:TdlgOsnova;const BaznoIme:string;Own:TComponent;Nacin: Integer):Boolean;
+{ Poveze in po potrebi kreira Dlg. Vrne True, ce je bil kreiran dinamicno. }
+
+******
+
+****** DialogOsnova.pas
+
+procedure TdlgOsnova.PreveriPovezavoZDM;
+{ Preveri ce je DM definiran. Ce ni, ga skusa definirati. }
+begin
+  if FDataModule=nil then
+    FDMKreiranDinamicno := PoveziDM(FDataModule,BaznoIme,Self);
+end;
+****** h:DialogOsnova.pas
+
+
+function PoveziDlgEx(var FDialog:TdlgOsnova;const BaznoIme:string;Own:TComponent;Nacin: Integer):Boolean;
+{ Poveze in po potrebi kreira Dlg. Vrne True, ce je bil kreiran dinamicno. }
+var
+  Razred   : TComponentClass;
+begin
+  Result := False; { ni bil dinamicno skreiran }
+  if FDialog<>nil then Exit;   { je ze kreiran }
+  { najprej preverimo ali je bil modul kreiran kje drugje }
+  FDialog := PoisciFormo('dlg'+BaznoIme) as TdlgOsnova;
+  if not Assigned(FDialog) then { modula nismo nasli - poskusamo ga kreirati }
+    begin
+      Razred := TComponentClass(GetClass('Tdlg'+BaznoIme));
+      if Razred=nil then
+        raise Exception.Create('Za '+Own.Name+' ne najdem razreda za Dlg !')
+      else
+        begin
+          TObject(FDialog) := Razred.NewInstance;
+          try
+            FDialog.Create(nil);
+            FDialog.FNacinUnicenja := Nacin;
+            case FDialog.NacinUnicenja of
+              nuNeUnici : Application.InsertComponent(FDialog);
+              nuUniciZFormo : Own.InsertComponent(FDialog);
+              nuUniciTakoj : FDialog.Kreator := @FDialog;
+            end;
+          except
+            FDialog.Free;
+            FDialog:= nil;
+            raise Exception.Create('Za '+Own.Name+
+                     ' ne morem kreirati povezave na Dlg !')
+          end;
+        end;
+      Result := True;
+    end
+end;
+******
+
+****** DialogOsnova.pas
+
+function TdlgOsnova.IzvediOperacijo(VrstaOperacije:Integer):Boolean;
+****** h:DialogOsnova.pas
+
+
+procedure TdlgOsnova.PreveriPovezavoZDM;
+{ Preveri ce je DM definiran. Ce ni, ga skusa definirati. }
+begin
+  if FDataModule=nil then
+    FDMKreiranDinamicno := PoveziDM(FDataModule,BaznoIme,Self);
+end;
+
+function TdlgOsnova.IzvediOperacijo(VrstaOperacije:Integer):Boolean;
+******
+
+****** DialogOsnova.pas
+var
+  I : Integer;
+  List : TList;
+begin
+  List := TList.Create;
+  GetTabOrderList(List);
+  for I := 0 to List.Count-1 do
+    if (List[I]<>Pointer(StatusBar)) and (List[I]<>Pointer(pnlButtons)) then
+      if not (TObject(List[I]) is TLabel) and (TObject(List[I]) is TWinControl) then
+        if TWinControl(List[I]).Enabled then
+          begin
+            ActiveControl := TWinControl(List[I]);
+            List.Free;
+            Exit;
+****** h:DialogOsnova.pas
+var
+  i : Integer;
+begin
+  for I := 0 to ControlCount -1 do
+    if (Controls[I]<>StatusBar) and (Controls[I]<>pnlButtons) then
+      if not (Controls[I] is TLabel) and (Controls[I] is TWinControl) then
+        if Controls[I].Enabled then
+          begin
+            ActiveControl := TWinControl(Controls[I]);
+            Exit;
+******
+
+****** DialogOsnova.pas
+          end;
+  List.Free;
+  ActiveControl := btnOk;
+end;
+****** h:DialogOsnova.pas
+          end;
+  ActiveControl := btnOk; 
+end;
+******
+
+
+Primerjanje datotek DFVIZITK.PAS in h:DFVIZITK.PAS
+FC: ni razlik
+
+Primerjanje datotek DATASTATOPOM.PAS in h:DATASTATOPOM.PAS
+FC: ni razlik
+
+Primerjanje datotek DATASTATOPOMOSNOVA.PAS in h:DATASTATOPOMOSNOVA.PAS
+FC: ni razlik
+
+Primerjanje datotek MAIN.PAS in h:MAIN.PAS
+FC: ni razlik
+
+Primerjanje datotek MIPSHELP.PAS in h:MIPSHELP.PAS
+FC: ni razlik
+
+Primerjanje datotek Dialog3Osnova.pas in h:Dialog3Osnova.pas
+FC: ni razlik
+

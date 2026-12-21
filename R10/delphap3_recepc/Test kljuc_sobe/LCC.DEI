@@ -1,0 +1,14 @@
+[MAIN]
+Signature=Sale
+Handle=12047
+State=1
+[INPUT]
+12047-1=I 12047-1
+[I 12047-1]
+Type=2
+Name= BILGRAV  HUGO
+Hotel=4
+Hotel data=I 12047-1 H
+[I 12047-1 H]
+IntEdit_NumberOfDays=1
+IntEdit_K1=101

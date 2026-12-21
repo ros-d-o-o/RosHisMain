@@ -1,0 +1,5 @@
+"Priimek";"Ime";"Naslov";"Pošta";"Naziv pošte";"Spol";"Datum rojstva";"Naziv države";"Telefon";"E-mail";"Sporoèila prek";"Pripadnost"
+"HITRI";"GOST";"";"";"";"M";"11.11.1900";"SLOVENIJA";"0039349370615";"";"Pošta";""
+"TREBBLE";"ALAN";"";"";"";"M";"27.09.1956";"VELIKA BRITANIJA";"";"";"E-mail";""
+"ŠTALEKAR";"IGOR";"TRG BORISA KIDRIÈA 22";"2000";"MARIBOR";"M";"11.11.1960";"SLOVENIJA";"5884100";"igor.stadekar@ros.si";"E-mail";""
+"ŠTANDEKER";"IGOR";"TRG BORISA KIDRIÈA 2";"2000";"MARIBOR";"M";"16.02.1963";"SLOVENIJA";"5884100";"igor.standeker@ros.si";"Pošta";"259"

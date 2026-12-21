@@ -1,0 +1,343 @@
+
+
+***********************************************************************
+Fatal OSN connect error 12203, connecting to:
+ (DESCRIPTION=(CONNECT_DATA=(SID=ORCL)(CID=(PROGRAM=DELPHI32.EXE)(HOST=Windows 95 PC)(USER=ros)))(ADDRESS_LIST=(ADDRESS=(PROTOCOL=ipc)(KEY=beq-local.world))(ADDRESS=(COMMUNITY=beq.world)(PROTOCOL=BEQ)(PROGRAM=oracle73)(ARGV0=oracle73ORCL)(ARGS='(DESCRIPTION=(LOCAL=YES)(ADDRESS=(PROTOCOL=beq)))'))))
+
+  VERSION INFORMATION:
+	TNS for 32-bit Windows: Version 2.3.2.1.0 - Production
+	Oracle Bequeath NT Protocol Adapter for 32-bit Windows: Version 2.3.2.1.0 - Production
+	Windows 32 Named Pipes IPC NT Protocol Adaptor for 32-bit Windows: Version 2.3.2.1.0 - Production
+  Time: 20-NOV-98 10:07:28
+  Tracing not turned on.
+  Tns error struct:
+    nr err code: 12203
+    TNS-12203: TNS:unable to connect to destination
+    ns main err code: 12549
+    TNS-12549: TNS:operating system resource quota exceeded
+    ns secondary err code: 12560
+    nt main err code: 519
+    TNS-00519: Operating system resource quota exceeded
+    nt secondary err code: 0
+    nt OS err code: 0
+
+
+***********************************************************************
+Fatal OSN connect error 12203, connecting to:
+ (DESCRIPTION=(CONNECT_DATA=(SID=ORCL)(CID=(PROGRAM=DELPHI32.EXE)(HOST=Windows 95 PC)(USER=ros)))(ADDRESS_LIST=(ADDRESS=(PROTOCOL=ipc)(KEY=beq-local.world))(ADDRESS=(COMMUNITY=beq.world)(PROTOCOL=BEQ)(PROGRAM=oracle73)(ARGV0=oracle73ORCL)(ARGS='(DESCRIPTION=(LOCAL=YES)(ADDRESS=(PROTOCOL=beq)))'))))
+
+  VERSION INFORMATION:
+	TNS for 32-bit Windows: Version 2.3.2.1.0 - Production
+	Oracle Bequeath NT Protocol Adapter for 32-bit Windows: Version 2.3.2.1.0 - Production
+	Windows 32 Named Pipes IPC NT Protocol Adaptor for 32-bit Windows: Version 2.3.2.1.0 - Production
+  Time: 20-NOV-98 10:07:37
+  Tracing not turned on.
+  Tns error struct:
+    nr err code: 12203
+    TNS-12203: TNS:unable to connect to destination
+    ns main err code: 12549
+    TNS-12549: TNS:operating system resource quota exceeded
+    ns secondary err code: 12560
+    nt main err code: 519
+    TNS-00519: Operating system resource quota exceeded
+    nt secondary err code: 0
+    nt OS err code: 0
+
+
+***********************************************************************
+Fatal OSN connect error 12203, connecting to:
+ (DESCRIPTION=(CONNECT_DATA=(SID=ORCL)(CID=(PROGRAM=DELPHI32.EXE)(HOST=Windows 95 PC)(USER=ros)))(ADDRESS_LIST=(ADDRESS=(PROTOCOL=ipc)(KEY=beq-local.world))(ADDRESS=(COMMUNITY=beq.world)(PROTOCOL=BEQ)(PROGRAM=oracle73)(ARGV0=oracle73ORCL)(ARGS='(DESCRIPTION=(LOCAL=YES)(ADDRESS=(PROTOCOL=beq)))'))))
+
+  VERSION INFORMATION:
+	TNS for 32-bit Windows: Version 2.3.2.1.0 - Production
+	Oracle Bequeath NT Protocol Adapter for 32-bit Windows: Version 2.3.2.1.0 - Production
+	Windows 32 Named Pipes IPC NT Protocol Adaptor for 32-bit Windows: Version 2.3.2.1.0 - Production
+  Time: 20-NOV-98 10:08:10
+  Tracing not turned on.
+  Tns error struct:
+    nr err code: 12203
+    TNS-12203: TNS:unable to connect to destination
+    ns main err code: 12549
+    TNS-12549: TNS:operating system resource quota exceeded
+    ns secondary err code: 12560
+    nt main err code: 519
+    TNS-00519: Operating system resource quota exceeded
+    nt secondary err code: 0
+    nt OS err code: 0
+
+
+***********************************************************************
+Fatal OSN connect error 12203, connecting to:
+ (DESCRIPTION=(CONNECT_DATA=(SID=ORCL)(CID=(PROGRAM=DELPHI32.EXE)(HOST=Windows 95 PC)(USER=ros)))(ADDRESS_LIST=(ADDRESS=(PROTOCOL=ipc)(KEY=beq-local.world))(ADDRESS=(COMMUNITY=beq.world)(PROTOCOL=BEQ)(PROGRAM=oracle73)(ARGV0=oracle73ORCL)(ARGS='(DESCRIPTION=(LOCAL=YES)(ADDRESS=(PROTOCOL=beq)))'))))
+
+  VERSION INFORMATION:
+	TNS for 32-bit Windows: Version 2.3.2.1.0 - Production
+	Oracle Bequeath NT Protocol Adapter for 32-bit Windows: Version 2.3.2.1.0 - Production
+	Windows 32 Named Pipes IPC NT Protocol Adaptor for 32-bit Windows: Version 2.3.2.1.0 - Production
+  Time: 20-NOV-98 10:08:20
+  Tracing not turned on.
+  Tns error struct:
+    nr err code: 12203
+    TNS-12203: TNS:unable to connect to destination
+    ns main err code: 12549
+    TNS-12549: TNS:operating system resource quota exceeded
+    ns secondary err code: 12560
+    nt main err code: 519
+    TNS-00519: Operating system resource quota exceeded
+    nt secondary err code: 0
+    nt OS err code: 0
+
+
+***********************************************************************
+Fatal OSN connect error 12203, connecting to:
+ (DESCRIPTION=(ADDRESS_LIST=(ADDRESS=(COMMUNITY=tcp.world)(PROTOCOL=TCP)(Host=132.145.1.121)(Port=1521))(ADDRESS=(COMMUNITY=tcp.world)(PROTOCOL=TCP)(Host=132.145.1.121)(Port=1526)))(CONNECT_DATA=(SID=ORCL)(CID=(PROGRAM=delphi32.exe)(HOST=ROS-ACER)(USER=ros))))
+
+  VERSION INFORMATION:
+	TNS for 32-bit Windows: Version 2.3.4.0.0 - Production
+	Windows NT TCP/IP NT Protocol Adapter for 32-bit Windows: Version 2.3.4.0.0 - Production
+  Time: 13-NOV-01 18:43:46
+  Tracing not turned on.
+  Tns error struct:
+    nr err code: 12203
+    TNS-12203: TNS:unable to connect to destination
+    ns main err code: 12560
+    TNS-12560: TNS:protocol adapter error
+    ns secondary err code: 0
+    nt main err code: 538
+    TNS-00538: Message 538 not found;  product=NETWORK; facility=TNS
+
+    nt secondary err code: 65
+    nt OS err code: 0
+
+
+***********************************************************************
+Fatal OSN connect error 12203, connecting to:
+ (DESCRIPTION=(ADDRESS_LIST=(ADDRESS=(COMMUNITY=tcp.world)(PROTOCOL=TCP)(Host=132.145.1.121)(Port=1521))(ADDRESS=(COMMUNITY=tcp.world)(PROTOCOL=TCP)(Host=132.145.1.121)(Port=1526)))(CONNECT_DATA=(SID=ORCL)(CID=(PROGRAM=delphi32.exe)(HOST=ROS-ACER)(USER=ros))))
+
+  VERSION INFORMATION:
+	TNS for 32-bit Windows: Version 2.3.4.0.0 - Production
+	Windows NT TCP/IP NT Protocol Adapter for 32-bit Windows: Version 2.3.4.0.0 - Production
+  Time: 13-NOV-01 18:43:51
+  Tracing not turned on.
+  Tns error struct:
+    nr err code: 12203
+    TNS-12203: TNS:unable to connect to destination
+    ns main err code: 12560
+    TNS-12560: TNS:protocol adapter error
+    ns secondary err code: 0
+    nt main err code: 538
+    TNS-00538: Message 538 not found;  product=NETWORK; facility=TNS
+
+    nt secondary err code: 65
+    nt OS err code: 0
+
+
+***********************************************************************
+Fatal OSN connect error 12547, connecting to:
+ (DESCRIPTION=(ADDRESS_LIST=(ADDRESS=(COMMUNITY=beq.world)(PROTOCOL=BEQ)(PROGRAM=oracle73)(ARGV0=oracle73ORCL)(ARGS='(DESCRIPTION=(LOCAL=YES)(ADDRESS=(PROTOCOL=beq)))')))(CONNECT_DATA=(SID=ORCL)(CID=(PROGRAM=delphi32.exe)(HOST=Windows NT PC)(USER=ros))))
+
+  VERSION INFORMATION:
+	TNS for 32-bit Windows: Version 2.3.4.0.0 - Production
+	Oracle Bequeath NT Protocol Adapter for 32-bit Windows: Version 2.3.4.0.0 - Production
+  Time: 21-MAR-04 07:54:36
+  Tracing not turned on.
+  Tns error struct:
+    nr err code: 12206
+    TNS-12206: TNS:received a TNS error during navigation
+    ns main err code: 12547
+    TNS-12547: TNS:lost contact
+    ns secondary err code: 12560
+    nt main err code: 517
+    TNS-00517: Lost contact
+    nt secondary err code: 0
+    nt OS err code: 0
+
+
+***********************************************************************
+Fatal OSN connect error 12154, connecting to:
+ beq-local
+
+  VERSION INFORMATION:
+	TNS for 32-bit Windows: Version 2.3.4.0.0 - Production
+  Time: 27-SEP-04 21:33:10
+  Tracing not turned on.
+
+
+***********************************************************************
+Fatal OSN connect error 12154, connecting to:
+ bbb
+
+  VERSION INFORMATION:
+	TNS for 32-bit Windows: Version 2.3.4.0.0 - Production
+  Time: 13-APR-05 14:01:18
+  Tracing not turned on.
+
+
+***********************************************************************
+Fatal OSN connect error 12154, connecting to:
+ bbb
+
+  VERSION INFORMATION:
+	TNS for 32-bit Windows: Version 2.3.4.0.0 - Production
+  Time: 13-APR-05 14:01:31
+  Tracing not turned on.
+
+
+***********************************************************************
+Fatal OSN connect error 12154, connecting to:
+ bbb
+
+  VERSION INFORMATION:
+	TNS for 32-bit Windows: Version 2.3.4.0.0 - Production
+  Time: 13-APR-05 14:01:49
+  Tracing not turned on.
+
+
+***********************************************************************
+Fatal OSN connect error 12154, connecting to:
+ bbb
+
+  VERSION INFORMATION:
+	TNS for 32-bit Windows: Version 2.3.4.0.0 - Production
+  Time: 13-APR-05 14:02:00
+  Tracing not turned on.
+
+
+***********************************************************************
+Fatal OSN connect error 12154, connecting to:
+ bbb
+
+  VERSION INFORMATION:
+	TNS for 32-bit Windows: Version 2.3.4.0.0 - Production
+  Time: 13-APR-05 14:02:13
+  Tracing not turned on.
+
+
+***********************************************************************
+Fatal OSN connect error 12154, connecting to:
+ bbb
+
+  VERSION INFORMATION:
+	TNS for 32-bit Windows: Version 2.3.4.0.0 - Production
+  Time: 13-APR-05 14:02:17
+  Tracing not turned on.
+
+
+***********************************************************************
+Fatal OSN connect error 12154, connecting to:
+ bbb
+
+  VERSION INFORMATION:
+	TNS for 32-bit Windows: Version 2.3.4.0.0 - Production
+  Time: 13-APR-05 14:02:37
+  Tracing not turned on.
+
+
+***********************************************************************
+Fatal OSN connect error 12154, connecting to:
+ bbb
+
+  VERSION INFORMATION:
+	TNS for 32-bit Windows: Version 2.3.4.0.0 - Production
+  Time: 13-APR-05 14:03:32
+  Tracing not turned on.
+
+
+***********************************************************************
+Fatal OSN connect error 12154, connecting to:
+ bbb
+
+  VERSION INFORMATION:
+	TNS for 32-bit Windows: Version 2.3.4.0.0 - Production
+  Time: 13-APR-05 14:05:06
+  Tracing not turned on.
+
+
+***********************************************************************
+Fatal OSN connect error 12154, connecting to:
+ bbb
+
+  VERSION INFORMATION:
+	TNS for 32-bit Windows: Version 2.3.4.0.0 - Production
+  Time: 13-APR-05 14:05:10
+  Tracing not turned on.
+
+
+***********************************************************************
+Fatal OSN connect error 12154, connecting to:
+ bbb
+
+  VERSION INFORMATION:
+	TNS for 32-bit Windows: Version 2.3.4.0.0 - Production
+  Time: 13-APR-05 14:05:42
+  Tracing not turned on.
+
+
+***********************************************************************
+Fatal OSN connect error 12154, connecting to:
+ bbb
+
+  VERSION INFORMATION:
+	TNS for 32-bit Windows: Version 2.3.4.0.0 - Production
+  Time: 13-APR-05 14:06:00
+  Tracing not turned on.
+
+
+***********************************************************************
+Fatal OSN connect error 12154, connecting to:
+ bbb
+
+  VERSION INFORMATION:
+	TNS for 32-bit Windows: Version 2.3.4.0.0 - Production
+  Time: 13-APR-05 14:06:45
+  Tracing not turned on.
+
+
+***********************************************************************
+Fatal OSN connect error 12154, connecting to:
+ bbb
+
+  VERSION INFORMATION:
+	TNS for 32-bit Windows: Version 2.3.4.0.0 - Production
+  Time: 13-APR-05 14:06:47
+  Tracing not turned on.
+
+
+***********************************************************************
+Fatal OSN connect error 12154, connecting to:
+ bbb
+
+  VERSION INFORMATION:
+	TNS for 32-bit Windows: Version 2.3.4.0.0 - Production
+  Time: 13-APR-05 14:07:10
+  Tracing not turned on.
+
+
+***********************************************************************
+Fatal OSN connect error 12154, connecting to:
+ bbb
+
+  VERSION INFORMATION:
+	TNS for 32-bit Windows: Version 2.3.4.0.0 - Production
+  Time: 13-APR-05 14:07:21
+  Tracing not turned on.
+
+
+***********************************************************************
+Fatal OSN connect error 12154, connecting to:
+ bbb
+
+  VERSION INFORMATION:
+	TNS for 32-bit Windows: Version 2.3.4.0.0 - Production
+  Time: 13-APR-05 14:07:35
+  Tracing not turned on.
+
+
+***********************************************************************
+Fatal OSN connect error 12154, connecting to:
+ bbb
+
+  VERSION INFORMATION:
+	TNS for 32-bit Windows: Version 2.3.4.0.0 - Production
+  Time: 13-APR-05 14:07:40
+  Tracing not turned on.

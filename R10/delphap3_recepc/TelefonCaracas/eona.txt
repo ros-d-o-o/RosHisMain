@@ -1,0 +1,113 @@
+22.03.2006  12:16:50 - Open Socket: 5001
+22.03.2006  12:16:50 - Listening on Port: 5001
+22.03.2006  12:17:07 - WsAccept IP: 127.0.0.1 Accepted
+22.03.2006  12:17:07 - PMS --> LS|DA060322|TI121707|
+22.03.2006  12:17:22 - PMS <-- LA|DA060310|TI180702|
+22.03.2006  12:17:22 - PMS --> LA|DA060322|TI121722|
+22.03.2006  12:17:39 - Incoming connect while client connected. Reseting Socket. 127.0.0.1 Accepted
+22.03.2006  12:17:39 - PMS --> LE|DA060322|TI121739|
+22.03.2006  12:17:39 - Open Socket: 5001
+22.03.2006  12:17:39 - Listening on Port: 5001
+22.03.2006  12:18:02 - WsAccept IP: 127.0.0.1 Accepted
+22.03.2006  12:18:02 - PMS --> LS|DA060322|TI121802|
+22.03.2006  12:18:09 - WsDisconnect
+22.03.2006  12:18:39 - EndLink
+22.03.2006  12:18:43 - SendSimple error: List index out of bounds (0)
+22.03.2006  12:18:43 - Shut Down.
+22.03.2006  12:20:32 - Open Socket: 5001
+22.03.2006  12:20:32 - Listening on Port: 5001
+22.03.2006  12:20:38 - EndLink
+22.03.2006  12:20:42 - SendSimple error: List index out of bounds (0)
+22.03.2006  12:20:42 - Shut Down.
+22.03.2006  12:50:02 - Open Socket: 5001
+22.03.2006  12:50:02 - Listening on Port: 5001
+22.03.2006  12:50:19 - WsAccept IP: 127.0.0.1 Accepted
+22.03.2006  12:50:19 - PMS --> LS|DA060322|TI125019|
+22.03.2006  12:51:27 - PMS <-- LA|DA060310|TI180702|
+22.03.2006  12:51:27 - PMS --> LA|DA060322|TI125127|
+22.03.2006  12:51:49 - Check Link
+22.03.2006  12:51:49 - PMS --> LA|DA060322|TI125149|
+22.03.2006  12:52:19 - Check Link
+22.03.2006  12:52:19 - PMS --> LA|DA060322|TI125219|
+22.03.2006  12:52:35 - WsDisconnect
+22.03.2006  12:53:14 - Open Socket: 5001
+22.03.2006  12:53:14 - Listening on Port: 5001
+22.03.2006  12:53:28 - EndLink
+22.03.2006  12:53:30 - SendSimple error: List index out of bounds (0)
+22.03.2006  12:53:30 - Shut Down.
+22.03.2006  12:54:02 - Open Socket: 5001
+22.03.2006  12:54:02 - Listening on Port: 5001
+22.03.2006  12:54:11 - EndLink
+22.03.2006  12:54:14 - SendSimple error: List index out of bounds (0)
+22.03.2006  12:54:14 - Shut Down.
+22.03.2006  12:54:30 - Open Socket: 5001
+22.03.2006  12:54:30 - Listening on Port: 5001
+22.03.2006  12:54:39 - EndLink
+22.03.2006  12:54:41 - SendSimple error: List index out of bounds (0)
+22.03.2006  12:54:42 - Shut Down.
+22.03.2006  12:55:20 - Open Socket: 5001
+22.03.2006  12:55:20 - Listening on Port: 5001
+22.03.2006  12:55:22 - Shut Down.
+22.03.2006  13:01:17 - Open Socket: 5001
+22.03.2006  13:01:17 - Listening on Port: 5001
+22.03.2006  13:01:32 - Shut Down.
+26.03.2006  16:36:50 - Open Socket: 5001
+26.03.2006  16:36:50 - Listening on Port: 5001
+26.03.2006  16:36:58 - Shut Down.
+26.03.2006  16:38:18 - Open Socket: 5001
+26.03.2006  16:38:18 - Listening on Port: 5001
+26.03.2006  16:38:23 - Shut Down.
+17.10.2006  19:32:25 - Open Socket: 5001
+17.10.2006  19:32:25 - Listening on Port: 5001
+17.10.2006  19:33:38 - WsAccept IP: 192.168.2.89 Accepted
+17.10.2006  19:33:38 - PMS --> LS|DA061017|TI193338|
+17.10.2006  19:34:09 - WsDisconnect
+17.10.2006  19:35:56 - Shut Down.
+17.10.2006  19:50:04 - Open Socket: 5001
+17.10.2006  19:50:04 - Listening on Port: 5001
+17.10.2006  19:55:04 - Shut Down.
+18.10.2006  20:19:42 - Open Socket: 5001
+18.10.2006  20:19:42 - Listening on Port: 5001
+18.10.2006  20:23:52 - Shut Down.
+19.10.2006  17:43:31 - Open Socket: 5001
+19.10.2006  17:43:31 - Listening on Port: 5001
+19.10.2006  18:06:06 - Shut Down.
+20.10.2006  06:25:15 - Open Socket: 5001
+20.10.2006  06:25:15 - Listening on Port: 5001
+20.10.2006  06:25:45 - Shut Down.
+23.10.2006  19:32:43 - Open Socket: 5001
+23.10.2006  19:32:43 - Listening on Port: 5001
+23.10.2006  19:34:50 - Shut Down.
+23.10.2006  19:34:59 - Open Socket: 5001
+23.10.2006  19:34:59 - Listening on Port: 5001
+23.10.2006  19:39:52 - Open Socket: 5001
+23.10.2006  19:39:52 - Listening on Port: 5001
+23.10.2006  19:40:39 - Open Socket: 5001
+23.10.2006  19:40:39 - Listening on Port: 5001
+23.10.2006  19:45:15 - Open Socket: 5001
+23.10.2006  19:45:15 - Listening on Port: 5001
+23.10.2006  19:46:44 - Open Socket: 5001
+23.10.2006  19:46:44 - Listening on Port: 5001
+23.10.2006  19:48:28 - Shut Down.
+23.10.2006  19:48:36 - Open Socket: 5001
+23.10.2006  19:48:36 - Listening on Port: 5001
+23.10.2006  19:50:16 - Open Socket: 5001
+23.10.2006  19:50:16 - Listening on Port: 5001
+23.10.2006  19:51:29 - Shut Down.
+23.10.2006  19:53:03 - Open Socket: 5001
+23.10.2006  19:53:03 - Listening on Port: 5001
+23.10.2006  19:54:37 - Shut Down.
+23.10.2006  20:02:35 - Open Socket: 5001
+23.10.2006  20:02:35 - Listening on Port: 5001
+23.10.2006  20:04:13 - Shut Down.
+23.10.2006  20:06:49 - Open Socket: 5001
+23.10.2006  20:06:49 - Listening on Port: 5001
+23.10.2006  20:08:45 - Open Socket: 5001
+23.10.2006  20:08:45 - Listening on Port: 5001
+23.10.2006  20:14:22 - Open Socket: 5001
+23.10.2006  20:14:22 - Listening on Port: 5001
+23.10.2006  20:16:45 - Open Socket: 5001
+23.10.2006  20:16:45 - Listening on Port: 5001
+23.10.2006  20:26:43 - Shut Down.
+24.10.2006  19:37:02 - Open Socket: 5001
+24.10.2006  19:37:02 - Listening on Port: 5001

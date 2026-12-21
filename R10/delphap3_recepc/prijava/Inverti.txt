@@ -1,0 +1,317 @@
+unit DInverti;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  DB, DBTables;
+
+type
+  TTDInverti = class(TDataModule)
+    tblTip_prostor: TTable;
+    tblTip_prostorTIP_PROSTOR_ID: TFloatField;
+    tblTip_prostorNAZIV: TStringField;
+    tblTip_prostorST_LEZISC: TFloatField;
+    tblTip_prostorST_POM_LEZISC: TFloatField;
+    tblTip_prostorKATEGORIJA_ID: TFloatField;
+    tblInvert: TTable;
+    tblProstor: TTable;
+    tblProstorOBRAT_ID: TFloatField;
+    tblProstorPROSTOR_ID: TFloatField;
+    tblProstorTIP_PROSTOR_ID: TFloatField;
+    tblProstorSTATUS_PROSTOR: TFloatField;
+    tblProstorNADSTROPJE: TFloatField;
+    tblProstorOPIS_LEGE: TStringField;
+    tblProstorOPREMA: TStringField;
+    tblProstorBIVANJE: TFloatField;
+    tblProstorTEL: TFloatField;
+    tblProstorKAPACITETA: TFloatField;
+    tblInvert_pom: TTable;
+    tblInvertKLJUCNO_POLJE: TFloatField;
+    tblInvertOBRAT_ID: TFloatField;
+    tblInvertTIP_PROSTOR_ID: TFloatField;
+    tblInvertPROSTOR_ID: TFloatField;
+    tblInvertDATUM: TDateTimeField;
+    tblInvertKAPACITETA: TFloatField;
+    tblInvertZASEDENO: TFloatField;
+    tblInvertKAPACITETA_L: TFloatField;
+    tblInvertZASEDENO_M: TFloatField;
+    tblInvertZASEDENO_Z: TFloatField;
+    tblInvert_pomKLJUCNO_POLJE: TFloatField;
+    tblInvert_pomOBRAT_ID: TFloatField;
+    tblInvert_pomTIP_PROSTOR_ID: TFloatField;
+    tblInvert_pomPROSTOR_ID: TFloatField;
+    tblInvert_pomDATUM: TDateTimeField;
+    tblInvert_pomKAPACITETA: TFloatField;
+    tblInvert_pomZASEDENO: TFloatField;
+    tblInvert_pomKAPACITETA_L: TFloatField;
+    tblInvert_pomZASEDENO_M: TFloatField;
+    tblInvert_pomZASEDENO_Z: TFloatField;
+    sqltest: TQuery;
+    sqltestTIP_PROSTOR_ID: TFloatField;
+    sqltestPROSTOR_ID: TFloatField;
+    sqltestKAPACITETA: TFloatField;
+    sqltestKAPACITETA_L: TFloatField;
+    sqltestDATUM: TDateTimeField;
+    tblTip_prostorVRSTA_PROSTORA: TFloatField;
+    tblProstorVRSTA_PROSTORA: TFloatField;
+    tblInvertREZERVIRANO: TFloatField;
+    tblInvertREZERVIRANO_M: TFloatField;
+    tblInvertREZERVIRANO_Z: TFloatField;
+    tblInvert_pomREZERVIRANO: TFloatField;
+    tblInvert_pomREZERVIRANO_M: TFloatField;
+    tblInvert_pomREZERVIRANO_Z: TFloatField;
+    tblInvertPOTRJENO: TFloatField;
+    tblInvertPOTRJENO_M: TFloatField;
+    tblInvertPOTRJENO_Z: TFloatField;
+    tblInvert_pomPOTRJENO: TFloatField;
+    tblInvert_pomPOTRJENO_M: TFloatField;
+    tblInvert_pomPOTRJENO_Z: TFloatField;
+    procedure dmProstoriCreate(Sender: TObject);
+  private
+    { Private declarations }
+    MejniDatum : TDateTime;
+  public
+    { Public declarations }
+  end;
+
+const
+  Polno = 999;     { vrednost polne zasedenosti }
+  LEZIprm = false;
+
+var
+  TDInverti: TTDInverti;
+
+    function KategorijaTipaProstora(Obrat,Vrsta,Tip : LongInt) : LongInt;
+
+  {------ obdelava invertov -------------------}
+
+  function Invert_Zasedi_ST(Obrat, Vrsta, Tip, Soba : LongInt;
+                            DatumOd, DatumDo : TDateTime;
+                            Operacija, Koliko, M_Z : LongInt) : boolean;
+ 
+  function Invert_Prosto(Obrat, Vrsta, Tip, Soba : LongInt;
+                         DatumOd, DatumDo : TDateTime;
+                         Operacija, Koliko, M_Z : LongInt;
+                         var Napaka, Prosto_L : LongInt) : boolean;
+
+  procedure PostaviStatusSobe(Obrat, Vrsta, Soba, Status : LongInt);
+
+implementation
+
+uses OdjavaGlob;
+
+{$R *.DFM}
+
+procedure TTDInverti.dmProstoriCreate(Sender: TObject);
+begin
+  tblTip_prostor.Open;
+  tblProstor.Open;
+  tblInvert.Open;
+  tblInvert_pom.Open;
+
+  MejniDatum := EncodeDate(1990, 01, 01);
+end;
+
+function KategorijaTipaProstora(Obrat,Vrsta,Tip : LongInt) : LongInt;
+begin
+  Result := 0;
+  with dmProstori do begin
+    if tblTip_prostor.State = dsInactive then Exit;
+
+    if tblTip_prostor.Locate('VRSTA_PROSTORA;TIP_PROSTOR_ID',VarArrayOf([Vrsta,Tip]),[]) then
+      Result := tblTip_prostorKATEGORIJA_ID.AsInteger;
+  end;
+end;
+
+{--------------------- obdelava invertov -------------------}
+
+{-------------------------------------------------------------------------------------}
+
+{-------------------------------------------------------------------------------------}
+{ STARA PROCEDURA      }
+function PodatkiObstajajo(Kljuc_Start,Kljuc_Od,Kljuc_Do : Double;
+                          Obrat, Tip, Soba : LongInt;
+                          DatumOd, DatumDo : TDateTime) : boolean;
+var
+  CurRec : array[0..1000] of Char;
+  Datum : TDateTime;
+  I_dni,I : LongInt;
+  KljucPolje : Double;
+begin
+  Result := false;
+  with dmProstori do begin
+    // tblInvert.IndexFieldNames := 'KLJUCNO_POLJE';
+    tblInvert.SetRange([Kljuc_Start],[Kljuc_Od]);
+    tblInvert.Last;
+
+    if not tblInvert.BOF then begin
+      Result := true;
+      tblInvert.GetCurrentRecord(CurRec);
+      Datum := Int(tblInvert['DATUM']);
+      KljucPolje := PostaviKljucnoPolje(Obrat, Tip, Soba, Datum);
+      tblInvert.CancelRange;
+      I_dni := Trunc(DatumDo) - Trunc(Datum);
+
+      for I:=1 to I_dni do begin
+        Datum := Datum + 1;
+        KljucPolje := KljucPolje + 1;
+
+        if not tblInvert.Locate('KLJUCNO_POLJE',KljucPolje,[]) then begin
+          tblInvert.Append;
+          Move(CurRec,tblInvert.ActiveBuffer[0],tblInvert.RecordSize);
+          tblInvert['KLJUCNO_POLJE'] := KljucPolje;
+          tblInvert['DATUM'] := Datum;
+          tblInvert['ZASEDENO'] := 0;
+          tblInvert['ZASEDENO_M'] := 0;
+          tblInvert['ZASEDENO_Z'] := 0;
+          tblInvert.Post;
+        end;
+      end;
+    end;
+
+    // tblInvert.CancelRange;
+  end;
+end;
+          {konec stare procedure}
+
+
+
+
+
+
+{-------------------------------------------------------}
+
+{-------------------------------------------------------}
+function Invert_Prosto(Obrat, Vrsta, Tip, Soba : LongInt;
+                       DatumOd, DatumDo : TDateTime;
+                       Operacija, Koliko, M_Z : LongInt;
+                       var Napaka, Prosto_L : LongInt) : boolean;
+var
+  Kljuc_Start,Kljuc_Od,Kljuc_Do : Double;
+  Zasedeno,SobaUsed,ZasedM_Z : boolean;
+
+ { procedure PostaviZasedM_Z;
+  begin
+    with dmProstori do
+      if (tblInvert['ZASEDENO_M']<>Polno) AND (tblInvert['ZASEDENO_Z']<>Polno) then begin
+        if tblInvert['ZASEDENO_M']<>Polno then
+          ZasedM_Z := 0
+        else
+          ZasedM_Z := 1;
+      end
+      else
+        ZasedM_Z := $FF;
+  end;  }
+
+  procedure KontrolirajZasedenost;
+  var
+    Used,Used_L : LongInt;
+  begin
+    with dmProstori do
+      if (Soba<>0) OR (not LEZIprm) then begin  {zasedenost sobe; ni lezisc}
+        if not Zasedeno then
+          Zasedeno := (tblInvert['ZASEDENO']+tblInvert['REZERVIRANO']+tblInvert['POTRJENO']+Koliko >
+                       tblInvert['KAPACITETA']);
+      end
+
+      else begin                                {zasedenost tipa}
+        Used   := tblInvert['ZASEDENO'] +
+                  ((tblInvert['ZASEDENO_M']+tblInvert['ZASEDENO_Z']) DIV tblInvert['KAPACITETA_L']) +
+                  tblInvert['REZERVIRANO'] +
+                  ((tblInvert['REZERVIRANO_M']+tblInvert['REZERVIRANO_Z']) DIV tblInvert['KAPACITETA_L']) +
+                  tblInvert['POTRJENO'] +
+                  ((tblInvert['POTRJENO_M']+tblInvert['POTRJENO_Z']) DIV tblInvert['KAPACITETA_L']);
+
+        Used_L := ((tblInvert['ZASEDENO_M']+tblInvert['ZASEDENO_Z']) MOD tblInvert['KAPACITETA_L']) +
+                  ((tblInvert['REZERVIRANO_M']+tblInvert['REZERVIRANO_Z']) MOD tblInvert['KAPACITETA_L']) +
+                  ((tblInvert['POTRJENO_M']+tblInvert['POTRJENO_Z']) MOD tblInvert['KAPACITETA_L']);
+
+        if (Used_L>0) AND (Used<(tblInvert['KAPACITETA']-1)) then begin
+          Inc(Used);
+          Used_L:=0;
+        end;
+
+        if (tblInvert['KAPACITETA_L']-Used_L) < Prosto_L then
+          Prosto_L := tblInvert['KAPACITETA_L']-Used_L;
+
+
+        if not Zasedeno then
+          Zasedeno := (Used+Koliko > tblInvert['KAPACITETA']);
+      end;
+  end;
+
+begin
+  Result := false;
+  Zasedeno := false;
+  Napaka := 0;
+  SobaUsed := false;
+  Prosto_L := 0;
+  DatumOd := Int(DatumOd);
+  DatumDo := Int(DatumDo) - 1;
+
+  Kljuc_Start := PostaviKljucnoPolje(Obrat, Tip, Soba, 0.33);
+  Kljuc_Od := PostaviKljucnoPolje(Obrat, Tip, Soba, DatumOd);
+  Kljuc_Do := PostaviKljucnoPolje(Obrat, Tip, Soba, DatumDo);
+
+  with dmProstori do
+    if PodatkiObstajajo(Kljuc_Start,Kljuc_Od,Kljuc_Do,
+                        Obrat,Tip,Soba,DatumOd,DatumDo) then begin
+
+      {tblInvert.IndexFieldNames := 'KLJUCNO_POLJE';}
+      tblInvert.SetRange([Kljuc_Od],[Kljuc_Do]);
+      tblInvert.First;
+
+      Prosto_L := tblInvert['KAPACITETA_L'];
+
+      while (not tblInvert.EOF) AND (not Zasedeno) do begin
+
+        KontrolirajZasedenost;
+        if not SobaUsed then
+          SobaUsed := (Soba <> 0) AND (tblInvert['ZASEDENO'] > 0);  {je ze v sobi}
+
+        tblInvert.Next;
+      end;
+
+      if Zasedeno then begin
+        Napaka := 2;
+        if Soba <> 0 then
+          Result := SporociloPotrdi('Soba '+IntToStr(Soba)+' je polno zasedena. Priselitev otroka?')
+
+        else begin
+          if Koliko > tblInvert['KAPACITETA'] then begin
+            SplosnaNapaka('Želeno število kapacitet ne obstaja!');
+            Result := false;
+          end
+          else
+            Result := SporociloPotrdi('V želenem obdobju so kapacitete zasedene! Prebukiranje?');
+        end;
+      end
+
+      else if (not Zasedeno) AND SobaUsed then begin
+        Napaka := 1;                     { je ze v sobi - priselitev }
+        Result := SporociloPotrdi('Soba '+IntToStr(Soba)+' je delno zasedena. Priselitev?');
+      end
+
+      else
+        Result := true;
+
+      tblInvert.CancelRange;
+    end
+    else
+      SplosnaNapaka('Želena kapacitete ne obstajajo!');
+end;
+
+{-------------------------------------------------------}
+procedure PostaviStatusSobe(Obrat, Vrsta, Soba, Status : LongInt);
+begin
+  with dmProstori do
+    if tblProstor.Locate('OBRAT_ID;VRSTA_PROSTORA;PROSTOR_ID',
+                         VarArrayOf([Obrat,Vrsta,Soba]),[]) then begin
+      tblProstor.Edit;
+      tblProstor['STATUS_PROSTOR'] := Status;
+      tblProstor.Post;
+    end;
+end;
+
+end.

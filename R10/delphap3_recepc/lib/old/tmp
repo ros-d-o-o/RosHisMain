@@ -1,0 +1,110 @@
+Primerjanje datotek Alignedt.pas in c:Alignedt.pas
+FC: ni razlik
+
+Primerjanje datotek Arr2Ext.pas in c:Arr2Ext.pas
+FC: ni razlik
+
+Primerjanje datotek FORMIZPISSIFRANTOV.PAS in c:FORMIZPISSIFRANTOV.PAS
+****** FORMIZPISSIFRANTOV.PAS
+
+uses AppGlob;
+
+{$R *.DFM}
+****** c:FORMIZPISSIFRANTOV.PAS
+
+{$R *.DFM}
+******
+
+****** FORMIZPISSIFRANTOV.PAS
+begin
+  BindMultiLanguage(Self);
+  FPromptTop := bndNaslovStrani.Height-30;
+****** c:FORMIZPISSIFRANTOV.PAS
+begin
+  FPromptTop := bndNaslovStrani.Height-30;
+******
+
+
+Primerjanje datotek DATAOSNOVA.PAS in c:DATAOSNOVA.PAS
+FC: ni razlik
+
+Primerjanje datotek Appglob.pas in c:Appglob.pas
+FC: ni razlik
+
+Primerjanje datotek FormPrikazOsnova.pas in c:FormPrikazOsnova.pas
+FC: ni razlik
+
+Primerjanje datotek DataSifrantiOsnova.pas in c:DataSifrantiOsnova.pas
+FC: ni razlik
+
+Primerjanje datotek FormOsnova.pas in c:FormOsnova.pas
+****** FormOsnova.pas
+    pnlIzbira: TPanel;
+    btnOk: TBitBtn;
+    btnCancel: TBitBtn;
+    procedure FormCreate(Sender: TObject);
+****** c:FormOsnova.pas
+    pnlIzbira: TPanel;
+    btnCancel: TBitBtn;
+    btnOk: TBitBtn;
+    procedure FormCreate(Sender: TObject);
+******
+
+
+Primerjanje datotek PrenosiRecepcija.pas in c:PrenosiRecepcija.pas
+FC: ni razlik
+
+Primerjanje datotek MIPSSTRS.PAS in c:MIPSSTRS.PAS
+FC: ni razlik
+
+Primerjanje datotek MIPSUTILS.PAS in c:MIPSUTILS.PAS
+FC: ni razlik
+
+Primerjanje datotek FormPogojiOsnova.pas in c:FormPogojiOsnova.pas
+FC: ni razlik
+
+Primerjanje datotek FORMOSNOVAGRID2.PAS in c:FORMOSNOVAGRID2.PAS
+FC: ni razlik
+
+Primerjanje datotek DialogOsnova.pas in c:DialogOsnova.pas
+FC: ni razlik
+
+Primerjanje datotek DFVIZITK.PAS in c:DFVIZITK.PAS
+FC: ni razlik
+
+Primerjanje datotek DATASTATOPOM.PAS in c:DATASTATOPOM.PAS
+FC: ni razlik
+
+Primerjanje datotek DATASTATOPOMOSNOVA.PAS in c:DATASTATOPOMOSNOVA.PAS
+FC: ni razlik
+
+Primerjanje datotek MAIN.PAS in c:MAIN.PAS
+FC: ni razlik
+
+Primerjanje datotek MIPSHELP.PAS in c:MIPSHELP.PAS
+FC: ni razlik
+
+Primerjanje datotek Dialog3Osnova.pas in c:Dialog3Osnova.pas
+FC: ni razlik
+
+Primerjanje datotek DateEdit.pas in c:DateEdit.pas
+FC: ni razlik
+
+Primerjanje datotek CalPop97.pas in c:CalPop97.pas
+FC: ni razlik
+
+Primerjanje datotek DateDB97.pas in c:DateDB97.pas
+FC: ni razlik
+
+Primerjanje datotek DateEd97.pas in c:DateEd97.pas
+FC: ni razlik
+
+Primerjanje datotek DateFT97.pas in c:DateFT97.pas
+FC: ni razlik
+
+Primerjanje datotek DateRg97.pas in c:DateRg97.pas
+FC: ni razlik
+
+Primerjanje datotek Mipscomp.pas in c:Mipscomp.pas
+FC: ni razlik
+

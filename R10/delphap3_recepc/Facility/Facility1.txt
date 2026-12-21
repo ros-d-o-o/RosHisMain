@@ -1,0 +1,3743 @@
+<wsdl:definitions xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:s4="http://microsoft.com/wsdl/types/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:s3="http://www.mpay.si/mgw/ekanali/public/2007/03/29" xmlns:tns="http://ros.si/mh" xmlns:s2="http://edavki.durs.si/Documents/Schemas/NF_Storno_1.xsd" xmlns:s1="http://edavki.durs.si/Documents/Schemas/TB_Unovcitev_1.xsd" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" targetNamespace="http://ros.si/mh">
+<wsdl:types>
+<s:schema elementFormDefault="qualified" targetNamespace="http://ros.si/mh">
+<s:import namespace="http://edavki.durs.si/Documents/Schemas/TB_Unovcitev_1.xsd"/>
+<s:import namespace="http://edavki.durs.si/Documents/Schemas/NF_Storno_1.xsd"/>
+<s:import namespace="http://www.mpay.si/mgw/ekanali/public/2007/03/29"/>
+<s:element name="Echo">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="1" maxOccurs="1" name="stevilka" type="s:int"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="EchoResponse">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="EchoResult" type="s:string"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="AlternetCreate">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="soba" type="s:string"/>
+<s:element minOccurs="1" maxOccurs="1" name="dan" type="s:dateTime"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="AlternetCreateResponse">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="AlternetCreateResult" type="tns:gspot"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:complexType name="gspot">
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="error" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="errortxt" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="user" type="tns:gspotUserTp"/>
+</s:sequence>
+</s:complexType>
+<s:complexType name="gspotUserTp">
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="username" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="password" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="duration" type="s:string"/>
+</s:sequence>
+</s:complexType>
+<s:element name="BoniIzdaja">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="rq" type="tns:BoniIzdajaRqTp"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:complexType name="BoniIzdajaRqTp">
+<s:complexContent mixed="false">
+<s:extension base="tns:IzdajaRqTp">
+<s:sequence>
+<s:element minOccurs="1" maxOccurs="1" name="Vrsta" type="s:int"/>
+<s:element minOccurs="1" maxOccurs="1" name="Tip" type="s:int"/>
+<s:element minOccurs="1" maxOccurs="1" name="ReportAi" nillable="true" type="s:int"/>
+<s:element minOccurs="1" maxOccurs="1" name="StrMestoId" type="s:int"/>
+<s:element minOccurs="1" maxOccurs="1" name="IzdajateljId" type="s:int"/>
+<s:element minOccurs="0" maxOccurs="1" name="Podrocje" type="s:string"/>
+</s:sequence>
+</s:extension>
+</s:complexContent>
+</s:complexType>
+<s:complexType name="IzdajaRqTp">
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="rqId" type="s:string"/>
+<s:element minOccurs="1" maxOccurs="1" name="rqTimestamp" nillable="true" type="s:dateTime"/>
+<s:element minOccurs="1" maxOccurs="1" name="Vrednost" type="s:decimal"/>
+<s:element minOccurs="0" maxOccurs="1" name="Tekst" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="NazivZaKoga" type="s:string"/>
+<s:element minOccurs="1" maxOccurs="1" name="PrviDanVeljavnosti" type="s:dateTime"/>
+<s:element minOccurs="1" maxOccurs="1" name="ZadnjiDanVeljavnosti" type="s:dateTime"/>
+</s:sequence>
+</s:complexType>
+<s:element name="BoniIzdajaResponse">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="BoniIzdajaResult" type="tns:BoniIzdajaRsTp"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:complexType name="BoniIzdajaRsTp">
+<s:complexContent mixed="false">
+<s:extension base="tns:IzdajaRsTp">
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="Pdf" type="s:base64Binary"/>
+</s:sequence>
+</s:extension>
+</s:complexContent>
+</s:complexType>
+<s:complexType name="IzdajaRsTp">
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="fault" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="rqId" type="s:string"/>
+<s:element minOccurs="1" maxOccurs="1" name="rqTimestamp" nillable="true" type="s:dateTime"/>
+<s:element minOccurs="1" maxOccurs="1" name="rsTimestamp" type="s:dateTime"/>
+<s:element minOccurs="0" maxOccurs="1" name="BonId" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="Koda" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="VKoda" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="BarKoda" type="s:string"/>
+</s:sequence>
+</s:complexType>
+<s:element name="BoniGetReport">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="1" maxOccurs="1" name="firma" type="s:int"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="BoniGetReportResponse">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="BoniGetReportResult" type="tns:BoniGetReportRsTp"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:complexType name="BoniGetReportRsTp">
+<s:complexContent mixed="false">
+<s:extension base="tns:ResponseType">
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="Reporti" type="tns:ArrayOfBoniReportTp"/>
+</s:sequence>
+</s:extension>
+</s:complexContent>
+</s:complexType>
+<s:complexType name="ResponseType">
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="data1"/>
+<s:element minOccurs="0" maxOccurs="1" name="data2"/>
+<s:element minOccurs="0" maxOccurs="1" name="fault" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="strings" type="tns:ArrayOfString"/>
+</s:sequence>
+</s:complexType>
+<s:complexType name="ArrayOfString">
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="unbounded" name="string" nillable="true" type="s:string"/>
+</s:sequence>
+</s:complexType>
+<s:complexType name="ArrayOfBoniReportTp">
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="unbounded" name="BoniReportTp" nillable="true" type="tns:BoniReportTp"/>
+</s:sequence>
+</s:complexType>
+<s:complexType name="BoniReportTp">
+<s:sequence>
+<s:element minOccurs="1" maxOccurs="1" name="ReportAi" type="s:int"/>
+<s:element minOccurs="0" maxOccurs="1" name="Opis" type="s:string"/>
+</s:sequence>
+</s:complexType>
+<s:element name="BoniSaldo">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="rq" type="tns:BonSaldoRqTp"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:complexType name="BonSaldoRqTp">
+<s:sequence>
+<s:element minOccurs="1" maxOccurs="1" name="BonAi" type="s:int"/>
+<s:element minOccurs="0" maxOccurs="1" name="Koda" type="s:string"/>
+</s:sequence>
+</s:complexType>
+<s:element name="BoniSaldoResponse">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="BoniSaldoResult" type="tns:BonSaldoRsTp"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:complexType name="BonSaldoRsTp">
+<s:complexContent mixed="false">
+<s:extension base="tns:ResponseType">
+<s:sequence>
+<s:element minOccurs="1" maxOccurs="1" name="Saldo" nillable="true" type="s:decimal"/>
+</s:sequence>
+</s:extension>
+</s:complexContent>
+</s:complexType>
+<s:element name="BoniKnjizi">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="rq" type="tns:BonKnjiziRqTp"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:complexType name="BonKnjiziRqTp">
+<s:sequence>
+<s:element minOccurs="1" maxOccurs="1" name="BonAi" type="s:int"/>
+<s:element minOccurs="0" maxOccurs="1" name="Koda" type="s:string"/>
+<s:element minOccurs="1" maxOccurs="1" name="Znesek" type="s:decimal"/>
+</s:sequence>
+</s:complexType>
+<s:element name="BoniKnjiziResponse">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="BoniKnjiziResult" type="tns:BonKnjiziRsTp"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:complexType name="BonKnjiziRsTp">
+<s:complexContent mixed="false">
+<s:extension base="tns:ResponseType"/>
+</s:complexContent>
+</s:complexType>
+<s:element name="DsGetPdf">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="1" maxOccurs="1" name="dokumentId" type="s:int"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="DsGetPdfResponse">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="DsGetPdfResult" type="tns:GetFileRsTp"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:complexType name="GetFileRsTp">
+<s:complexContent mixed="false">
+<s:extension base="tns:ResponseType">
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="FileName" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="File" type="s:base64Binary"/>
+</s:sequence>
+</s:extension>
+</s:complexContent>
+</s:complexType>
+<s:element name="DsSendMail">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="1" maxOccurs="1" name="dokumentId" type="s:int"/>
+<s:element minOccurs="0" maxOccurs="1" name="mailTo" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="mailBcc" type="s:string"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="DsSendMailResponse">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="DsSendMailResult" type="tns:ResponseType"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="DsSendBizbox">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="1" maxOccurs="1" name="dokumentId" type="s:int"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="DsSendBizboxResponse">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="DsSendBizboxResult" type="tns:ResponseType"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="NarocGetXml">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="1" maxOccurs="1" name="leto" type="s:int"/>
+<s:element minOccurs="1" maxOccurs="1" name="narocId" type="s:int"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="NarocGetXmlResponse">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="NarocGetXmlResult" type="tns:ResponseType"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="NarocGetPdf">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="1" maxOccurs="1" name="leto" type="s:int"/>
+<s:element minOccurs="1" maxOccurs="1" name="narocId" type="s:int"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="NarocGetPdfResponse">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="NarocGetPdfResult" type="tns:GetFileRsTp"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="NarocSendMail2">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="1" maxOccurs="1" name="leto" type="s:int"/>
+<s:element minOccurs="1" maxOccurs="1" name="narocId" type="s:int"/>
+<s:element minOccurs="0" maxOccurs="1" name="emailTo" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="emailBcc" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="subject" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="filename" type="s:string"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="NarocSendMail2Response">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="NarocSendMail2Result" type="tns:ResponseType"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="NarocSendMail">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="1" maxOccurs="1" name="leto" type="s:int"/>
+<s:element minOccurs="1" maxOccurs="1" name="narocId" type="s:int"/>
+<s:element minOccurs="0" maxOccurs="1" name="emailTo" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="emailBcc" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="subject" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="filename" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="replyTo" type="s:string"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="NarocSendMailResponse">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="NarocSendMailResult" type="tns:ResponseType"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="NarocSendBizbox">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="1" maxOccurs="1" name="leto" type="s:int"/>
+<s:element minOccurs="1" maxOccurs="1" name="narocId" type="s:int"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="NarocSendBizboxResponse">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="NarocSendBizboxResult" type="tns:ResponseType"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="DragonGetPricelist">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="dragonData">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="pricelist">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="1" maxOccurs="1" name="id_org" type="s:int"/>
+<s:element minOccurs="1" maxOccurs="1" name="id_svc" type="s:int"/>
+<s:element minOccurs="0" maxOccurs="1" name="date_svc" type="s:string"/>
+<s:element minOccurs="1" maxOccurs="1" name="result" type="s:int"/>
+<s:element minOccurs="0" maxOccurs="unbounded" name="detail_pl">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="1" maxOccurs="1" name="id_status" type="s:int"/>
+<s:element minOccurs="1" maxOccurs="1" name="id_price" type="s:int"/>
+<s:element minOccurs="0" maxOccurs="1" name="status_name" type="s:string"/>
+<s:element minOccurs="1" maxOccurs="1" name="price" type="s:decimal"/>
+<s:element minOccurs="1" maxOccurs="1" name="id_tax_group" type="s:int"/>
+<s:element minOccurs="1" maxOccurs="1" name="tax_percent" type="s:decimal"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+</s:sequence>
+</s:complexType>
+</s:element>
+</s:sequence>
+</s:complexType>
+</s:element>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="DragonGetPricelistResponse">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="DragonGetPricelistResult">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="pricelist">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="1" maxOccurs="1" name="id_org" type="s:int"/>
+<s:element minOccurs="1" maxOccurs="1" name="id_svc" type="s:int"/>
+<s:element minOccurs="0" maxOccurs="1" name="date_svc" type="s:string"/>
+<s:element minOccurs="1" maxOccurs="1" name="result" type="s:int"/>
+<s:element minOccurs="0" maxOccurs="unbounded" name="detail_pl">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="1" maxOccurs="1" name="id_status" type="s:int"/>
+<s:element minOccurs="1" maxOccurs="1" name="id_price" type="s:int"/>
+<s:element minOccurs="0" maxOccurs="1" name="status_name" type="s:string"/>
+<s:element minOccurs="1" maxOccurs="1" name="price" type="s:decimal"/>
+<s:element minOccurs="1" maxOccurs="1" name="id_tax_group" type="s:int"/>
+<s:element minOccurs="1" maxOccurs="1" name="tax_percent" type="s:decimal"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+</s:sequence>
+</s:complexType>
+</s:element>
+</s:sequence>
+</s:complexType>
+</s:element>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="DragonGetTimeTable">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="dragonData">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="timetable">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="1" maxOccurs="1" name="id_org" type="s:int"/>
+<s:element minOccurs="1" maxOccurs="1" name="id_svc" type="s:int"/>
+<s:element minOccurs="1" maxOccurs="1" name="id_svcevent" type="s:int"/>
+<s:element minOccurs="0" maxOccurs="1" name="date_ttbl" type="s:string"/>
+<s:element minOccurs="1" maxOccurs="1" name="result" type="s:unsignedByte"/>
+<s:element minOccurs="0" maxOccurs="unbounded" name="detail_tt">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="1" maxOccurs="1" name="id_timetbl" type="s:int"/>
+<s:element minOccurs="1" maxOccurs="1" name="hour" type="s:unsignedLong"/>
+<s:element minOccurs="0" maxOccurs="1" name="info" type="s:string"/>
+<s:element minOccurs="1" maxOccurs="1" name="free_qty" type="s:decimal"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+</s:sequence>
+</s:complexType>
+</s:element>
+</s:sequence>
+</s:complexType>
+</s:element>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="DragonGetTimeTableResponse">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="DragonGetTimeTableResult">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="timetable">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="1" maxOccurs="1" name="id_org" type="s:int"/>
+<s:element minOccurs="1" maxOccurs="1" name="id_svc" type="s:int"/>
+<s:element minOccurs="1" maxOccurs="1" name="id_svcevent" type="s:int"/>
+<s:element minOccurs="0" maxOccurs="1" name="date_ttbl" type="s:string"/>
+<s:element minOccurs="1" maxOccurs="1" name="result" type="s:unsignedByte"/>
+<s:element minOccurs="0" maxOccurs="unbounded" name="detail_tt">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="1" maxOccurs="1" name="id_timetbl" type="s:int"/>
+<s:element minOccurs="1" maxOccurs="1" name="hour" type="s:unsignedLong"/>
+<s:element minOccurs="0" maxOccurs="1" name="info" type="s:string"/>
+<s:element minOccurs="1" maxOccurs="1" name="free_qty" type="s:decimal"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+</s:sequence>
+</s:complexType>
+</s:element>
+</s:sequence>
+</s:complexType>
+</s:element>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="DragonSetReservation">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="dragonData">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="reservation">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="1" maxOccurs="1" name="id_tran" type="s:int"/>
+<s:element minOccurs="1" maxOccurs="1" name="id_org" type="s:int"/>
+<s:element minOccurs="0" maxOccurs="1" name="date" type="s:string"/>
+<s:element minOccurs="1" maxOccurs="1" name="id_client" type="s:int"/>
+<s:element minOccurs="1" maxOccurs="1" name="result" type="s:int"/>
+<s:element minOccurs="0" maxOccurs="1" name="note" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="unbounded" name="reservation_detail">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="1" maxOccurs="1" name="id_svc" type="s:int"/>
+<s:element minOccurs="1" maxOccurs="1" name="id_svcevent" type="s:int"/>
+<s:element minOccurs="1" maxOccurs="1" name="id_timetable" type="s:int"/>
+<s:element minOccurs="1" maxOccurs="1" name="id_price" type="s:int"/>
+<s:element minOccurs="0" maxOccurs="1" name="date_svc" type="s:string"/>
+<s:element minOccurs="1" maxOccurs="1" name="qty" type="s:decimal"/>
+<s:element minOccurs="0" maxOccurs="1" name="survey_text" type="s:string"/>
+<s:element minOccurs="1" maxOccurs="1" name="result" type="s:int"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+</s:sequence>
+</s:complexType>
+</s:element>
+</s:sequence>
+</s:complexType>
+</s:element>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="DragonSetReservationResponse">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="DragonSetReservationResult">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="reservation">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="1" maxOccurs="1" name="id_tran" type="s:int"/>
+<s:element minOccurs="1" maxOccurs="1" name="id_org" type="s:int"/>
+<s:element minOccurs="0" maxOccurs="1" name="date" type="s:string"/>
+<s:element minOccurs="1" maxOccurs="1" name="id_client" type="s:int"/>
+<s:element minOccurs="1" maxOccurs="1" name="result" type="s:int"/>
+<s:element minOccurs="0" maxOccurs="1" name="note" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="unbounded" name="reservation_detail">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="1" maxOccurs="1" name="id_svc" type="s:int"/>
+<s:element minOccurs="1" maxOccurs="1" name="id_svcevent" type="s:int"/>
+<s:element minOccurs="1" maxOccurs="1" name="id_timetable" type="s:int"/>
+<s:element minOccurs="1" maxOccurs="1" name="id_price" type="s:int"/>
+<s:element minOccurs="0" maxOccurs="1" name="date_svc" type="s:string"/>
+<s:element minOccurs="1" maxOccurs="1" name="qty" type="s:decimal"/>
+<s:element minOccurs="0" maxOccurs="1" name="survey_text" type="s:string"/>
+<s:element minOccurs="1" maxOccurs="1" name="result" type="s:int"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+</s:sequence>
+</s:complexType>
+</s:element>
+</s:sequence>
+</s:complexType>
+</s:element>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="DragonCancelReservation">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="dragonData">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="reservation">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="1" maxOccurs="1" name="id_tran" type="s:int"/>
+<s:element minOccurs="1" maxOccurs="1" name="id_org" type="s:int"/>
+<s:element minOccurs="1" maxOccurs="1" name="result" type="s:int"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+</s:sequence>
+</s:complexType>
+</s:element>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="DragonCancelReservationResponse">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="DragonCancelReservationResult">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="reservation">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="1" maxOccurs="1" name="id_tran" type="s:int"/>
+<s:element minOccurs="1" maxOccurs="1" name="id_org" type="s:int"/>
+<s:element minOccurs="1" maxOccurs="1" name="result" type="s:int"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+</s:sequence>
+</s:complexType>
+</s:element>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="FacilitySiReservation">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="rq" type="tns:FacilitySiReservationRqTp"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:complexType name="FacilitySiReservationRqTp">
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="reservations" type="tns:ArrayOfReservationTp"/>
+<s:element minOccurs="1" maxOccurs="1" name="isInit" type="s:boolean"/>
+</s:sequence>
+</s:complexType>
+<s:complexType name="ArrayOfReservationTp">
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="unbounded" name="ReservationTp" nillable="true" type="tns:ReservationTp"/>
+</s:sequence>
+</s:complexType>
+<s:complexType name="ReservationTp">
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="Object" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="Room" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="ReservationId" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="BookingId" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="Status" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="Arrival" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="Departure" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="CheckIn" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="CheckOut" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="Country" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="Request" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="Adults" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="Children" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="Vip" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="FirstName" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="LastName" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="BirthDate" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="GuestId" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="GroupId" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="GroupName" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="TravelAgentId" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="TravelAgentName" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="CompanyId" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="CompanyName" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="Traces" type="tns:ArrayOfBookingTraceTp"/>
+</s:sequence>
+</s:complexType>
+<s:complexType name="ArrayOfBookingTraceTp">
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="unbounded" name="BookingTraceTp" nillable="true" type="tns:BookingTraceTp"/>
+</s:sequence>
+</s:complexType>
+<s:complexType name="BookingTraceTp">
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="DepartmentId" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="Message" type="s:string"/>
+</s:sequence>
+</s:complexType>
+<s:element name="FacilitySiReservationResponse">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="FacilitySiReservationResult" type="tns:ResponseType"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="FacilitySiRoomStatus">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="rq" type="tns:ArrayOfRoomStatusTp"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:complexType name="ArrayOfRoomStatusTp">
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="unbounded" name="RoomStatusTp" nillable="true" type="tns:RoomStatusTp"/>
+</s:sequence>
+</s:complexType>
+<s:complexType name="RoomStatusTp">
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="Object" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="Room" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="RoomStatusId" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="Begin" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="End" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="Completed" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="Status" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="Reason" type="s:string"/>
+</s:sequence>
+</s:complexType>
+<s:element name="FacilitySiRoomStatusResponse">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="FacilitySiRoomStatusResult" type="tns:ResponseType"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="HisTbBalance">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="1" maxOccurs="1" name="osebaId" type="s:int"/>
+<s:element minOccurs="0" maxOccurs="1" name="idNoAjpes" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="emso" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="name" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="surname" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="C" type="s:string"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="HisTbBalanceResponse">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="HisTbBalanceResult" type="tns:ResponseType"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="HisTbDocumentValidate">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="1" maxOccurs="1" name="osebaId" type="s:int"/>
+<s:element minOccurs="0" maxOccurs="1" name="idNoAjpes" type="s:string"/>
+<s:element minOccurs="1" maxOccurs="1" name="isReservation" type="s:boolean"/>
+<s:element minOccurs="0" maxOccurs="1" name="refund" type="tns:ArrayOfRefundDetailsType"/>
+<s:element minOccurs="0" maxOccurs="1" name="fRacunId" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="correctionForDocument" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="C" type="s:string"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:complexType name="ArrayOfRefundDetailsType">
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="unbounded" name="RefundDetailsType" nillable="true" type="s1:RefundDetailsType"/>
+</s:sequence>
+</s:complexType>
+<s:element name="HisTbDocumentValidateResponse">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="HisTbDocumentValidateResult" type="tns:ResponseType"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="HisTbDocumentDeposit">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="1" maxOccurs="1" name="osebaId" type="s:int"/>
+<s:element minOccurs="0" maxOccurs="1" name="idNoAjpes" type="s:string"/>
+<s:element minOccurs="1" maxOccurs="1" name="isReservation" type="s:boolean"/>
+<s:element minOccurs="0" maxOccurs="1" name="refund" type="tns:ArrayOfRefundDetailsType"/>
+<s:element minOccurs="0" maxOccurs="1" name="fRacunId" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="correctionForDocument" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="C" type="s:string"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="HisTbDocumentDepositResponse">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="HisTbDocumentDepositResult" type="tns:ResponseType"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="HisTbDocumentStorno">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="1" maxOccurs="1" name="osebaId" type="s:int"/>
+<s:element minOccurs="0" maxOccurs="1" name="idNoAjpes" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="doc" type="s2:NF_StornoRefDocument"/>
+<s:element minOccurs="0" maxOccurs="1" name="C" type="s:string"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="HisTbDocumentStornoResponse">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="HisTbDocumentStornoResult" type="tns:ResponseType"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="HisUvozPlacil">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="Bytes" type="s:base64Binary"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="HisUvozPlacilResponse">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="HisUvozPlacilResult" type="tns:ResponseType"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="HisTb21Balance">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="1" maxOccurs="1" name="osebaId" type="s:int"/>
+<s:element minOccurs="0" maxOccurs="1" name="idNoAjpes" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="emso" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="name" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="surname" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="C" type="s:string"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="HisTb21BalanceResponse">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="HisTb21BalanceResult" type="tns:ResponseType"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="HisTb21DocumentValidate">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="1" maxOccurs="1" name="osebaId" type="s:int"/>
+<s:element minOccurs="0" maxOccurs="1" name="idNoAjpes" type="s:string"/>
+<s:element minOccurs="1" maxOccurs="1" name="isReservation" type="s:boolean"/>
+<s:element minOccurs="0" maxOccurs="1" name="refund" type="tns:ArrayOfRefundDetailsType"/>
+<s:element minOccurs="0" maxOccurs="1" name="refund21" type="tns:ArrayOfBon21RefundDetailsType"/>
+<s:element minOccurs="0" maxOccurs="1" name="fRacunId" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="correctionForDocument" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="C" type="s:string"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:complexType name="ArrayOfBon21RefundDetailsType">
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="unbounded" name="Bon21RefundDetailsType" nillable="true" type="s1:Bon21RefundDetailsType"/>
+</s:sequence>
+</s:complexType>
+<s:element name="HisTb21DocumentValidateResponse">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="HisTb21DocumentValidateResult" type="tns:ResponseType"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="HisTb21DocumentDeposit">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="1" maxOccurs="1" name="osebaId" type="s:int"/>
+<s:element minOccurs="0" maxOccurs="1" name="idNoAjpes" type="s:string"/>
+<s:element minOccurs="1" maxOccurs="1" name="isReservation" type="s:boolean"/>
+<s:element minOccurs="0" maxOccurs="1" name="refund" type="tns:ArrayOfRefundDetailsType"/>
+<s:element minOccurs="0" maxOccurs="1" name="refund21" type="tns:ArrayOfBon21RefundDetailsType"/>
+<s:element minOccurs="0" maxOccurs="1" name="fRacunId" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="correctionForDocument" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="C" type="s:string"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="HisTb21DocumentDepositResponse">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="HisTb21DocumentDepositResult" type="tns:ResponseType"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="HisTb21DocumentStorno">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="1" maxOccurs="1" name="osebaId" type="s:int"/>
+<s:element minOccurs="0" maxOccurs="1" name="idNoAjpes" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="doc" type="s2:NF_StornoRefDocument"/>
+<s:element minOccurs="0" maxOccurs="1" name="C" type="s:string"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="HisTb21DocumentStornoResponse">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="HisTb21DocumentStornoResult" type="tns:ResponseType"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="HisTb21DocumentDownload">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="1" maxOccurs="1" name="osebaId" type="s:int"/>
+<s:element minOccurs="0" maxOccurs="1" name="idNoAjpes" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="edpDocumentNumber" type="s:string"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="HisTb21DocumentDownloadResponse">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="HisTb21DocumentDownloadResult" type="tns:ResponseType"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="PosPrinterTestPrint">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="1" maxOccurs="1" name="posPrinterId" type="s:int"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="PosPrinterTestPrintResponse">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="PosPrinterTestPrintResult" type="s:string"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="GetProCentricXml">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="1" maxOccurs="1" name="port" type="s:int"/>
+<s:element minOccurs="0" maxOccurs="1" name="authHeader" type="s:string"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="GetProCentricXmlResponse">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="GetProCentricXmlResult" type="s:string"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="NotifyTV">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="1" maxOccurs="1" name="obratId" type="s:int"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="NotifyTVResponse">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="NotifyTVResult" type="s:string"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="MbillsSale">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="rq" type="tns:MbillsSaleRqTp"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:complexType name="MbillsSaleRqTp">
+<s:complexContent mixed="false">
+<s:extension base="tns:RequestTp">
+<s:sequence>
+<s:element minOccurs="1" maxOccurs="1" name="Amount" type="s:decimal"/>
+<s:element minOccurs="0" maxOccurs="1" name="Podrocje" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="RacunId" type="s:string"/>
+</s:sequence>
+</s:extension>
+</s:complexContent>
+</s:complexType>
+<s:complexType name="RequestTp">
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="rqId" type="s:string"/>
+<s:element minOccurs="1" maxOccurs="1" name="rqTimestamp" nillable="true" type="s:dateTime"/>
+<s:element minOccurs="0" maxOccurs="1" name="txId" type="s:string"/>
+</s:sequence>
+</s:complexType>
+<s:complexType name="ResponseTp">
+<s:complexContent mixed="false">
+<s:extension base="tns:RequestTp">
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="fault" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="rsId" type="s:string"/>
+<s:element minOccurs="1" maxOccurs="1" name="rsTimestamp" type="s:dateTime"/>
+</s:sequence>
+</s:extension>
+</s:complexContent>
+</s:complexType>
+<s:complexType name="MbillsSaleRsTp">
+<s:complexContent mixed="false">
+<s:extension base="tns:ResponseTp">
+<s:sequence>
+<s:element minOccurs="1" maxOccurs="1" name="CacheId" type="s:int"/>
+<s:element minOccurs="0" maxOccurs="1" name="QrVsebina" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="TransactionId" type="s:string"/>
+</s:sequence>
+</s:extension>
+</s:complexContent>
+</s:complexType>
+<s:element name="MbillsSaleResponse">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="MbillsSaleResult" type="tns:MbillsSaleRsTp"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="MbillsGetStatus">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="rq" type="tns:MbillsGetStatusRqTp"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:complexType name="MbillsGetStatusRqTp">
+<s:complexContent mixed="false">
+<s:extension base="tns:RequestTp">
+<s:sequence>
+<s:element minOccurs="1" maxOccurs="1" name="CacheId" type="s:int"/>
+</s:sequence>
+</s:extension>
+</s:complexContent>
+</s:complexType>
+<s:element name="MbillsGetStatusResponse">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="MbillsGetStatusResult" type="tns:MbillsGetStatusRsTp"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:complexType name="MbillsGetStatusRsTp">
+<s:complexContent mixed="false">
+<s:extension base="tns:ResponseTp">
+<s:sequence>
+<s:element minOccurs="1" maxOccurs="1" name="Status" type="s:int"/>
+</s:sequence>
+</s:extension>
+</s:complexContent>
+</s:complexType>
+<s:element name="MbillsFurs">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="rq" type="tns:MbillsFursRqTp"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:complexType name="MbillsFursRqTp">
+<s:complexContent mixed="false">
+<s:extension base="tns:RequestTp">
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="Podrocje" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="RacunId" type="s:string"/>
+</s:sequence>
+</s:extension>
+</s:complexContent>
+</s:complexType>
+<s:element name="MbillsFursResponse">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="MbillsFursResult" type="tns:MbillsFursRsTp"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:complexType name="MbillsFursRsTp">
+<s:complexContent mixed="false">
+<s:extension base="tns:ResponseTp">
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="TransactionId" type="s:string"/>
+</s:sequence>
+</s:extension>
+</s:complexContent>
+</s:complexType>
+<s:element name="MbillsRefund">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="rq" type="tns:MbillsRefundRqTp"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:complexType name="MbillsRefundRqTp">
+<s:complexContent mixed="false">
+<s:extension base="tns:RequestTp">
+<s:sequence>
+<s:element minOccurs="1" maxOccurs="1" name="Amount" type="s:decimal"/>
+<s:element minOccurs="0" maxOccurs="1" name="Podrocje" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="RacunId" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="TransactionId" type="s:string"/>
+</s:sequence>
+</s:extension>
+</s:complexContent>
+</s:complexType>
+<s:element name="MbillsRefundResponse">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="MbillsRefundResult" type="tns:MbillsRefundRsTp"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:complexType name="MbillsRefundRsTp">
+<s:complexContent mixed="false">
+<s:extension base="tns:ResponseTp">
+<s:sequence>
+<s:element minOccurs="1" maxOccurs="1" name="Status" type="s:int"/>
+</s:sequence>
+</s:extension>
+</s:complexContent>
+</s:complexType>
+<s:element name="MonetaGetToken">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="pin" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="amount" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="externalReferencceId" type="s:string"/>
+<s:element minOccurs="1" maxOccurs="1" name="delayedSale" type="s:boolean"/>
+<s:element minOccurs="1" maxOccurs="1" name="delayTimeOut" type="s:int"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:complexType name="MonetaRsTp">
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="fault" type="s:string"/>
+</s:sequence>
+</s:complexType>
+<s:complexType name="GetTokenRsTp">
+<s:complexContent mixed="false">
+<s:extension base="tns:MonetaRsTp">
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="Token" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="TransactionId" type="s:string"/>
+<s:element minOccurs="1" maxOccurs="1" name="ValidMinutes" type="s:int"/>
+<s:element minOccurs="1" maxOccurs="1" name="ValidUntil" type="s:dateTime"/>
+</s:sequence>
+</s:extension>
+</s:complexContent>
+</s:complexType>
+<s:element name="MonetaGetTokenResponse">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="MonetaGetTokenResult" type="tns:GetTokenRsTp"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="MonetaCancelTransaction">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="pin" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="transactionId" type="s:string"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="MonetaCancelTransactionResponse">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="MonetaCancelTransactionResult" type="tns:CancelTransactionRsTp"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:complexType name="CancelTransactionRsTp">
+<s:complexContent mixed="false">
+<s:extension base="tns:MonetaRsTp">
+<s:sequence>
+<s:element minOccurs="1" maxOccurs="1" name="Status" type="s:int"/>
+<s:element minOccurs="0" maxOccurs="1" name="TransactionId" type="s:string"/>
+<s:element minOccurs="1" maxOccurs="1" name="ValidMinutes" type="s:int"/>
+<s:element minOccurs="1" maxOccurs="1" name="ValidUntil" type="s:dateTime"/>
+</s:sequence>
+</s:extension>
+</s:complexContent>
+</s:complexType>
+<s:element name="MonetaGetTransactionStatus">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="pin" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="transactionId" type="s:string"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="MonetaGetTransactionStatusResponse">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="MonetaGetTransactionStatusResult" type="tns:GetTransactionStatusRsTp"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:complexType name="GetTransactionStatusRsTp">
+<s:complexContent mixed="false">
+<s:extension base="tns:MonetaRsTp">
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="TransactionDetails" type="s3:TransactionDetailsWs"/>
+</s:sequence>
+</s:extension>
+</s:complexContent>
+</s:complexType>
+<s:element name="MonetaReverse">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="pin" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="referenceId" type="s:string"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="MonetaReverseResponse">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="MonetaReverseResult" type="tns:CancelTransactionRsTp"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="MonitorWrite">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="kljuc" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="tekst" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="tip" type="s:string"/>
+<s:element minOccurs="1" maxOccurs="1" name="minute" type="s:int"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="MonitorWriteResponse">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="MonitorWriteResult" type="s:string"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="MonitorGetNapake">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="rq" type="tns:GetNapakeRqTp"/>
+<s:element minOccurs="1" maxOccurs="1" name="osebaId" type="s:int"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:complexType name="GetNapakeRqTp">
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="Tip" type="s:string"/>
+<s:element minOccurs="1" maxOccurs="1" name="StrMestoId" nillable="true" type="s:int"/>
+</s:sequence>
+</s:complexType>
+<s:complexType name="NapakaTp">
+<s:sequence>
+<s:element minOccurs="1" maxOccurs="1" name="NapakaId" type="s:int"/>
+<s:element minOccurs="1" maxOccurs="1" name="VpisanoDanUra" type="s:dateTime"/>
+<s:element minOccurs="0" maxOccurs="1" name="Tip" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="Tekst" type="s:string"/>
+<s:element minOccurs="1" maxOccurs="1" name="StrMestoId" nillable="true" type="s:int"/>
+<s:element minOccurs="1" maxOccurs="1" name="PrijavaId" nillable="true" type="s:int"/>
+</s:sequence>
+</s:complexType>
+<s:complexType name="ArrayOfNapakaTp">
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="unbounded" name="NapakaTp" nillable="true" type="tns:NapakaTp"/>
+</s:sequence>
+</s:complexType>
+<s:element name="MonitorGetNapakeResponse">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="MonitorGetNapakeResult" type="tns:GetNapakeRsTp"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:complexType name="GetNapakeRsTp">
+<s:complexContent mixed="false">
+<s:extension base="tns:ResponseType">
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="Napake" type="tns:ArrayOfNapakaTp"/>
+</s:sequence>
+</s:extension>
+</s:complexContent>
+</s:complexType>
+<s:element name="MonitorClrNapaka">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="1" maxOccurs="1" name="napakaId" type="s:int"/>
+<s:element minOccurs="1" maxOccurs="1" name="osebaId" type="s:int"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="MonitorClrNapakaResponse">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="MonitorClrNapakaResult" type="tns:ResponseType"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="PalisadaReservation">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="rq" type="tns:PalisadaReservationTp"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:complexType name="PalisadaReservationTp">
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="reservation" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="parcel_number" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="room_number" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="registration_numbers" type="tns:ArrayOfString"/>
+<s:element minOccurs="0" maxOccurs="1" name="restriction_start_time" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="restriction_end_time" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="property_id" type="s:string"/>
+</s:sequence>
+</s:complexType>
+<s:element name="PalisadaReservationResponse">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="PalisadaReservationResult" type="tns:ResponseType"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="PalisadaDelete">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="reservation" type="s:string"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="PalisadaDeleteResponse">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="PalisadaDeleteResult" type="tns:ResponseType"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="RcgOpenedAgentEvents">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="email" type="s:string"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:complexType name="Person">
+<s:sequence>
+<s:element minOccurs="1" maxOccurs="1" name="rcgId" type="s:int"/>
+<s:element minOccurs="0" maxOccurs="1" name="shortDescription" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="area" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="serviceType" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="rosNumbers" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="language" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="communicationFrom" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="status" type="s:string"/>
+<s:element minOccurs="1" maxOccurs="1" name="rcgPersonId" type="s:int"/>
+<s:element minOccurs="0" maxOccurs="1" name="personCountry" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="personAddress" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="personEmail" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="personFirstName" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="personLastName" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="personPhoneNumber" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="personHouseNumber" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="personExtraHouseNumber" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="personMunicipality" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="personPlace" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="personPostalNumber" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="personPostalOffice" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="personSpokenLanguages" type="s:string"/>
+</s:sequence>
+</s:complexType>
+<s:complexType name="ArrayOfPerson">
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="unbounded" name="Person" nillable="true" type="tns:Person"/>
+</s:sequence>
+</s:complexType>
+<s:element name="RcgOpenedAgentEventsResponse">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="RcgOpenedAgentEventsResult" type="tns:OpenedAgentEventsRsTp"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:complexType name="OpenedAgentEventsRsTp">
+<s:complexContent mixed="false">
+<s:extension base="tns:ResponseType">
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="Persons" type="tns:ArrayOfPerson"/>
+</s:sequence>
+</s:extension>
+</s:complexContent>
+</s:complexType>
+<s:element name="RcgSetRosId">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="rcgId" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="rosId" type="s:string"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="RcgSetRosIdResponse">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="RcgSetRosIdResult" type="tns:ResponseType"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="RcpShraniCert">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="1" maxOccurs="1" name="osebaId" type="s:int"/>
+<s:element minOccurs="0" maxOccurs="1" name="certifikat" type="s:base64Binary"/>
+<s:element minOccurs="0" maxOccurs="1" name="ime" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="namen" type="s:string"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="RcpShraniCertResponse">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="RcpShraniCertResult" type="tns:ResponseType"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="SfGetLast">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="username" type="s:string"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="SfGetLastResponse">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="SfGetLastResult" type="tns:GetLastRsTp"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:complexType name="GetLastRsTp">
+<s:complexContent mixed="false">
+<s:extension base="tns:ResponseType">
+<s:sequence>
+<s:element minOccurs="1" maxOccurs="1" name="Success" nillable="true" type="s:boolean"/>
+<s:element minOccurs="0" maxOccurs="1" name="PhoneNumber" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="Message" type="s:string"/>
+<s:element minOccurs="1" maxOccurs="1" name="LastCallDateTime" nillable="true" type="s:dateTime"/>
+<s:element minOccurs="0" maxOccurs="1" name="ROSGostId" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="SalesforceID" type="s:string"/>
+</s:sequence>
+</s:extension>
+</s:complexContent>
+</s:complexType>
+<s:element name="SixCreate">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="terminalId" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="posId" type="s:string"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="SixCreateResponse">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="SixCreateResult" type="tns:ResponseType"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="SixConnect">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="terminalId" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="posId" type="s:string"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="SixConnectResponse">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="SixConnectResult" type="tns:ResponseType"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="SixLogin">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="terminalId" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="posId" type="s:string"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="SixLoginResponse">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="SixLoginResult" type="tns:ResponseType"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="SixLogout">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="terminalId" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="posId" type="s:string"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="SixLogoutResponse">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="SixLogoutResult" type="tns:ResponseType"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="SixActivate">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="terminalId" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="posId" type="s:string"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="SixActivateResponse">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="SixActivateResult" type="tns:ResponseType"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="SixDeactivate">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="terminalId" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="posId" type="s:string"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="SixDeactivateResponse">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="SixDeactivateResult" type="tns:ResponseType"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="SixTransaction">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="terminalId" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="posId" type="s:string"/>
+<s:element minOccurs="1" maxOccurs="1" name="userId" type="s:int"/>
+<s:element minOccurs="1" maxOccurs="1" name="amountEur" type="s:decimal"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="SixTransactionResponse">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="SixTransactionResult" type="tns:ResponseType"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="SixTransactionSA">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="terminalId" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="posId" type="s:string"/>
+<s:element minOccurs="1" maxOccurs="1" name="userId" type="s:int"/>
+<s:element minOccurs="1" maxOccurs="1" name="amountEur" type="s:decimal"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="SixTransactionSAResponse">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="SixTransactionSAResult" type="tns:ResponseType"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="SixBalance">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="terminalId" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="posId" type="s:string"/>
+<s:element minOccurs="1" maxOccurs="1" name="userId" type="s:int"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="SixBalanceResponse">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="SixBalanceResult" type="tns:ResponseType"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="SixDisconnect">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="terminalId" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="posId" type="s:string"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="SixDisconnectResponse">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="SixDisconnectResult" type="tns:ResponseType"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="SixDispose">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="terminalId" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="posId" type="s:string"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="SixDisposeResponse">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="SixDisposeResult" type="tns:ResponseType"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="SixTerminalStatus">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="terminalId" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="posId" type="s:string"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="SixTerminalStatusResponse">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="SixTerminalStatusResult" type="tns:ResponseType"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="SixTerminali">
+<s:complexType/>
+</s:element>
+<s:element name="SixTerminaliResponse">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="SixTerminaliResult" type="tns:ResponseType"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="TravelclickSend">
+<s:complexType/>
+</s:element>
+<s:element name="TravelclickSendResponse">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="TravelclickSendResult" type="tns:ResponseType"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="UpnQrKodaIzNiza">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="Niz" type="s:string"/>
+<s:element minOccurs="1" maxOccurs="1" name="Pikslov" type="s:int"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="UpnQrKodaIzNizaResponse">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="UpnQrKodaIzNizaResult" type="tns:UpnQrKodaIzNizaRsTp"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:complexType name="UpnQrKodaIzNizaRsTp">
+<s:complexContent mixed="false">
+<s:extension base="tns:ResponseType">
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="Koda" type="s:base64Binary"/>
+</s:sequence>
+</s:extension>
+</s:complexContent>
+</s:complexType>
+<s:element name="UpnQrKoda">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="nalog" type="tns:UpnNalog"/>
+<s:element minOccurs="1" maxOccurs="1" name="Pikslov" type="s:int"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:complexType name="UpnNalog">
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="IbanPlacnika_A22" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="ReferencaPlacnika_A26" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="ReferencaPlacnika_A27" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="ImePlacnika_A30" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="UlicaPlacnika_A31" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="KrajPlacnika_A32" type="s:string"/>
+<s:element minOccurs="1" maxOccurs="1" name="Znesek_A37" nillable="true" type="s:decimal"/>
+<s:element minOccurs="1" maxOccurs="1" name="DatumPlacila_A38" nillable="true" type="s:dateTime"/>
+<s:element minOccurs="0" maxOccurs="1" name="KodaNamena_A43" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="NamenPlacila_A44" type="s:string"/>
+<s:element minOccurs="1" maxOccurs="1" name="RokPlacila_A45" nillable="true" type="s:dateTime"/>
+<s:element minOccurs="0" maxOccurs="1" name="IbanPrejemnika_A47" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="ReferencaPrejemnika_A50" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="ReferencaPrejemnika_A51" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="ImePrejemnika_A54" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="UlicaPrejemnika_A55" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="KrajPrejemnika_A56" type="s:string"/>
+</s:sequence>
+</s:complexType>
+<s:element name="UpnQrKodaResponse">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="UpnQrKodaResult" type="tns:UpnQrKodaIzNizaRsTp"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="ZdrXsdNapakeZavObracun">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="XmlZavObracun" type="s:string"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="ZdrXsdNapakeZavObracunResponse">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="ZdrXsdNapakeZavObracunResult" type="tns:XsdNapakeZavObracunRsTp"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:complexType name="XsdNapakeZavObracunRsTp">
+<s:complexContent mixed="false">
+<s:extension base="tns:ResponseType">
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="Napake" type="tns:ArrayOfString"/>
+</s:sequence>
+</s:extension>
+</s:complexContent>
+</s:complexType>
+<s:element name="ZdrDepositStandardII">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="Cilj" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="XmlZavObracun" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="ClientDocumentNumber" type="s:string"/>
+<s:element minOccurs="1" maxOccurs="1" name="IgnoreWarnings" type="s:boolean"/>
+<s:element minOccurs="1" maxOccurs="1" name="ValidateXmlZavObracun" type="s:boolean"/>
+<s:element minOccurs="1" maxOccurs="1" name="osebaId" type="s:int"/>
+<s:element minOccurs="0" maxOccurs="1" name="geslo" type="s:string"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:element name="ZdrDepositStandardIIResponse">
+<s:complexType>
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="ZdrDepositStandardIIResult" type="tns:DepositStandardIIRsTp"/>
+</s:sequence>
+</s:complexType>
+</s:element>
+<s:complexType name="DepositStandardIIRsTp">
+<s:complexContent mixed="false">
+<s:extension base="tns:ResponseType">
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="StevilkaDokumenta" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="Napake" type="tns:ArrayOfString"/>
+</s:sequence>
+</s:extension>
+</s:complexContent>
+</s:complexType>
+</s:schema>
+<s:schema elementFormDefault="qualified" targetNamespace="http://edavki.durs.si/Documents/Schemas/TB_Unovcitev_1.xsd">
+<s:complexType name="RefundDetailsType">
+<s:sequence>
+<s:element minOccurs="1" maxOccurs="1" name="Id" type="s:int"/>
+<s:element minOccurs="0" maxOccurs="1" name="IsConfirmator" type="s:boolean"/>
+<s:element minOccurs="0" maxOccurs="1" name="FirstName" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="LastName" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="Emso" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="IsDonor" type="s:boolean"/>
+<s:element minOccurs="0" maxOccurs="1" name="IdentificationType">
+<s:simpleType>
+<s:restriction base="s:string">
+<s:enumeration value="O"/>
+<s:enumeration value="P"/>
+<s:enumeration value="V"/>
+<s:enumeration value="T"/>
+</s:restriction>
+</s:simpleType>
+</s:element>
+<s:element minOccurs="0" maxOccurs="1" name="IdentificationNumber"/>
+<s:element minOccurs="0" maxOccurs="1" name="AccommodationFrom" type="s:date"/>
+<s:element minOccurs="0" maxOccurs="1" name="AccommodationTo" type="s:date"/>
+<s:element minOccurs="0" maxOccurs="1" name="Amount" type="s:decimal"/>
+<s:element minOccurs="0" maxOccurs="1" name="RecipientId" type="s:string"/>
+</s:sequence>
+</s:complexType>
+<s:complexType name="Bon21RefundDetailsType">
+<s:sequence>
+<s:element minOccurs="1" maxOccurs="1" name="Id" type="s:int"/>
+<s:element minOccurs="0" maxOccurs="1" name="IsConfirmator" type="s:boolean"/>
+<s:element minOccurs="0" maxOccurs="1" name="FirstName" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="LastName" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="Emso" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="IsDonor" type="s:boolean"/>
+<s:element minOccurs="0" maxOccurs="1" name="ServiceDate" type="s:date"/>
+<s:element minOccurs="0" maxOccurs="1" name="Amount" type="s:decimal"/>
+<s:element minOccurs="0" maxOccurs="1" name="RecipientId" type="s:string"/>
+</s:sequence>
+</s:complexType>
+</s:schema>
+<s:schema elementFormDefault="qualified" targetNamespace="http://edavki.durs.si/Documents/Schemas/NF_Storno_1.xsd">
+<s:complexType name="NF_StornoRefDocument">
+<s:sequence>
+<s:element minOccurs="0" maxOccurs="1" name="DocumentNumber" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="DocumentNumberAdditional" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="DepositedDate" type="s:dateTime"/>
+<s:element minOccurs="0" maxOccurs="1" name="DepositorName" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="FormCode" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="Reason" type="s:string"/>
+</s:sequence>
+</s:complexType>
+</s:schema>
+<s:schema elementFormDefault="qualified" targetNamespace="http://www.mpay.si/mgw/ekanali/public/2007/03/29">
+<s:import namespace="http://microsoft.com/wsdl/types/"/>
+<s:complexType name="TransactionDetailsWs">
+<s:sequence>
+<s:element minOccurs="1" maxOccurs="1" name="TransactionId" type="s4:guid"/>
+<s:element minOccurs="1" maxOccurs="1" name="Status" type="s:int"/>
+<s:element minOccurs="0" maxOccurs="1" name="ReferenceId" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="ExtReferenceId" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="Amount" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="ErrorDescription" type="s:string"/>
+<s:element minOccurs="1" maxOccurs="1" name="ErrorCode" type="s:int"/>
+<s:element minOccurs="1" maxOccurs="1" name="LastAccess" type="s:dateTime"/>
+<s:element minOccurs="0" maxOccurs="1" name="VCN" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="MPCode" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="CardType" type="s:string"/>
+<s:element minOccurs="1" maxOccurs="1" name="SerialNumber" type="s:int"/>
+<s:element minOccurs="0" maxOccurs="1" name="IssuerName" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="AcquirerName" type="s:string"/>
+<s:element minOccurs="1" maxOccurs="1" name="TID" type="s:int"/>
+<s:element minOccurs="0" maxOccurs="1" name="TaxNumber" type="s:string"/>
+<s:element minOccurs="0" maxOccurs="1" name="LoyaltyMemberId" type="s:string"/>
+</s:sequence>
+</s:complexType>
+</s:schema>
+<s:schema elementFormDefault="qualified" targetNamespace="http://microsoft.com/wsdl/types/">
+<s:simpleType name="guid">
+<s:restriction base="s:string">
+<s:pattern value="[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}"/>
+</s:restriction>
+</s:simpleType>
+</s:schema>
+</wsdl:types>
+<wsdl:message name="EchoSoapIn">
+<wsdl:part name="parameters" element="tns:Echo"/>
+</wsdl:message>
+<wsdl:message name="EchoSoapOut">
+<wsdl:part name="parameters" element="tns:EchoResponse"/>
+</wsdl:message>
+<wsdl:message name="AlternetCreateSoapIn">
+<wsdl:part name="parameters" element="tns:AlternetCreate"/>
+</wsdl:message>
+<wsdl:message name="AlternetCreateSoapOut">
+<wsdl:part name="parameters" element="tns:AlternetCreateResponse"/>
+</wsdl:message>
+<wsdl:message name="BoniIzdajaSoapIn">
+<wsdl:part name="parameters" element="tns:BoniIzdaja"/>
+</wsdl:message>
+<wsdl:message name="BoniIzdajaSoapOut">
+<wsdl:part name="parameters" element="tns:BoniIzdajaResponse"/>
+</wsdl:message>
+<wsdl:message name="BoniGetReportSoapIn">
+<wsdl:part name="parameters" element="tns:BoniGetReport"/>
+</wsdl:message>
+<wsdl:message name="BoniGetReportSoapOut">
+<wsdl:part name="parameters" element="tns:BoniGetReportResponse"/>
+</wsdl:message>
+<wsdl:message name="BoniSaldoSoapIn">
+<wsdl:part name="parameters" element="tns:BoniSaldo"/>
+</wsdl:message>
+<wsdl:message name="BoniSaldoSoapOut">
+<wsdl:part name="parameters" element="tns:BoniSaldoResponse"/>
+</wsdl:message>
+<wsdl:message name="BoniKnjiziSoapIn">
+<wsdl:part name="parameters" element="tns:BoniKnjizi"/>
+</wsdl:message>
+<wsdl:message name="BoniKnjiziSoapOut">
+<wsdl:part name="parameters" element="tns:BoniKnjiziResponse"/>
+</wsdl:message>
+<wsdl:message name="DsGetPdfSoapIn">
+<wsdl:part name="parameters" element="tns:DsGetPdf"/>
+</wsdl:message>
+<wsdl:message name="DsGetPdfSoapOut">
+<wsdl:part name="parameters" element="tns:DsGetPdfResponse"/>
+</wsdl:message>
+<wsdl:message name="DsSendMailSoapIn">
+<wsdl:part name="parameters" element="tns:DsSendMail"/>
+</wsdl:message>
+<wsdl:message name="DsSendMailSoapOut">
+<wsdl:part name="parameters" element="tns:DsSendMailResponse"/>
+</wsdl:message>
+<wsdl:message name="DsSendBizboxSoapIn">
+<wsdl:part name="parameters" element="tns:DsSendBizbox"/>
+</wsdl:message>
+<wsdl:message name="DsSendBizboxSoapOut">
+<wsdl:part name="parameters" element="tns:DsSendBizboxResponse"/>
+</wsdl:message>
+<wsdl:message name="NarocGetXmlSoapIn">
+<wsdl:part name="parameters" element="tns:NarocGetXml"/>
+</wsdl:message>
+<wsdl:message name="NarocGetXmlSoapOut">
+<wsdl:part name="parameters" element="tns:NarocGetXmlResponse"/>
+</wsdl:message>
+<wsdl:message name="NarocGetPdfSoapIn">
+<wsdl:part name="parameters" element="tns:NarocGetPdf"/>
+</wsdl:message>
+<wsdl:message name="NarocGetPdfSoapOut">
+<wsdl:part name="parameters" element="tns:NarocGetPdfResponse"/>
+</wsdl:message>
+<wsdl:message name="NarocSendMail2SoapIn">
+<wsdl:part name="parameters" element="tns:NarocSendMail2"/>
+</wsdl:message>
+<wsdl:message name="NarocSendMail2SoapOut">
+<wsdl:part name="parameters" element="tns:NarocSendMail2Response"/>
+</wsdl:message>
+<wsdl:message name="NarocSendMailSoapIn">
+<wsdl:part name="parameters" element="tns:NarocSendMail"/>
+</wsdl:message>
+<wsdl:message name="NarocSendMailSoapOut">
+<wsdl:part name="parameters" element="tns:NarocSendMailResponse"/>
+</wsdl:message>
+<wsdl:message name="NarocSendBizboxSoapIn">
+<wsdl:part name="parameters" element="tns:NarocSendBizbox"/>
+</wsdl:message>
+<wsdl:message name="NarocSendBizboxSoapOut">
+<wsdl:part name="parameters" element="tns:NarocSendBizboxResponse"/>
+</wsdl:message>
+<wsdl:message name="DragonGetPricelistSoapIn">
+<wsdl:part name="parameters" element="tns:DragonGetPricelist"/>
+</wsdl:message>
+<wsdl:message name="DragonGetPricelistSoapOut">
+<wsdl:part name="parameters" element="tns:DragonGetPricelistResponse"/>
+</wsdl:message>
+<wsdl:message name="DragonGetTimeTableSoapIn">
+<wsdl:part name="parameters" element="tns:DragonGetTimeTable"/>
+</wsdl:message>
+<wsdl:message name="DragonGetTimeTableSoapOut">
+<wsdl:part name="parameters" element="tns:DragonGetTimeTableResponse"/>
+</wsdl:message>
+<wsdl:message name="DragonSetReservationSoapIn">
+<wsdl:part name="parameters" element="tns:DragonSetReservation"/>
+</wsdl:message>
+<wsdl:message name="DragonSetReservationSoapOut">
+<wsdl:part name="parameters" element="tns:DragonSetReservationResponse"/>
+</wsdl:message>
+<wsdl:message name="DragonCancelReservationSoapIn">
+<wsdl:part name="parameters" element="tns:DragonCancelReservation"/>
+</wsdl:message>
+<wsdl:message name="DragonCancelReservationSoapOut">
+<wsdl:part name="parameters" element="tns:DragonCancelReservationResponse"/>
+</wsdl:message>
+<wsdl:message name="FacilitySiReservationSoapIn">
+<wsdl:part name="parameters" element="tns:FacilitySiReservation"/>
+</wsdl:message>
+<wsdl:message name="FacilitySiReservationSoapOut">
+<wsdl:part name="parameters" element="tns:FacilitySiReservationResponse"/>
+</wsdl:message>
+<wsdl:message name="FacilitySiRoomStatusSoapIn">
+<wsdl:part name="parameters" element="tns:FacilitySiRoomStatus"/>
+</wsdl:message>
+<wsdl:message name="FacilitySiRoomStatusSoapOut">
+<wsdl:part name="parameters" element="tns:FacilitySiRoomStatusResponse"/>
+</wsdl:message>
+<wsdl:message name="HisTbBalanceSoapIn">
+<wsdl:part name="parameters" element="tns:HisTbBalance"/>
+</wsdl:message>
+<wsdl:message name="HisTbBalanceSoapOut">
+<wsdl:part name="parameters" element="tns:HisTbBalanceResponse"/>
+</wsdl:message>
+<wsdl:message name="HisTbDocumentValidateSoapIn">
+<wsdl:part name="parameters" element="tns:HisTbDocumentValidate"/>
+</wsdl:message>
+<wsdl:message name="HisTbDocumentValidateSoapOut">
+<wsdl:part name="parameters" element="tns:HisTbDocumentValidateResponse"/>
+</wsdl:message>
+<wsdl:message name="HisTbDocumentDepositSoapIn">
+<wsdl:part name="parameters" element="tns:HisTbDocumentDeposit"/>
+</wsdl:message>
+<wsdl:message name="HisTbDocumentDepositSoapOut">
+<wsdl:part name="parameters" element="tns:HisTbDocumentDepositResponse"/>
+</wsdl:message>
+<wsdl:message name="HisTbDocumentStornoSoapIn">
+<wsdl:part name="parameters" element="tns:HisTbDocumentStorno"/>
+</wsdl:message>
+<wsdl:message name="HisTbDocumentStornoSoapOut">
+<wsdl:part name="parameters" element="tns:HisTbDocumentStornoResponse"/>
+</wsdl:message>
+<wsdl:message name="HisUvozPlacilSoapIn">
+<wsdl:part name="parameters" element="tns:HisUvozPlacil"/>
+</wsdl:message>
+<wsdl:message name="HisUvozPlacilSoapOut">
+<wsdl:part name="parameters" element="tns:HisUvozPlacilResponse"/>
+</wsdl:message>
+<wsdl:message name="HisTb21BalanceSoapIn">
+<wsdl:part name="parameters" element="tns:HisTb21Balance"/>
+</wsdl:message>
+<wsdl:message name="HisTb21BalanceSoapOut">
+<wsdl:part name="parameters" element="tns:HisTb21BalanceResponse"/>
+</wsdl:message>
+<wsdl:message name="HisTb21DocumentValidateSoapIn">
+<wsdl:part name="parameters" element="tns:HisTb21DocumentValidate"/>
+</wsdl:message>
+<wsdl:message name="HisTb21DocumentValidateSoapOut">
+<wsdl:part name="parameters" element="tns:HisTb21DocumentValidateResponse"/>
+</wsdl:message>
+<wsdl:message name="HisTb21DocumentDepositSoapIn">
+<wsdl:part name="parameters" element="tns:HisTb21DocumentDeposit"/>
+</wsdl:message>
+<wsdl:message name="HisTb21DocumentDepositSoapOut">
+<wsdl:part name="parameters" element="tns:HisTb21DocumentDepositResponse"/>
+</wsdl:message>
+<wsdl:message name="HisTb21DocumentStornoSoapIn">
+<wsdl:part name="parameters" element="tns:HisTb21DocumentStorno"/>
+</wsdl:message>
+<wsdl:message name="HisTb21DocumentStornoSoapOut">
+<wsdl:part name="parameters" element="tns:HisTb21DocumentStornoResponse"/>
+</wsdl:message>
+<wsdl:message name="HisTb21DocumentDownloadSoapIn">
+<wsdl:part name="parameters" element="tns:HisTb21DocumentDownload"/>
+</wsdl:message>
+<wsdl:message name="HisTb21DocumentDownloadSoapOut">
+<wsdl:part name="parameters" element="tns:HisTb21DocumentDownloadResponse"/>
+</wsdl:message>
+<wsdl:message name="PosPrinterTestPrintSoapIn">
+<wsdl:part name="parameters" element="tns:PosPrinterTestPrint"/>
+</wsdl:message>
+<wsdl:message name="PosPrinterTestPrintSoapOut">
+<wsdl:part name="parameters" element="tns:PosPrinterTestPrintResponse"/>
+</wsdl:message>
+<wsdl:message name="GetProCentricXmlSoapIn">
+<wsdl:part name="parameters" element="tns:GetProCentricXml"/>
+</wsdl:message>
+<wsdl:message name="GetProCentricXmlSoapOut">
+<wsdl:part name="parameters" element="tns:GetProCentricXmlResponse"/>
+</wsdl:message>
+<wsdl:message name="NotifyTVSoapIn">
+<wsdl:part name="parameters" element="tns:NotifyTV"/>
+</wsdl:message>
+<wsdl:message name="NotifyTVSoapOut">
+<wsdl:part name="parameters" element="tns:NotifyTVResponse"/>
+</wsdl:message>
+<wsdl:message name="MbillsSaleSoapIn">
+<wsdl:part name="parameters" element="tns:MbillsSale"/>
+</wsdl:message>
+<wsdl:message name="MbillsSaleSoapOut">
+<wsdl:part name="parameters" element="tns:MbillsSaleResponse"/>
+</wsdl:message>
+<wsdl:message name="MbillsGetStatusSoapIn">
+<wsdl:part name="parameters" element="tns:MbillsGetStatus"/>
+</wsdl:message>
+<wsdl:message name="MbillsGetStatusSoapOut">
+<wsdl:part name="parameters" element="tns:MbillsGetStatusResponse"/>
+</wsdl:message>
+<wsdl:message name="MbillsFursSoapIn">
+<wsdl:part name="parameters" element="tns:MbillsFurs"/>
+</wsdl:message>
+<wsdl:message name="MbillsFursSoapOut">
+<wsdl:part name="parameters" element="tns:MbillsFursResponse"/>
+</wsdl:message>
+<wsdl:message name="MbillsRefundSoapIn">
+<wsdl:part name="parameters" element="tns:MbillsRefund"/>
+</wsdl:message>
+<wsdl:message name="MbillsRefundSoapOut">
+<wsdl:part name="parameters" element="tns:MbillsRefundResponse"/>
+</wsdl:message>
+<wsdl:message name="MonetaGetTokenSoapIn">
+<wsdl:part name="parameters" element="tns:MonetaGetToken"/>
+</wsdl:message>
+<wsdl:message name="MonetaGetTokenSoapOut">
+<wsdl:part name="parameters" element="tns:MonetaGetTokenResponse"/>
+</wsdl:message>
+<wsdl:message name="MonetaCancelTransactionSoapIn">
+<wsdl:part name="parameters" element="tns:MonetaCancelTransaction"/>
+</wsdl:message>
+<wsdl:message name="MonetaCancelTransactionSoapOut">
+<wsdl:part name="parameters" element="tns:MonetaCancelTransactionResponse"/>
+</wsdl:message>
+<wsdl:message name="MonetaGetTransactionStatusSoapIn">
+<wsdl:part name="parameters" element="tns:MonetaGetTransactionStatus"/>
+</wsdl:message>
+<wsdl:message name="MonetaGetTransactionStatusSoapOut">
+<wsdl:part name="parameters" element="tns:MonetaGetTransactionStatusResponse"/>
+</wsdl:message>
+<wsdl:message name="MonetaReverseSoapIn">
+<wsdl:part name="parameters" element="tns:MonetaReverse"/>
+</wsdl:message>
+<wsdl:message name="MonetaReverseSoapOut">
+<wsdl:part name="parameters" element="tns:MonetaReverseResponse"/>
+</wsdl:message>
+<wsdl:message name="MonitorWriteSoapIn">
+<wsdl:part name="parameters" element="tns:MonitorWrite"/>
+</wsdl:message>
+<wsdl:message name="MonitorWriteSoapOut">
+<wsdl:part name="parameters" element="tns:MonitorWriteResponse"/>
+</wsdl:message>
+<wsdl:message name="MonitorGetNapakeSoapIn">
+<wsdl:part name="parameters" element="tns:MonitorGetNapake"/>
+</wsdl:message>
+<wsdl:message name="MonitorGetNapakeSoapOut">
+<wsdl:part name="parameters" element="tns:MonitorGetNapakeResponse"/>
+</wsdl:message>
+<wsdl:message name="MonitorClrNapakaSoapIn">
+<wsdl:part name="parameters" element="tns:MonitorClrNapaka"/>
+</wsdl:message>
+<wsdl:message name="MonitorClrNapakaSoapOut">
+<wsdl:part name="parameters" element="tns:MonitorClrNapakaResponse"/>
+</wsdl:message>
+<wsdl:message name="PalisadaReservationSoapIn">
+<wsdl:part name="parameters" element="tns:PalisadaReservation"/>
+</wsdl:message>
+<wsdl:message name="PalisadaReservationSoapOut">
+<wsdl:part name="parameters" element="tns:PalisadaReservationResponse"/>
+</wsdl:message>
+<wsdl:message name="PalisadaDeleteSoapIn">
+<wsdl:part name="parameters" element="tns:PalisadaDelete"/>
+</wsdl:message>
+<wsdl:message name="PalisadaDeleteSoapOut">
+<wsdl:part name="parameters" element="tns:PalisadaDeleteResponse"/>
+</wsdl:message>
+<wsdl:message name="RcgOpenedAgentEventsSoapIn">
+<wsdl:part name="parameters" element="tns:RcgOpenedAgentEvents"/>
+</wsdl:message>
+<wsdl:message name="RcgOpenedAgentEventsSoapOut">
+<wsdl:part name="parameters" element="tns:RcgOpenedAgentEventsResponse"/>
+</wsdl:message>
+<wsdl:message name="RcgSetRosIdSoapIn">
+<wsdl:part name="parameters" element="tns:RcgSetRosId"/>
+</wsdl:message>
+<wsdl:message name="RcgSetRosIdSoapOut">
+<wsdl:part name="parameters" element="tns:RcgSetRosIdResponse"/>
+</wsdl:message>
+<wsdl:message name="RcpShraniCertSoapIn">
+<wsdl:part name="parameters" element="tns:RcpShraniCert"/>
+</wsdl:message>
+<wsdl:message name="RcpShraniCertSoapOut">
+<wsdl:part name="parameters" element="tns:RcpShraniCertResponse"/>
+</wsdl:message>
+<wsdl:message name="SfGetLastSoapIn">
+<wsdl:part name="parameters" element="tns:SfGetLast"/>
+</wsdl:message>
+<wsdl:message name="SfGetLastSoapOut">
+<wsdl:part name="parameters" element="tns:SfGetLastResponse"/>
+</wsdl:message>
+<wsdl:message name="SixCreateSoapIn">
+<wsdl:part name="parameters" element="tns:SixCreate"/>
+</wsdl:message>
+<wsdl:message name="SixCreateSoapOut">
+<wsdl:part name="parameters" element="tns:SixCreateResponse"/>
+</wsdl:message>
+<wsdl:message name="SixConnectSoapIn">
+<wsdl:part name="parameters" element="tns:SixConnect"/>
+</wsdl:message>
+<wsdl:message name="SixConnectSoapOut">
+<wsdl:part name="parameters" element="tns:SixConnectResponse"/>
+</wsdl:message>
+<wsdl:message name="SixLoginSoapIn">
+<wsdl:part name="parameters" element="tns:SixLogin"/>
+</wsdl:message>
+<wsdl:message name="SixLoginSoapOut">
+<wsdl:part name="parameters" element="tns:SixLoginResponse"/>
+</wsdl:message>
+<wsdl:message name="SixLogoutSoapIn">
+<wsdl:part name="parameters" element="tns:SixLogout"/>
+</wsdl:message>
+<wsdl:message name="SixLogoutSoapOut">
+<wsdl:part name="parameters" element="tns:SixLogoutResponse"/>
+</wsdl:message>
+<wsdl:message name="SixActivateSoapIn">
+<wsdl:part name="parameters" element="tns:SixActivate"/>
+</wsdl:message>
+<wsdl:message name="SixActivateSoapOut">
+<wsdl:part name="parameters" element="tns:SixActivateResponse"/>
+</wsdl:message>
+<wsdl:message name="SixDeactivateSoapIn">
+<wsdl:part name="parameters" element="tns:SixDeactivate"/>
+</wsdl:message>
+<wsdl:message name="SixDeactivateSoapOut">
+<wsdl:part name="parameters" element="tns:SixDeactivateResponse"/>
+</wsdl:message>
+<wsdl:message name="SixTransactionSoapIn">
+<wsdl:part name="parameters" element="tns:SixTransaction"/>
+</wsdl:message>
+<wsdl:message name="SixTransactionSoapOut">
+<wsdl:part name="parameters" element="tns:SixTransactionResponse"/>
+</wsdl:message>
+<wsdl:message name="SixTransactionSASoapIn">
+<wsdl:part name="parameters" element="tns:SixTransactionSA"/>
+</wsdl:message>
+<wsdl:message name="SixTransactionSASoapOut">
+<wsdl:part name="parameters" element="tns:SixTransactionSAResponse"/>
+</wsdl:message>
+<wsdl:message name="SixBalanceSoapIn">
+<wsdl:part name="parameters" element="tns:SixBalance"/>
+</wsdl:message>
+<wsdl:message name="SixBalanceSoapOut">
+<wsdl:part name="parameters" element="tns:SixBalanceResponse"/>
+</wsdl:message>
+<wsdl:message name="SixDisconnectSoapIn">
+<wsdl:part name="parameters" element="tns:SixDisconnect"/>
+</wsdl:message>
+<wsdl:message name="SixDisconnectSoapOut">
+<wsdl:part name="parameters" element="tns:SixDisconnectResponse"/>
+</wsdl:message>
+<wsdl:message name="SixDisposeSoapIn">
+<wsdl:part name="parameters" element="tns:SixDispose"/>
+</wsdl:message>
+<wsdl:message name="SixDisposeSoapOut">
+<wsdl:part name="parameters" element="tns:SixDisposeResponse"/>
+</wsdl:message>
+<wsdl:message name="SixTerminalStatusSoapIn">
+<wsdl:part name="parameters" element="tns:SixTerminalStatus"/>
+</wsdl:message>
+<wsdl:message name="SixTerminalStatusSoapOut">
+<wsdl:part name="parameters" element="tns:SixTerminalStatusResponse"/>
+</wsdl:message>
+<wsdl:message name="SixTerminaliSoapIn">
+<wsdl:part name="parameters" element="tns:SixTerminali"/>
+</wsdl:message>
+<wsdl:message name="SixTerminaliSoapOut">
+<wsdl:part name="parameters" element="tns:SixTerminaliResponse"/>
+</wsdl:message>
+<wsdl:message name="TravelclickSendSoapIn">
+<wsdl:part name="parameters" element="tns:TravelclickSend"/>
+</wsdl:message>
+<wsdl:message name="TravelclickSendSoapOut">
+<wsdl:part name="parameters" element="tns:TravelclickSendResponse"/>
+</wsdl:message>
+<wsdl:message name="UpnQrKodaIzNizaSoapIn">
+<wsdl:part name="parameters" element="tns:UpnQrKodaIzNiza"/>
+</wsdl:message>
+<wsdl:message name="UpnQrKodaIzNizaSoapOut">
+<wsdl:part name="parameters" element="tns:UpnQrKodaIzNizaResponse"/>
+</wsdl:message>
+<wsdl:message name="UpnQrKodaSoapIn">
+<wsdl:part name="parameters" element="tns:UpnQrKoda"/>
+</wsdl:message>
+<wsdl:message name="UpnQrKodaSoapOut">
+<wsdl:part name="parameters" element="tns:UpnQrKodaResponse"/>
+</wsdl:message>
+<wsdl:message name="ZdrXsdNapakeZavObracunSoapIn">
+<wsdl:part name="parameters" element="tns:ZdrXsdNapakeZavObracun"/>
+</wsdl:message>
+<wsdl:message name="ZdrXsdNapakeZavObracunSoapOut">
+<wsdl:part name="parameters" element="tns:ZdrXsdNapakeZavObracunResponse"/>
+</wsdl:message>
+<wsdl:message name="ZdrDepositStandardIISoapIn">
+<wsdl:part name="parameters" element="tns:ZdrDepositStandardII"/>
+</wsdl:message>
+<wsdl:message name="ZdrDepositStandardIISoapOut">
+<wsdl:part name="parameters" element="tns:ZdrDepositStandardIIResponse"/>
+</wsdl:message>
+<wsdl:portType name="Service1Soap">
+<wsdl:operation name="Echo">
+<wsdl:input message="tns:EchoSoapIn"/>
+<wsdl:output message="tns:EchoSoapOut"/>
+</wsdl:operation>
+<wsdl:operation name="AlternetCreate">
+<wsdl:input message="tns:AlternetCreateSoapIn"/>
+<wsdl:output message="tns:AlternetCreateSoapOut"/>
+</wsdl:operation>
+<wsdl:operation name="BoniIzdaja">
+<wsdl:input message="tns:BoniIzdajaSoapIn"/>
+<wsdl:output message="tns:BoniIzdajaSoapOut"/>
+</wsdl:operation>
+<wsdl:operation name="BoniGetReport">
+<wsdl:input message="tns:BoniGetReportSoapIn"/>
+<wsdl:output message="tns:BoniGetReportSoapOut"/>
+</wsdl:operation>
+<wsdl:operation name="BoniSaldo">
+<wsdl:input message="tns:BoniSaldoSoapIn"/>
+<wsdl:output message="tns:BoniSaldoSoapOut"/>
+</wsdl:operation>
+<wsdl:operation name="BoniKnjizi">
+<wsdl:input message="tns:BoniKnjiziSoapIn"/>
+<wsdl:output message="tns:BoniKnjiziSoapOut"/>
+</wsdl:operation>
+<wsdl:operation name="DsGetPdf">
+<wsdl:input message="tns:DsGetPdfSoapIn"/>
+<wsdl:output message="tns:DsGetPdfSoapOut"/>
+</wsdl:operation>
+<wsdl:operation name="DsSendMail">
+<wsdl:input message="tns:DsSendMailSoapIn"/>
+<wsdl:output message="tns:DsSendMailSoapOut"/>
+</wsdl:operation>
+<wsdl:operation name="DsSendBizbox">
+<wsdl:input message="tns:DsSendBizboxSoapIn"/>
+<wsdl:output message="tns:DsSendBizboxSoapOut"/>
+</wsdl:operation>
+<wsdl:operation name="NarocGetXml">
+<wsdl:input message="tns:NarocGetXmlSoapIn"/>
+<wsdl:output message="tns:NarocGetXmlSoapOut"/>
+</wsdl:operation>
+<wsdl:operation name="NarocGetPdf">
+<wsdl:input message="tns:NarocGetPdfSoapIn"/>
+<wsdl:output message="tns:NarocGetPdfSoapOut"/>
+</wsdl:operation>
+<wsdl:operation name="NarocSendMail2">
+<wsdl:input message="tns:NarocSendMail2SoapIn"/>
+<wsdl:output message="tns:NarocSendMail2SoapOut"/>
+</wsdl:operation>
+<wsdl:operation name="NarocSendMail">
+<wsdl:input message="tns:NarocSendMailSoapIn"/>
+<wsdl:output message="tns:NarocSendMailSoapOut"/>
+</wsdl:operation>
+<wsdl:operation name="NarocSendBizbox">
+<wsdl:input message="tns:NarocSendBizboxSoapIn"/>
+<wsdl:output message="tns:NarocSendBizboxSoapOut"/>
+</wsdl:operation>
+<wsdl:operation name="DragonGetPricelist">
+<wsdl:input message="tns:DragonGetPricelistSoapIn"/>
+<wsdl:output message="tns:DragonGetPricelistSoapOut"/>
+</wsdl:operation>
+<wsdl:operation name="DragonGetTimeTable">
+<wsdl:input message="tns:DragonGetTimeTableSoapIn"/>
+<wsdl:output message="tns:DragonGetTimeTableSoapOut"/>
+</wsdl:operation>
+<wsdl:operation name="DragonSetReservation">
+<wsdl:input message="tns:DragonSetReservationSoapIn"/>
+<wsdl:output message="tns:DragonSetReservationSoapOut"/>
+</wsdl:operation>
+<wsdl:operation name="DragonCancelReservation">
+<wsdl:input message="tns:DragonCancelReservationSoapIn"/>
+<wsdl:output message="tns:DragonCancelReservationSoapOut"/>
+</wsdl:operation>
+<wsdl:operation name="FacilitySiReservation">
+<wsdl:input message="tns:FacilitySiReservationSoapIn"/>
+<wsdl:output message="tns:FacilitySiReservationSoapOut"/>
+</wsdl:operation>
+<wsdl:operation name="FacilitySiRoomStatus">
+<wsdl:input message="tns:FacilitySiRoomStatusSoapIn"/>
+<wsdl:output message="tns:FacilitySiRoomStatusSoapOut"/>
+</wsdl:operation>
+<wsdl:operation name="HisTbBalance">
+<wsdl:input message="tns:HisTbBalanceSoapIn"/>
+<wsdl:output message="tns:HisTbBalanceSoapOut"/>
+</wsdl:operation>
+<wsdl:operation name="HisTbDocumentValidate">
+<wsdl:input message="tns:HisTbDocumentValidateSoapIn"/>
+<wsdl:output message="tns:HisTbDocumentValidateSoapOut"/>
+</wsdl:operation>
+<wsdl:operation name="HisTbDocumentDeposit">
+<wsdl:input message="tns:HisTbDocumentDepositSoapIn"/>
+<wsdl:output message="tns:HisTbDocumentDepositSoapOut"/>
+</wsdl:operation>
+<wsdl:operation name="HisTbDocumentStorno">
+<wsdl:input message="tns:HisTbDocumentStornoSoapIn"/>
+<wsdl:output message="tns:HisTbDocumentStornoSoapOut"/>
+</wsdl:operation>
+<wsdl:operation name="HisUvozPlacil">
+<wsdl:input message="tns:HisUvozPlacilSoapIn"/>
+<wsdl:output message="tns:HisUvozPlacilSoapOut"/>
+</wsdl:operation>
+<wsdl:operation name="HisTb21Balance">
+<wsdl:input message="tns:HisTb21BalanceSoapIn"/>
+<wsdl:output message="tns:HisTb21BalanceSoapOut"/>
+</wsdl:operation>
+<wsdl:operation name="HisTb21DocumentValidate">
+<wsdl:input message="tns:HisTb21DocumentValidateSoapIn"/>
+<wsdl:output message="tns:HisTb21DocumentValidateSoapOut"/>
+</wsdl:operation>
+<wsdl:operation name="HisTb21DocumentDeposit">
+<wsdl:input message="tns:HisTb21DocumentDepositSoapIn"/>
+<wsdl:output message="tns:HisTb21DocumentDepositSoapOut"/>
+</wsdl:operation>
+<wsdl:operation name="HisTb21DocumentStorno">
+<wsdl:input message="tns:HisTb21DocumentStornoSoapIn"/>
+<wsdl:output message="tns:HisTb21DocumentStornoSoapOut"/>
+</wsdl:operation>
+<wsdl:operation name="HisTb21DocumentDownload">
+<wsdl:input message="tns:HisTb21DocumentDownloadSoapIn"/>
+<wsdl:output message="tns:HisTb21DocumentDownloadSoapOut"/>
+</wsdl:operation>
+<wsdl:operation name="PosPrinterTestPrint">
+<wsdl:input message="tns:PosPrinterTestPrintSoapIn"/>
+<wsdl:output message="tns:PosPrinterTestPrintSoapOut"/>
+</wsdl:operation>
+<wsdl:operation name="GetProCentricXml">
+<wsdl:input message="tns:GetProCentricXmlSoapIn"/>
+<wsdl:output message="tns:GetProCentricXmlSoapOut"/>
+</wsdl:operation>
+<wsdl:operation name="NotifyTV">
+<wsdl:input message="tns:NotifyTVSoapIn"/>
+<wsdl:output message="tns:NotifyTVSoapOut"/>
+</wsdl:operation>
+<wsdl:operation name="MbillsSale">
+<wsdl:input message="tns:MbillsSaleSoapIn"/>
+<wsdl:output message="tns:MbillsSaleSoapOut"/>
+</wsdl:operation>
+<wsdl:operation name="MbillsGetStatus">
+<wsdl:input message="tns:MbillsGetStatusSoapIn"/>
+<wsdl:output message="tns:MbillsGetStatusSoapOut"/>
+</wsdl:operation>
+<wsdl:operation name="MbillsFurs">
+<wsdl:input message="tns:MbillsFursSoapIn"/>
+<wsdl:output message="tns:MbillsFursSoapOut"/>
+</wsdl:operation>
+<wsdl:operation name="MbillsRefund">
+<wsdl:input message="tns:MbillsRefundSoapIn"/>
+<wsdl:output message="tns:MbillsRefundSoapOut"/>
+</wsdl:operation>
+<wsdl:operation name="MonetaGetToken">
+<wsdl:input message="tns:MonetaGetTokenSoapIn"/>
+<wsdl:output message="tns:MonetaGetTokenSoapOut"/>
+</wsdl:operation>
+<wsdl:operation name="MonetaCancelTransaction">
+<wsdl:input message="tns:MonetaCancelTransactionSoapIn"/>
+<wsdl:output message="tns:MonetaCancelTransactionSoapOut"/>
+</wsdl:operation>
+<wsdl:operation name="MonetaGetTransactionStatus">
+<wsdl:input message="tns:MonetaGetTransactionStatusSoapIn"/>
+<wsdl:output message="tns:MonetaGetTransactionStatusSoapOut"/>
+</wsdl:operation>
+<wsdl:operation name="MonetaReverse">
+<wsdl:input message="tns:MonetaReverseSoapIn"/>
+<wsdl:output message="tns:MonetaReverseSoapOut"/>
+</wsdl:operation>
+<wsdl:operation name="MonitorWrite">
+<wsdl:input message="tns:MonitorWriteSoapIn"/>
+<wsdl:output message="tns:MonitorWriteSoapOut"/>
+</wsdl:operation>
+<wsdl:operation name="MonitorGetNapake">
+<wsdl:input message="tns:MonitorGetNapakeSoapIn"/>
+<wsdl:output message="tns:MonitorGetNapakeSoapOut"/>
+</wsdl:operation>
+<wsdl:operation name="MonitorClrNapaka">
+<wsdl:input message="tns:MonitorClrNapakaSoapIn"/>
+<wsdl:output message="tns:MonitorClrNapakaSoapOut"/>
+</wsdl:operation>
+<wsdl:operation name="PalisadaReservation">
+<wsdl:input message="tns:PalisadaReservationSoapIn"/>
+<wsdl:output message="tns:PalisadaReservationSoapOut"/>
+</wsdl:operation>
+<wsdl:operation name="PalisadaDelete">
+<wsdl:input message="tns:PalisadaDeleteSoapIn"/>
+<wsdl:output message="tns:PalisadaDeleteSoapOut"/>
+</wsdl:operation>
+<wsdl:operation name="RcgOpenedAgentEvents">
+<wsdl:input message="tns:RcgOpenedAgentEventsSoapIn"/>
+<wsdl:output message="tns:RcgOpenedAgentEventsSoapOut"/>
+</wsdl:operation>
+<wsdl:operation name="RcgSetRosId">
+<wsdl:input message="tns:RcgSetRosIdSoapIn"/>
+<wsdl:output message="tns:RcgSetRosIdSoapOut"/>
+</wsdl:operation>
+<wsdl:operation name="RcpShraniCert">
+<wsdl:input message="tns:RcpShraniCertSoapIn"/>
+<wsdl:output message="tns:RcpShraniCertSoapOut"/>
+</wsdl:operation>
+<wsdl:operation name="SfGetLast">
+<wsdl:input message="tns:SfGetLastSoapIn"/>
+<wsdl:output message="tns:SfGetLastSoapOut"/>
+</wsdl:operation>
+<wsdl:operation name="SixCreate">
+<wsdl:input message="tns:SixCreateSoapIn"/>
+<wsdl:output message="tns:SixCreateSoapOut"/>
+</wsdl:operation>
+<wsdl:operation name="SixConnect">
+<wsdl:input message="tns:SixConnectSoapIn"/>
+<wsdl:output message="tns:SixConnectSoapOut"/>
+</wsdl:operation>
+<wsdl:operation name="SixLogin">
+<wsdl:input message="tns:SixLoginSoapIn"/>
+<wsdl:output message="tns:SixLoginSoapOut"/>
+</wsdl:operation>
+<wsdl:operation name="SixLogout">
+<wsdl:input message="tns:SixLogoutSoapIn"/>
+<wsdl:output message="tns:SixLogoutSoapOut"/>
+</wsdl:operation>
+<wsdl:operation name="SixActivate">
+<wsdl:input message="tns:SixActivateSoapIn"/>
+<wsdl:output message="tns:SixActivateSoapOut"/>
+</wsdl:operation>
+<wsdl:operation name="SixDeactivate">
+<wsdl:input message="tns:SixDeactivateSoapIn"/>
+<wsdl:output message="tns:SixDeactivateSoapOut"/>
+</wsdl:operation>
+<wsdl:operation name="SixTransaction">
+<wsdl:input message="tns:SixTransactionSoapIn"/>
+<wsdl:output message="tns:SixTransactionSoapOut"/>
+</wsdl:operation>
+<wsdl:operation name="SixTransactionSA">
+<wsdl:input message="tns:SixTransactionSASoapIn"/>
+<wsdl:output message="tns:SixTransactionSASoapOut"/>
+</wsdl:operation>
+<wsdl:operation name="SixBalance">
+<wsdl:input message="tns:SixBalanceSoapIn"/>
+<wsdl:output message="tns:SixBalanceSoapOut"/>
+</wsdl:operation>
+<wsdl:operation name="SixDisconnect">
+<wsdl:input message="tns:SixDisconnectSoapIn"/>
+<wsdl:output message="tns:SixDisconnectSoapOut"/>
+</wsdl:operation>
+<wsdl:operation name="SixDispose">
+<wsdl:input message="tns:SixDisposeSoapIn"/>
+<wsdl:output message="tns:SixDisposeSoapOut"/>
+</wsdl:operation>
+<wsdl:operation name="SixTerminalStatus">
+<wsdl:input message="tns:SixTerminalStatusSoapIn"/>
+<wsdl:output message="tns:SixTerminalStatusSoapOut"/>
+</wsdl:operation>
+<wsdl:operation name="SixTerminali">
+<wsdl:input message="tns:SixTerminaliSoapIn"/>
+<wsdl:output message="tns:SixTerminaliSoapOut"/>
+</wsdl:operation>
+<wsdl:operation name="TravelclickSend">
+<wsdl:input message="tns:TravelclickSendSoapIn"/>
+<wsdl:output message="tns:TravelclickSendSoapOut"/>
+</wsdl:operation>
+<wsdl:operation name="UpnQrKodaIzNiza">
+<wsdl:input message="tns:UpnQrKodaIzNizaSoapIn"/>
+<wsdl:output message="tns:UpnQrKodaIzNizaSoapOut"/>
+</wsdl:operation>
+<wsdl:operation name="UpnQrKoda">
+<wsdl:input message="tns:UpnQrKodaSoapIn"/>
+<wsdl:output message="tns:UpnQrKodaSoapOut"/>
+</wsdl:operation>
+<wsdl:operation name="ZdrXsdNapakeZavObracun">
+<wsdl:input message="tns:ZdrXsdNapakeZavObracunSoapIn"/>
+<wsdl:output message="tns:ZdrXsdNapakeZavObracunSoapOut"/>
+</wsdl:operation>
+<wsdl:operation name="ZdrDepositStandardII">
+<wsdl:input message="tns:ZdrDepositStandardIISoapIn"/>
+<wsdl:output message="tns:ZdrDepositStandardIISoapOut"/>
+</wsdl:operation>
+</wsdl:portType>
+<wsdl:binding name="Service1Soap" type="tns:Service1Soap">
+<soap:binding transport="http://schemas.xmlsoap.org/soap/http"/>
+<wsdl:operation name="Echo">
+<soap:operation soapAction="http://ros.si/mh/Echo" style="document"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="AlternetCreate">
+<soap:operation soapAction="http://ros.si/mh/AlternetCreate" style="document"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="BoniIzdaja">
+<soap:operation soapAction="http://ros.si/mh/BoniIzdaja" style="document"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="BoniGetReport">
+<soap:operation soapAction="http://ros.si/mh/BoniGetReport" style="document"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="BoniSaldo">
+<soap:operation soapAction="http://ros.si/mh/BoniSaldo" style="document"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="BoniKnjizi">
+<soap:operation soapAction="http://ros.si/mh/BoniKnjizi" style="document"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="DsGetPdf">
+<soap:operation soapAction="http://ros.si/mh/DsGetPdf" style="document"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="DsSendMail">
+<soap:operation soapAction="http://ros.si/mh/DsSendMail" style="document"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="DsSendBizbox">
+<soap:operation soapAction="http://ros.si/mh/DsSendBizbox" style="document"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="NarocGetXml">
+<soap:operation soapAction="http://ros.si/mh/NarocGetXml" style="document"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="NarocGetPdf">
+<soap:operation soapAction="http://ros.si/mh/NarocGetPdf" style="document"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="NarocSendMail2">
+<soap:operation soapAction="http://ros.si/mh/NarocSendMail2" style="document"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="NarocSendMail">
+<soap:operation soapAction="http://ros.si/mh/NarocSendMail" style="document"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="NarocSendBizbox">
+<soap:operation soapAction="http://ros.si/mh/NarocSendBizbox" style="document"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="DragonGetPricelist">
+<soap:operation soapAction="http://ros.si/mh/DragonGetPricelist" style="document"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="DragonGetTimeTable">
+<soap:operation soapAction="http://ros.si/mh/DragonGetTimeTable" style="document"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="DragonSetReservation">
+<soap:operation soapAction="http://ros.si/mh/DragonSetReservation" style="document"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="DragonCancelReservation">
+<soap:operation soapAction="http://ros.si/mh/DragonCancelReservation" style="document"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="FacilitySiReservation">
+<soap:operation soapAction="http://ros.si/mh/FacilitySiReservation" style="document"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="FacilitySiRoomStatus">
+<soap:operation soapAction="http://ros.si/mh/FacilitySiRoomStatus" style="document"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="HisTbBalance">
+<soap:operation soapAction="http://ros.si/mh/HisTbBalance" style="document"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="HisTbDocumentValidate">
+<soap:operation soapAction="http://ros.si/mh/HisTbDocumentValidate" style="document"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="HisTbDocumentDeposit">
+<soap:operation soapAction="http://ros.si/mh/HisTbDocumentDeposit" style="document"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="HisTbDocumentStorno">
+<soap:operation soapAction="http://ros.si/mh/HisTbDocumentStorno" style="document"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="HisUvozPlacil">
+<soap:operation soapAction="http://ros.si/mh/HisUvozPlacil" style="document"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="HisTb21Balance">
+<soap:operation soapAction="http://ros.si/mh/HisTb21Balance" style="document"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="HisTb21DocumentValidate">
+<soap:operation soapAction="http://ros.si/mh/HisTb21DocumentValidate" style="document"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="HisTb21DocumentDeposit">
+<soap:operation soapAction="http://ros.si/mh/HisTb21DocumentDeposit" style="document"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="HisTb21DocumentStorno">
+<soap:operation soapAction="http://ros.si/mh/HisTb21DocumentStorno" style="document"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="HisTb21DocumentDownload">
+<soap:operation soapAction="http://ros.si/mh/HisTb21DocumentDownload" style="document"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="PosPrinterTestPrint">
+<soap:operation soapAction="http://ros.si/mh/PosPrinterTestPrint" style="document"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="GetProCentricXml">
+<soap:operation soapAction="http://ros.si/mh/GetProCentricXml" style="document"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="NotifyTV">
+<soap:operation soapAction="http://ros.si/mh/NotifyTV" style="document"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="MbillsSale">
+<soap:operation soapAction="http://ros.si/mh/MbillsSale" style="document"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="MbillsGetStatus">
+<soap:operation soapAction="http://ros.si/mh/MbillsGetStatus" style="document"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="MbillsFurs">
+<soap:operation soapAction="http://ros.si/mh/MbillsFurs" style="document"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="MbillsRefund">
+<soap:operation soapAction="http://ros.si/mh/MbillsRefund" style="document"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="MonetaGetToken">
+<soap:operation soapAction="http://ros.si/mh/MonetaGetToken" style="document"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="MonetaCancelTransaction">
+<soap:operation soapAction="http://ros.si/mh/MonetaCancelTransaction" style="document"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="MonetaGetTransactionStatus">
+<soap:operation soapAction="http://ros.si/mh/MonetaGetTransactionStatus" style="document"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="MonetaReverse">
+<soap:operation soapAction="http://ros.si/mh/MonetaReverse" style="document"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="MonitorWrite">
+<soap:operation soapAction="http://ros.si/mh/MonitorWrite" style="document"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="MonitorGetNapake">
+<soap:operation soapAction="http://ros.si/mh/MonitorGetNapake" style="document"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="MonitorClrNapaka">
+<soap:operation soapAction="http://ros.si/mh/MonitorClrNapaka" style="document"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="PalisadaReservation">
+<soap:operation soapAction="http://ros.si/mh/PalisadaReservation" style="document"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="PalisadaDelete">
+<soap:operation soapAction="http://ros.si/mh/PalisadaDelete" style="document"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="RcgOpenedAgentEvents">
+<soap:operation soapAction="http://ros.si/mh/RcgOpenedAgentEvents" style="document"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="RcgSetRosId">
+<soap:operation soapAction="http://ros.si/mh/RcgSetRosId" style="document"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="RcpShraniCert">
+<soap:operation soapAction="http://ros.si/mh/RcpShraniCert" style="document"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="SfGetLast">
+<soap:operation soapAction="http://ros.si/mh/SfGetLast" style="document"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="SixCreate">
+<soap:operation soapAction="http://ros.si/mh/SixCreate" style="document"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="SixConnect">
+<soap:operation soapAction="http://ros.si/mh/SixConnect" style="document"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="SixLogin">
+<soap:operation soapAction="http://ros.si/mh/SixLogin" style="document"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="SixLogout">
+<soap:operation soapAction="http://ros.si/mh/SixLogout" style="document"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="SixActivate">
+<soap:operation soapAction="http://ros.si/mh/SixActivate" style="document"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="SixDeactivate">
+<soap:operation soapAction="http://ros.si/mh/SixDeactivate" style="document"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="SixTransaction">
+<soap:operation soapAction="http://ros.si/mh/SixTransaction" style="document"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="SixTransactionSA">
+<soap:operation soapAction="http://ros.si/mh/SixTransactionSA" style="document"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="SixBalance">
+<soap:operation soapAction="http://ros.si/mh/SixBalance" style="document"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="SixDisconnect">
+<soap:operation soapAction="http://ros.si/mh/SixDisconnect" style="document"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="SixDispose">
+<soap:operation soapAction="http://ros.si/mh/SixDispose" style="document"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="SixTerminalStatus">
+<soap:operation soapAction="http://ros.si/mh/SixTerminalStatus" style="document"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="SixTerminali">
+<soap:operation soapAction="http://ros.si/mh/SixTerminali" style="document"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="TravelclickSend">
+<soap:operation soapAction="http://ros.si/mh/TravelclickSend" style="document"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="UpnQrKodaIzNiza">
+<soap:operation soapAction="http://ros.si/mh/UpnQrKodaIzNiza" style="document"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="UpnQrKoda">
+<soap:operation soapAction="http://ros.si/mh/UpnQrKoda" style="document"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="ZdrXsdNapakeZavObracun">
+<soap:operation soapAction="http://ros.si/mh/ZdrXsdNapakeZavObracun" style="document"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="ZdrDepositStandardII">
+<soap:operation soapAction="http://ros.si/mh/ZdrDepositStandardII" style="document"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+</wsdl:binding>
+<wsdl:binding name="Service1Soap12" type="tns:Service1Soap">
+<soap12:binding transport="http://schemas.xmlsoap.org/soap/http"/>
+<wsdl:operation name="Echo">
+<soap12:operation soapAction="http://ros.si/mh/Echo" style="document"/>
+<wsdl:input>
+<soap12:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap12:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="AlternetCreate">
+<soap12:operation soapAction="http://ros.si/mh/AlternetCreate" style="document"/>
+<wsdl:input>
+<soap12:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap12:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="BoniIzdaja">
+<soap12:operation soapAction="http://ros.si/mh/BoniIzdaja" style="document"/>
+<wsdl:input>
+<soap12:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap12:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="BoniGetReport">
+<soap12:operation soapAction="http://ros.si/mh/BoniGetReport" style="document"/>
+<wsdl:input>
+<soap12:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap12:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="BoniSaldo">
+<soap12:operation soapAction="http://ros.si/mh/BoniSaldo" style="document"/>
+<wsdl:input>
+<soap12:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap12:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="BoniKnjizi">
+<soap12:operation soapAction="http://ros.si/mh/BoniKnjizi" style="document"/>
+<wsdl:input>
+<soap12:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap12:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="DsGetPdf">
+<soap12:operation soapAction="http://ros.si/mh/DsGetPdf" style="document"/>
+<wsdl:input>
+<soap12:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap12:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="DsSendMail">
+<soap12:operation soapAction="http://ros.si/mh/DsSendMail" style="document"/>
+<wsdl:input>
+<soap12:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap12:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="DsSendBizbox">
+<soap12:operation soapAction="http://ros.si/mh/DsSendBizbox" style="document"/>
+<wsdl:input>
+<soap12:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap12:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="NarocGetXml">
+<soap12:operation soapAction="http://ros.si/mh/NarocGetXml" style="document"/>
+<wsdl:input>
+<soap12:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap12:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="NarocGetPdf">
+<soap12:operation soapAction="http://ros.si/mh/NarocGetPdf" style="document"/>
+<wsdl:input>
+<soap12:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap12:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="NarocSendMail2">
+<soap12:operation soapAction="http://ros.si/mh/NarocSendMail2" style="document"/>
+<wsdl:input>
+<soap12:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap12:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="NarocSendMail">
+<soap12:operation soapAction="http://ros.si/mh/NarocSendMail" style="document"/>
+<wsdl:input>
+<soap12:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap12:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="NarocSendBizbox">
+<soap12:operation soapAction="http://ros.si/mh/NarocSendBizbox" style="document"/>
+<wsdl:input>
+<soap12:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap12:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="DragonGetPricelist">
+<soap12:operation soapAction="http://ros.si/mh/DragonGetPricelist" style="document"/>
+<wsdl:input>
+<soap12:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap12:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="DragonGetTimeTable">
+<soap12:operation soapAction="http://ros.si/mh/DragonGetTimeTable" style="document"/>
+<wsdl:input>
+<soap12:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap12:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="DragonSetReservation">
+<soap12:operation soapAction="http://ros.si/mh/DragonSetReservation" style="document"/>
+<wsdl:input>
+<soap12:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap12:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="DragonCancelReservation">
+<soap12:operation soapAction="http://ros.si/mh/DragonCancelReservation" style="document"/>
+<wsdl:input>
+<soap12:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap12:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="FacilitySiReservation">
+<soap12:operation soapAction="http://ros.si/mh/FacilitySiReservation" style="document"/>
+<wsdl:input>
+<soap12:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap12:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="FacilitySiRoomStatus">
+<soap12:operation soapAction="http://ros.si/mh/FacilitySiRoomStatus" style="document"/>
+<wsdl:input>
+<soap12:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap12:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="HisTbBalance">
+<soap12:operation soapAction="http://ros.si/mh/HisTbBalance" style="document"/>
+<wsdl:input>
+<soap12:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap12:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="HisTbDocumentValidate">
+<soap12:operation soapAction="http://ros.si/mh/HisTbDocumentValidate" style="document"/>
+<wsdl:input>
+<soap12:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap12:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="HisTbDocumentDeposit">
+<soap12:operation soapAction="http://ros.si/mh/HisTbDocumentDeposit" style="document"/>
+<wsdl:input>
+<soap12:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap12:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="HisTbDocumentStorno">
+<soap12:operation soapAction="http://ros.si/mh/HisTbDocumentStorno" style="document"/>
+<wsdl:input>
+<soap12:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap12:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="HisUvozPlacil">
+<soap12:operation soapAction="http://ros.si/mh/HisUvozPlacil" style="document"/>
+<wsdl:input>
+<soap12:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap12:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="HisTb21Balance">
+<soap12:operation soapAction="http://ros.si/mh/HisTb21Balance" style="document"/>
+<wsdl:input>
+<soap12:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap12:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="HisTb21DocumentValidate">
+<soap12:operation soapAction="http://ros.si/mh/HisTb21DocumentValidate" style="document"/>
+<wsdl:input>
+<soap12:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap12:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="HisTb21DocumentDeposit">
+<soap12:operation soapAction="http://ros.si/mh/HisTb21DocumentDeposit" style="document"/>
+<wsdl:input>
+<soap12:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap12:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="HisTb21DocumentStorno">
+<soap12:operation soapAction="http://ros.si/mh/HisTb21DocumentStorno" style="document"/>
+<wsdl:input>
+<soap12:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap12:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="HisTb21DocumentDownload">
+<soap12:operation soapAction="http://ros.si/mh/HisTb21DocumentDownload" style="document"/>
+<wsdl:input>
+<soap12:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap12:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="PosPrinterTestPrint">
+<soap12:operation soapAction="http://ros.si/mh/PosPrinterTestPrint" style="document"/>
+<wsdl:input>
+<soap12:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap12:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="GetProCentricXml">
+<soap12:operation soapAction="http://ros.si/mh/GetProCentricXml" style="document"/>
+<wsdl:input>
+<soap12:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap12:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="NotifyTV">
+<soap12:operation soapAction="http://ros.si/mh/NotifyTV" style="document"/>
+<wsdl:input>
+<soap12:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap12:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="MbillsSale">
+<soap12:operation soapAction="http://ros.si/mh/MbillsSale" style="document"/>
+<wsdl:input>
+<soap12:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap12:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="MbillsGetStatus">
+<soap12:operation soapAction="http://ros.si/mh/MbillsGetStatus" style="document"/>
+<wsdl:input>
+<soap12:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap12:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="MbillsFurs">
+<soap12:operation soapAction="http://ros.si/mh/MbillsFurs" style="document"/>
+<wsdl:input>
+<soap12:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap12:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="MbillsRefund">
+<soap12:operation soapAction="http://ros.si/mh/MbillsRefund" style="document"/>
+<wsdl:input>
+<soap12:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap12:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="MonetaGetToken">
+<soap12:operation soapAction="http://ros.si/mh/MonetaGetToken" style="document"/>
+<wsdl:input>
+<soap12:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap12:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="MonetaCancelTransaction">
+<soap12:operation soapAction="http://ros.si/mh/MonetaCancelTransaction" style="document"/>
+<wsdl:input>
+<soap12:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap12:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="MonetaGetTransactionStatus">
+<soap12:operation soapAction="http://ros.si/mh/MonetaGetTransactionStatus" style="document"/>
+<wsdl:input>
+<soap12:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap12:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="MonetaReverse">
+<soap12:operation soapAction="http://ros.si/mh/MonetaReverse" style="document"/>
+<wsdl:input>
+<soap12:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap12:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="MonitorWrite">
+<soap12:operation soapAction="http://ros.si/mh/MonitorWrite" style="document"/>
+<wsdl:input>
+<soap12:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap12:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="MonitorGetNapake">
+<soap12:operation soapAction="http://ros.si/mh/MonitorGetNapake" style="document"/>
+<wsdl:input>
+<soap12:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap12:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="MonitorClrNapaka">
+<soap12:operation soapAction="http://ros.si/mh/MonitorClrNapaka" style="document"/>
+<wsdl:input>
+<soap12:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap12:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="PalisadaReservation">
+<soap12:operation soapAction="http://ros.si/mh/PalisadaReservation" style="document"/>
+<wsdl:input>
+<soap12:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap12:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="PalisadaDelete">
+<soap12:operation soapAction="http://ros.si/mh/PalisadaDelete" style="document"/>
+<wsdl:input>
+<soap12:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap12:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="RcgOpenedAgentEvents">
+<soap12:operation soapAction="http://ros.si/mh/RcgOpenedAgentEvents" style="document"/>
+<wsdl:input>
+<soap12:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap12:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="RcgSetRosId">
+<soap12:operation soapAction="http://ros.si/mh/RcgSetRosId" style="document"/>
+<wsdl:input>
+<soap12:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap12:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="RcpShraniCert">
+<soap12:operation soapAction="http://ros.si/mh/RcpShraniCert" style="document"/>
+<wsdl:input>
+<soap12:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap12:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="SfGetLast">
+<soap12:operation soapAction="http://ros.si/mh/SfGetLast" style="document"/>
+<wsdl:input>
+<soap12:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap12:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="SixCreate">
+<soap12:operation soapAction="http://ros.si/mh/SixCreate" style="document"/>
+<wsdl:input>
+<soap12:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap12:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="SixConnect">
+<soap12:operation soapAction="http://ros.si/mh/SixConnect" style="document"/>
+<wsdl:input>
+<soap12:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap12:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="SixLogin">
+<soap12:operation soapAction="http://ros.si/mh/SixLogin" style="document"/>
+<wsdl:input>
+<soap12:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap12:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="SixLogout">
+<soap12:operation soapAction="http://ros.si/mh/SixLogout" style="document"/>
+<wsdl:input>
+<soap12:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap12:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="SixActivate">
+<soap12:operation soapAction="http://ros.si/mh/SixActivate" style="document"/>
+<wsdl:input>
+<soap12:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap12:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="SixDeactivate">
+<soap12:operation soapAction="http://ros.si/mh/SixDeactivate" style="document"/>
+<wsdl:input>
+<soap12:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap12:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="SixTransaction">
+<soap12:operation soapAction="http://ros.si/mh/SixTransaction" style="document"/>
+<wsdl:input>
+<soap12:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap12:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="SixTransactionSA">
+<soap12:operation soapAction="http://ros.si/mh/SixTransactionSA" style="document"/>
+<wsdl:input>
+<soap12:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap12:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="SixBalance">
+<soap12:operation soapAction="http://ros.si/mh/SixBalance" style="document"/>
+<wsdl:input>
+<soap12:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap12:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="SixDisconnect">
+<soap12:operation soapAction="http://ros.si/mh/SixDisconnect" style="document"/>
+<wsdl:input>
+<soap12:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap12:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="SixDispose">
+<soap12:operation soapAction="http://ros.si/mh/SixDispose" style="document"/>
+<wsdl:input>
+<soap12:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap12:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="SixTerminalStatus">
+<soap12:operation soapAction="http://ros.si/mh/SixTerminalStatus" style="document"/>
+<wsdl:input>
+<soap12:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap12:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="SixTerminali">
+<soap12:operation soapAction="http://ros.si/mh/SixTerminali" style="document"/>
+<wsdl:input>
+<soap12:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap12:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="TravelclickSend">
+<soap12:operation soapAction="http://ros.si/mh/TravelclickSend" style="document"/>
+<wsdl:input>
+<soap12:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap12:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="UpnQrKodaIzNiza">
+<soap12:operation soapAction="http://ros.si/mh/UpnQrKodaIzNiza" style="document"/>
+<wsdl:input>
+<soap12:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap12:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="UpnQrKoda">
+<soap12:operation soapAction="http://ros.si/mh/UpnQrKoda" style="document"/>
+<wsdl:input>
+<soap12:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap12:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="ZdrXsdNapakeZavObracun">
+<soap12:operation soapAction="http://ros.si/mh/ZdrXsdNapakeZavObracun" style="document"/>
+<wsdl:input>
+<soap12:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap12:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="ZdrDepositStandardII">
+<soap12:operation soapAction="http://ros.si/mh/ZdrDepositStandardII" style="document"/>
+<wsdl:input>
+<soap12:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap12:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+</wsdl:binding>
+<wsdl:service name="Service1">
+<wsdl:port name="Service1Soap" binding="tns:Service1Soap">
+<soap:address location="http://web.ros.si/ora/r16s/ros/service1.asmx"/>
+</wsdl:port>
+<wsdl:port name="Service1Soap12" binding="tns:Service1Soap12">
+<soap12:address location="http://web.ros.si/ora/r16s/ros/service1.asmx"/>
+</wsdl:port>
+</wsdl:service>
+</wsdl:definitions>

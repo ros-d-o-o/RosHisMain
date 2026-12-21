@@ -1,0 +1,36 @@
+"Rezervacije";"Dolocilo";"Status";"Storno";"Ime gosta";"Status gosta";"Država";"Partner_id";"Skupina";"Prihod";"Odhod";"Tip prostora";"Soba";"Št. sob";"Št. oseb";"Št. otrok";"Korišèeno";"Tip gosta";"Tip programa";"Prodajni kanal";"Osnovna storitev";"Zaèetni obrok";"Konèni obrok";"Pogodba";"Opis pogodbe";"Plaènik";"Znesek avansa";"Prvi vpis rezervacije";"OPOMBA";"OPOMBA2";"OPOMBA_R";"GOST_ID";"Info";"OPOMBA1";"KOLIKO_OTROK_1";"POPUST_PROC_1";"KOLIKO_OTROK_2";"POPUST_PROC_2";"KOLIKO_OTROK_3";"POPUST_PROC_3";"JeCRM"
+"365821";"1";"Pot";"";"BABIÈ  BRANKO";"";"SI";"";"";"25.02.2013";"28.02.2013";"EP ";"";"1";"1";"0";"0";"INDIVIDUALNI";"AKTIVNOSTI";"WALK IN";"Individualni / 2-DNI PROG.1/1PP";"V";"Z";"";"";"";"0";"ROS";"";"";"";"759845";"";"";"0";"";"0";"";"0";"";""
+"365799";"1";"Pot";"";"BABIÈ KLEMEN";"OSNOVNI ";"SI";"";"";"16.01.2013";"17.01.2013";"EP ";"";"1";"1";"0";"2";"INDIVIDUALNI";"AKTIVNOSTI";"WALK IN";"Individualni / NOÈITEV 1/1 ";"V";"Z";"";"";"";"0";"ROS";"";"";"";"593202";"";"";"0";"";"0";"";"0";"";"1"
+"365792";"1";"Pot";"";"DEEN WOLTER";"";"NL";"";"";"01.02.2013";"02.02.2013";"EP ";"";"1";"2";"0";"1";"INDIVIDUALNI";"AKTIVNOSTI";"WALK IN";"Individualni / NOÈITEV 1/1 ";"V";"Z";"";"";"";"0";"ROS";"";"";"";"";"";"";"0";"";"0";"";"0";"";""
+"365827";"2";"Pot";"";"GAJŠEK ALEŠ";"";"SI";"";"";"10.06.2013";"20.06.2013";"EI ";"";"1";"1";"0";"0";"SKUPINE";"SAMSKI";"WALK IN";"Individualni / PENZION 1/2 ";"K";"Z";"";"";"";"0";"ROS";"";"";"";"627153";"";"";"0";"";"0";"";"0";"";""
+"365827";"1";"Pot";"";"GAJŠEK ALEŠ";"";"SI";"";"";"29.05.2013";"08.06.2013";"EI ";"2119";"1";"1";"0";"0";"SKUPINE";"SAMSKI";"WALK IN";"Individualni / PENZION 1/2 ";"K";"Z";"";"";"";"1250";"ROS";"";"";"";"627153";"";"";"0";"";"0";"";"0";"";""
+"365823";"1";"Pot";"";"ILC STANISLAV";"";"SI";"203044";"ROS D.O.O.   ";"30.03.2013";"31.03.2013";"EP ";"";"1";"1";"0";"0";"INDIVIDUALNI";"AKTIVNOSTI";"WALK IN";"Individualni / NOÈITEV 1/1 ";"V";"Z";"";"";"";"0";"ROS";"";"";"";"820134";"";"";"0";"";"0";"";"0";"";""
+"365804";"1";"Pot";"";"KOLACZINSKI MARGOT";"";"DE";"";"";"22.01.2013";"23.01.2013";"DV ";"";"1";"2";"0";"0";"INDIVIDUALNI";"AKTIVNOSTI";"WALK IN";"Individualni / NOÈITEV 1/1 ";"N";"Z";"";"";"";"0";"ROS";"";"";"";"91009";"";"";"0";"";"0";"";"0";"";""
+"365802";"1";"Pot";"";"LEK";"";"SI";"1308387";"LEKARNIŠKA ZBORNICA SLOVENIJE   ";"11.02.2013";"12.02.2013";"DV ";"";"1";"2";"0";"0";"KONGRESI INDIVIDUALNO";"DOGODKI";"MAIL";"";"V";"Z";"";"";"";"0";"ROS";"";"";"";"";"";"";"0";"";"0";"";"0";"";""
+"365803";"1";"Pot";"";"LEK";"";"SI";"1312429";"LEKARNA BLED MARTA POLJANŠEK ZUPAN MAG.F";"11.02.2013";"13.02.2013";"DV ";"";"2";"4";"0";"0";"KONGRESI INDIVIDUALNO";"DOGODKI";"MAIL";"";"V";"Z";"";"";"";"0";"ROS";"";"";"";"";"";"";"0";"";"0";"";"0";"";""
+"365801";"1";"Pot";"";"LEK";"";"SI";"1308387";"LEKARNIŠKA ZBORNICA SLOVENIJE   ";"10.02.2013";"12.02.2013";"DV ";"";"6";"12";"0";"0";"KONGRESI INDIVIDUALNO";"DOGODKI";"ON-LINE SISTEMI";"";"V";"Z";"";"";"";"0";"ROS";"";"";"";"";"";"";"0";"";"0";"";"0";"";""
+"365757";"2";"Pot";"";"LUKMAN ANA";"OSNOVNI ";"SI";"1308276";"DERTOUR FRANKFURT   ";"15.01.2013";"16.01.2013";"DV ";"";"1";"2";"0";"0";"ALOTMA IN AGENCIJE";"POLETJE";"AGENCIJA";"Individualni / NOÈITEV 1/1 ";"V";"Z";"134";"BRUTTO-25%";"";"0";"ROS";"opomba
+!!!!";"";"";"741037";"";"opomba
+!!!!";"0";"";"0";"";"0";"";"1"
+"365757";"1";"Pot";"";"LUKMAN ANA";"OSNOVNI ";"SI";"1308276";"DERTOUR FRANKFURT   ";"15.01.2013";"16.01.2013";"EP ";"";"1";"1";"0";"0";"ALOTMA IN AGENCIJE";"POLETJE";"AGENCIJA";"Individualni / NOÈITEV 1/1 ";"V";"Z";"134";"BRUTTO-25%";"";"0";"ROS";"opomba
+!!!!";"";"";"741037";"";"opomba
+!!!!";"0";"";"0";"";"0";"";"1"
+"365796";"1";"Pot";"";"LUKMAN ANA";"OSNOVNI ";"SI";"1308276";"DERTOUR FRANKFURT   ";"16.01.2013";"17.01.2013";"DV ";"";"1";"2";"0";"0";"ALOTMA IN AGENCIJE";"POLETJE";"AGENCIJA";"Individualni / NOÈITEV 1/1 ";"V";"Z";"134";"BRUTTO-25%";"";"0";"ROS";"opomba
+!!!!";"";"";"741037";"";"opomba
+!!!!";"0";"";"0";"";"0";"";"1"
+"365797";"1";"Pot";"";"LUKMAN ANA";"OSNOVNI ";"SI";"1308276";"DERTOUR FRANKFURT   ";"20.01.2013";"21.01.2013";"DV ";"";"1";"2";"0";"0";"ALOTMA IN AGENCIJE";"POLETJE";"AGENCIJA";"Individualni / NOÈITEV 1/1 ";"V";"Z";"134";"BRUTTO-25%";"";"0";"ROS";"opomba
+!!!!";"";"";"741037";"";"opomba
+!!!!";"0";"";"0";"";"0";"";"1"
+"365797";"2";"Pot";"";"LUKMAN ANA";"OSNOVNI ";"SI";"1308276";"DERTOUR FRANKFURT   ";"20.01.2013";"22.01.2013";"DV ";"";"1";"2";"0";"0";"ALOTMA IN AGENCIJE";"POLETJE";"AGENCIJA";"Individualni / NOÈITEV 1/1 ";"V";"Z";"134";"BRUTTO-25%";"";"0";"ROS";"opomba
+!!!!";"";"";"741037";"";"opomba
+!!!!";"0";"";"0";"";"0";"";"1"
+"365808";"1";"Pot";"";"LUKMAN ANGELA";"OSNOVNI ";"SI";"";"";"30.01.2013";"31.01.2013";"EP ";"";"1";"2";"0";"0";"INDIVIDUALNI";"AKTIVNOSTI";"WALK IN";"Individualni / PENZION 1/1";"K";"Z";"";"";"";"0";"ROS";"";"";"";"481557";"";"";"0";"";"0";"";"0";"";"1"
+"365826";"1";"Pot";"";"NOVAK MAJA";"OSNOVNI Stalni";"SI";"";"";"10.05.2013";"13.05.2013";"EP ";"2401";"1";"1";"0";"0";"INDIVIDUALNI";"GOLF";"MAIL";"Individualni / NOÈITEV 1/1 ";"V";"Z";"";"";"";"0";"ROS";"";"";"";"237269";"";"";"0";"";"0";"";"0";"";"1"
+"365800";"1";"Pot";"";"ROBAS";"";"SI";"1312054";"ROBAS D.O.O.   ";"10.02.2013";"13.02.2013";"DV ";"";"5";"10";"0";"0";"SKUPINE";"SERIALI";"MAIL";"";"V";"Z";"";"";"";"0";"ROS";"";"";"";"";"";"";"0";"";"0";"";"0";"";""
+"365798";"1";"S_opcija";"";"SKELA BRANKO";"Stalni";"SI";"";"";"25.01.2013";"28.01.2013";"DV ";"";"1";"4";"2";"0";"INDIVIDUALNI";"AKTIVNOSTI";"WALK IN";"Individualni / NOÈITEV 1/2 ";"K";"Z";"";"";"";"0";"ROS";"";"";"";"254932";"";"1 x Otroci od 6. do 10. leta 50 %; 1 x Otroci od 10. do 15. leta 30 %  ";"1";"50";"1";"30";"0";"";""
+"365822";"1";"V teku";"";"ŠTANDEKER  JOŽEF";"";"SI";"203044";"ROS D.O.O.   ";"10.03.2013";"11.03.2013";"EP ";"";"1";"1";"0";"0";"INDIVIDUALNI";"AKTIVNOSTI";"WALK IN";"Individualni / NOÈITEV 1/1 ";"V";"Z";"";"";"";"0";"ROS";"";"";"";"914681";"";"";"0";"";"0";"";"0";"";""
+"365824";"1";"Pot";"";"ŠTANDEKER IGOR";"OSNOVNI ";"SI";"";"";"30.04.2013";"01.05.2013";"EP ";"";"1";"1";"0";"0";"INDIVIDUALNI";"AKTIVNOSTI";"WALK IN";"Individualni / NOÈITEV 1/1 ";"V";"Z";"";"";"";"0";"ROS";"";"";"";"308980";"";"";"0";"";"0";"";"0";"";"1"
+"365820";"1";"Nepot";"";"TESIS TRAVEL AGENCY";"";"RU";"1314609";"TESIS TRAVEL AGENCY   ";"21.02.2013";"22.02.2013";"EP ";"";"1";"1";"0";"1";"INDIVIDUALNI";"AKTIVNOSTI";"WALK IN";"Pog.634- / NOÈITEV 1/1 ";"N";"Z";"634";"";"";"0";"ROS";"";"";"";"";"";"";"0";"";"0";"";"0";"";""
+"365820";"2";"Nepot";"";"TESIS TRAVEL AGENCY";"";"RU";"1314609";"TESIS TRAVEL AGENCY   ";"21.02.2013";"22.02.2013";"DV ";"";"1";"2";"0";"1";"INDIVIDUALNI";"AKTIVNOSTI";"WALK IN";"Pog.634- / NOÈITEV 1/2 ";"N";"Z";"634";"";"";"0";"ROS";"";"";"";"";"";"";"0";"";"0";"";"0";"";""
+"365819";"1";"Pot";"";"TEST";"";"SI";"";"";"20.02.2013";"23.02.2013";"DV ";"215";"3";"6";"0";"6";"INDIVIDUALNI";"AKTIVNOSTI";"WALK IN";"";"V";"Z";"";"";"SIMPS'S D.O.O.   ";"0";"ROS";"";"";"";"";"";"";"0";"";"0";"";"0";"";""
+"365813";"1";"Pot";"";"TEST";"";"SI";"";"";"13.02.2013";"14.02.2013";"DI  ";"";"1";"2";"0";"0";"INDIVIDUALNI";"AKTIVNOSTI";"WALK IN";"Individualni / NOÈITEV 1/1 ";"V";"Z";"";"";"";"0";"ROS";"";"";"";"";"";"";"0";"";"0";"";"0";"";""

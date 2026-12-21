@@ -1,0 +1,18 @@
+[CONFIG]
+BrowseButtons()
+
+[OPTIONS]
+TITLE = Mips pomoè
+BMROOT = h:\nenad
+FORCEFONT = Arial
+COMPRESS = HIGH
+
+[WINDOWS]
+MAIN = ,,,,(255,255,192)
+
+[FILES]
+MipsHelp.RTF
+
+[MAP]
+#include <MipsHelp.h>
+

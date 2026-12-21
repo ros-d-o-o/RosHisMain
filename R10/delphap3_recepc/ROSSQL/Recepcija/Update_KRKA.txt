@@ -1,0 +1,30 @@
+Create Table VRSTA_CENIKA 
+( CENIK_ID		    FLOAT			not null, 
+  NAZIV			    varchar( 30 )		not null,   
+  VRSTA			    FLOAT			not null,
+  REC_ZDR		    FLOAT			not null )
+
+create unique index IN00_VRSTA_CENIKA on VRSTA_CENIKA 
+( CENIK_ID,REC_ZDR )
+
+
+ALTER TABLE ZAKUP ADD (PROSTOR_ID FLOAT null);
+
+drop index IN00_Zakup
+
+create unique index IN00_Zakup on Zakup
+ ( Pogodba_id,Obrat_id,Tip_prostor_id,PROSTOR_ID,Datum_od,Datum_do )
+
+
+ALTER TABLE NAPOTNICA ADD (DAT_VELJAV DATETIME null);
+
+
+ALTER TABLE PROSTOR ADD (OBRACUN_SOBE varchar( 1 ) null);
+
+ALTER TABLE NAPOTNICA ADD (STANDARD VARCHAR2(3) NULL);
+
+ALTER TABLE PRIJAVA ADD (DATUM_PRIHODA DATE null);
+
+ALTER TABLE SINT_PRIJAVE ADD (STATUS varchar2(1) null);
+
+ALTER TABLE Partner_popust ADD (PART_GOST varchar2( 1 ) null);

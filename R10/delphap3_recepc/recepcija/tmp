@@ -1,0 +1,348 @@
+Primerjanje datotek DataAI.pas in c:DataAI.pas
+FC: ni razlik
+
+Primerjanje datotek DataCeneCenika.pas in c:DataCeneCenika.pas
+FC: ni razlik
+
+Primerjanje datotek DataCeneOsnova.pas in c:DataCeneOsnova.pas
+FC: ni razlik
+
+Primerjanje datotek DataCeneOsnovaOld.pas in c:DataCeneOsnovaOld.pas
+FC: ni razlik
+
+Primerjanje datotek DataCeneSestave.pas in c:DataCeneSestave.pas
+FC: ni razlik
+
+Primerjanje datotek DataCeneStoritevOsnova.pas in c:DataCeneStoritevOsnova.pas
+FC: ni razlik
+
+Primerjanje datotek DataCeneStoritevOsnovaOld.pas in c:DataCeneStoritevOsnovaOld.pas
+FC: ni razlik
+
+Primerjanje datotek DataCenik.pas in c:DataCenik.pas
+****** DataCenik.pas
+    function StoritevZeObstaja(Vrsta,Sifra:Integer):Boolean;
+
+****** c:DataCenik.pas
+    function StoritevZeObstaja(Vrsta,Sifra:Integer):Boolean;
+    function Sinhroniziraj(Vrsta,Sifra:Integer):Boolean;
+
+******
+
+****** DataCenik.pas
+
+procedure TdmCenik.DodajValuto(Valuta:Integer);
+****** c:DataCenik.pas
+
+function TdmCenik.Sinhroniziraj(Vrsta,Sifra:Integer):Boolean;
+begin
+  Result := tblCenik.Locate(
+      'POGODBA_ID;OBRAT_ID;DAT_VELJ_OD;VRSTA_STORITVE;STORITEV_AI',
+      VarArrayOf([FTekocaPogodba,FTekociObrat,FTekociDatum,Vrsta,Sifra]),[]);
+end;
+
+
+procedure TdmCenik.DodajValuto(Valuta:Integer);
+******
+
+
+Primerjanje datotek DataCenikOsnova.pas in c:DataCenikOsnova.pas
+FC: ni razlik
+
+Primerjanje datotek DataCenikZaIzbiro.pas in c:DataCenikZaIzbiro.pas
+FC: ni razlik
+
+Primerjanje datotek DataImena.pas in c:DataImena.pas
+FC: ni razlik
+
+Primerjanje datotek DataNazivi.pas in c:DataNazivi.pas
+FC: ni razlik
+
+Primerjanje datotek DataNaziviOsnova.pas in c:DataNaziviOsnova.pas
+FC: ni razlik
+
+Primerjanje datotek DataSestavaStoritve.pas in c:DataSestavaStoritve.pas
+FC: ni razlik
+
+Primerjanje datotek DataSestavaStoritveOld.pas in c:DataSestavaStoritveOld.pas
+FC: ni razlik
+
+Primerjanje datotek DataSestavaStoritveOsnovaOld.pas in c:DataSestavaStoritveOsnovaOld.pas
+FC: ni razlik
+
+Primerjanje datotek DataStoritve.pas in c:DataStoritve.pas
+FC: ni razlik
+
+Primerjanje datotek DataStoritveOsnova.pas in c:DataStoritveOsnova.pas
+FC: ni razlik
+
+Primerjanje datotek DataStoritveZaIzbiro.pas in c:DataStoritveZaIzbiro.pas
+FC: ni razlik
+
+Primerjanje datotek DataStoritveZaSestavo.pas in c:DataStoritveZaSestavo.pas
+FC: ni razlik
+
+Primerjanje datotek DataStoritveZaSestavoOld.pas in c:DataStoritveZaSestavoOld.pas
+FC: ni razlik
+
+Primerjanje datotek DataValute.pas in c:DataValute.pas
+FC: ni razlik
+
+Primerjanje datotek DataValuteOsnova.pas in c:DataValuteOsnova.pas
+FC: ni razlik
+
+Primerjanje datotek DBGRIDS.PAS in c:DBGRIDS.pas
+FC: ni razlik
+
+Primerjanje datotek DialogCenikOld.pas in c:DialogCenikOld.pas
+FC: ni razlik
+
+Primerjanje datotek DialogStoritve.pas in c:DialogStoritve.pas
+FC: ni razlik
+
+Primerjanje datotek DialogStoritveOld.pas in c:DialogStoritveOld.pas
+FC: ni razlik
+
+Primerjanje datotek DialogStoritveOsnova.pas in c:DialogStoritveOsnova.pas
+FC: ni razlik
+
+Primerjanje datotek FinGlob.pas in c:FinGlob.pas
+FC: ni razlik
+
+Primerjanje datotek FormCenik.pas in c:FormCenik.pas
+FC: ni razlik
+
+Primerjanje datotek FormCenikOsnova.pas in c:FormCenikOsnova.pas
+FC: ni razlik
+
+Primerjanje datotek FormCitanjeDatuma.pas in c:FormCitanjeDatuma.pas
+FC: ni razlik
+
+Primerjanje datotek FormIzbiraCenika.pas in c:FormIzbiraCenika.pas
+FC: ni razlik
+
+Primerjanje datotek FormIzbiraVrste.pas in c:FormIzbiraVrste.pas
+FC: ni razlik
+
+Primerjanje datotek FormSestava.pas in c:FormSestava.pas
+FC: ni razlik
+
+Primerjanje datotek FormStoritve.pas in c:FormStoritve.pas
+FC: ni razlik
+
+Primerjanje datotek FormStoritveIzbiraOld.pas in c:FormStoritveIzbiraOld.pas
+FC: ni razlik
+
+Primerjanje datotek FormStoritveOld.pas in c:FormStoritveOld.pas
+FC: ni razlik
+
+Primerjanje datotek FormStoritveOsnova.pas in c:FormStoritveOsnova.pas
+FC: ni razlik
+
+Primerjanje datotek FormStoritveZaIzbiro.pas in c:FormStoritveZaIzbiro.pas
+FC: ni razlik
+
+Primerjanje datotek MAIN.PAS in c:MAIN.pas
+FC: ni razlik
+
+Primerjanje datotek TECAJIZPIS1.pas in c:TECAJIZPIS1.pas
+FC: ni razlik
+
+Primerjanje datotek TECAJSIFRANT1.pas in c:TECAJSIFRANT1.pas
+FC: ni razlik
+
+Primerjanje datotek TECAJSIFRANT2.pas in c:TECAJSIFRANT2.pas
+FC: ni razlik
+
+Primerjanje datotek TECAJSIFRANT3.pas in c:TECAJSIFRANT3.pas
+FC: ni razlik
+
+Primerjanje datotek TECAJSIFRANT4.pas in c:TECAJSIFRANT4.pas
+FC: ni razlik
+
+Primerjanje datotek TECAJSIFT4.pas in c:TECAJSIFT4.pas
+FC: ni razlik
+
+Primerjanje datotek tecajsift5.pas in c:tecajsift5.pas
+FC: ni razlik
+
+Primerjanje datotek ubrisi.pas in c:ubrisi.pas
+FC: ni razlik
+
+Primerjanje datotek udatamenjalnica.pas in c:udatamenjalnica.pas
+FC: ni razlik
+
+Primerjanje datotek udatarososebje.pas in c:udatarososebje.pas
+FC: ni razlik
+
+Primerjanje datotek umenjava.pas in c:umenjava.pas
+FC: ni razlik
+
+Primerjanje datotek Unit1.pas in c:Unit1.pas
+FC: ni razlik
+
+Primerjanje datotek Unit2.pas in c:Unit2.pas
+FC: ni razlik
+
+Primerjanje datotek uosebje.pas in c:uosebje.pas
+FC: ni razlik
+
+Primerjanje datotek FormStoritveIzbira.pas in c:FormStoritveIzbira.pas
+FC: ni razlik
+
+Primerjanje datotek DialogSestavaStoritve.pas in c:DialogSestavaStoritve.pas
+FC: ni razlik
+
+Primerjanje datotek DialogCenik.pas in c:DialogCenik.pas
+FC: ni razlik
+
+Primerjanje datotek FormValute.pas in c:FormValute.pas
+FC: ni razlik
+
+Primerjanje datotek FormC.pas in c:FormC.pas
+****** FormC.pas
+  frmC: TfrmC;
+
+****** c:FormC.pas
+  frmC: TfrmC;
+function PopraviStevilo(Stevilo:string):string;
+
+******
+
+****** FormC.pas
+    Grid.Cells[i+2,0] := dmValute.ImeValute(dmCenik.Valute[i]);
+  Grid.FixedCols  := 2;
+  Grid.FixedRows  := 1;
+****** c:FormC.pas
+    Grid.Cells[i+2,0] := dmValute.ImeValute(dmCenik.Valute[i]);
+  Grid.FixedCols  := 0;
+  Grid.FixedRows  := 1;
+******
+
+****** FormC.pas
+  if frmStoritveZaIzbiro.IzbiraStoritve([0..VSE_VRSTE],Vrsta,Sifra) then
+    begin
+      dmCenik.DodajStoritev(Vrsta,Sifra);
+****** c:FormC.pas
+  if frmStoritveZaIzbiro.IzbiraStoritve([0..VSE_VRSTE],Vrsta,Sifra) then
+  with dmStoritveOsnova do
+    if dmCenik.StoritevZeObstaja(Vrsta,Sifra) then
+      begin
+        SplosnaNapaka('Ta storitev je že definirana !');
+      end
+    else begin
+      dmCenik.DodajStoritev(Vrsta,Sifra);
+******
+
+****** FormC.pas
+        if StoritevJeSestavljena(dmStoritveOsnova.tblStoritve['VRSTA_STORITVE']) then
+          begin
+             if frmSESC.NapolniGrid then
+               begin
+                 frmSESC.ShowModal;
+                 { poazuriramo tekoco vrstico }
+                 if dmStoritveOsnova.FindAI(FStoritve[Grid.Row-1]) then
+                 with dmStoritveOsnova do
+                   if dmCenik.StoritevZeObstaja(tblStoritve['VRSTA_STORITVE'],tblStoritve['STORITEV_ID']) then
+                     for j:=0 to dmCenik.SteviloValut-1 do
+                       begin
+                         Cena := dmCeneCenika.CenaStoritve(dmCenik.CenikAI,dmCenik.Valute[j]);
+                         Grid.Cells[j+2,Grid.Row] := FormatFloat('######0.00',Cena);
+                       end;
+               end;
+          end;
+    end;
+****** c:FormC.pas
+        if StoritevJeSestavljena(dmStoritveOsnova.tblStoritve['VRSTA_STORITVE']) then
+          with dmStoritveOsnova do
+            begin
+              if dmCenik.Sinhroniziraj(tblStoritve['VRSTA_STORITVE'],tblStoritve['STORITEV_ID']) then
+                if frmSESC.NapolniGrid then
+                  begin
+                    frmSESC.ShowModal;
+                    { poazuriramo tekoco vrstico }
+                    for j:=0 to dmCenik.SteviloValut-1 do
+                      begin
+                        Cena := dmCeneCenika.CenaStoritve(dmCenik.CenikAI,dmCenik.Valute[j]);
+                        Grid.Cells[j+2,Grid.Row] := FormatFloat('######0.00',Cena);
+                      end;
+                  end;
+            end;
+    end;
+******
+
+****** FormC.pas
+
+procedure TfrmC.Changed(Col,Row:Integer;var CanSelect:Boolean);
+****** c:FormC.pas
+
+function PopraviStevilo(Stevilo:string):string;
+var
+  i:Integer;
+begin
+  i:=0;
+  while i<=Length(Stevilo) do
+    if Stevilo[i]='.' then
+      System.Delete(Stevilo,i,1)
+    else
+      Inc(i);
+  Result := Stevilo;
+end;
+
+procedure TfrmC.Changed(Col,Row:Integer;var CanSelect:Boolean);
+******
+
+****** FormC.pas
+  try
+    Value := StrToFloat(Grid.Cells[TrackCol,TrackRow]);
+    Grid.Cells[TrackCol,TrackRow] := FormatFloat('#,###,##0.00',Value);
+****** c:FormC.pas
+  try
+    Value := StrToFloat(PopraviStevilo(Grid.Cells[TrackCol,TrackRow]));
+    Grid.Cells[TrackCol,TrackRow] := FormatFloat('#,###,##0.00',Value);
+******
+
+
+Primerjanje datotek DataSestavaOsnova.pas in c:DataSestavaOsnova.pas
+FC: ni razlik
+
+Primerjanje datotek DataSestava.pas in c:DataSestava.pas
+FC: ni razlik
+
+Primerjanje datotek FormSESC.pas in c:FormSESC.pas
+****** FormSESC.pas
+  DataImena, DataCeneSestave, FormValute, FormStoritveZaIzbiro, FinGlob,
+  DataStoritve, DataSestavaOsnova;
+
+****** c:FormSESC.pas
+  DataImena, DataCeneSestave, FormValute, FormStoritveZaIzbiro, FinGlob,
+  DataStoritve, DataSestavaOsnova, FormC;
+
+******
+
+****** FormSESC.pas
+      Grid.Cells[3,0] := 'Izpis';
+    end;
+****** c:FormSESC.pas
+      Grid.Cells[3,0] := 'Izpis';
+      Grid.Cells[0,1] := '';
+      Grid.Cells[1,1] := '';
+      Grid.Cells[2,1] := '';
+      Grid.Cells[3,1] := '';
+    end;
+******
+
+****** FormSESC.pas
+  try
+    Value := StrToFloat(Grid.Cells[TrackCol,TrackRow]);
+    if TrackCol=2 then { kolicina }
+****** c:FormSESC.pas
+  try
+    Value := StrToFloat(PopraviStevilo(Grid.Cells[TrackCol,TrackRow]));
+    if TrackCol=2 then { kolicina }
+******
+
+
+Primerjanje datotek MipsComp.pas in c:MipsComp.pas
+FC: ni razlik
+

@@ -1,0 +1,30 @@
+Ver 2.0,QBE - Integra Visual Database Builder,0, 10, 1600, 1106,,,,,
+ , , - Distinct & Quote,,,,,
+    1, - Number of Tables,-1, -1, 463, 333, 455, 123,,,,
+PARTNER,PARTNER,20, 10, 137, 135,,,,,
+    7, - Number of Columns,,,,,,
+NAZIV,PARTNER,                  65,     , ,,1,
+     , - Number of Criteria,,,,,,
+NAS_ULICA,PARTNER,                   1,     , ,,,
+     , - Number of Criteria,,,,,,
+POSTA_ID,PARTNER,                   1,     , ,,,
+     , - Number of Criteria,,,,,,
+NAZIVPOSTA,PARTNER,                   1,     , ,,,
+     , - Number of Criteria,,,,,,
+TEL,PARTNER,                   1,     , ,,,
+     , - Number of Criteria,,,,,,
+FAX,PARTNER,                   1,     , ,,,
+     , - Number of Criteria,,,,,,
+KON_OSEBA,PARTNER,                   1,     , ,,,
+     , - Number of Criteria,,,,,,
+     , - Number of Joins,,,,,,
+
+"SELECT Statement"
+,,,,,,,
+SELECT	PARTNER."NAZIV" , PARTNER."NAS_ULICA" , 
+	PARTNER."POSTA_ID" , 
+	PARTNER."NAZIVPOSTA" , PARTNER."TEL" , 
+	PARTNER."FAX" , PARTNER."KON_OSEBA"
+FROM	"PARTNER" PARTNER
+ORDER BY
+	PARTNER."NAZIV",,,,,,,

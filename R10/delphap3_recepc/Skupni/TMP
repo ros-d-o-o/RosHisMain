@@ -1,0 +1,2574 @@
+Primerjanje datotek BazeROS.pas in c:BazeROS.pas
+****** BazeROS.pas
+    Timer: TTimer;
+    dbZdravstvo: TDatabase;
+    procedure dmBazeFaktureCreate(Sender: TObject);
+****** c:BazeROS.pas
+    Timer: TTimer;
+    dbGastroDB: TDatabase;
+    procedure dmBazeFaktureCreate(Sender: TObject);
+******
+
+****** BazeROS.pas
+    procedure InicializirajBaze;
+    procedure PreveriBaze;
+    procedure PreveriTabele;
+    function PravilnaBaza(Baza:TDataBase):Boolean;
+    { Vrne True, ce je baza ena izmed inicializiranih baz }
+  end;
+****** c:BazeROS.pas
+    procedure InicializirajBaze;
+  end;
+******
+
+****** BazeROS.pas
+procedure InicializirajEnoBazo(Baza:TDataBase);
+var
+  DriverName : string;
+begin
+****** c:BazeROS.pas
+procedure InicializirajEnoBazo(Baza:TDataBase);
+begin
+******
+
+****** BazeROS.pas
+    try
+      DriverName := IniFile.ReadString('DRIVER',Baza.DataBaseName,Baza.DriverName);
+      if (DriverName<>'') and (DriverName[1]<>'*') then
+        begin
+          Baza.DriverName := DriverName;
+          IniFile.ReadSectionValues(Baza.DataBaseName,Baza.Params);
+          Baza.Connected := True;
+        end;
+      Timer.Enabled := False;
+****** c:BazeROS.pas
+    try
+      Baza.DriverName := IniFile.ReadString('DRIVER',Baza.DataBaseName,Baza.DriverName);
+      IniFile.ReadSectionValues(Baza.DataBaseName,Baza.Params);
+      Baza.Connected := True;
+      Timer.Enabled := False;
+******
+
+****** BazeROS.pas
+    end;
+end;
+****** c:BazeROS.pas
+    end;
+
+end;
+******
+
+****** BazeROS.pas
+        InicializirajEnoBazo(dbRecepcija1);
+        InicializirajEnoBazo(dbZdravstvo);
+      finally
+****** c:BazeROS.pas
+        InicializirajEnoBazo(dbRecepcija1);
+      finally
+******
+
+****** BazeROS.pas
+
+procedure TdmBazeROS.PreveriBaze;
+var
+  IPath : string;
+  IniFile:TIniFile;
+
+procedure PreveriEnoBazo(Baza:TDataBase);
+var
+  TekocaBaza:string;
+  Params:TStringList;
+  I : Integer;
+  DriverName : string;
+begin
+  TekocaBaza := Baza.DataBaseName+'/'+Baza.DriverName;
+  DriverName := IniFile.ReadString('DRIVER',Baza.DataBaseName,'');
+  if (DriverName='') or (DriverName[1]='*') then Exit;
+  if Baza.DriverName <> IniFile.ReadString('DRIVER',Baza.DataBaseName,'*') then
+    SplosnaNapaka('Napaka v imenu gonilnika za '+TekocaBaza)
+  else
+    begin
+      Params := TStringList.Create;
+      IniFile.ReadSectionValues(Baza.DataBaseName,Params);
+      for I:=0 to Params.Count-1 do
+        begin
+          if Baza.Params[I]<>Params[I] then
+            SplosnaNapaka('Napaka v parametrih pri '+TekocaBaza);
+        end;
+      Params.Free;
+    end;
+end;
+
+begin
+  IPath := IniFileName;
+  if IPath<>'' then
+    begin
+      IniFile := TIniFile.Create(IPath);
+      try
+        PreveriEnoBazo(dbFakt);
+        PreveriEnoBazo(dbRecepcija);
+        PreveriEnoBazo(dbGastro);
+        PreveriEnoBazo(dbSkupni);
+        PreveriEnoBazo(dbRecepcija1);
+        PreveriEnoBazo(dbZdravstvo);
+      finally
+        IniFile.Free;
+      end;
+    end;
+end;
+
+procedure TdmBazeROS.dmBazeFaktureCreate(Sender: TObject);
+****** c:BazeROS.pas
+
+procedure TdmBazeROS.dmBazeFaktureCreate(Sender: TObject);
+******
+
+****** BazeROS.pas
+  InicializirajBaze;
+  PreveriBaze;
+end;
+****** c:BazeROS.pas
+  InicializirajBaze;
+end;
+******
+
+****** BazeROS.pas
+
+function TdmBazeROS.PravilnaBaza(Baza:TDataBase):Boolean;
+begin
+  Result := (Baza=nil) or (Baza=dbFakt) or (Baza=dbRecepcija) or
+            (Baza=dbRecepcija1) or (Baza=dbGastro) or (Baza=dbSkupni) or
+            (Baza=dbZdravstvo);
+end;
+
+procedure TdmBazeROS.PreveriTabele;
+var
+  I,J : Integer;
+begin
+  for I:=0 to Screen.DataModuleCount-1 do
+   with Screen.DataModules[I] do
+     begin
+       for J:=0 to ComponentCount-1 do
+         if Components[J] is TTable then
+           with Components[J] as TTable do
+             if not PravilnaBaza(DataBase) then
+               SplosnaNapaka('NapaËna baza v tabeli '+Screen.DataModules[I].Name+'/'+TableName);
+     end;
+end;
+
+****** c:BazeROS.pas
+
+
+******
+
+
+Primerjanje datotek DataAIOsnova.pas in c:DataAIOsnova.pas
+FC: ni razlik
+
+Primerjanje datotek DataCeniki.pas in c:DataCeniki.pas
+****** DataCeniki.pas
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  DataCenikiOsnova, DB, Wwdatsrc, DBTables, Wwtable, Wwquery, wwidlg;
+
+****** c:DataCeniki.pas
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  DataCenikiOsnova, DB, Wwdatsrc, DBTables, Wwtable;
+
+******
+
+****** DataCeniki.pas
+    dsCeniki: TwwDataSource;
+    sqlceniki: TwwQuery;
+    LDCeniki: TwwLookupDialog;
+    sqldatceniki: TwwQuery;
+    sqldatcenikiMAXDAT_VELJ_OD: TDateTimeField;
+    sqlcenikiNAZIV: TStringField;
+    sqlcenikiSTORITEV_ID: TFloatField;
+    sqlcenikiCENA: TFloatField;
+    sqlcenikiVRSTA_STORITVE: TStringField;
+    sqlcenikiCENIK_AI: TFloatField;
+    sqlcenikiVRSTA_ST: TFloatField;
+    sqlosnovnacena: TwwQuery;
+    sqlosnovnacenaCENA: TFloatField;
+    sqldodstor: TwwQuery;
+    sqldodstorVRSTA_STORITVE: TFloatField;
+    sqldodstorSTORITEV_ID: TFloatField;
+    sqldodstorKOLICINA: TFloatField;
+    sqldodstorIZPIS_DANE: TFloatField;
+    sqldodstorSES_CENIK_AI: TFloatField;
+  private
+****** c:DataCeniki.pas
+    dsCeniki: TwwDataSource;
+  private
+******
+
+****** DataCeniki.pas
+    { Public declarations }
+    function DatumAktualnegaCenika(obrat:integer) : TDateTime;
+    function IzberiStoritevCenika( Vrsta,Pog,Obrat,Valuta:Longint;
+                                   Datum:TDateTime;
+                                   var VrstaStor,Storitev_id,Cenik_ai:Longint;
+                                   var Cena:Double) : boolean;
+    function OsnovnaCenaBivanja(Cenik_ai,valuta:longint) : double;
+    function CenaSestavine(Cenik_ai,valuta:longint) : double;
+    function CenaStoritve(Cenik_ai,valuta:longint) : double;
+    function StoritveBivanja(StoritevAi:LongInt):boolean;
+    function KolikoDniPaket(Cenik_ai:longint) : integer;
+  end;
+****** c:DataCeniki.pas
+    { Public declarations }
+    procedure PostaviRangeInKljuc(Prikaz,Sort:Integer);override;
+    { Glede na prikaz in sort postavi range in kljuc }
+    procedure GetImenaPrikazov(Seznam:TStringList);override;
+    { napolni seznam z imeni prikazov/filtrov }
+    procedure GetImenaSortov(Prikaz:Integer;Seznam:TStringList);override;
+  end;
+******
+
+****** DataCeniki.pas
+
+
+function TdmCeniki.DatumAktualnegaCenika(obrat:integer):TDateTime;
+begin
+  sqldatCeniki.close;
+  sqldatCeniki.SQL.clear;
+  sqldatCeniki.SQL.Add('SELECT MAX(DAT_VELJ_OD) FROM CENIK WHERE (DAT_VELJ_OD<=SYSDATE) AND (OBRAT_ID='+IntToStr(Obrat)+')');
+  sqldatCeniki.Open;
+  Result:=sqldatCenikiMAXDAT_VELJ_OD.asDateTime;
+end;
+****** c:DataCeniki.pas
+
+procedure TdmCeniki.PostaviRangeInKljuc(Prikaz,Sort:Integer);
+{ Glede na prikaz in sort postavi range in kljuc }
+begin
+  if Sort = 0 then
+    Tabela.IndexFieldNames := 'CENIK_AI'
+end;
+******
+
+****** DataCeniki.pas
+
+function TdmCeniki.IzberiStoritevCenika( Vrsta,Pog,Obrat,Valuta:Longint;
+                                           Datum:Tdatetime;
+                                           var VrstaStor,Storitev_id,Cenik_ai:Longint;
+                                           var Cena:Double): boolean;
+var DatumString:string;
+begin
+  DatumString:=DateToStr(Datum);
+  if vrsta=5 then begin     {5-DODATNE STORITVE prikaûe dodatne in zdravstvene!}
+    sqlCeniki.close;
+    sqlCeniki.SQL.clear;
+    sqlCeniki.SQL.Add('SELECT A.NAZIV,A.STORITEV_ID,B.CENA,C.NAZIV VRSTA_STORITVE,A.CENIK_AI,A.VRSTA_STORITVE VRSTA_ST FROM CEN
+IK A,CENIK_VR B,VRSTA_STORITVE C WHERE (A.POGODBA_ID='+IntToStr(Pog)+
+                            ') AND (A.OBRAT_ID='+IntToStr(Obrat)+
+                            ') AND (A.DAT_VELJ_OD=TO_DATE('+#39+DatumString+#39+
+                            ','+#39+'DD.MM.YYYY'+#39+')) AND (A.VRSTA_STORITVE>='+IntToStr(Vrsta)+
+                            ') AND (A.CENIK_AI=B.SES_CENIK_AI) AND (B.VALUTA_ID='+
+                            IntToStr(Valuta)+') AND (A.VRSTA_STORITVE=C.VRSTA_STORITVE)');
+    sqlCeniki.Open;
+    if LDCeniki.execute then begin
+      VrstaStor:=   sqlcenikiVRSTA_ST.asinteger;
+      Storitev_id:= sqlcenikiSTORITEV_ID.asinteger;
+      Cenik_ai:=    sqlcenikiCENIK_AI.asinteger;
+      Cena:=        sqlcenikiCENA.value;
+      result:=true;
+    end else result:=false;
+  end else begin
+    sqlCeniki.close;
+    sqlCeniki.SQL.clear;
+    sqlCeniki.SQL.Add('SELECT A.NAZIV,A.STORITEV_ID,B.CENA,C.NAZIV VRSTA_STORITVE,A.CENIK_AI,A.VRSTA_STORITVE VRSTA_ST FROM CEN
+IK A,CENIK_VR B,VRSTA_STORITVE C WHERE (A.POGODBA_ID='+IntToStr(Pog)+
+                            ') AND (A.OBRAT_ID='+IntToStr(Obrat)+
+                            ') AND (A.DAT_VELJ_OD=TO_DATE('+#39+DatumString+#39+
+                            ','+#39+'DD.MM.YYYY'+#39+')) AND (A.VRSTA_STORITVE='+IntToStr(Vrsta)+
+                            ') AND (A.CENIK_AI=B.SES_CENIK_AI) AND (B.VALUTA_ID='+
+                            IntToStr(Valuta)+') AND (A.VRSTA_STORITVE=C.VRSTA_STORITVE)');
+    sqlCeniki.Open;
+    if LDCeniki.execute then begin
+      VrstaStor:=   sqlcenikiVRSTA_ST.asinteger;
+      Storitev_id:= sqlcenikiSTORITEV_ID.asinteger;
+      Cenik_ai:=    sqlcenikiCENIK_AI.asinteger;
+      Cena:=        sqlcenikiCENA.value;
+      result:=true;
+    end else result:=false;
+  end;
+end;
+****** c:DataCeniki.pas
+
+procedure TdmCeniki.GetImenaPrikazov(Seznam:TStringList);
+{ napolni seznam z imeni prikazov/filtrov }
+begin
+  Seznam.Add('Vsi');
+end;
+******
+
+****** DataCeniki.pas
+
+function TdmCeniki.OsnovnaCenaBivanja(Cenik_ai,valuta:longint) : double;
+begin
+  sqlosnovnacena.close;
+  sqlosnovnacena.SQL.clear;
+  sqlosnovnacena.SQL.Add('SELECT SUM(A.CENA) CENA FROM CENIK_SESTAV_VR A, CENIK_SEST B WHERE (A.VALUTA_ID='+
+                         IntToStr(valuta)+') AND (A.SES_CENIK_AI=B.SES_CENIK_AI) AND (B.CENIK_AI='+
+                         IntToStr(Cenik_ai)+') AND (B.VRSTA_STORITVE<5)');
+  sqlosnovnacena.Open;
+  Result:=sqlosnovnacenaCENA.Value;
+end;
+****** c:DataCeniki.pas
+
+procedure TdmCeniki.GetImenaSortov(Prikaz:Integer;Seznam:TStringList);
+{ napolni seznam z imeni sortov }
+begin
+  Seznam.Add('äifra');
+end;
+******
+
+****** DataCeniki.pas
+
+Function TdmCeniki.StoritveBivanja(StoritevAi:LongInt):Boolean;
+begin
+  dmceniki.sqldodstor.close;
+  dmceniki.sqldodstor.SQL.clear;
+  dmceniki.sqldodstor.SQL.Add('SELECT VRSTA_STORITVE,STORITEV_ID,KOLICINA,IZPIS_DANE,SES_CENIK_AI FROM CENIK_SEST WHERE (CENIK_
+AI='+
+                               IntToStr(StoritevAi)+') AND (VRSTA_STORITVE>4)');
+  dmceniki.sqldodstor.Open;
+  if dmceniki.sqldodstor.EOF then result:=false else result:=true;
+end;
+
+function TdmCeniki.CenaSestavine(Cenik_ai,valuta:longint) : double;
+begin
+  sqlosnovnacena.close;
+  sqlosnovnacena.SQL.clear;
+  sqlosnovnacena.SQL.Add('SELECT CENA CENA FROM CENIK_SESTAV_VR WHERE (VALUTA_ID='+
+                         IntToStr(valuta)+') AND (SES_CENIK_AI='+
+                         IntToStr(Cenik_ai)+')');
+  sqlosnovnacena.Open;
+  Result:=sqlosnovnacenaCENA.Value;
+end;
+
+function TdmCeniki.CenaStoritve(Cenik_ai,valuta:longint) : double;
+begin
+  sqlosnovnacena.close;
+  sqlosnovnacena.SQL.clear;
+  sqlosnovnacena.SQL.Add('SELECT CENA CENA FROM CENIK_VR WHERE (VALUTA_ID='+
+                         IntToStr(valuta)+') AND (SES_CENIK_AI='+
+                         IntToStr(Cenik_ai)+')');
+  sqlosnovnacena.Open;
+  Result:=sqlosnovnacenaCENA.Value;
+end;
+
+function TdmCeniki.KolikoDniPaket(Cenik_ai:longint) : integer;
+begin
+  sqlosnovnacena.close;
+  sqlosnovnacena.SQL.clear;
+  sqlosnovnacena.SQL.Add('SELECT KOLICINA CENA FROM CENIK_SEST WHERE (VRSTA_STORITVE<3) AND (CENIK_AI='+
+                         IntToStr(Cenik_ai)+')');
+  sqlosnovnacena.Open;
+  if sqlosnovnacenaCENA.Asinteger=0 then Result:=1
+                                    else Result:=sqlosnovnacenaCENA.Asinteger;
+end;
+
+****** c:DataCeniki.pas
+
+
+
+******
+
+
+Primerjanje datotek DataCenikiOsnova.pas in c:DataCenikiOsnova.pas
+****** DataCenikiOsnova.pas
+    { Public declarations }
+    function StoritevObstaja (Pogodba,Obrat:LongInt;
+                              Datum:TDateTime;
+                              Vrsta,Storitev:LongInt):Boolean;
+    function NazivStoritve (Pogodba,Obrat:LongInt;
+                            Datum:TDateTime;
+                            Vrsta,Storitev:LongInt):String;
+  end;
+****** c:DataCenikiOsnova.pas
+    { Public declarations }
+  end;
+******
+
+****** DataCenikiOsnova.pas
+
+function TdmCenikiOsnova.StoritevObstaja (Pogodba,Obrat:LongInt;
+                                          Datum:TDateTime;
+                                          Vrsta,Storitev:LongInt):Boolean;
+begin
+  with dmcenikiOsnova do
+    Result := tblCeniki.Locate('POGODBA_ID;OBRAT_ID;DAT_VELJ_OD;VRSTA_STORITVE;STORITEV_ID',
+                    Vararrayof([Pogodba,Obrat,Datum,Vrsta,Storitev]),[]);
+end;
+
+function TdmCenikiOsnova.NazivStoritve (Pogodba,Obrat:LongInt;
+                                        Datum:TDateTime;
+                                        Vrsta,Storitev:LongInt):string;
+begin
+  if (Storitev>0) and StoritevObstaja(Pogodba,Obrat,Datum,Vrsta,Storitev) then
+    Result := dmCenikiOsnova.tblCenikiNAZIV.AsString
+  else
+    Result := '';
+end;
+
+end.
+****** c:DataCenikiOsnova.pas
+
+end.
+******
+
+
+Primerjanje datotek DataCenikiSestave.pas in c:DataCenikiSestave.pas
+FC: ni razlik
+
+Primerjanje datotek DataCenikiSestaveOsnova.pas in c:DataCenikiSestaveOsnova.pas
+FC: ni razlik
+
+Primerjanje datotek DataCenikiSestaveVrstice.pas in c:DataCenikiSestaveVrstice.pas
+FC: ni razlik
+
+Primerjanje datotek DataCenikiSestaveVrsticeOsnova.pas in c:DataCenikiSestaveVrsticeOsnova.pas
+FC: ni razlik
+
+Primerjanje datotek DataCenikiVrstice.pas in c:DataCenikiVrstice.pas
+FC: ni razlik
+
+Primerjanje datotek DataCenikiVrsticeOsnova.pas in c:DataCenikiVrsticeOsnova.pas
+FC: ni razlik
+
+Primerjanje datotek DataDejavnostiOsnova.pas in c:DataDejavnostiOsnova.pas
+FC: ni razlik
+
+Primerjanje datotek DataDrzave.pas in c:DataDrzave.pas
+FC: ni razlik
+
+Primerjanje datotek DataDrzaveOsnova.pas in c:DataDrzaveOsnova.pas
+FC: ni razlik
+
+Primerjanje datotek DataEmere.pas in c:DataEmere.pas
+****** DataEmere.pas
+    { Public declarations }
+  end;
+****** c:DataEmere.pas
+    { Public declarations }
+
+  end;
+******
+
+****** DataEmere.pas
+
+initialization
+  RegisterClass(TdmEmere);
+end.
+****** c:DataEmere.pas
+
+
+end.
+******
+
+
+Primerjanje datotek DataEMereOsnova.pas in c:DataEMereOsnova.pas
+FC: ni razlik
+
+Primerjanje datotek DataGosti.pas in c:DataGosti.pas
+****** DataGosti.pas
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  DataGostiOsnova, Db, Wwdatsrc, DBTables, Wwtable, wwidlg, Wwintl;
+
+****** c:DataGosti.pas
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  DataGostiOsnova, DB, Wwdatsrc, DBTables, Wwtable;
+
+******
+
+****** DataGosti.pas
+    { Public declarations }
+    procedure GetImenaSortov(Prikaz:Variant;Seznam:TStringList);override;
+  end;
+****** c:DataGosti.pas
+    { Public declarations }
+  end;
+******
+
+****** DataGosti.pas
+
+procedure TdmGosti.GetImenaSortov(Prikaz:Variant;Seznam:TStringList);
+{ napolni seznam z imeni sortov (npr. 'Sifra','Naziv') }
+begin
+  Seznam.Add('Priimek in ime=NAZIV');
+end;
+
+end.
+****** c:DataGosti.pas
+
+end.
+******
+
+
+Primerjanje datotek DataGostiOsnova.pas in c:DataGostiOsnova.pas
+****** DataGostiOsnova.pas
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  DataOsnova, Db, DBTables, Wwtable, wwidlg, Wwintl;
+
+****** c:DataGostiOsnova.pas
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  DataOsnova, DB, DBTables, Wwtable;
+
+******
+
+****** DataGostiOsnova.pas
+    tblGostiOPOMBA: TStringField;
+    ldGosti: TwwLookupDialog;
+    wwIntl1: TwwIntl;
+    procedure tblGostiNewRecord(DataSet: TDataSet);
+  private
+****** c:DataGostiOsnova.pas
+    tblGostiOPOMBA: TStringField;
+  private
+******
+
+****** DataGostiOsnova.pas
+    { Public declarations }
+    function GostObstaja(Gost:Integer):Boolean;
+    function NazivGosta(Gost:Integer):string;
+    function PrikaziGosta(naziv:string;var st_gosta:integer;var naslov,kraj,rojen,opomba:string):Boolean;
+  end;
+****** c:DataGostiOsnova.pas
+    { Public declarations }
+  end;
+******
+
+****** DataGostiOsnova.pas
+
+uses DataAIObrav, Globals;
+
+{$R *.DFM}
+****** c:DataGostiOsnova.pas
+
+{$R *.DFM}
+******
+
+****** DataGostiOsnova.pas
+
+function TdmGostiOsnova.GostObstaja(Gost:Integer):Boolean;
+begin
+  with dmGostiOsnova do
+    Result := tblGosti.Locate('GOST_ID',Gost,[]);
+end;
+
+function TdmGostiOsnova.NazivGosta(Gost:Integer):string;
+begin
+  if (Gost>0) and GostObstaja(Gost) then
+    Result := dmGostiOsnova.tblGostiNAZIV.AsString
+  else
+    Result := '';
+end;
+
+function TdmGostiOsnova.PrikaziGosta(naziv:string;var st_gosta:integer;var naslov,kraj,rojen,opomba:string):Boolean;
+begin
+  result:=false;
+  tblGosti.indexfieldnames:='Naziv';
+  tblGosti.setrange([naziv],[naziv]);
+  if not((tblGosti.BOF)and(tblGosti.EOF)) then
+    if ldGosti.execute then begin
+      st_gosta:=tblGostiGost_id.asinteger;
+      naslov:=tblGostiNas_ulica.asstring;
+      kraj:=tblGostiNas_posta.asstring+' '+tblGostiNas_kraj.asstring;
+      rojen:=tblGostiDat_rojstva.asstring+' '+tblGostiKraj_rojstva.asstring;
+      Opomba:=tblGostiOpomba.asstring;
+      result:=true;
+    end;
+  tblGosti.cancelrange;
+end;
+
+procedure TdmGostiOsnova.tblGostiNewRecord(DataSet: TDataSet);
+begin
+  inherited;
+  {tukaj definiram vse tisto, kar se mora zapisati ob insert in ûe imam pripravljeno
+   strmesto, ai, ...
+   ostalo pa postavim na niË oz ''}
+   TekociGost                        := dmAiObrav.NovaSifra('GOST_ID');
+
+   tblGostiGost_id.AsInteger         := TekociGost;
+   tblGostiTip_gost.AsString         := 'D';
+   tblGostiStalnost.AsString         := 'P';
+   tblGostiNaziv.AsString            := '';
+   tblGostiSpol.AsString             := 'Z';
+   tblGostiDat_rojstva.Value         := date;
+   tblGostiKraj_rojstva.AsString     := '';
+   tblGostiNas_ulica.AsString        := '';
+   tblGostiNas_posta.AsString        := '';
+   tblGostiNas_kraj.AsString         := '';
+   tblGostiDrzava_id.AsInteger       := 1;
+   tblGostiTip_os_dok.Asstring       := 'OI';
+   tblGostiId_os_dok.AsString        := '';
+   tblGostiIzd_os_dok.AsString       := '';
+   tblGostiDat_izd_os_dok.value      := Date;
+   tblGostiDat_velj_os_dok.value     := Date;
+   tblGostiSporocila.AsString        := 'N';
+   tblGostiOpomba.AsString           := '';
+
+   tblGostiObcina_id.AsInteger       := 0;
+   tblGostiEMSO.AsString             := '';
+   tblGostiPodjetje.AsString         := '';
+   tblGostiPoklic_id.AsString        := '';
+   tblGostiDejavnost_id.AsString     := '';
+   tblGostiStopnja_izob.AsInteger    := 0;
+   tblGostiStan.AsInteger            := 0;
+   tblGostiInteres.AsInteger         := 0;
+
+end;
+
+end.
+****** c:DataGostiOsnova.pas
+
+end.
+******
+
+
+Primerjanje datotek DataIblagdnevnik.pas in c:DataIblagdnevnik.pas
+FC: ni razlik
+
+Primerjanje datotek DataJezikovneSkupine.pas in c:DataJezikovneSkupine.pas
+****** DataJezikovneSkupine.pas
+begin
+  Seznam.Add('Naziv=NAZIV');
+****** c:DataJezikovneSkupine.pas
+begin
+  Seznam.Add('äifra=jezikovna_skupina');
+  Seznam.Add('Naziv=NAZIV');
+******
+
+
+Primerjanje datotek DataJezikovneSkupineOsnova.pas in c:DataJezikovneSkupineOsnova.pas
+FC: ni razlik
+
+Primerjanje datotek DataKategorijeOsnova.pas in c:DataKategorijeOsnova.pas
+FC: ni razlik
+
+Primerjanje datotek DataKronologija.pas in c:DataKronologija.pas
+FC: ni mogoüe odpreti c:DataKronologija.pas - Take datoteke ali imenika ni
+
+Primerjanje datotek DataObcine.pas in c:DataObcine.pas
+FC: ni mogoüe odpreti c:DataObcine.pas - Take datoteke ali imenika ni
+
+Primerjanje datotek DataObcineOsnova.pas in c:DataObcineOsnova.pas
+FC: ni mogoüe odpreti c:DataObcineOsnova.pas - Take datoteke ali imenika ni
+
+Primerjanje datotek DataOsebje.pas in c:DataOsebje.pas
+****** DataOsebje.pas
+    procedure GetImenaSortov(Prikaz:Variant;Seznam:TStringList);override;
+    procedure InicializacijaParametrov;override;
+  end;
+****** c:DataOsebje.pas
+    procedure GetImenaSortov(Prikaz:Variant;Seznam:TStringList);override;
+  end;
+******
+
+****** DataOsebje.pas
+begin
+  if VarIsNull(Prikaz) then begin
+    Seznam.Add('äifra=OSEBA_ID');
+    Seznam.Add('Naziv=NAZIV');
+  end else
+    seznam.Add('Zdravnik=KAD_NORMATIV;NAZIV');
+end;
+****** c:DataOsebje.pas
+begin
+  Seznam.Add('äifra=OSEBA_ID');
+  Seznam.Add('Naziv=NAZIV');
+end;
+******
+
+****** DataOsebje.pas
+
+procedure TdmOsebje.InicializacijaParametrov;
+begin
+  inherited;
+  FRazlicniSortiZaPrikaze:=True;
+end;
+
+initialization
+  RegisterClass(TdmOsebje);
+end.
+****** c:DataOsebje.pas
+
+end.
+******
+
+
+Primerjanje datotek DataOsebjeOsnova.pas in c:DataOsebjeOsnova.pas
+****** DataOsebjeOsnova.pas
+    { Public declarations }
+     function OsebaObstaja(Oseba:Integer):Boolean;
+     function NazivOsebe(Oseba:Integer):string;
+  end;
+****** c:DataOsebjeOsnova.pas
+    { Public declarations }
+  end;
+******
+
+****** DataOsebjeOsnova.pas
+
+function TdmOsebjeOsnova.OsebaObstaja(Oseba:Integer):Boolean;
+begin
+  dmOsebjeOsnova.tblOsebje.cancelrange;
+  with dmOsebjeOsnova do
+    Result := tblOsebje.Locate('OSEBA_ID',Oseba,[]);
+end;
+
+function TdmOsebjeOsnova.NazivOsebe(Oseba:Integer):string;
+begin
+  if (Oseba>0) and (Oseba<10000000) and OsebaObstaja(Oseba) then
+    Result := dmOsebjeOsnova.tblOsebjeNAZIV.AsString
+  else
+    Result := '?';
+end;
+
+end.
+****** c:DataOsebjeOsnova.pas
+
+end.
+******
+
+
+Primerjanje datotek DataPartnerji.pas in c:DataPartnerji.pas
+****** DataPartnerji.pas
+    { Public declarations }
+  procedure GetImenaSortov(Prikaz:Variant;Seznam:TStringList);override;
+
+****** c:DataPartnerji.pas
+    { Public declarations }
+
+******
+
+****** DataPartnerji.pas
+
+procedure TdmPartnerji.GetImenaSortov(Prikaz:Variant;Seznam:TStringList);
+{ napolni seznam z imeni sortov (npr. 'Sifra','Naziv') }
+begin
+  Seznam.Add('äifra=PARTNER_ID');
+  Seznam.Add('Naziv=NAZIV');
+  Seznam.Add('DavËna=DAVCNASTEVILKA');
+end;
+
+
+****** c:DataPartnerji.pas
+
+
+******
+
+
+Primerjanje datotek DataPartnerjiOsnova.pas in c:DataPartnerjiOsnova.pas
+FC: ni razlik
+
+Primerjanje datotek DataPlacilaOsnova.pas in c:DataPlacilaOsnova.pas
+FC: ni razlik
+
+Primerjanje datotek DataPoklici.pas in c:DataPoklici.pas
+FC: ni mogoüe odpreti c:DataPoklici.pas - Take datoteke ali imenika ni
+
+Primerjanje datotek DataPokliciOsnova.pas in c:DataPokliciOsnova.pas
+FC: ni mogoüe odpreti c:DataPokliciOsnova.pas - Take datoteke ali imenika ni
+
+Primerjanje datotek DataPopusti.pas in c:DataPopusti.pas
+****** DataPopusti.pas
+begin
+  Seznam.Add('Naziv=NAZIV');
+  Seznam.Add('äifra=POPUST_ID');
+end;
+****** c:DataPopusti.pas
+begin
+  Seznam.Add('äifra=POPUST_ID');
+  Seznam.Add('Naziv=NAZIV');
+end;
+******
+
+
+Primerjanje datotek DataPopustiOsnova.pas in c:DataPopustiOsnova.pas
+****** DataPopustiOsnova.pas
+    { Public declarations }
+    function PopustObstaja(Popust:Integer):Boolean;
+    function NazivPopusta(Popust:Integer):string;
+    function VrniPodatkePopusta(Popust:Integer;var Odstotek,Znesek:Double):Boolean;
+****** c:DataPopustiOsnova.pas
+    { Public declarations }
+    function VrniPodatkePopusta(Popust:Integer;var Odstotek,Znesek:Double):Boolean;
+******
+
+****** DataPopustiOsnova.pas
+
+function TdmPopustiOsnova.PopustObstaja(Popust:Integer):Boolean;
+begin
+****** c:DataPopustiOsnova.pas
+
+function TdmPopustiOsnova.VrniPodatkePopusta(Popust:Integer;var Odstotek,Znesek:Double):Boolean;
+begin
+******
+
+****** DataPopustiOsnova.pas
+  with dmPopustiOsnova do
+    Result := tblPopusti.Locate('Popust_id',Popust,[]);
+end;
+****** c:DataPopustiOsnova.pas
+  with dmPopustiOsnova do
+    begin
+      Result := tblPopusti.Locate('POPUST_ID',Popust,[]);
+      if Result then
+        begin
+          Odstotek := tblPopustiODSTOTEK.AsFloat;
+          Znesek := tblPopustiZNESEK.AsFloat;
+        end
+      else
+        begin
+          Odstotek := 0;
+          Znesek := 0;
+        end;
+    end;
+end;
+******
+
+****** DataPopustiOsnova.pas
+
+function TdmPopustiOsnova.NazivPopusta(Popust:Integer):string;
+begin
+  if (Popust>0) and PopustObstaja(Popust) then
+    Result := dmPopustiOsnova.tblPopustiNAZIV.AsString
+  else
+    Result := '';
+end;
+****** c:DataPopustiOsnova.pas
+
+function TdmPopustiOsnova.ProcentPopustaIzSifre(Popust:Integer):Double;
+begin
+  with dmPopustiOsnova do
+    if tblPopusti.Locate('POPUST_ID',Popust,[]) then
+      Result := tblPopustiODSTOTEK.AsFloat
+    else
+      Result := 0;
+end;
+******
+
+****** DataPopustiOsnova.pas
+
+function TdmPopustiOsnova.VrniPodatkePopusta(Popust:Integer;var Odstotek,Znesek:Double):Boolean;
+begin
+  with dmPopustiOsnova do
+    begin
+      Result := tblPopusti.Locate('POPUST_ID',Popust,[]);
+      if Result then
+        begin
+          Odstotek := tblPopustiODSTOTEK.AsFloat;
+          Znesek := tblPopustiZNESEK.AsFloat;
+        end
+      else
+        begin
+          Odstotek := 0;
+          Znesek := 0;
+        end;
+    end;
+end;
+****** c:DataPopustiOsnova.pas
+
+function TdmPopustiOsnova.PopustJeZneskovni(Popust:Integer):Boolean;
+begin
+  Result := Popust = ZNESKOVNI_POPUST;
+end;
+******
+
+****** DataPopustiOsnova.pas
+
+function TdmPopustiOsnova.ProcentPopustaIzSifre(Popust:Integer):Double;
+begin
+  with dmPopustiOsnova do
+    if tblPopusti.Locate('POPUST_ID',Popust,[]) then
+      Result := tblPopustiODSTOTEK.AsFloat
+    else
+      Result := 0;
+end;
+****** c:DataPopustiOsnova.pas
+
+function TdmPopustiOsnova.PopustJeSestavljeni(Popust:Integer):Boolean;
+begin
+  Result := Popust = SESTAVLJENI_POPUST;
+end;
+******
+
+****** DataPopustiOsnova.pas
+
+function TdmPopustiOsnova.PopustJeZneskovni(Popust:Integer):Boolean;
+begin
+  Result := Popust = ZNESKOVNI_POPUST;
+end;
+****** c:DataPopustiOsnova.pas
+
+function TdmPopustiOsnova.PopustJeProsti(Popust:Integer):Boolean;
+begin
+  Result := Popust = PROSTI_POPUST;
+end;
+******
+
+****** DataPopustiOsnova.pas
+
+function TdmPopustiOsnova.PopustJeSestavljeni(Popust:Integer):Boolean;
+begin
+  Result := Popust = SESTAVLJENI_POPUST;
+end;
+
+function TdmPopustiOsnova.PopustJeProsti(Popust:Integer):Boolean;
+begin
+  Result := Popust = PROSTI_POPUST;
+end;
+
+end.
+****** c:DataPopustiOsnova.pas
+
+end.
+******
+
+
+Primerjanje datotek DataPoste.pas in c:DataPoste.pas
+****** DataPoste.pas
+    { Public declarations }
+    procedure GetImenaSortov(Prikaz:Variant;Seznam:TStringList);override;
+    { napolni seznam z imeni sortov in pripadajocih kljucev v obliki:
+      'naziv=seznam polj za kljuc' }
+  end;
+****** c:DataPoste.pas
+    { Public declarations }
+  end;
+******
+
+****** DataPoste.pas
+
+procedure TdmPoste.GetImenaSortov(Prikaz:Variant;Seznam:TStringList);
+{ napolni seznam z imeni sortov in pripadajocih kljucev v obliki:
+  'naziv=seznam polj za kljuc' }
+begin
+  Seznam.Add('Kraj=NAZIVPOSTA');
+  Seznam.Add('Poöta=POSTA_ID');
+end;
+
+****** c:DataPoste.pas
+
+
+
+
+******
+
+
+Primerjanje datotek DataPosteOsnova.pas in c:DataPosteOsnova.pas
+FC: ni razlik
+
+Primerjanje datotek DataPrijava.pas in c:DataPrijava.pas
+FC: ni razlik
+
+Primerjanje datotek DataPrijavaOsnova.pas in c:DataPrijavaOsnova.pas
+FC: ni razlik
+
+Primerjanje datotek DataPrijaveOsnova.pas in c:DataPrijaveOsnova.pas
+FC: ni mogoüe odpreti c:DataPrijaveOsnova.pas - Take datoteke ali imenika ni
+
+Primerjanje datotek DataProstori.pas in c:DataProstori.pas
+****** DataProstori.pas
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  DataProstoriOsnova, DB, Wwdatsrc, DBTables, Wwtable, Wwquery;
+
+****** c:DataProstori.pas
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  DataProstoriOsnova, DB, Wwdatsrc, DBTables, Wwtable;
+
+******
+
+****** DataProstori.pas
+    dsProstori: TwwDataSource;
+    SQLProstori: TwwQuery;
+  private
+****** c:DataProstori.pas
+    dsProstori: TwwDataSource;
+  private
+******
+
+****** DataProstori.pas
+    { Public declarations }
+    procedure ZasediSobo_status(Obrat,ProstorId:LongInt);
+    procedure GetImenaSortov(Prikaz:Variant;Seznam:TStringList);override;
+****** c:DataProstori.pas
+    { Public declarations }
+    procedure GetImenaSortov(Prikaz:Variant;Seznam:TStringList);override;
+******
+
+****** DataProstori.pas
+
+procedure TdmProstori.ZasediSobo_status(Obrat,ProstorId:LongInt);
+begin
+  SQLProstori.close;
+  SQLProstori.SQL.clear;
+  SQLProstori.SQL.Add('UPDATE PROSTOR SET STATUS_PROSTOR=1 WHERE (OBRAT_ID='+
+                        IntToStr(Obrat)+') and (PROSTOR_ID='+
+                        IntToStr(ProstorId)+')');
+  SQLProstori.execsql;
+end;
+****** c:DataProstori.pas
+
+procedure TdmProstori.GetImenaSortov(Prikaz:Variant;Seznam:TStringList);
+{ napolni seznam z imeni sortov in pripadajocih kljucev v obliki:
+  'naziv=seznam polj za kljuc' }
+begin
+  if VarIsNull(Prikaz) or (VarArrayHighBound(Prikaz,1)=1) then
+    Seznam.Add('Naziv=OBRAT_ID;VRSTA_PROSTORA;PROSTOR_ID')
+  else
+    Seznam.Add('Naziv=OBRAT_ID;VRSTA_PROSTORA;TIP_PROSTOR_ID;PROSTOR_ID');
+end;
+******
+
+****** DataProstori.pas
+
+procedure TdmProstori.GetImenaSortov(Prikaz:Variant;Seznam:TStringList);
+{ napolni seznam z imeni sortov in pripadajocih kljucev v obliki:
+  'naziv=seznam polj za kljuc' }
+begin
+  if VarIsNull(Prikaz) or (VarArrayHighBound(Prikaz,1)=1) then
+    Seznam.Add('Naziv=OBRAT_ID;VRSTA_PROSTORA;PROSTOR_ID')
+  else
+    Seznam.Add('Naziv=OBRAT_ID;VRSTA_PROSTORA;TIP_PROSTOR_ID;PROSTOR_ID');
+end;
+
+procedure TdmProstori.InicializacijaParametrov;
+****** c:DataProstori.pas
+
+procedure TdmProstori.InicializacijaParametrov;
+******
+
+
+Primerjanje datotek DataProstoriOsnova.pas in c:DataProstoriOsnova.pas
+FC: ni razlik
+
+Primerjanje datotek DataProvizije.pas in c:DataProvizije.pas
+****** DataProvizije.pas
+
+initialization
+  RegisterClass(TdmProvizije);
+end.
+****** c:DataProvizije.pas
+
+
+
+
+
+end.
+******
+
+
+Primerjanje datotek DataProvizijeOsnova.pas in c:DataProvizijeOsnova.pas
+FC: ni razlik
+
+Primerjanje datotek DataRazlogiObravnaveOsnova.pas in c:DataRazlogiObravnaveOsnova.pas
+FC: ni razlik
+
+Primerjanje datotek DataStoritve.pas in c:DataStoritve.pas
+****** DataStoritve.pas
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  DataStoritveOsnova, DB, Wwdatsrc, DBTables, Wwtable, Wwquery;
+
+****** c:DataStoritve.pas
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  DataStoritveOsnova, DB, Wwdatsrc, DBTables, Wwtable;
+
+******
+
+****** DataStoritve.pas
+    { Public declarations }
+    procedure GetImenaSortov(Prikaz:variant;Seznam:TStringList);override;
+****** c:DataStoritve.pas
+    { Public declarations }
+    { napolni seznam z imeni prikazov/filtrov }
+    procedure GetImenaSortov(Prikaz:variant;Seznam:TStringList);override;
+******
+
+****** DataStoritve.pas
+
+
+end.
+****** c:DataStoritve.pas
+
+end.
+******
+
+
+Primerjanje datotek DataStoritveNazivi.pas in c:DataStoritveNazivi.pas
+FC: ni razlik
+
+Primerjanje datotek DataStoritveNaziviOsnova.pas in c:DataStoritveNaziviOsnova.pas
+FC: ni razlik
+
+Primerjanje datotek DataStoritveOsnova.pas in c:DataStoritveOsnova.pas
+FC: ni razlik
+
+Primerjanje datotek DataStoritveSestava.pas in c:DataStoritveSestava.pas
+FC: ni razlik
+
+Primerjanje datotek DataStoritveSestavaOsnova.pas in c:DataStoritveSestavaOsnova.pas
+FC: ni razlik
+
+Primerjanje datotek DataStoritveVrste.pas in c:DataStoritveVrste.pas
+FC: ni razlik
+
+Primerjanje datotek DataStoritveVrsteOsnova.pas in c:DataStoritveVrsteOsnova.pas
+FC: ni razlik
+
+Primerjanje datotek DataStoritveVrstice.pas in c:DataStoritveVrstice.pas
+FC: ni razlik
+
+Primerjanje datotek DataStoritveVrsticeOsnova.pas in c:DataStoritveVrsticeOsnova.pas
+FC: ni razlik
+
+Primerjanje datotek DataSTRM.pas in c:DataSTRM.pas
+****** DataSTRM.pas
+
+initialization
+  RegisterClass(TdmSTRM);
+end.
+****** c:DataSTRM.pas
+
+
+
+
+
+end.
+******
+
+
+Primerjanje datotek DataSTRMOsnova.pas in c:DataSTRMOsnova.pas
+FC: ni razlik
+
+Primerjanje datotek DataTarife.pas in c:DataTarife.pas
+****** DataTarife.pas
+    { Public declarations }
+  end;
+****** c:DataTarife.pas
+    { Public declarations }
+
+
+  end;
+******
+
+****** DataTarife.pas
+
+
+initialization
+  RegisterClass(TdmTarife);
+end.
+****** c:DataTarife.pas
+
+end.
+******
+
+
+Primerjanje datotek DataTarifeOsnova.pas in c:DataTarifeOsnova.pas
+****** DataTarifeOsnova.pas
+    { Public declarations }
+    function OznakaIzTarife(Tarifa:Integer):String;
+    function ProcentDavkaIzTarife(Tarifa:Integer):Double;
+****** c:DataTarifeOsnova.pas
+    { Public declarations }
+    function ProcentDavkaIzTarife(Tarifa:Integer):Double;
+******
+
+****** DataTarifeOsnova.pas
+    function TarifaJeZaStoritev(Tarifa:Integer):Boolean;
+    function NazivIzTarife(Tarifa:Integer):String;
+  end;
+****** c:DataTarifeOsnova.pas
+    function TarifaJeZaStoritev(Tarifa:Integer):Boolean;
+  end;
+******
+
+****** DataTarifeOsnova.pas
+
+function TdmTarifeOsnova.NazivIzTarife(Tarifa:Integer):String;
+begin
+****** c:DataTarifeOsnova.pas
+
+function TdmTarifeOsnova.TarifaJeZaStoritev(Tarifa:Integer):Boolean;
+begin
+******
+
+****** DataTarifeOsnova.pas
+    if tblTarife.Locate('TARIFA_ID',Tarifa,[]) then
+      Result := tblTarifeNAZIV.AsString
+    else
+      Result := '';
+end;
+****** c:DataTarifeOsnova.pas
+    if tblTarife.Locate('TARIFA_ID',Tarifa,[]) then
+      Result := tblTarifeTIP.AsString = 'S'
+    else
+      Result := False;
+end;
+******
+
+****** DataTarifeOsnova.pas
+
+function TdmTarifeOsnova.OznakaIzTarife(Tarifa:Integer):String;
+begin
+  with dmTarifeOsnova do
+    if tblTarife.Locate('TARIFA_ID',Tarifa,[]) then
+      Result := tblTarifeOZNAKA.AsString
+    else
+      Result := '';
+end;
+
+function TdmTarifeOsnova.TarifaJeZaStoritev(Tarifa:Integer):Boolean;
+begin
+  with dmTarifeOsnova do
+    if tblTarife.Locate('TARIFA_ID',Tarifa,[]) then
+      Result := tblTarifeTIP.AsString = 'S'
+    else
+      Result := False;
+end;
+
+end.
+****** c:DataTarifeOsnova.pas
+
+end.
+******
+
+
+Primerjanje datotek DataTecaji.pas in c:DataTecaji.pas
+****** DataTecaji.pas
+
+procedure TdmTecaji.tblTecajiBeforeOpen(DataSet: TDataSet);
+****** c:DataTecaji.pas
+
+
+
+
+procedure TdmTecaji.tblTecajiBeforeOpen(DataSet: TDataSet);
+******
+
+****** DataTecaji.pas
+
+initialization
+  RegisterClass(TdmTecaji);
+end.
+****** c:DataTecaji.pas
+
+end.
+******
+
+
+Primerjanje datotek DataTecajiOsnova.pas in c:DataTecajiOsnova.pas
+****** DataTecajiOsnova.pas
+      var Action: TDataAction);
+    procedure tblTecajiAfterPost(DataSet: TDataSet);
+    procedure dmOsnovaCreate(Sender: TObject);
+    procedure CommitAfterPost(DataSet: TDataSet);
+  private
+****** c:DataTecajiOsnova.pas
+      var Action: TDataAction);
+  private
+******
+
+****** DataTecajiOsnova.pas
+            5 : Result := tblTecajiPRO_TEC_CEK.AsFloat / tblTecajiEM.AsFloat;
+            else Result:=0;
+        END;
+****** c:DataTecajiOsnova.pas
+            5 : Result := tblTecajiPRO_TEC_CEK.AsFloat / tblTecajiEM.AsFloat;
+        END;
+******
+
+****** DataTecajiOsnova.pas
+
+procedure TdmTecajiOsnova.tblTecajiPostError(DataSet: TDataSet;
+****** c:DataTecajiOsnova.pas
+
+
+
+
+procedure TdmTecajiOsnova.tblTecajiPostError(DataSet: TDataSet;
+******
+
+****** DataTecajiOsnova.pas
+  if (E is EDBEngineError) then
+     if (E as EDBEngineError).Errors[0].ErrorCode = 9729 then  DataSet.Cancel
+     else DataSet.Cancel
+end;
+****** c:DataTecajiOsnova.pas
+  if (E is EDBEngineError) then
+     if (E as EDBEngineError).Errors[0].ErrorCode = 9729 then  DataSet.Cancel;
+
+end;
+******
+
+****** DataTecajiOsnova.pas
+
+procedure TdmTecajiOsnova.tblTecajiAfterPost(DataSet: TDataSet);
+begin
+  inherited;
+  {}
+end;
+
+procedure TdmTecajiOsnova.dmOsnovaCreate(Sender: TObject);
+begin
+  inherited;
+  tblTecaji.Active:=True;
+  tblTecaji.AfterPost:=dmTecajiOsnova.CommitAfterPost; { doda Commit za vsaki post }
+end;
+
+procedure TdmTecajiOsnova.CommitAfterPost(DataSet: TDataSet);
+begin
+  with DataSet as TTable do
+    begin
+      if Database.Intransaction then Database.Commit;
+      Database.StartTransaction;
+      try
+        Database.Commit
+      except
+        Database.RollBack
+      end;
+    Dataset.EnableControls;
+    end;
+end;
+
+end.
+****** c:DataTecajiOsnova.pas
+
+end.
+******
+
+
+Primerjanje datotek DataTecajnica.pas in c:DataTecajnica.pas
+FC: ni razlik
+
+Primerjanje datotek DataTecajnicaOsnova.pas in c:DataTecajnicaOsnova.pas
+****** DataTecajnicaOsnova.pas
+    MaxTMAXT: TFloatField;
+    procedure tblTecajnicaAfterPost(DataSet: TDataSet);
+    procedure tblTecajnicaPostError(DataSet: TDataSet; E: EDatabaseError;
+      var Action: TDataAction);
+    procedure dmOsnovaCreate(Sender: TObject);
+    procedure MaxTBeforeOpen(DataSet: TDataSet);
+  private
+****** c:DataTecajnicaOsnova.pas
+    MaxTMAXT: TFloatField;
+  private
+******
+
+****** DataTecajnicaOsnova.pas
+
+uses DataTecajiOsnova;
+
+{$R *.DFM}
+****** c:DataTecajnicaOsnova.pas
+
+{$R *.DFM}
+******
+
+****** DataTecajnicaOsnova.pas
+
+procedure TdmTecajnicaOsnova.tblTecajnicaAfterPost(DataSet: TDataSet);
+begin
+  inherited;
+  {}
+end;
+
+procedure TdmTecajnicaOsnova.tblTecajnicaPostError(DataSet: TDataSet;
+  E: EDatabaseError; var Action: TDataAction);
+begin
+  inherited;
+  if (E is EDBEngineError) then
+     if (E as EDBEngineError).Errors[0].ErrorCode = 9729 then  DataSet.Cancel
+     else DataSet.Cancel
+end;
+
+procedure TdmTecajnicaOsnova.dmOsnovaCreate(Sender: TObject);
+begin
+  inherited;
+  tblTecajnica.AfterPost:=dmTecajiOsnova.CommitAfterPost; { doda Commit za vsaki post }
+end;
+
+procedure TdmTecajnicaOsnova.MaxTBeforeOpen(DataSet: TDataSet);
+begin
+  inherited;
+  (Dataset as Tquery).Params[0].AsDateTime:=now;
+end;
+
+****** c:DataTecajnicaOsnova.pas
+
+
+******
+
+
+Primerjanje datotek DataTipGosti.pas in c:DataTipGosti.pas
+****** DataTipGosti.pas
+    { Public declarations }
+    procedure GetImenaSortov(Prikaz:Variant;Seznam:TStringList);override;
+  end;
+****** c:DataTipGosti.pas
+    { Public declarations }
+  end;
+******
+
+****** DataTipGosti.pas
+
+procedure TdmTipGosti.GetImenaSortov(Prikaz:Variant;Seznam:TStringList);
+{ napolni seznam z imeni sortov }
+begin
+  Seznam.Add('Naziv=NAZIV');
+end;
+
+end.
+****** c:DataTipGosti.pas
+
+end.
+******
+
+
+Primerjanje datotek DataTipGostiOsnova.pas in c:DataTipGostiOsnova.pas
+FC: ni razlik
+
+Primerjanje datotek DataTipiNadZdrOsnova.pas in c:DataTipiNadZdrOsnova.pas
+FC: ni razlik
+
+Primerjanje datotek DataTipPartnerji.pas in c:DataTipPartnerji.pas
+****** DataTipPartnerji.pas
+{$R *.DFM}
+
+procedure TdmTipPartnerji.GetImenaSortov(Prikaz:Variant;Seznam:TStringList);
+****** c:DataTipPartnerji.pas
+{$R *.DFM}
+procedure TdmTipPartnerji.GetImenaSortov(Prikaz:Variant;Seznam:TStringList);
+******
+
+****** DataTipPartnerji.pas
+
+initialization
+  RegisterClass(TdmTipPartnerji);
+end.
+****** c:DataTipPartnerji.pas
+
+end.
+******
+
+
+Primerjanje datotek DataTipPartnerjiOsnova.pas in c:DataTipPartnerjiOsnova.pas
+FC: ni razlik
+
+Primerjanje datotek DataTipProstori.pas in c:DataTipProstori.pas
+****** DataTipProstori.pas
+unit DataTipprostori;
+
+****** c:DataTipProstori.pas
+unit DataTipProstori;
+
+******
+
+****** DataTipProstori.pas
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  DataTipprostoriOsnova, Db, DBTables, Wwtable, Wwdatsrc;
+
+****** c:DataTipProstori.pas
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  DataTipProstoriOsnova, Db, DBTables, Wwtable, Wwdatsrc;
+
+******
+
+****** DataTipProstori.pas
+    { Public declarations }
+    procedure GetImenaSortov(Prikaz:Variant;Seznam:TStringList);override;
+  end;
+****** c:DataTipProstori.pas
+    { Public declarations }
+  end;
+******
+
+****** DataTipProstori.pas
+
+procedure TdmTipProstori.GetImenaSortov(Prikaz:Variant;Seznam:TStringList);
+{ napolni seznam z imeni sortov }
+begin
+  Seznam.Add('Naziv=NAZIV');
+end;
+
+end.
+****** c:DataTipProstori.pas
+
+end.
+******
+
+
+Primerjanje datotek DataTipProstoriOsnova.pas in c:DataTipProstoriOsnova.pas
+****** DataTipProstoriOsnova.pas
+unit DataTipprostoriOsnova;
+
+****** c:DataTipProstoriOsnova.pas
+unit DataTipProstoriOsnova;
+
+******
+
+****** DataTipProstoriOsnova.pas
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  DataOsnova, Db, DBTables, Wwtable;
+
+****** c:DataTipProstoriOsnova.pas
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  DataOsnova, DB, DBTables, Wwtable;
+
+******
+
+****** DataTipProstoriOsnova.pas
+  TdmTipProstoriOsnova = class(TdmOsnova)
+    tblTipprostori: TwwTable;
+    tblTipprostoriVRSTA_PROSTORA: TFloatField;
+    tblTipprostoriTIP_PROSTOR_ID: TFloatField;
+    tblTipprostoriNAZIV: TStringField;
+    tblTipprostoriST_LEZISC: TFloatField;
+    tblTipprostoriST_POM_LEZISC: TFloatField;
+    tblTipprostoriKATEGORIJA_ID: TFloatField;
+  private
+****** c:DataTipProstoriOsnova.pas
+  TdmTipProstoriOsnova = class(TdmOsnova)
+    tblTipProstori: TwwTable;
+    tblTipProstoriVRSTA_PROSTORA: TFloatField;
+    tblTipProstoriTIP_PROSTOR_ID: TFloatField;
+    tblTipProstoriNAZIV: TStringField;
+    tblTipProstoriST_LEZISC: TFloatField;
+    tblTipProstoriST_POM_LEZISC: TFloatField;
+    tblTipProstoriKATEGORIJA_ID: TFloatField;
+  private
+******
+
+****** DataTipProstoriOsnova.pas
+    { Public declarations }
+     function TipProstoraObstaja(VrstaProstora,TipProstora:Integer):Boolean;
+     function NazivTipaProstora(VrstaProstora,TipProstora:Integer):string;
+  end;
+****** c:DataTipProstoriOsnova.pas
+    { Public declarations }
+    function TipProstoraObstaja(VrstaProstora,TipProstora:Integer):Boolean;
+    function NazivTipaProstora(VrstaProstora,TipProstora:Integer):string;
+  end;
+******
+
+
+Primerjanje datotek DataValute.pas in c:DataValute.pas
+****** DataValute.pas
+    { Public declarations }
+  Function NazivIzValute(Sifra : Integer): String;
+  procedure GetImenaSortov(Prikaz:Variant;Seznam:TStringList);override;
+
+****** c:DataValute.pas
+    { Public declarations }
+
+******
+
+****** DataValute.pas
+
+procedure TdmValute.GetImenaSortov(Prikaz:Variant;Seznam:TStringList);
+{ napolni seznam z imeni sortov (npr. 'Sifra','Naziv') }
+begin
+  Seznam.Add('äifra=VALUTA_ID');
+  Seznam.Add('Naziv=NAZIV');
+  Seznam.Add('Oznaka=OZNAKA');
+end;
+
+Function TdmValute.NazivIzValute(Sifra : Integer): String;
+Begin
+if tblValute.Locate('VALUTA_ID', sifra, []) then
+   Result:=tblValuteOznaka.AsString + '-'+tblValuteNaziv.AsString
+else
+   Result:='';
+end;
+
+initialization
+  RegisterClass(TdmValute);
+
+****** c:DataValute.pas
+
+
+******
+
+
+Primerjanje datotek DataValuteOsnova.pas in c:DataValuteOsnova.pas
+****** DataValuteOsnova.pas
+    tblValuteTIP_PLACILO_ID: TFloatField;
+    sqlNazivValute: TQuery;
+    sqlNazivValuteVALUTA_ID: TFloatField;
+    sqlNazivValuteOZNAKA: TStringField;
+    sqlNazivValuteNAZIV: TStringField;
+    procedure dmOsnovaCreate(Sender: TObject);
+    procedure tblValuteNewRecord(DataSet: TDataSet);
+  private
+****** c:DataValuteOsnova.pas
+    tblValuteTIP_PLACILO_ID: TFloatField;
+    procedure dmOsnovaCreate(Sender: TObject);
+  private
+******
+
+****** DataValuteOsnova.pas
+
+procedure TdmValuteOsnova.tblValuteNewRecord(DataSet: TDataSet);
+begin
+  inherited;
+  tblValuteTIP_PLACILO_ID.AsInteger:=1;
+end;
+
+end.
+****** c:DataValuteOsnova.pas
+
+end.
+******
+
+
+Primerjanje datotek DataVrstePrometa.pas in c:DataVrstePrometa.pas
+****** DataVrstePrometa.pas
+    { Public declarations }
+//   function  Search(const SearchStr:string):Boolean;override;
+    { funkcija za iskanje. Postavi se na najblizji podatek.
+****** c:DataVrstePrometa.pas
+    { Public declarations }
+   function  Search(const SearchStr:string):Boolean;override;
+    { funkcija za iskanje. Postavi se na najblizji podatek.
+******
+
+****** DataVrstePrometa.pas
+
+(*
+function TdmVrstePrometa.Search(const SearchStr:string):Boolean;
+****** c:DataVrstePrometa.pas
+
+
+function TdmVrstePrometa.Search(const SearchStr:string):Boolean;
+******
+
+****** DataVrstePrometa.pas
+end;
+*)
+
+****** c:DataVrstePrometa.pas
+end;
+
+******
+
+****** DataVrstePrometa.pas
+  TekociPrikaz := 4;
+  OsnovnaTabela.IndexFieldNames:='SKUPINA_PROMETA_ID;VRSTA_PROMETA_ID';
+  OsnovnaTabela.SetRange([TekociPrikaz],[TekociPrikaz]);
+end;
+****** c:DataVrstePrometa.pas
+  TekociPrikaz := 4;
+  dmVrstePrometaOsnova.tblVrstePrometa.IndexFieldNames:='SKUPINA_PROMETA_ID;VRSTA_PROMETA_ID';
+  dmVrstePrometaOsnova.tblVrstePrometa.SetRange([TekociPrikaz],[TekociPrikaz]);
+end;
+******
+
+****** DataVrstePrometa.pas
+
+initialization
+  RegisterClass(TdmVrstePrometa);
+end.
+****** c:DataVrstePrometa.pas
+
+end.
+******
+
+
+Primerjanje datotek DataVrstePrometaOsnova.pas in c:DataVrstePrometaOsnova.pas
+****** DataVrstePrometaOsnova.pas
+    function NacinProdajeIzVrste(Vrsta:Integer):Integer;
+    function NazivIzVrste(Vrsta:Integer):String;
+  end;
+****** c:DataVrstePrometaOsnova.pas
+    function NacinProdajeIzVrste(Vrsta:Integer):Integer;
+  end;
+******
+
+****** DataVrstePrometaOsnova.pas
+
+function TdmVrstePrometaOsnova.NazivIzVrste(Vrsta:Integer):String;
+Begin
+  with dmVrstePrometaOsnova do
+      if tblVrstePrometa.Locate('SKUPINA_PROMETA_ID;VRSTA_PROMETA_ID',VarArrayOf([3,Vrsta]),[]) then
+         result:=tblVrstePrometaNaziv.AsString
+      else
+         result:='';
+end;
+
+function TdmVrstePrometaOsnova.NacinProdajeIzVrste(Vrsta:Integer):Integer;
+****** c:DataVrstePrometaOsnova.pas
+
+function TdmVrstePrometaOsnova.NacinProdajeIzVrste(Vrsta:Integer):Integer;
+******
+
+
+Primerjanje datotek DialogEmere.pas in c:DialogEmere.pas
+****** DialogEmere.pas
+
+initialization
+  RegisterClass(TdlgEmere);
+end.
+****** c:DialogEmere.pas
+
+end.
+******
+
+
+Primerjanje datotek DialogGosti.pas in c:DialogGosti.pas
+FC: ni mogoüe odpreti c:DialogGosti.pas - Take datoteke ali imenika ni
+
+Primerjanje datotek DialogOsebje.pas in c:DialogOsebje.pas
+****** DialogOsebje.pas
+
+initialization
+  RegisterClass(TdlgOsebje);
+end.
+****** c:DialogOsebje.pas
+
+end.
+******
+
+
+Primerjanje datotek DialogOsnovaZaUrnik.pas in c:DialogOsnovaZaUrnik.pas
+FC: ni mogoüe odpreti c:DialogOsnovaZaUrnik.pas - Take datoteke ali imenika ni
+
+Primerjanje datotek DialogPartner.pas in c:DialogPartner.pas
+FC: ni razlik
+
+Primerjanje datotek DialogPopusti.pas in c:DialogPopusti.pas
+****** DialogPopusti.pas
+
+initialization
+  RegisterClass(TdlgPopusti);
+end.
+****** c:DialogPopusti.pas
+
+end.
+******
+
+
+Primerjanje datotek DialogPoste.pas in c:DialogPoste.pas
+FC: ni razlik
+
+Primerjanje datotek DialogProvizije.pas in c:DialogProvizije.pas
+****** DialogProvizije.pas
+
+initialization
+  RegisterClass(TdlgProvizije);
+end.
+****** c:DialogProvizije.pas
+
+end.
+******
+
+
+Primerjanje datotek DialogSTRM.pas in c:DialogSTRM.pas
+****** DialogSTRM.pas
+
+initialization
+  RegisterClass(TdlgSTRM);
+end.
+****** c:DialogSTRM.pas
+
+end.
+******
+
+
+Primerjanje datotek DialogTarife.pas in c:DialogTarife.pas
+****** DialogTarife.pas
+
+initialization
+  RegisterClass(TdlgTarife);
+end.
+****** c:DialogTarife.pas
+
+end.
+******
+
+
+Primerjanje datotek DialogTecaji.pas in c:DialogTecaji.pas
+****** DialogTecaji.pas
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  DialogOsnova, wwdblook, StdCtrls, Mask, DBCtrls, Buttons, ExtCtrls,
+  ComCtrls, Db, DBTables;
+
+****** c:DialogTecaji.pas
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  DialogOsnova, StdCtrls, Buttons, ExtCtrls, ComCtrls, wwdblook, Mask,
+  DBCtrls, Db, DBTables;
+
+******
+
+****** DialogTecaji.pas
+    edValuta: TDBEdit;
+    cbValuta_id: TwwDBLookupCombo;
+    Label3: TLabel;
+****** c:DialogTecaji.pas
+    edValuta: TDBEdit;
+    Label3: TLabel;
+******
+
+****** DialogTecaji.pas
+    edNak: TDBEdit;
+    Label7: TLabel;
+    edProd: TDBEdit;
+    Label6: TLabel;
+****** c:DialogTecaji.pas
+    edNak: TDBEdit;
+    Label5: TLabel;
+    edNakc: TDBEdit;
+    Label6: TLabel;
+******
+
+****** DialogTecaji.pas
+    edBS: TDBEdit;
+    Label5: TLabel;
+    edNakc: TDBEdit;
+    edprodc: TDBEdit;
+    Label8: TLabel;
+    procedure FormShow(Sender: TObject);
+****** c:DialogTecaji.pas
+    edBS: TDBEdit;
+    Label7: TLabel;
+    edProd: TDBEdit;
+    Label8: TLabel;
+    edprodc: TDBEdit;
+    cbValuta_id: TwwDBLookupCombo;
+    procedure FormShow(Sender: TObject);
+******
+
+****** DialogTecaji.pas
+    procedure edValutaExit(Sender: TObject);
+    procedure edNakExit(Sender: TObject);
+    procedure edProdExit(Sender: TObject);
+    procedure cbValuta_idExit(Sender: TObject);
+  private
+****** c:DialogTecaji.pas
+    procedure edValutaExit(Sender: TObject);
+  private
+******
+
+****** DialogTecaji.pas
+{$R *.DFM}
+
+var
+ins : Boolean=False;
+
+****** c:DialogTecaji.pas
+{$R *.DFM}
+var
+  Ins:Boolean=False;
+
+******
+
+****** DialogTecaji.pas
+  if dmTecaji.tblTecaji.state = dsInsert then Begin {dovolimo ...}
+    edValuta.ReadOnly:=False;
+    cbValuta_id.ReadOnly:=False;
+    edEM.ReadOnly:=False;
+    ActiveControl:=edValuta;
+****** c:DialogTecaji.pas
+  if dmTecaji.tblTecaji.state = dsInsert then Begin {dovolimo ...}
+    edValuta.ReadOnly:=True;
+    cbValuta_id.ReadOnly:=True;
+    edEM.ReadOnly:=True;
+    ActiveControl:=edValuta;
+******
+
+****** DialogTecaji.pas
+  else Begin
+       edValuta.ReadOnly:=True;
+       cbValuta_id.ReadOnly:=True;
+       edEM.ReadOnly:=True;
+       ActiveControl:=edNak;
+****** c:DialogTecaji.pas
+  else Begin
+       edValuta.ReadOnly:=False;
+       cbValuta_id.ReadOnly:=False;
+       edEM.ReadOnly:=False;
+       ActiveControl:=edNak;
+******
+
+****** DialogTecaji.pas
+    end;
+
+end;
+****** c:DialogTecaji.pas
+    end;
+end;
+******
+
+****** DialogTecaji.pas
+  if key = vk_f2 then cbValuta_id.DropDown;
+
+end;
+****** c:DialogTecaji.pas
+  if key = vk_f2 then cbValuta_id.DropDown;
+//  if dmTecaji.state = dsInsert then
+end;
+******
+
+****** DialogTecaji.pas
+  if ins then
+  if dmValuteOsnova.tblValute.Locate('VALUTA_ID',dmTecaji.tblTecajiValuta_id.AsInteger,[]) then
+     dmTecaji.tblTecajiEM.AsInteger:=dmValuteOsnova.tblValuteEM.AsInteger;
+end;
+****** c:DialogTecaji.pas
+  if ins then
+      if dmValuteOsnova.tblValute.Locate('VALUTA_ID',dmTecaji.tblTecajiValuta_id.AsInteger,[]) then
+         dmTecaji.tblTecajiEM.AsString:=dmValuteOsnova.tblValuteEM.AsString;
+end;
+******
+
+****** DialogTecaji.pas
+
+procedure TdlgTecaji.edNakExit(Sender: TObject);
+begin
+  inherited;
+  IF  dmTecaji.tblTecajiNAK_TEC_CEK.AsFloat = 0 THEN
+     dmTecaji.tblTecajiNAK_TEC_CEK.AsFloat:=dmTecaji.tblTecajiNAK_TEC_EFE.AsFloat;
+end;
+
+procedure TdlgTecaji.edProdExit(Sender: TObject);
+begin
+  inherited;
+  IF dmTecaji.tblTecajiPRO_TEC_CEK.AsFloat = 0 THEN
+     dmTecaji.tblTecajiPRO_TEC_CEK.AsFloat:=dmTecaji.tblTecajiPRO_TEC_EFE.AsFloat;
+end;
+
+procedure TdlgTecaji.cbValuta_idExit(Sender: TObject);
+begin
+  inherited;
+  if dmTecaji.tblTecaji.state in [dsInsert, dsEdit] then
+     dmTecaji.tblTecajiEM.AsInteger:=dmValuteOsnova.tblValuteEM.AsInteger;
+
+end;
+
+initialization
+  RegisterClass(TdlgTecaji);
+
+end.
+****** c:DialogTecaji.pas
+
+end.
+******
+
+
+Primerjanje datotek DialogTecajnica.pas in c:DialogTecajnica.pas
+FC: ni mogoüe odpreti c:DialogTecajnica.pas - Take datoteke ali imenika ni
+
+Primerjanje datotek DialogtecajnicaKopiranje.pas in c:DialogtecajnicaKopiranje.pas
+****** DialogtecajnicaKopiranje.pas
+
+uses Windows, SysUtils, Dialogs, Classes, Graphics, Forms, Controls, StdCtrls, 
+  Buttons, ExtCtrls, wwdblook, Wwdbdlg, ComCtrls;
+****** c:DialogtecajnicaKopiranje.pas
+
+uses Windows, SysUtils, Classes, Graphics, Forms, Controls, StdCtrls, 
+  Buttons, ExtCtrls, wwdblook, Wwdbdlg, ComCtrls;
+******
+
+****** DialogtecajnicaKopiranje.pas
+    CancelBtn: TButton;
+    Label6: TLabel;
+****** c:DialogtecajnicaKopiranje.pas
+    CancelBtn: TButton;
+    Bevel1: TBevel;
+    Label6: TLabel;
+******
+
+****** DialogtecajnicaKopiranje.pas
+    edStTecajnice: TEdit;
+    Bevel1: TBevel;
+    procedure cbTecajnicaExit(Sender: TObject);
+****** c:DialogtecajnicaKopiranje.pas
+    edStTecajnice: TEdit;
+    procedure cbTecajnicaExit(Sender: TObject);
+******
+
+****** DialogtecajnicaKopiranje.pas
+    procedure OKBtnClick(Sender: TObject);
+    procedure FormKeyDown(Sender: TObject; var Key: Word;
+      Shift: TShiftState);
+  private
+****** c:DialogtecajnicaKopiranje.pas
+    procedure OKBtnClick(Sender: TObject);
+  private
+******
+
+****** DialogtecajnicaKopiranje.pas
+       Pomt : Integer;
+begin
+****** c:DialogtecajnicaKopiranje.pas
+       Pomt : Integer;
+
+begin
+******
+
+****** DialogtecajnicaKopiranje.pas
+  except
+     ShowMessage('Napaka pri kopiranju');
+//     Abort;
+****** c:DialogtecajnicaKopiranje.pas
+  except
+//     Abort;
+******
+
+****** DialogtecajnicaKopiranje.pas
+        except
+          ShowMessage('Napaka pri zapisu');
+        end;
+****** c:DialogtecajnicaKopiranje.pas
+        except
+        end;
+******
+
+****** DialogtecajnicaKopiranje.pas
+  end;{while}
+  Close;
+end;
+****** c:DialogtecajnicaKopiranje.pas
+  end;{while}
+end;
+******
+
+****** DialogtecajnicaKopiranje.pas
+
+procedure TdlgKopiranjeT.FormKeyDown(Sender: TObject; var Key: Word;
+  Shift: TShiftState);
+begin
+  if key=vk_f2 then begin
+     Key:=0;
+     cbTecajnica.DropDown;
+  end;
+  if key=vk_return then begin
+     Key:=0;
+     ModalResult:=mrOK;
+  end;
+end;
+
+
+end.
+****** c:DialogtecajnicaKopiranje.pas
+
+end.
+******
+
+
+Primerjanje datotek DialogTipPartnerji.pas in c:DialogTipPartnerji.pas
+****** DialogTipPartnerji.pas
+
+initialization
+  RegisterClass(TdlgTipPartnerji);
+end.
+****** c:DialogTipPartnerji.pas
+
+end.
+******
+
+
+Primerjanje datotek DialogUrnikTerminov.pas in c:DialogUrnikTerminov.pas
+FC: ni mogoüe odpreti c:DialogUrnikTerminov.pas - Take datoteke ali imenika ni
+
+Primerjanje datotek DialogValute.pas in c:DialogValute.pas
+****** DialogValute.pas
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  DialogOsnova, StdCtrls, Buttons, ExtCtrls, ComCtrls, Mask, DBCtrls,
+  wwdbedit, Wwdotdot, Wwdbcomb;
+
+****** c:DialogValute.pas
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  DialogOsnova, StdCtrls, Buttons, ExtCtrls, ComCtrls, Mask, DBCtrls;
+
+******
+
+****** DialogValute.pas
+    Label5: TLabel;
+    cbTipPlacilo: TwwDBComboBox;
+    procedure DBEdit1KeyDown(Sender: TObject; var Key: Word;
+      Shift: TShiftState);
+  private
+****** c:DialogValute.pas
+    Label5: TLabel;
+    DBEdit5: TDBEdit;
+  private
+******
+
+****** DialogValute.pas
+
+procedure TdlgValute.DBEdit1KeyDown(Sender: TObject; var Key: Word;
+  Shift: TShiftState);
+begin
+  inherited;
+//  IF KEY=VK_F2 THEN
+
+end;
+initialization
+  RegisterClass(TdlgValute);
+
+end.
+****** c:DialogValute.pas
+
+end.
+******
+
+
+Primerjanje datotek DialogVrstePrometa.pas in c:DialogVrstePrometa.pas
+****** DialogVrstePrometa.pas
+    { Public declarations }
+  end;
+****** c:DialogVrstePrometa.pas
+    { Public declarations }
+     procedure PoveziZDM;override;
+  end;
+******
+
+****** DialogVrstePrometa.pas
+
+{$R *.DFM}
+****** c:DialogVrstePrometa.pas
+
+uses DataVrstePrometa;
+
+{$R *.DFM}
+******
+
+****** DialogVrstePrometa.pas
+
+initialization
+  RegisterClass(TdlgVrstePrometa);
+end.
+****** c:DialogVrstePrometa.pas
+
+procedure TdlgVrstePrometa.PoveziZDM;
+begin
+  FDataModule := dmVrstePrometa;
+end;
+
+end.
+******
+
+
+Primerjanje datotek FormDelam.pas in c:FormDelam.pas
+FC: ni mogoüe odpreti c:FormDelam.pas - Take datoteke ali imenika ni
+
+Primerjanje datotek FormDrzave.pas in c:FormDrzave.pas
+FC: ni mogoüe odpreti c:FormDrzave.pas - Take datoteke ali imenika ni
+
+Primerjanje datotek FormEmere.pas in c:FormEmere.pas
+****** FormEmere.pas
+
+initialization
+  RegisterClass(TfrmEmere);
+end.
+****** c:FormEmere.pas
+
+end.
+******
+
+
+Primerjanje datotek FormGosti.pas in c:FormGosti.pas
+FC: ni mogoüe odpreti c:FormGosti.pas - Take datoteke ali imenika ni
+
+Primerjanje datotek FormJezikovneSkupine.pas in c:FormJezikovneSkupine.pas
+FC: ni razlik
+
+Primerjanje datotek FormObcine.pas in c:FormObcine.pas
+FC: ni mogoüe odpreti c:FormObcine.pas - Take datoteke ali imenika ni
+
+Primerjanje datotek FormObdelava.pas in c:FormObdelava.pas
+FC: ni razlik
+
+Primerjanje datotek FormOsebje.pas in c:FormOsebje.pas
+****** FormOsebje.pas
+
+initialization
+  RegisterClass(TfrmOsebje);
+end.
+****** c:FormOsebje.pas
+
+end.
+******
+
+
+Primerjanje datotek FormOsnovaZaUrnik.pas in c:FormOsnovaZaUrnik.pas
+FC: ni mogoüe odpreti c:FormOsnovaZaUrnik.pas - Take datoteke ali imenika ni
+
+Primerjanje datotek FormPartner.pas in c:FormPartner.pas
+FC: ni razlik
+
+Primerjanje datotek FormPopusti.pas in c:FormPopusti.pas
+FC: ni razlik
+
+Primerjanje datotek FormPoste.pas in c:FormPoste.pas
+FC: ni razlik
+
+Primerjanje datotek FormPrijava.pas in c:FormPrijava.pas
+FC: ni razlik
+
+Primerjanje datotek FormProstori.pas in c:FormProstori.pas
+FC: ni razlik
+
+Primerjanje datotek FormProvizije.pas in c:FormProvizije.pas
+FC: ni razlik
+
+Primerjanje datotek FormSpremembaGesla.pas in c:FormSpremembaGesla.pas
+FC: ni razlik
+
+Primerjanje datotek FormStrm.pas in c:FormStrm.pas
+****** FormStrm.pas
+
+initialization
+  RegisterClass(TfrmSTRM);
+end.
+****** c:FormStrm.pas
+
+end.
+******
+
+
+Primerjanje datotek FormTarife.pas in c:FormTarife.pas
+****** FormTarife.pas
+
+initialization
+  RegisterClass(TfrmTarife);
+end.
+****** c:FormTarife.pas
+
+end.
+******
+
+
+Primerjanje datotek FormTecaji.pas in c:FormTecaji.pas
+****** FormTecaji.pas
+  FormOsnova, StdCtrls, Buttons, Grids, DBGrids, DBCtrls, ExtCtrls,
+  ComCtrls, wwdblook, Wwkeycb, Mask, wwidlg;
+
+****** c:FormTecaji.pas
+  FormOsnova, StdCtrls, Buttons, Grids, DBGrids, DBCtrls, ExtCtrls,
+  ComCtrls, wwdblook, Wwkeycb, Mask;
+
+******
+
+****** FormTecaji.pas
+  TfrmTecaji = class(TfrmOsnova)
+    Label1: TLabel;
+****** c:FormTecaji.pas
+  TfrmTecaji = class(TfrmOsnova)
+    cbTecajnica_id: TwwDBLookupCombo;
+    Label1: TLabel;
+******
+
+****** FormTecaji.pas
+    edOpomba: TDBEdit;
+    Label8: TLabel;
+****** c:FormTecaji.pas
+    edOpomba: TDBEdit;
+    btnNewTecajnica: TSpeedButton;
+    Label6: TLabel;
+    btnEditTecajnica: TSpeedButton;
+    Label7: TLabel;
+    Label8: TLabel;
+******
+
+****** FormTecaji.pas
+    btnKopiT: TSpeedButton;
+    IsciTecajnica: TwwLookupDialog;
+    EditTecajnica: TEdit;
+    Panel1: TPanel;
+    btnTecajnica: TSpeedButton;
+    Label6: TLabel;
+    procedure FormShow(Sender: TObject);
+****** c:FormTecaji.pas
+    btnKopiT: TSpeedButton;
+    procedure FormShow(Sender: TObject);
+******
+
+****** FormTecaji.pas
+    procedure btnNewTecajnicaClick(Sender: TObject);
+    procedure btnKopiTClick(Sender: TObject);
+    procedure EditTecajnicaKeyDown(Sender: TObject; var Key: Word;
+      Shift: TShiftState);
+    procedure EditTecajnicaExit(Sender: TObject);
+    procedure btnEditClick(Sender: TObject);
+  private
+****** c:FormTecaji.pas
+    procedure btnNewTecajnicaClick(Sender: TObject);
+    procedure btnEditTecajnicaClick(Sender: TObject);
+    procedure cbTecajnica_idExit(Sender: TObject);
+    procedure btnKopiTClick(Sender: TObject);
+  private
+******
+
+****** FormTecaji.pas
+uses DataTecaji, DataTecajnica, DataTecajnicaOsnova, DataValute,
+  DialogTecaji, DialogtecajnicaKopiranje, DialogTecajnica;
+
+****** c:FormTecaji.pas
+uses DataTecaji, DataTecajnica, DataTecajnicaOsnova, DataValute,
+  DialogTecaji, DialogtecajnicaKopiranje;
+
+******
+
+****** FormTecaji.pas
+  dmTecaji.TekociPrikaz:=dmTecajnica.tblTecajnicaTecajnica_id.AsInteger;
+  editTecajnica.Text:=IntToStr(dmTecajnica.tblTecajnicaTecajnica_id.AsInteger);
+//  ActiveControl:=cbTecajnica_id;
+****** c:FormTecaji.pas
+  dmTecaji.TekociPrikaz:=dmTecajnica.tblTecajnicaTecajnica_id.AsInteger;
+//  ActiveControl:=cbTecajnica_id;
+******
+
+****** FormTecaji.pas
+  if key = VK_F3 then Begin
+     ActiveControl:=grd;
+****** c:FormTecaji.pas
+  if key = VK_F3 then Begin
+     ActiveControl:=cbTecajnica_id;
+     cbTecajnica_id.DropDown;
+  end;
+  if key = VK_F2 then Begin
+//     ActiveControl:=edValuta;
+  end;
+  if key = VK_RETURN then Begin
+//     dmTecaji.tblTecaji.wwFindKey([dmTecajnica.tblTecajnicaTecajnica_id.AsInteger,StrToInt(edValuta.Text)]);
+     ActiveControl:=grd;
+******
+
+****** FormTecaji.pas
+  end;
+  if key = VK_F5 then Begin
+     btnTecajnica.Click;
+  end;
+  if key = VK_F10 then Begin
+     btnKopiT.Click;
+     ActiveControl:=grd;
+  end;
+  if (key = VK_F2) and (ActiveControl <> grd) then Begin
+     key:= 0;
+     if IsciTecajnica.Execute then
+        EditTecajnica.Text:=IntToStr(dmTecajnicaOsnova.tblTecajnicaTecajnica_id.AsInteger);
+  end;
+  if key = VK_RETURN then Begin
+     ActiveControl:=grd;
+  end;
+end;
+****** c:FormTecaji.pas
+  end;
+end;
+******
+
+****** FormTecaji.pas
+  dmTecajnica.tblTecajnica.Insert;
+//  dlgTecaji.Show;
+end;
+****** c:FormTecaji.pas
+  dmTecajnica.tblTecajnica.Insert;
+  dlgTecaji.Show;
+end;
+******
+
+****** FormTecaji.pas
+
+
+procedure TfrmTecaji.btnKopiTClick(Sender: TObject);
+begin
+****** c:FormTecaji.pas
+
+procedure TfrmTecaji.btnEditTecajnicaClick(Sender: TObject);
+begin
+******
+
+****** FormTecaji.pas
+  inherited;
+  dlgKopiranjeT.ShowModal;
+  dmTecajnica.tblTecajnica.Last;
+  dmTecaji.TekociPrikaz:=dmTecajnica.tblTecajnicaTecajnica_id.AsInteger;
+  editTecajnica.Text:=IntToStr(dmTecajnica.tblTecajnicaTecajnica_id.AsInteger);
+  frmTecaji.Refresh;
+  ActiveControl:=edBanka;
+end;
+****** c:FormTecaji.pas
+  inherited;
+  dmTecajnica.tblTecajnica.Edit;
+  dlgTecaji.Show;
+end;
+******
+
+****** FormTecaji.pas
+
+procedure TfrmTecaji.EditTecajnicaKeyDown(Sender: TObject; var Key: Word;
+  Shift: TShiftState);
+begin
+****** c:FormTecaji.pas
+
+
+
+
+procedure TfrmTecaji.cbTecajnica_idExit(Sender: TObject);
+begin
+******
+
+****** FormTecaji.pas
+  inherited;
+  if key = VK_F3 then Begin
+     key:=0;
+     ActiveControl:=grd;
+  end;
+  if key = VK_F10 then Begin
+     key:=0;
+     btnKopiT.Click;
+     ActiveControl:=grd;
+  end;
+  if key = VK_F2 then Begin
+     key:= 0;
+     if IsciTecajnica.Execute then Begin
+        EditTecajnica.Text:=IntToStr(dmTecajnicaOsnova.tblTecajnicaTecajnica_id.AsInteger);
+     end;
+  end;
+  if key = VK_RETURN then Begin
+     ActiveControl:=grd;
+     key:=0;
+  end;
+end;
+****** c:FormTecaji.pas
+  inherited;
+  dmTecaji.TekociPrikaz:=dmTecajnica.tblTecajnicaTecajnica_id.AsInteger;
+end;
+******
+
+****** FormTecaji.pas
+
+procedure TfrmTecaji.EditTecajnicaExit(Sender: TObject);
+begin
+****** c:FormTecaji.pas
+
+procedure TfrmTecaji.btnKopiTClick(Sender: TObject);
+begin
+******
+
+****** FormTecaji.pas
+  inherited;
+  dmTecaji.TekociPrikaz:=StrToInt(EditTecajnica.text);
+  dmTecajnica.tblTecajnica.Locate('TECAJNICA_ID',dmTecaji.TekociPrikaz,[])
+end;
+****** c:FormTecaji.pas
+  inherited;
+  dlgKopiranjeT.ShowModal;
+  frmTecaji.Refresh;
+end;
+******
+
+****** FormTecaji.pas
+
+
+
+
+
+
+procedure TfrmTecaji.btnEditClick(Sender: TObject);
+begin
+  dlgTecajnica.show;
+end;
+
+
+end.
+****** c:FormTecaji.pas
+
+end.
+******
+
+
+Primerjanje datotek FormTipGosti.pas in c:FormTipGosti.pas
+FC: ni razlik
+
+Primerjanje datotek FormTipPartnerji.pas in c:FormTipPartnerji.pas
+****** FormTipPartnerji.pas
+
+initialization
+  RegisterClass(TfrmTipPartnerji);
+end.
+****** c:FormTipPartnerji.pas
+
+end.
+******
+
+
+Primerjanje datotek FormTipProstori.pas in c:FormTipProstori.pas
+FC: ni razlik
+
+Primerjanje datotek FormUrnikTerminov.pas in c:FormUrnikTerminov.pas
+FC: ni mogoüe odpreti c:FormUrnikTerminov.pas - Take datoteke ali imenika ni
+
+Primerjanje datotek FormValute.pas in c:FormValute.pas
+****** FormValute.pas
+
+initialization
+  RegisterClass(TfrmValute);
+end.
+****** c:FormValute.pas
+
+end.
+******
+
+
+Primerjanje datotek FormVrstePrometa.pas in c:FormVrstePrometa.pas
+****** FormVrstePrometa.pas
+    { Public declarations }
+  end;
+****** c:FormVrstePrometa.pas
+    { Public declarations }
+    procedure PoveziZDMinDlg;override;
+  end;
+******
+
+****** FormVrstePrometa.pas
+
+{$R *.DFM}
+****** c:FormVrstePrometa.pas
+
+uses DataVrstePrometa, DialogVrstePrometa;
+
+{$R *.DFM}
+******
+
+****** FormVrstePrometa.pas
+
+initialization
+  RegisterClass(TfrmVrstePrometa);
+end.
+****** c:FormVrstePrometa.pas
+
+procedure TfrmVrstePrometa.PoveziZDMinDlg;
+begin
+  FDataModule := dmVrstePrometa;
+  FDialog     := dlgVrstePrometa;
+end;
+
+end.
+******
+
+
+Primerjanje datotek FrmPartnerOracle.pas in c:FrmPartnerOracle.pas
+FC: ni razlik
+
+Primerjanje datotek Globals.pas in c:Globals.pas
+FC: ni razlik
+
+Primerjanje datotek MAIN.PAS in c:MAIN.PAS
+FC: ni razlik
+
+Primerjanje datotek MAINosnova.PAS in c:MAINosnova.PAS
+FC: ni razlik
+
+Primerjanje datotek QRFormList.pas in c:QRFormList.pas
+FC: ni razlik
+
+Primerjanje datotek QRFormOsnova.pas in c:QRFormOsnova.pas
+FC: ni razlik
+
+Primerjanje datotek recerror.pas in c:recerror.pas
+FC: ni mogoüe odpreti c:recerror.pas - Take datoteke ali imenika ni
+

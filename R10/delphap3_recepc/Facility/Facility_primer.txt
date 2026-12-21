@@ -1,0 +1,17 @@
+var
+
+ ws : ISvcROS;
+ Frezervacija : ReservationTp;
+ Fodgovor : ResponseType;
+ Fnapaka : string;
+
+Begin
+
+  ws:=GetISvcROS;
+  Frezervacija:=ReservationTp.create;
+  Frezervacija.adults:='test';
+
+  Fodgovor:=ResponseType2.create;
+  Fodgovor:=GetISvcROS.FacilitySiReservation(Frezervacija);
+  ShowMessage(Fodgovor.fault);  //èe je '' je ok  .. èe ni prazen javbui napako in veš da ni knjiženo
+

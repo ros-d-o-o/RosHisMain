@@ -1,0 +1,69 @@
+Create Table Tip_Gost_popust
+( Tip_Gost_Id			number( 4 )			not null,
+  Popust_Id			number( 7 )			not null ) tablespace rcp0_data
+
+
+create unique index IN00_Tip_Gost_popust on Tip_Gost_popust
+ ( Tip_Gost_Id, Popust_Id ) tablespace rcp0_INDX
+
+
+Create Table Tip_Gost_Tip_Gost
+( Tip_Gost_Id			number( 4 )			not null,
+  PTip_Gost_Id			number( 4 )			not null ) tablespace rcp0_data
+
+
+create unique index IN00_Tip_Gost_Tip_Gost on Tip_Gost_Tip_Gost
+ ( Tip_Gost_Id, PTip_Gost_Id ) tablespace rcp0_INDX
+
+
+Create Table Prijava_TipGost
+ ( Prijava_id		number( 7 )		not null,
+   Tip_Gost_Id		number( 4 )		not null  ) tablespace rcp0_data
+
+
+create unique index IN00_Prijava_TipGost on Prijava_TipGost
+ ( Prijava_id,Tip_Gost_Id ) tablespace rcp0_INDX
+
+ALTER TABLE SINT_STORITVE ADD (KATEGORIJA_ID number( 7 ) null);
+
+
+ALTER TABLE TIP_GOST ADD (MaxPop_H number( 5,2 ) null, MaxPop_D	number( 5,2 ) null, MaxPop_Z number( 5,2 ) null);
+
+
+ALTER TABLE TIP_PROGRAM ADD (STORITEV_ID_ZDR number( 7 ) null);
+
+
+ALTER TABLE TIP_GOST ADD (OPROSCEN varchar2(1) null);
+
+ALTER TABLE TIP_PROGRAM ADD (OPROSCEN varchar2(1) null);
+
+ALTER TABLE RACUNI ADD (OPOMBA varchar2(150) null);
+
+ALTER TABLE REZERVACIJA ADD (NAS_ZNAK varchar2(20) null);
+
+ALTER TABLE REZERVACIJA MODIFY (EMAIL varchar2(50));
+
+Create Table PLACANE_STOR
+( OBRAT_ID		number( 7 )			not null,
+  DATUM			date				not null,
+  POZICIJA		number( 7 )			not null,  
+  KATEGORIJA		number( 7 )			not null,
+  GOT_NEGOT		number( 4 )			not null,
+  VRSTA_STORITVE    	number( 2 )			not null,
+  STORITEV_ID       	number( 7 )			not null,
+  KOLICINA          	number( 14,2 )			null,
+  CENA			number( 14,2 )			null,
+  ZNESEK		number( 14,2 )			null,
+  POPUST		number( 14,2 )			null,
+  DAVEK			number( 14,2 )			null) tablespace rcp0_data
+
+
+create unique index IN00_PLACANE_STOR on PLACANE_STOR
+ ( OBRAT_ID, DATUM, POZICIJA ) tablespace rcp0_indx
+
+ALTER TABLE GOST ADD (PRIIMEK varchar2(40) null, IME varchar2(40) null);
+
+
+ALTER TABLE REZERV_DOLOCILA ADD (OPOMBA_Z varchar2(150) null, URA_PRIHODA date null);
+
+ALTER TABLE REZERV_STORITVE ADD (PLACNIK varchar2(3) null);

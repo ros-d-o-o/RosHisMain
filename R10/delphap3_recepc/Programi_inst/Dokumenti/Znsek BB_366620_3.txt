@@ -1,0 +1,239 @@
+select sum(VR) VR,
+       sum(N_VR) N_VR
+from (
+select B.RACUN_ID, B.RACUN_ZAP, 
+       B.VRSTA_STORITVE, B.STORITEV_ID,
+       S.NAZIV,
+       sum(B.KOLICINA) KOLICINA,
+       sum(B.KOLICINA * B.CENA) VR,
+       sum(B.KOLICINA * B.N_CENA) N_VR 
+from (
+select A.RACUN_ID, A.RACUN_ZAP, 
+       A.VRSTA_STORITVE, A.STORITEV_ID, A.CENA_BIV, 
+       A.KOLICINA, A.DATUM,   
+       sum(A.CENA) CENA, 
+       sum(A.CENA * 
+           (100-(P1 + (P2*(100-P1)/100) + (P3*(100-P1)/100*(100-P2)/100) + (P4*(100-P3)/100*(100-P2)/100*(100-P1)/100))) / 100) as N_CENA
+from (
+select RS.RACUN_ID, RS.RACUN_ZAP, RS.VRSTA_STORITVE, RS.STORITEV_ID, RS.KOLICINA, RS.CENA_SIT CENA_BIV, RS.DATUM,   
+       CS.KOLICINA CS_KOL, CS.PER_STAY,
+       CSVR.CENA,
+       case when P1.STATUS is not null then R.PROC_POPUST_1 else 0 end P1,
+       case when P2.STATUS is not null then R.PROC_POPUST_2 else 0 end P2,
+       case when P3.STATUS is not null then R.PROC_POPUST_3 else 0 end P3,
+       case when P4.STATUS is not null then R.PROC_POPUST_4 else 0 end P4
+from RACUN_STORITVE RS
+     inner join PRIJAVA P on P.PRIJAVA_ID = RS.PRIJAVA_ID
+     inner join CENIK_SEST CS on CS.CENIK_AI = RS.CENIK_AI
+                             and CS.VRSTA_STORITVE in (1,2,5)
+     inner join CENIK_SESTAV_VR CSVR on CSVR.SES_CENIK_AI = CS.SES_CENIK_AI
+     inner join STORITEV S on S.VRSTA_STORITVE = CS.VRSTA_STORITVE and S.STORITEV_ID = CS.STORITEV_ID
+                          and ((S.VRSTA_STORITVE = 1) OR
+                               (S.VRSTA_STORITVE = 2 and S.TIP_OBROK = 'Z') OR
+                               (S.VRSTA_STORITVE = 5 and CS.PER_STAY=1 and Trunc(P.DAT_PRI)<>RS.DATUM)) 
+     inner join RACUNI R on R.RACUN_ID = RS.RACUN_ID AND R.RACUN_ZAP = RS.RACUN_ZAP
+     left outer join POPUST P1 on P1.POPUST_ID = R.POPUST_ID_1
+                              and P1.STATUS = 3                     
+     left outer join POPUST P2 on P2.POPUST_ID = R.POPUST_ID_2
+                              and P2.STATUS = 3                     
+     left outer join POPUST P3 on P3.POPUST_ID = R.POPUST_ID_3
+                              and P3.STATUS = 3                     
+     left outer join POPUST P4 on P4.POPUST_ID = R.POPUST_ID_4
+                              and P4.STATUS = 3                     
+where RS.RACUN_ID = 179448 and RS.RACUN_ZAP=0
+  and RS.VRSTA_STORITVE=3
+) A
+group by A.RACUN_ID, A.RACUN_ZAP, 
+       A.VRSTA_STORITVE, A.STORITEV_ID, A.CENA_BIV, A.KOLICINA, A.DATUM
+) B left outer join STORITEV S on S.STORITEV_ID = B.STORITEV_ID AND S.VRSTA_STORITVE = B.VRSTA_STORITVE
+group by B.RACUN_ID, B.RACUN_ZAP, 
+         B.VRSTA_STORITVE, B.STORITEV_ID, S.NAZIV
+) C; 
+
+---------------
+
+select sum(VR) VR,
+       sum(N_VR) N_VR
+from (
+--
+select B.VRSTA_STORITVE, B.STORITEV_ID,
+       S.NAZIV,
+       sum(B.KOLICINA) KOLICINA,
+       sum(B.KOLICINA * B.CENA) VR,
+       sum(B.KOLICINA * B.N_CENA) N_VR 
+from (
+select A.VRSTA_STORITVE, A.STORITEV_ID, A.CENA_BIV, 
+       A.KOLICINA, A.DATUM,   
+       sum(A.CENA) CENA, 
+       sum(A.N_CENA) N_CENA 
+from (
+select RS.VRSTA_STORITVE, RS.STORITEV_ID, Trunc(RS.DAT_KON)-Trunc(RS.DAT_ZAC) as KOLICINA, RS.CENA_SIT CENA_BIV, RS.DAT_ZAC DATUM,   
+       CS.KOLICINA CS_KOL, CS.PER_STAY,
+       CSVR.CENA,
+       CSVR.CENA * (100 - coalesce(REZERV_POPUST.POPUST,0)) / 100 as N_CENA
+from PREMESTITEV RS
+     inner join PRIJAVA P on P.PRIJAVA_ID = RS.PRIJAVA_ID
+     inner join CENIK_SEST CS on CS.CENIK_AI = RS.CENIK_AI
+                             and CS.VRSTA_STORITVE in (1,2,5)
+     inner join CENIK_SESTAV_VR CSVR on CSVR.SES_CENIK_AI = CS.SES_CENIK_AI
+     inner join STORITEV S on S.VRSTA_STORITVE = CS.VRSTA_STORITVE and S.STORITEV_ID = CS.STORITEV_ID
+                          and ((S.VRSTA_STORITVE = 1) OR
+                               (S.VRSTA_STORITVE = 2 and S.TIP_OBROK = 'Z') OR
+                               (S.VRSTA_STORITVE = 5 and CS.PER_STAY=1 and Trunc(P.DAT_PRI)<>Trunc(RS.DAT_ZAC))) 
+     left outer join 
+     ( select REZERVACIJA_ID,
+              P1 + (P2*(100-P1)/100) + (P3*(100-P1)/100*(100-P2)/100) + (P4*(100-P3)/100*(100-P2)/100*(100-P1)/100) as Popust
+       from (
+       select REZERVACIJA_ID,
+              sum(case when POZICIJA=1 then ODSTOTEK else 0 end) as P1,
+              sum(case when POZICIJA=2 then ODSTOTEK else 0 end) as P2,
+              sum(case when POZICIJA=3 then ODSTOTEK else 0 end) as P3,
+              sum(case when POZICIJA=4 then ODSTOTEK else 0 end) as P4
+       from (
+       select REZERV_POPUSTI.POG_REZ_ID as REZERVACIJA_ID, REZERV_POPUSTI.DOLOCILO_ID,
+              REZERV_POPUSTI.POPUST_ID, REZERV_POPUSTI.ODSTOTEK, REZERV_POPUSTI.ZNESEK, REZERV_POPUSTI.VALUTA_ID, REZERV_POPUSTI.POZICIJA
+       from REZERV_POPUSTI,POPUST
+       where REZERV_POPUSTI.POPUST_ID = POPUST.POPUST_ID
+         and POPUST.VRSTA = 'R'
+         and POPUST.STATUS = 3
+       ) A
+       group by REZERVACIJA_ID
+       ) B
+      ) REZERV_POPUST on REZERV_POPUST.REZERVACIJA_ID = P.REZERVACIJA_ID
+where RS.PRIJAVA_ID = 375720 
+  and RS.VRSTA_STORITVE=3
+) A
+group by A.VRSTA_STORITVE, A.STORITEV_ID, A.CENA_BIV, A.KOLICINA, A.DATUM
+) B left outer join STORITEV S on S.STORITEV_ID = B.STORITEV_ID AND S.VRSTA_STORITVE = B.VRSTA_STORITVE
+group by B.VRSTA_STORITVE, B.STORITEV_ID, S.NAZIV
+--
+) C; 
+
+
+---------------
+
+select sum(VR) VR,
+       sum(N_VR) N_VR
+from (
+--
+select B.VRSTA_STORITVE, B.STORITEV_ID,
+       S.NAZIV,
+       sum(B.KOLICINA) KOLICINA,
+       sum(B.KOLICINA * B.CENA) VR,
+       sum(B.KOLICINA * B.N_CENA) N_VR 
+from (
+select A.VRSTA_STORITVE, A.STORITEV_ID, A.CENA_BIV, 
+       A.KOLICINA, A.DATUM,   
+       sum(A.CENA) CENA, 
+       sum(A.N_CENA) N_CENA 
+from (
+select RS.VRSTA_STORITVE, RS.STORITEV_ID, RS.KOLICINA as KOLICINA, RS.CENA CENA_BIV, RS.DATUM,   
+       CS.KOLICINA CS_KOL, CS.PER_STAY,
+       CSVR.CENA,
+       CSVR.CENA * (100 - coalesce(REZERV_POPUST.POPUST,0)) / 100 as N_CENA
+from REZERV_STORITVE_DNEVNI RS
+     inner join REZERV_DOLOCILA RD on RD.REZERVACIJA_ID = RS.REZERVACIJA_ID
+                                  and RD.DOLOCILO_ID = RS.DOLOCILO_ID 
+     inner join CENIK_SEST CS on CS.CENIK_AI = RS.CENIK_AI
+                             and CS.VRSTA_STORITVE in (1,2,5)
+     inner join CENIK_SESTAV_VR CSVR on CSVR.SES_CENIK_AI = CS.SES_CENIK_AI
+     inner join STORITEV S on S.VRSTA_STORITVE = CS.VRSTA_STORITVE and S.STORITEV_ID = CS.STORITEV_ID
+                          and ((S.VRSTA_STORITVE = 1) OR
+                               (S.VRSTA_STORITVE = 2 and S.TIP_OBROK = 'Z') OR
+                               (S.VRSTA_STORITVE = 5 and CS.PER_STAY=1 and RD.DATUM_ZAC<>RS.DATUM)) 
+     left outer join 
+     ( select REZERVACIJA_ID,
+              P1 + (P2*(100-P1)/100) + (P3*(100-P1)/100*(100-P2)/100) + (P4*(100-P3)/100*(100-P2)/100*(100-P1)/100) as Popust
+       from (
+       select REZERVACIJA_ID,
+              sum(case when POZICIJA=1 then ODSTOTEK else 0 end) as P1,
+              sum(case when POZICIJA=2 then ODSTOTEK else 0 end) as P2,
+              sum(case when POZICIJA=3 then ODSTOTEK else 0 end) as P3,
+              sum(case when POZICIJA=4 then ODSTOTEK else 0 end) as P4
+       from (
+       select REZERV_POPUSTI.POG_REZ_ID as REZERVACIJA_ID, REZERV_POPUSTI.DOLOCILO_ID,
+              REZERV_POPUSTI.POPUST_ID, REZERV_POPUSTI.ODSTOTEK, REZERV_POPUSTI.ZNESEK, REZERV_POPUSTI.VALUTA_ID, REZERV_POPUSTI.POZICIJA
+       from REZERV_POPUSTI,POPUST
+       where REZERV_POPUSTI.POPUST_ID = POPUST.POPUST_ID
+         and POPUST.VRSTA = 'R'
+         and POPUST.STATUS = 3
+       ) A
+       group by REZERVACIJA_ID
+       ) B
+      ) REZERV_POPUST on REZERV_POPUST.REZERVACIJA_ID = RD.REZERVACIJA_ID
+where RS.REZERVACIJA_ID = 366597 
+  and RS.VRSTA_STORITVE=3
+) A
+group by A.VRSTA_STORITVE, A.STORITEV_ID, A.CENA_BIV, A.KOLICINA, A.DATUM
+) B left outer join STORITEV S on S.STORITEV_ID = B.STORITEV_ID AND S.VRSTA_STORITVE = B.VRSTA_STORITVE
+group by B.VRSTA_STORITVE, B.STORITEV_ID, S.NAZIV
+--
+) C; 
+
+
+-------------------
+
+select sum(VR) VR,
+       sum(N_VR) N_VR
+from (
+--
+select B.VRSTA_STORITVE, B.STORITEV_ID,
+       S.NAZIV,
+       sum(B.KOLICINA) KOLICINA,
+       sum(B.KOLICINA * B.CENA) VR,
+       sum(B.KOLICINA * B.N_CENA) N_VR 
+from (
+select A.VRSTA_STORITVE, A.STORITEV_ID, A.CENA_BIV, 
+       A.KOLICINA,    
+       sum(A.CENA) CENA, 
+       sum(A.N_CENA) N_CENA 
+from (
+select RS.VRSTA_STORITVE, RS.STORITEV_ID, RD.DATUM_KON-RD.DATUM_ZAC as KOLICINA, RS.CENA CENA_BIV, --RS.DATUM,   
+       CS.KOLICINA CS_KOL, 
+       CSVR.CENA,
+       CSVR.CENA * (100 - coalesce(REZERV_POPUST.POPUST,0)) / 100 as N_CENA
+from REZERV_STORITVE RS
+     inner join REZERV_DOLOCILA RD on RD.REZERVACIJA_ID = RS.REZERVACIJA_ID
+                                  and RD.DOLOCILO_ID = RS.DOLOCILO_ID 
+     inner join CENIK_SEST CS on CS.CENIK_AI = RS.CENIK_AI
+                             and CS.VRSTA_STORITVE in (1,2)
+     inner join CENIK_SESTAV_VR CSVR on CSVR.SES_CENIK_AI = CS.SES_CENIK_AI
+     inner join STORITEV S on S.VRSTA_STORITVE = CS.VRSTA_STORITVE and S.STORITEV_ID = CS.STORITEV_ID
+                          and ((S.VRSTA_STORITVE = 1) OR
+                               (S.VRSTA_STORITVE = 2 and S.TIP_OBROK = 'Z')) 
+     left outer join 
+     ( select REZERVACIJA_ID,
+              P1 + (P2*(100-P1)/100) + (P3*(100-P1)/100*(100-P2)/100) + (P4*(100-P3)/100*(100-P2)/100*(100-P1)/100) as Popust
+       from (
+       select REZERVACIJA_ID,
+              sum(case when POZICIJA=1 then ODSTOTEK else 0 end) as P1,
+              sum(case when POZICIJA=2 then ODSTOTEK else 0 end) as P2,
+              sum(case when POZICIJA=3 then ODSTOTEK else 0 end) as P3,
+              sum(case when POZICIJA=4 then ODSTOTEK else 0 end) as P4
+       from (
+       select REZERV_POPUSTI.POG_REZ_ID as REZERVACIJA_ID, REZERV_POPUSTI.DOLOCILO_ID,
+              REZERV_POPUSTI.POPUST_ID, REZERV_POPUSTI.ODSTOTEK, REZERV_POPUSTI.ZNESEK, REZERV_POPUSTI.VALUTA_ID, REZERV_POPUSTI.POZICIJA
+       from REZERV_POPUSTI,POPUST
+       where REZERV_POPUSTI.POPUST_ID = POPUST.POPUST_ID
+         and POPUST.VRSTA = 'R'
+         and POPUST.STATUS = 3
+       ) A
+       group by REZERVACIJA_ID
+       ) B
+      ) REZERV_POPUST on REZERV_POPUST.REZERVACIJA_ID = RD.REZERVACIJA_ID
+where RS.REZERVACIJA_ID = 366597 
+  and RS.VRSTA_STORITVE=3
+) A
+group by A.VRSTA_STORITVE, A.STORITEV_ID, A.CENA_BIV, A.KOLICINA
+) B left outer join STORITEV S on S.STORITEV_ID = B.STORITEV_ID AND S.VRSTA_STORITVE = B.VRSTA_STORITVE
+group by B.VRSTA_STORITVE, B.STORITEV_ID, S.NAZIV
+--
+) C; 
+
+
+
+
+
+
+
+

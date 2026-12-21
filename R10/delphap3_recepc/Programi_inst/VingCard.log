@@ -1,0 +1,148 @@
+*****  16.9.2016  12:58  *****
+Init
+
+*****  16.9.2016  12:58  *****
+Create Interface
+
+*****  16.9.2016  12:58  *****
+TCP/IP mode
+
+*****  16.9.2016  13:47  *****
+UnRegister from VingCart
+
+*****  16.9.2016  13:47  *****
+VingCard: TCP/IP Connection not established.
+
+*****  16.9.2016  13:47  *****
+Init
+
+*****  16.9.2016  13:47  *****
+Create Interface
+
+*****  16.9.2016  13:47  *****
+TCP/IP mode
+
+*****  16.9.2016  14:16  *****
+UnRegister from VingCart
+
+*****  16.9.2016  14:16  *****
+VingCard: TCP/IP Connection not established.
+
+*****  19.9.2016  12:09  *****
+Init
+
+*****  19.9.2016  12:09  *****
+Create Interface
+
+*****  19.9.2016  12:09  *****
+TCP/IP mode
+
+*****  19.9.2016  13:52  *****
+UnRegister from VingCart
+
+*****  19.9.2016  13:52  *****
+VingCard: TCP/IP Connection not established.
+
+*****  19.9.2016  13:52  *****
+Init
+
+*****  19.9.2016  13:52  *****
+Create Interface
+
+*****  19.9.2016  13:52  *****
+TCP/IP mode
+
+*****  19.9.2016  14:01  *****
+UnRegister from VingCart
+
+*****  19.9.2016  14:01  *****
+VingCard: TCP/IP Connection not established.
+
+*****  19.9.2016  14:01  *****
+Init
+
+*****  19.9.2016  14:01  *****
+Create Interface
+
+*****  19.9.2016  14:01  *****
+TCP/IP mode
+
+*****  19.9.2016  16:37  *****
+UnRegister from VingCart
+
+*****  19.9.2016  16:37  *****
+VingCard: TCP/IP Connection not established.
+
+*****  26.9.2016  11:43  *****
+Init
+
+*****  26.9.2016  11:43  *****
+Create Interface
+
+*****  26.9.2016  11:43  *****
+TCP/IP mode
+
+*****  26.9.2016  11:46  *****
+UnRegister from VingCart
+
+*****  26.9.2016  11:46  *****
+VingCard: TCP/IP Connection not established.
+
+*****  26.9.2016  11:46  *****
+Init
+
+*****  26.9.2016  11:46  *****
+Create Interface
+
+*****  26.9.2016  11:46  *****
+TCP/IP mode
+
+*****  26.9.2016  11:50  *****
+UnRegister from VingCart
+
+*****  26.9.2016  11:50  *****
+VingCard: TCP/IP Connection not established.
+
+*****  26.9.2016  11:50  *****
+Init
+
+*****  26.9.2016  11:50  *****
+Create Interface
+
+*****  26.9.2016  11:50  *****
+TCP/IP mode
+
+*****  26.9.2016  11:54  *****
+UnRegister from VingCart
+
+*****  26.9.2016  11:54  *****
+VingCard: TCP/IP Connection not established.
+
+*****  29.3.2017  14:10  *****
+Init
+
+*****  29.3.2017  14:10  *****
+Create Interface
+
+*****  29.3.2017  14:10  *****
+dll mode
+
+*****  29.3.2017  14:10  *****
+Create Interface:I/O error 123
+
+*****  29.3.2017  14:10  *****
+Register to VingCard
+
+*****  29.3.2017  14:10  *****
+RegisterToVision:Access violation at address 00000000. Read of address 00000000
+ Dump: Par1: Par2:
+
+*****  29.3.2017  14:10  *****
+GetGroups:Access violation at address 00000000. Read of address 00000000
+
+*****  29.3.2017  14:11  *****
+UnRegister from VingCart
+
+*****  29.3.2017  14:11  *****
+UnregisterFromVision:Access violation at address 00000000. Read of address 00000000
+

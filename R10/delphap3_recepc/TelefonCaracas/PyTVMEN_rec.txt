@@ -1,0 +1,7 @@
+30  30111111122222   3000000 Napaka pri odbelavi paketa.
+21.09.2006 22:46:19 V prejšnjem koraku je prišlo do napake. Nekateri paketi verjetno niso uspešno obdelani.
+30  301111111110303030322222   3000000
+20.12.2006 22:59:51 V prejšnjem koraku je prišlo do napake. Nekateri paketi verjetno niso uspešno obdelani.
+5320.12.2006210922:0402800.0003
+25.12.2006 10:21:55 V prejšnjem koraku je prišlo do napake. Nekateri paketi verjetno niso uspešno obdelani.
+5320.12.2006210922:0402800.0003

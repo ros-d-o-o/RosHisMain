@@ -1,0 +1,25 @@
+unit Unit1;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
+  ScktComp;
+
+type
+  TDataModule1 = class(TDataModule)
+    ClientSocket1: TClientSocket;
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  DataModule1: TDataModule1;
+
+implementation
+
+{$R *.DFM}
+
+end.

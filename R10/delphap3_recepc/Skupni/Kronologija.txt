@@ -1,0 +1,34 @@
+KRONOLOGIJA
+
+IMPORTANT :
+GRANT SELECT ANY TABLE TO "MENJ";
+
+- V projekt vkljuèimo iz direktorija skupni: 
+     DataKronolog ...... database
+     DataKronologija ... dm
+     FormKronolog ... Pregled kronologije
+     
+- V globalnem unitu je smiseno imeti TekociObrat in TekocoOsebo.
+
+
+- Uporaba :
+1. Kopiraj DataKronolog.* na lokalni deirektorij aplikacije
+2. V DataBase DataKronolog spremeni AliasName na ustrezen lokalni npr. ZDR0
+ 
+3.  Pri zasledovanju doloèenih akcij klièemo :
+
+  dmKronologija.VpisiKronologijo(Obrat,Oseba : LongInt; Datum : TDateTime;
+                             Opis : String);
+
+  Primer:
+  dmKronologija.VpisiKronologijo(TekociObrat,TekocaOseba,Now,
+                     'IZPIS RAÈUNA            - R:'+
+                     IntToStr(tblRacuniRACUN_ID.AsInteger)+'/'+
+                     IntToStr(tblRacuniRACUN_ZAP.AsInteger)+
+                     ' - P:'+IntToStr(tblRacuniPRIJAVA_ID.AsInteger)+
+                     ' - '  +ImeGosta_1);
+
+
+
+
+- 

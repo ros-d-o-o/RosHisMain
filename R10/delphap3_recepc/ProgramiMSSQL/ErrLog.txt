@@ -1,0 +1,89 @@
+<01.06.2000 13:32:37>: Table does not support this operation because it is not uniquely indexed.
+<01.06.2000 13:32:59>: Table does not support this operation because it is not uniquely indexed.
+<01.06.2000 13:33:01>: Table does not support this operation because it is not uniquely indexed.
+<01.06.2000 13:33:03>: Table does not support this operation because it is not uniquely indexed.
+<01.06.2000 13:33:07>: Table does not support this operation because it is not uniquely indexed.
+<01.06.2000 13:33:09>: Table does not support this operation because it is not uniquely indexed.
+<01.06.2000 13:33:11>: Table does not support this operation because it is not uniquely indexed.
+<01.06.2000 13:33:13>: Table does not support this operation because it is not uniquely indexed.
+<01.06.2000 13:33:16>: Table does not support this operation because it is not uniquely indexed.
+<01.06.2000 13:33:18>: Table does not support this operation because it is not uniquely indexed.
+<01.06.2000 13:33:38>: Key violation.
+General SQL error.
+[Microsoft][ODBC SQL Server Driver][SQL Server]SqlDumpExceptionHandler: Process 62 generated fatal exception c0000090
+EXCEPTION_FLT_INVALID_OPERATION. SQL Server is terminating this process.
+<01.06.2000 13:33:54>: tblRacuni: Field 'TIP_KNJ' not found
+<01.06.2000 13:33:57>: Table does not support this operation because it is not uniquely indexed.
+<01.06.2000 13:33:58>: Table does not support this operation because it is not uniquely indexed.
+<01.06.2000 13:34:00>: Table does not support this operation because it is not uniquely indexed.
+<01.06.2000 13:34:02>: Table does not support this operation because it is not uniquely indexed.
+<01.06.2000 13:34:03>: Table does not support this operation because it is not uniquely indexed.
+<01.06.2000 13:34:05>: Table does not support this operation because it is not uniquely indexed.
+<01.06.2000 13:34:06>: Table does not support this operation because it is not uniquely indexed.
+<01.06.2000 13:34:06>: File not found
+<01.06.2000 14:04:17>: Record/Key deleted.
+<01.06.2000 14:22:53>: Key violation.
+[Microsoft][ODBC SQL Server Driver][SQL Server]Violation of PRIMARY KEY constraint 'PK_OSN__TAB'. Cannot insert duplicate key
+in object 'OSN__TAB'.
+General SQL error.
+[Microsoft][ODBC SQL Server Driver][SQL Server]The statement has been terminated.
+<07.06.2000 09:33:35>: Table does not support this operation because it is not uniquely indexed.
+<07.06.2000 09:33:36>: Table does not support this operation because it is not uniquely indexed.
+<07.06.2000 09:33:37>: Table does not support this operation because it is not uniquely indexed.
+<07.06.2000 09:33:37>: Table does not support this operation because it is not uniquely indexed.
+<07.06.2000 09:33:38>: Table does not support this operation because it is not uniquely indexed.
+<07.06.2000 09:33:39>: Table does not support this operation because it is not uniquely indexed.
+<07.06.2000 09:33:40>: Table does not support this operation because it is not uniquely indexed.
+<07.06.2000 09:33:41>: Table does not support this operation because it is not uniquely indexed.
+<07.06.2000 09:33:43>: Table does not support this operation because it is not uniquely indexed.
+<07.06.2000 09:33:43>: Table does not support this operation because it is not uniquely indexed.
+<07.06.2000 09:33:46>: tblRacuni: Field 'TIP_KNJ' not found
+<07.06.2000 09:33:48>: Table does not support this operation because it is not uniquely indexed.
+<07.06.2000 09:33:52>: Table does not support this operation because it is not uniquely indexed.
+<07.06.2000 09:33:54>: Table does not support this operation because it is not uniquely indexed.
+<07.06.2000 09:33:55>: Table does not support this operation because it is not uniquely indexed.
+<07.06.2000 09:33:55>: Table does not support this operation because it is not uniquely indexed.
+<07.06.2000 09:33:56>: Table does not support this operation because it is not uniquely indexed.
+<07.06.2000 09:33:57>: Table does not support this operation because it is not uniquely indexed.
+<07.06.2000 09:33:58>: File not found
+<07.06.2000 09:38:57>: Table does not support this operation because it is not uniquely indexed.
+<07.06.2000 09:38:58>: Table does not support this operation because it is not uniquely indexed.
+<07.06.2000 09:38:59>: Table does not support this operation because it is not uniquely indexed.
+<07.06.2000 09:38:59>: Table does not support this operation because it is not uniquely indexed.
+<07.06.2000 09:39:00>: Table does not support this operation because it is not uniquely indexed.
+<07.06.2000 09:39:00>: Table does not support this operation because it is not uniquely indexed.
+<07.06.2000 09:39:01>: Table does not support this operation because it is not uniquely indexed.
+<07.06.2000 09:39:02>: Table does not support this operation because it is not uniquely indexed.
+<07.06.2000 09:39:03>: Table does not support this operation because it is not uniquely indexed.
+<07.06.2000 09:39:03>: Table does not support this operation because it is not uniquely indexed.
+<07.06.2000 09:39:05>: tblRacuni: Field 'TIP_KNJ' not found
+<07.06.2000 09:39:06>: Table does not support this operation because it is not uniquely indexed.
+<07.06.2000 09:39:06>: Table does not support this operation because it is not uniquely indexed.
+<07.06.2000 09:39:07>: Table does not support this operation because it is not uniquely indexed.
+<07.06.2000 09:39:08>: Table does not support this operation because it is not uniquely indexed.
+<07.06.2000 09:39:08>: Table does not support this operation because it is not uniquely indexed.
+<07.06.2000 09:39:09>: Table does not support this operation because it is not uniquely indexed.
+<07.06.2000 09:39:09>: Table does not support this operation because it is not uniquely indexed.
+<07.06.2000 09:39:10>: File not found
+<07.06.2000 09:41:27>: Access violation at address 4DA061D9 in module 'IDODBC32.DLL'. Read of address 00000014
+<07.06.2000 09:41:31>: Access violation at address 4DA061D9 in module 'IDODBC32.DLL'. Read of address 00000014
+<07.06.2000 09:41:34>: Access violation at address 4DA061D9 in module 'IDODBC32.DLL'. Read of address 00000014
+<07.06.2000 09:48:54>: Table does not support this operation because it is not uniquely indexed.
+<07.06.2000 09:48:55>: Table does not support this operation because it is not uniquely indexed.
+<07.06.2000 09:48:55>: Table does not support this operation because it is not uniquely indexed.
+<07.06.2000 09:48:56>: Table does not support this operation because it is not uniquely indexed.
+<07.06.2000 09:48:57>: Table does not support this operation because it is not uniquely indexed.
+<07.06.2000 09:48:57>: Table does not support this operation because it is not uniquely indexed.
+<07.06.2000 09:48:58>: Table does not support this operation because it is not uniquely indexed.
+<07.06.2000 09:48:59>: Table does not support this operation because it is not uniquely indexed.
+<07.06.2000 09:49:00>: Table does not support this operation because it is not uniquely indexed.
+<07.06.2000 09:49:00>: Table does not support this operation because it is not uniquely indexed.
+<07.06.2000 09:49:02>: tblRacuni: Field 'TIP_KNJ' not found
+<07.06.2000 09:49:03>: Table does not support this operation because it is not uniquely indexed.
+<07.06.2000 09:49:03>: Table does not support this operation because it is not uniquely indexed.
+<07.06.2000 09:49:04>: Table does not support this operation because it is not uniquely indexed.
+<07.06.2000 09:49:05>: Table does not support this operation because it is not uniquely indexed.
+<07.06.2000 09:49:05>: Table does not support this operation because it is not uniquely indexed.
+<07.06.2000 09:49:06>: Table does not support this operation because it is not uniquely indexed.
+<07.06.2000 09:49:06>: Table does not support this operation because it is not uniquely indexed.
+<07.06.2000 09:49:07>: File not found

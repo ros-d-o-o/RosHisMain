@@ -1,0 +1,145 @@
+Create Table Napotnica
+( NAPOTNICA_ID			NUMBER( 7 )			NOT NULL,
+  STATUS			VARCHAR2( 1 )			NULL,  
+  DAT_PREJEM			DATE				NULL,  
+  DAT_IZDAJE			DATE				NULL,  
+  PARTNER_ID			NUMBER( 12 )			NULL,  
+  GOST_ID			NUMBER( 7 )			NULL,  
+  NAZIV_OSEBA			VARCHAR2( 50 )			NULL,  
+  NAS_ULICA			VARCHAR2( 30 )			NULL,  
+  POSTA_ID			VARCHAR2( 9 )			NULL,  
+  NAS_POSTA			VARCHAR2( 30 )			NULL,  
+  DRZAVA_ID 			NUMBER(7) 			NULL,
+  SPOL				VARCHAR2( 1 )			NULL,  
+  OPOMBA			VARCHAR2( 150 )			NULL,  
+  ZZZS_ZDRAV 			VARCHAR2(1) 			NULL,
+  STAT_ZDRAV 			VARCHAR2(1) 			NULL, 
+  OPIS_ZDRAV 			VARCHAR2(12) 			NULL, 
+  PARTICIPAC 			VARCHAR2(1) 			NULL,
+  STEVILO_DNI 			VARCHAR2(15) 			NULL,
+  DEL_FAKT_1 			VARCHAR2(1) 			NULL,
+  DEL_FAKT_2 			VARCHAR2(1) 			NULL, 
+  DEL_FAKT_3 			VARCHAR2(1) 			NULL, 
+  KONC_FAKT 			VARCHAR2(1) 			NULL) tablespace RCP0_DATA;
+
+
+create unique index IN00_Napotnica on Napotnica
+ ( NAPOTNICA_ID ) tablespace RCP0_INDX;
+
+
+CREATE TABLE AUTOINCNAPOT ( 
+  ZAPOREDNA_STEVILKA  NUMBER (7)    NOT NULL, 
+  NAPOTNICA_ID          NUMBER (7)    NOT NULL ) tablespace rcp0_data;
+
+CREATE UNIQUE INDEX IN00_AUTOINCNAPOT ON 
+  AUTOINCNAPOT(ZAPOREDNA_STEVILKA) tablespace rcp0_indx;
+
+
+Create Table BLOKIRANE_SOBE
+( BLOKIRANA_AI			NUMBER( 7 )			NOT NULL,
+  OBRAT_ID			NUMBER( 7 )			NOT NULL,
+  VRSTA_PROSTORA		NUMBER( 2 )			NULL,  
+  TIP_PROSTOR_ID		NUMBER( 4 )			NULL,  
+  PROSTOR_ID			NUMBER( 7 )			NULL,  
+  DATUM_ZAC			DATE				NULL,  
+  DATUM_KON			DATE				NULL,  
+  GOST_ID			NUMBER( 7 )			NULL,  
+  NAZIV_OSEBA			VARCHAR2( 50 )			NULL,  
+  OPOMBA			VARCHAR2( 150 )			NULL) tablespace RCP0_DATA;
+
+
+create unique index IN00_BLOKIRANE_SOBE on BLOKIRANE_SOBE
+ ( BLOKIRANA_AI ) tablespace RCP0_INDX;
+
+
+--------------
+
+
+ALTER TABLE GOST MODIFY (EMAIL varchar2(50));
+
+ALTER TABLE GOST MODIFY (OPOMBA varchar2(255));
+
+--------------
+
+Create Table VRSTA_CENIKA 
+( CENIK_ID		    number			not null, 
+  NAZIV			    varchar2( 30 )		not null,   
+  VRSTA			    number( 1 )			not null,
+  REC_ZDR		    number( 1 )			not null ) tablespace RCP0_data;
+
+create unique index IN00_VRSTA_CENIKA on VRSTA_CENIKA 
+( CENIK_ID,REC_ZDR ) tablespace RCP0_indx;
+
+
+---------------
+
+ALTER TABLE Tip_Gost_popust ADD (Obrat_id number(7) null, Odstotek number(5,2) null);
+
+drop index IN00_Tip_Gost_popust 
+
+create unique index IN00_Tip_Gost_popust on Tip_Gost_popust
+ ( Tip_Gost_Id, Popust_Id, Obrat_id ) tablespace RCP0_INDX;
+
+---------------
+
+ALTER TABLE ZAKUP ADD (PROSTOR_ID number(7) null);
+
+drop index IN00_Zakup
+
+create unique index IN00_Zakup on Zakup
+ ( Pogodba_id,Obrat_id,Tip_prostor_id,PROSTOR_ID,Datum_od,Datum_do ) tablespace RCP0_INDX
+
+---------------
+
+ALTER TABLE NAPOTNICA ADD (DAT_VELJAV DATE null);
+
+ALTER TABLE NAPOTNICA ADD (STANDARD VARCHAR2(3) NULL);
+
+---------------
+
+ALTER TABLE KATEGORIJA MODIFY (KATEGORIJA_ID NUMBER(7));
+
+ALTER TABLE PROSTOR ADD (OBRACUN_SOBE varchar2( 1 ) null);
+
+
+ALTER TABLE PRIJAVA ADD (DATUM_PRIHODA DATE null);
+
+ALTER TABLE SINT_PRIJAVE ADD (STATUS varchar2(1) null);
+
+
+Create Table Partner_popust
+( Partner_Id			number				not null,
+  Popust_Id			number( 7 )			not null,
+  Obrat_id			number( 7 )			null,  
+  Odstotek			number( 5,2 )			null ) tablespace RCP0_data;
+
+
+create unique index IN00_Partner_popust on Partner_popust
+ ( Partner_Id, Popust_Id, Obrat_id ) tablespace RCP0_indx;
+
+
+ALTER TABLE Partner_popust ADD (PART_GOST varchar2( 1 ) null);
+
+------------------
+
+CREATE TABLE TELPRIJ ( 
+  TELPRIJ_AI  NUMBER (7)    NOT NULL, 
+  TEL         NUMBER (10), 
+  OPERACIJA   VARCHAR2 (10), 
+  DATUM_URA   DATE, 
+  OBRAT_ID    NUMBER (10), 
+  GOST_ID     NUMBER (10), 
+  PRIJAVA_ID  NUMBER (10), 
+  PROSTOR_ID  NUMBER (10), 
+  IMEGOSTA    VARCHAR2 (50), 
+  PRIIMEK     VARCHAR2 (50), 
+  IME         VARCHAR2 (50), 
+  JEZIK       VARCHAR2 (5), 
+  TITULA      VARCHAR2 (10), 
+  STATUS      VARCHAR2 (5), 
+  DAT_PRI     DATE, 
+  DAT_ODH     DATE, 
+  PRIJAVLJEN  VARCHAR2 (2), 
+  SPOROCILO   VARCHAR2 (200),
+  CONSTRAINT IN00_TELPRIJ
+  PRIMARY KEY ( TELPRIJ_AI ) ) ; 

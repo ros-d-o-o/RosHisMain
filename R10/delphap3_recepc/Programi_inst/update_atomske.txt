@@ -1,0 +1,18 @@
+ALTER TABLE ZAKUP ADD (PROSTOR_ID number(7) null);
+
+drop index IN00_Zakup;
+
+create unique index IN00_Zakup on Zakup
+ ( Pogodba_id,Obrat_id,Tip_prostor_id,PROSTOR_ID,Datum_od,Datum_do ) tablespace RCP0_INDX;
+
+
+
+Create Table VRSTA_CENIKA 
+( CENIK_ID		    number			not null, 
+  NAZIV			    varchar2( 30 )		not null,   
+  VRSTA			    number( 1 )			not null,
+  REC_ZDR		    number( 1 )			not null ) tablespace RCP0_data;
+
+create unique index IN00_VRSTA_CENIKA on VRSTA_CENIKA 
+( CENIK_ID ) tablespace RCP0_indx;
+

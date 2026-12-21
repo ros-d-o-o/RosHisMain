@@ -1,0 +1,10 @@
+Povzetek obdelav za tabelo OSEBJE OSEBJE :
+  
+Zaèetni zapis              : 13
+Konèni  zapis              : 15
+Število brisanih v OSEBJE : 0
+Število brisanih v OSEBJE : 0
+Število prenešenih zapisov : 1
+Število napak pri prenosu  : 1
+  
+25.03.1997 4:34:29 PM

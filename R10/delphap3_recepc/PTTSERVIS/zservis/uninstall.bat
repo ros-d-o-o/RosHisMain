@@ -1,0 +1,1 @@
+zservis.exe /uninstall

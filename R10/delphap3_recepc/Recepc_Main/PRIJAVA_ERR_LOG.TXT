@@ -1,0 +1,5 @@
+[PRI]
+111001 16.01.2013 13:33:04   P:372721 -BABIÈ KLEMEN=3 - ERR :General SQL error.
+111001 17.01.2013 9:31:39    P:372722 -BABIÈ KLEMEN=3 - ERR :General SQL error.
+ORA-14400: inserted partition key does not map to any partition
+ORA-14400: inserted partition key does not map to any partition

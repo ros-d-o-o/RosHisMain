@@ -1,0 +1,10 @@
+begin
+  Vizitka := TfrmVizitka.Create(Application);
+  Vizitka.Show;
+  Vizitka.Update;
+
+  Vizitka.Hide;
+  Vizitka.Free;
+  Vizitka := nil;
+  Application.Run;
+end.

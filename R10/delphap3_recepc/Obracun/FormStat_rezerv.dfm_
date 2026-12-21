@@ -1,0 +1,871 @@
+﻿object frmStat_rezerv: TfrmStat_rezerv
+  Left = 118
+  Top = 20
+  Width = 1022
+  Height = 736
+  Caption = 'frmStat_rezerv'
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'MS Sans Serif'
+  Font.Style = []
+  Position = poScreenCenter
+  WindowState = wsMaximized
+  PixelsPerInch = 96
+  TextHeight = 13
+  object pnlGlava: TPanel
+    Left = 0
+    Top = 0
+    Width = 1014
+    Height = 97
+    Align = alTop
+    TabOrder = 0
+    object Label2: TLabel
+      Left = 17
+      Top = 40
+      Width = 26
+      Height = 13
+      Caption = 'Obrat'
+    end
+    object Label4: TLabel
+      Left = 17
+      Top = 64
+      Width = 52
+      Height = 13
+      Caption = 'Od datuma'
+    end
+    object Label5: TLabel
+      Left = 205
+      Top = 64
+      Width = 52
+      Height = 13
+      Caption = 'Do datuma'
+    end
+    object Label1: TLabel
+      Left = 316
+      Top = 12
+      Width = 241
+      Height = 13
+      Caption = 'PREDVIDENE REZERVACIJE PO DNEVIH'
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -11
+      Font.Name = 'MS Sans Serif'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object EditObrat: TEdit
+      Left = 76
+      Top = 36
+      Width = 185
+      Height = 21
+      Enabled = False
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clBlack
+      Font.Height = -11
+      Font.Name = 'MS Sans Serif'
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 0
+      Text = 'EditObrat'
+    end
+    object EditDatumOd: TMaskEdit
+      Left = 76
+      Top = 60
+      Width = 81
+      Height = 21
+      AutoSelect = False
+      EditMask = '!99/99/0000;1; '
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clBlack
+      Font.Height = -11
+      Font.Name = 'MS Sans Serif'
+      Font.Style = []
+      MaxLength = 10
+      ParentFont = False
+      TabOrder = 1
+      Text = '  .  .    '
+      OnExit = EditDatumOdExit
+    end
+    object EditDatumDo: TMaskEdit
+      Left = 261
+      Top = 60
+      Width = 81
+      Height = 21
+      AutoSelect = False
+      EditMask = '!99/99/0000;1; '
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clBlack
+      Font.Height = -11
+      Font.Name = 'MS Sans Serif'
+      Font.Style = []
+      MaxLength = 10
+      ParentFont = False
+      TabOrder = 2
+      Text = '  .  .    '
+      OnExit = EditDatumDoExit
+    end
+    object btnPrikaz: TBitBtn
+      Left = 358
+      Top = 58
+      Width = 75
+      Height = 25
+      Caption = 'Prika~i'
+      TabOrder = 3
+      OnClick = btnPrikazClick
+      Glyph.Data = {
+        76010000424D7601000000000000760000002800000020000000100000000100
+        0400000000000001000000000000000000001000000010000000000000000000
+        800000800000008080008000000080008000808000007F7F7F00BFBFBF000000
+        FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00333333333333
+        3333333333FFFFF3333333333999993333333333F77777FFF333333999999999
+        3333333777333777FF33339993707399933333773337F3777FF3399933000339
+        9933377333777F3377F3399333707333993337733337333337FF993333333333
+        399377F33333F333377F993333303333399377F33337FF333373993333707333
+        333377F333777F333333993333101333333377F333777F3FFFFF993333000399
+        999377FF33777F77777F3993330003399993373FF3777F37777F399933000333
+        99933773FF777F3F777F339993707399999333773F373F77777F333999999999
+        3393333777333777337333333999993333333333377777333333}
+      NumGlyphs = 2
+    end
+    object cbVsiObrati: TCheckBox
+      Left = 276
+      Top = 38
+      Width = 65
+      Height = 17
+      TabStop = False
+      Alignment = taLeftJustify
+      Caption = 'Vsi obrati'
+      TabOrder = 4
+      OnClick = cbVsiObratiClick
+    end
+  end
+  object DecisionGrid1: TDecisionGrid
+    Left = 0
+    Top = 132
+    Width = 1014
+    Height = 508
+    Options = [cgGridLines]
+    DefaultColWidth = 70
+    DefaultRowHeight = 22
+    CaptionColor = clActiveCaption
+    CaptionFont.Charset = DEFAULT_CHARSET
+    CaptionFont.Color = clCaptionText
+    CaptionFont.Height = -11
+    CaptionFont.Name = 'MS Sans Serif'
+    CaptionFont.Style = []
+    DataColor = clInfoBk
+    DataSumColor = clSilver
+    DataFont.Charset = DEFAULT_CHARSET
+    DataFont.Color = clWindowText
+    DataFont.Height = -11
+    DataFont.Name = 'MS Sans Serif'
+    DataFont.Style = [fsBold]
+    LabelFont.Charset = DEFAULT_CHARSET
+    LabelFont.Color = clWindowText
+    LabelFont.Height = -11
+    LabelFont.Name = 'MS Sans Serif'
+    LabelFont.Style = []
+    LabelColor = clBtnFace
+    LabelSumColor = clInactiveCaption
+    DecisionSource = dsStat_rezerv
+    Dimensions = <
+      item
+        FieldName = 'Tip gosta'
+        Color = clNone
+        Alignment = taCenter
+        Subtotals = True
+      end
+      item
+        FieldName = 'Tip programa'
+        Color = clNone
+        Alignment = taCenter
+        Subtotals = True
+      end
+      item
+        FieldName = 'Skupina'
+        Color = clNone
+        Alignment = taCenter
+        Subtotals = True
+      end
+      item
+        FieldName = 'Dr~ava'
+        Color = clNone
+        Alignment = taCenter
+        Subtotals = True
+      end
+      item
+        FieldName = 'Ime gosta'
+        Color = clNone
+        Alignment = taCenter
+        Subtotals = True
+      end
+      item
+        FieldName = 'Datum prietka'
+        Color = clNone
+        Alignment = taCenter
+        Subtotals = True
+      end
+      item
+        FieldName = '`tevilo sob'
+        Color = clNone
+        Alignment = taCenter
+        Subtotals = True
+      end
+      item
+        FieldName = '`tevilo oseb'
+        Color = clNone
+        Alignment = taCenter
+        Subtotals = True
+      end>
+    Totals = True
+    ShowCubeEditor = False
+    Align = alClient
+    Color = clBtnFace
+    GridLineWidth = 1
+    GridLineColor = clWindowText
+    TabOrder = 1
+    OnEnter = DecisionGrid1Enter
+  end
+  object DecisionPivot1: TDecisionPivot
+    Left = 0
+    Top = 97
+    Width = 1014
+    Height = 35
+    ButtonAutoSize = True
+    DecisionSource = dsStat_rezerv
+    GroupLayout = xtHorizontal
+    Groups = [xtRows, xtColumns, xtSummaries]
+    ButtonSpacing = 3
+    ButtonWidth = 64
+    ButtonHeight = 24
+    GroupSpacing = 10
+    BorderWidth = 3
+    BorderStyle = bsNone
+    Align = alTop
+    TabOrder = 2
+  end
+  object StatusBar1: TStatusBar
+    Left = 0
+    Top = 683
+    Width = 1014
+    Height = 19
+    Panels = <>
+    SimplePanel = False
+  end
+  object pnlGumbi: TPanel
+    Left = 0
+    Top = 640
+    Width = 1014
+    Height = 43
+    Align = alBottom
+    TabOrder = 3
+    object btnCancel: TBitBtn
+      Left = 464
+      Top = 8
+      Width = 75
+      Height = 25
+      TabOrder = 0
+      Kind = bkCancel
+    end
+    object btnTiskaj: TBitBtn
+      Left = 232
+      Top = 8
+      Width = 105
+      Height = 25
+      Caption = '&Tiskaj - dnevi'
+      TabOrder = 1
+      OnClick = btnTiskajClick
+      Glyph.Data = {
+        76010000424D7601000000000000760000002800000020000000100000000100
+        0400000000000001000000000000000000001000000010000000000000000000
+        800000800000008080008000000080008000808000007F7F7F00BFBFBF000000
+        FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00300000000000
+        00033FFFFFFFFFFFFFFF0888888888888880777777777777777F088888888888
+        8880777777777777777F0000000000000000FFFFFFFFFFFFFFFF0F8F8F8F8F8F
+        8F80777777777777777F08F8F8F8F8F8F9F0777777777777777F0F8F8F8F8F8F
+        8F807777777777777F7F0000000000000000777777777777777F3330FFFFFFFF
+        03333337F3FFFF3F7F333330F0000F0F03333337F77773737F333330FFFFFFFF
+        03333337F3FF3FFF7F333330F00F000003333337F773777773333330FFFF0FF0
+        33333337F3FF7F3733333330F08F0F0333333337F7737F7333333330FFFF0033
+        33333337FFFF7733333333300000033333333337777773333333}
+      NumGlyphs = 2
+    end
+    object btnTiskaj_S: TBitBtn
+      Left = 338
+      Top = 8
+      Width = 105
+      Height = 25
+      Caption = '&Tiskaj - skupine'
+      TabOrder = 2
+      OnClick = btnTiskaj_SClick
+      Glyph.Data = {
+        76010000424D7601000000000000760000002800000020000000100000000100
+        0400000000000001000000000000000000001000000010000000000000000000
+        800000800000008080008000000080008000808000007F7F7F00BFBFBF000000
+        FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00300000000000
+        00033FFFFFFFFFFFFFFF0888888888888880777777777777777F088888888888
+        8880777777777777777F0000000000000000FFFFFFFFFFFFFFFF0F8F8F8F8F8F
+        8F80777777777777777F08F8F8F8F8F8F9F0777777777777777F0F8F8F8F8F8F
+        8F807777777777777F7F0000000000000000777777777777777F3330FFFFFFFF
+        03333337F3FFFF3F7F333330F0000F0F03333337F77773737F333330FFFFFFFF
+        03333337F3FF3FFF7F333330F00F000003333337F773777773333330FFFF0FF0
+        33333337F3FF7F3733333330F08F0F0333333337F7737F7333333330FFFF0033
+        33333337FFFF7733333333300000033333333337777773333333}
+      NumGlyphs = 2
+    end
+    object BitBtn1: TBitBtn
+      Left = 141
+      Top = 8
+      Width = 75
+      Height = 25
+      Caption = 'Excel'
+      TabOrder = 3
+      OnClick = BitBtn1Click
+      Glyph.Data = {
+        F6000000424DF600000000000000760000002800000010000000100000000100
+        0400000000008000000000000000000000001000000010000000000000000000
+        80000080000000808000800000008000800080800000C0C0C000808080000000
+        FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00777777777777
+        77777777777777700000000000000006666008888888806EEF0770E6666606EE
+        F077770E66606EEF06077770E606EEF000077777006EEF077777777706EEF007
+        777777706EEF068077777706EEF0E6680777706EEF070E6680770FFFF07770EE
+        EE07000007777700000777777777777777777777777777777777}
+    end
+  end
+  object sqlStat_rezerv: TFDQuery
+    ConnectionName = 'DBRECEPC'
+    SQL.Strings = (
+      'select STR_MESTO.NAZIV as NAZIV_OBR,'
+      '       TIP_PROSTOR.NAZIV, REZERV_DOLOCILA.NAZIV_OSEBA,'
+      
+        '       TIP_GOST.NAZIV as NAZIV_TG, TIP_PROGRAM.NAZIV as NAZIV_TP' +
+        ','
+      '       DRZAVA.NAZIV as NAZIV_DRZ,'
+      '       nvl(PARTNER.NAZIV,'#39' individualni'#39') as PARTNER,'
+      '       nvl(STORITEV.NAZIV,'#39'ni storitve'#39') as STORITEV,'
+      
+        '       nvl(VRSTA_CENIKA.NAZIV,decode(nvl(REZERV_STORITVE.POGODBA' +
+        '_ID,0),0,'#39'ni storitve'#39','#39'Pogodba '#39'||REZERV_STORITVE.POGODBA_ID)) ' +
+        'as CENIK,'
+      '       REZERV_DOLOCILA.DATUM_ZAC,REZERV_DOLOCILA.TIP_OBROK_P,'
+      '       SUM(REZERV_DOLOCILA.KOLIKO_SOB) as KOLIKO_SOB,'
+      '       SUM(REZERV_DOLOCILA.KOLIKO_OSEB) as KOLIKO_OSEB'
+      
+        'from REZERV_DOLOCILA,TIP_PROSTOR,REZERV_STORITVE,STORITEV,VRSTA_' +
+        'CENIKA,TIP_GOST,TIP_PROGRAM,PARTNER,STR_MESTO,DRZAVA'
+      
+        'where REZERV_DOLOCILA.TIP_PROSTORA = TIP_PROSTOR.TIP_PROSTOR_ID ' +
+        'and'
+      '      REZERV_DOLOCILA.TIP_GOST_ID = TIP_GOST.TIP_GOST_ID(+) and'
+      
+        '      REZERV_DOLOCILA.TIP_PROGRAM_ID = TIP_PROGRAM.TIP_PROGRAM_I' +
+        'D(+) and'
+      '      REZERV_DOLOCILA.PARTNER_ID = PARTNER.PARTNER_ID(+) and'
+      
+        '      REZERV_DOLOCILA.REZERVACIJA_ID = REZERV_STORITVE.REZERVACI' +
+        'JA_ID(+) and'
+      
+        '      REZERV_DOLOCILA.DOLOCILO_ID = REZERV_STORITVE.DOLOCILO_ID(' +
+        '+) and'
+      '      VRSTA_CENIKA.REC_ZDR(+) = 1 and'
+      '      REZERV_STORITVE.POGODBA_ID = VRSTA_CENIKA.CENIK_ID(+) and'
+      '      REZERV_STORITVE.VRSTA_STORITVE(+) = 3 AND'
+      
+        '      REZERV_STORITVE.VRSTA_STORITVE = STORITEV.VRSTA_STORITVE(+' +
+        ') and'
+      '      REZERV_STORITVE.STORITEV_ID = STORITEV.STORITEV_ID(+) and'
+      '      REZERV_DOLOCILA.DRZAVA_ID = DRZAVA.DRZAVA_ID(+) and'
+      '      REZERV_DOLOCILA.OBRAT_ID = STR_MESTO.STR_MESTO_ID and'
+      '      nvl(REZERV_DOLOCILA.STATUS,'#39' '#39') <> '#39'S'#39' and'
+      '      nvl(REZERV_DOLOCILA.STATUS,'#39' '#39') <> '#39'V'#39' and'
+      '      REZERV_DOLOCILA.DATUM_ZAC >= :DOd and'
+      '      REZERV_DOLOCILA.DATUM_ZAC <= :DDo and'
+      '      REZERV_DOLOCILA.OBRAT_ID >= :ObrOd and'
+      '      REZERV_DOLOCILA.OBRAT_ID <= :ObrDo'
+      
+        'group by STR_MESTO.NAZIV, TIP_PROSTOR.NAZIV, REZERV_DOLOCILA.NAZ' +
+        'IV_OSEBA,'
+      '         TIP_GOST.NAZIV,TIP_PROGRAM.NAZIV, DRZAVA.NAZIV,'
+      '         nvl(PARTNER.NAZIV,'#39' individualni'#39'),'
+      '         nvl(STORITEV.NAZIV,'#39'ni storitve'#39'),'
+      
+        '         nvl(VRSTA_CENIKA.NAZIV,decode(nvl(REZERV_STORITVE.POGOD' +
+        'BA_ID,0),0,'#39'ni storitve'#39','#39'Pogodba '#39'||REZERV_STORITVE.POGODBA_ID)' +
+        '),'
+      '         REZERV_DOLOCILA.DATUM_ZAC,REZERV_DOLOCILA.TIP_OBROK_P'
+      'union'
+      
+        'select distinct '#39' '#39','#39' '#39','#39' '#39','#39' '#39','#39' '#39','#39' '#39','#39' '#39','#39' '#39','#39' '#39',sysdate,'#39' '#39',' +
+        '0,0 from tip_gost')
+    Params.Data = {
+      0100040003444F64000B08000000EA1C45D3CC4200010344446F000B08000000
+      A8AD7CD4CC420001054F62724F640003040033460F000001054F6272446F0003
+      040033460F000001}
+    Left = 470
+    Top = 48
+    object sqlStat_rezervNAZIV_OBR: TStringField
+      DisplayLabel = 'Obrat'
+      FieldName = 'NAZIV_OBR'
+      Size = 30
+    end
+    object sqlStat_rezervNAZIV_TG: TStringField
+      DisplayLabel = 'Tip gosta'
+      FieldName = 'NAZIV_TG'
+      Size = 30
+    end
+    object sqlStat_rezervNAZIV_TP: TStringField
+      DisplayLabel = 'Tip programa'
+      FieldName = 'NAZIV_TP'
+      Size = 30
+    end
+    object sqlStat_rezervPARTNER: TStringField
+      DisplayLabel = 'Skupina'
+      FieldName = 'PARTNER'
+      Size = 80
+    end
+    object sqlStat_rezervNAZIV_DRZ: TStringField
+      DisplayLabel = 'Drzava'
+      FieldName = 'NAZIV_DRZ'
+      Size = 40
+    end
+    object sqlStat_rezervNAZIV: TStringField
+      DisplayLabel = 'Tip prostora'
+      FieldName = 'NAZIV'
+      Size = 30
+    end
+    object sqlStat_rezervNAZIV_OSEBA: TStringField
+      DisplayLabel = 'Ime gosta'
+      FieldName = 'NAZIV_OSEBA'
+      Size = 50
+    end
+    object sqlStat_rezervSTORITEV: TStringField
+      DisplayLabel = 'Storitev'
+      FieldName = 'STORITEV'
+      Size = 30
+    end
+    object sqlStat_rezervCENIK: TStringField
+      DisplayLabel = 'Cenik'
+      FieldName = 'CENIK'
+      Size = 48
+    end
+    object sqlStat_rezervDATUM_ZAC: TDateTimeField
+      DisplayLabel = 'Prihod'
+      FieldName = 'DATUM_ZAC'
+    end
+    object sqlStat_rezervKOLIKO_SOB: TFloatField
+      DisplayLabel = '`tevilo sob'
+      FieldName = 'KOLIKO_SOB'
+    end
+    object sqlStat_rezervKOLIKO_OSEB: TFloatField
+      DisplayLabel = '`tevilo oseb'
+      FieldName = 'KOLIKO_OSEB'
+    end
+    object sqlStat_rezervTIP_OBROK_P: TStringField
+      DisplayLabel = 'Prvi obrok'
+      FieldName = 'TIP_OBROK_P'
+      Size = 1
+    end
+  end
+  object dcStat_rezerv: TDecisionCube
+    DataSet = sqlStat_rezerv
+    DimensionMap = <
+      item
+        ActiveFlag = diAsNeeded
+        FieldType = ftString
+        Fieldname = 'NAZIV_OBR'
+        Name = 'Obrat'
+        DerivedFrom = -1
+        DimensionType = dimDimension
+        BinType = binNone
+        ValueCount = 2
+        Active = False
+      end
+      item
+        ActiveFlag = diAsNeeded
+        FieldType = ftString
+        Fieldname = 'NAZIV_TG'
+        Name = 'Tip gosta'
+        DerivedFrom = -1
+        DimensionType = dimDimension
+        BinType = binNone
+        ValueCount = 2
+        Active = True
+      end
+      item
+        ActiveFlag = diAsNeeded
+        FieldType = ftString
+        Fieldname = 'NAZIV_TP'
+        Name = 'Tip programa'
+        DerivedFrom = -1
+        DimensionType = dimDimension
+        BinType = binNone
+        ValueCount = 3
+        Active = True
+      end
+      item
+        ActiveFlag = diAsNeeded
+        FieldType = ftString
+        Fieldname = 'PARTNER'
+        Name = 'Skupina'
+        DerivedFrom = -1
+        DimensionType = dimDimension
+        BinType = binNone
+        ValueCount = 5
+        Active = True
+      end
+      item
+        ActiveFlag = diAsNeeded
+        FieldType = ftString
+        Fieldname = 'NAZIV_DRZ'
+        Name = 'Dr~ava'
+        DerivedFrom = -1
+        DimensionType = dimDimension
+        BinType = binNone
+        ValueCount = 2
+        Active = True
+      end
+      item
+        ActiveFlag = diAsNeeded
+        FieldType = ftString
+        Fieldname = 'NAZIV'
+        Name = 'Tip prostora'
+        DerivedFrom = -1
+        DimensionType = dimDimension
+        BinType = binNone
+        ValueCount = 4
+        Active = False
+      end
+      item
+        ActiveFlag = diAsNeeded
+        FieldType = ftString
+        Fieldname = 'NAZIV_OSEBA'
+        Name = 'Ime gosta'
+        DerivedFrom = -1
+        DimensionType = dimDimension
+        BinType = binNone
+        ValueCount = 8
+        Active = True
+      end
+      item
+        ActiveFlag = diAsNeeded
+        FieldType = ftString
+        Fieldname = 'STORITEV'
+        Name = 'Storitev'
+        DerivedFrom = -1
+        DimensionType = dimDimension
+        BinType = binNone
+        ValueCount = 5
+        Active = False
+      end
+      item
+        ActiveFlag = diAsNeeded
+        FieldType = ftString
+        Fieldname = 'CENIK'
+        Name = 'Cenik'
+        DerivedFrom = -1
+        DimensionType = dimDimension
+        BinType = binNone
+        ValueCount = 5
+        Active = False
+      end
+      item
+        ActiveFlag = diActive
+        FieldType = ftDateTime
+        Fieldname = 'DATUM_ZAC'
+        BaseName = 'REZERV_DOLOCILA.DATUM_ZAC'
+        Name = 'Datum prietka'
+        DerivedFrom = -1
+        DimensionType = dimDimension
+        BinType = binNone
+        ValueCount = 9
+        Active = True
+      end
+      item
+        ActiveFlag = diAsNeeded
+        FieldType = ftFloat
+        Fieldname = 'KOLIKO_SOB'
+        Name = '`tevilo sob'
+        DerivedFrom = -1
+        DimensionType = dimSum
+        BinType = binNone
+        ValueCount = -1
+        Active = True
+      end
+      item
+        ActiveFlag = diAsNeeded
+        FieldType = ftFloat
+        Fieldname = 'KOLIKO_OSEB'
+        Name = '`tevilo oseb'
+        DerivedFrom = -1
+        DimensionType = dimSum
+        BinType = binNone
+        ValueCount = -1
+        Active = True
+      end
+      item
+        ActiveFlag = diInactive
+        FieldType = ftString
+        Fieldname = 'TIP_OBROK_P'
+        Name = 'TIP_OBROK_P'
+        DerivedFrom = -1
+        DimensionType = dimDimension
+        BinType = binNone
+        ValueCount = 3
+        Active = False
+      end>
+    ShowProgressDialog = False
+    MaxDimensions = 6
+    MaxSummaries = 10
+    MaxCells = 0
+    Left = 544
+    Top = 48
+  end
+  object dsStat_rezerv: TDecisionSource
+    DecisionCube = dcStat_rezerv
+    ControlType = xtCheck
+    SparseRows = False
+    SparseCols = False
+    OnLayoutChange = dsStat_rezervLayoutChange
+    Left = 616
+    Top = 48
+    DimensionCount = 6
+    SummaryCount = 2
+    CurrentSummary = 0
+    SparseRows = False
+    SparseCols = False
+    DimensionInfo = (
+      1
+      0
+      1
+      0
+      0
+      1
+      -1
+      2
+      1
+      0
+      1
+      -1
+      2
+      2
+      0
+      1
+      1
+      1
+      3
+      0
+      1
+      -1
+      2
+      4
+      0
+      2
+      0
+      1
+      0
+      0)
+  end
+  object sqlStat_kat: TFDQuery
+    ConnectionName = 'DBRECEPC'
+    SQL.Strings = (
+      'select STR_MESTO.NAZIV as NAZIV_OBR,'
+      '       TIP_PROSTOR.NAZIV, REZERV_DOLOCILA.NAZIV_OSEBA,'
+      
+        '       TIP_GOST.NAZIV as NAZIV_TG, TIP_PROGRAM.NAZIV as NAZIV_TP' +
+        ','
+      '       DRZAVA.NAZIV as NAZIV_DRZ,'
+      '       nvl(PARTNER.NAZIV,'#39' individualni'#39') as PARTNER,'
+      '       nvl(STORITEV.NAZIV,'#39'ni storitve'#39') as STORITEV,'
+      
+        '       nvl(VRSTA_CENIKA.NAZIV,decode(nvl(REZERV_STORITVE.POGODBA' +
+        '_ID,0),0,'#39'ni storitve'#39','#39'Pogodba '#39'||REZERV_STORITVE.POGODBA_ID)) ' +
+        'as CENIK,'
+      '       REZERV_DOLOCILA.DATUM_ZAC,REZERV_DOLOCILA.TIP_OBROK_P,'
+      '       SUM(REZERV_DOLOCILA.KOLIKO_SOB) as KOLIKO_SOB,'
+      '       SUM(REZERV_DOLOCILA.KOLIKO_OSEB) as KOLIKO_OSEB'
+      
+        'from REZERV_DOLOCILA,TIP_PROSTOR,REZERV_STORITVE,STORITEV,VRSTA_' +
+        'CENIKA,TIP_GOST,TIP_PROGRAM,PARTNER,STR_MESTO,DRZAVA'
+      
+        'where REZERV_DOLOCILA.TIP_PROSTORA = TIP_PROSTOR.TIP_PROSTOR_ID ' +
+        'and'
+      '      REZERV_DOLOCILA.TIP_GOST_ID = TIP_GOST.TIP_GOST_ID(+) and'
+      
+        '      REZERV_DOLOCILA.TIP_PROGRAM_ID = TIP_PROGRAM.TIP_PROGRAM_I' +
+        'D(+) and'
+      '      REZERV_DOLOCILA.PARTNER_ID = PARTNER.PARTNER_ID(+) and'
+      
+        '      REZERV_DOLOCILA.REZERVACIJA_ID = REZERV_STORITVE.REZERVACI' +
+        'JA_ID(+) and'
+      
+        '      REZERV_DOLOCILA.DOLOCILO_ID = REZERV_STORITVE.DOLOCILO_ID(' +
+        '+) and'
+      '      VRSTA_CENIKA.REC_ZDR(+) = 1 and'
+      '      REZERV_STORITVE.POGODBA_ID = VRSTA_CENIKA.CENIK_ID(+) and'
+      '      REZERV_STORITVE.VRSTA_STORITVE(+) = 3 AND'
+      
+        '      REZERV_STORITVE.VRSTA_STORITVE = STORITEV.VRSTA_STORITVE(+' +
+        ') and'
+      '      REZERV_STORITVE.STORITEV_ID = STORITEV.STORITEV_ID(+) and'
+      '      REZERV_DOLOCILA.DRZAVA_ID = DRZAVA.DRZAVA_ID(+) and'
+      '      REZERV_DOLOCILA.OBRAT_ID = STR_MESTO.STR_MESTO_ID and'
+      '      nvl(REZERV_DOLOCILA.STATUS,'#39' '#39') <> '#39'S'#39' and'
+      '      nvl(REZERV_DOLOCILA.STATUS,'#39' '#39') <> '#39'V'#39' and'
+      '      TIP_PROSTOR.KATEGORIJA_ID >= :KatOd and'
+      '      TIP_PROSTOR.KATEGORIJA_ID <= :KatDo and'
+      '      REZERV_DOLOCILA.DATUM_ZAC >= :DOd and'
+      '      REZERV_DOLOCILA.DATUM_ZAC <= :DDo and'
+      '      REZERV_DOLOCILA.OBRAT_ID >= :ObrOd and'
+      '      REZERV_DOLOCILA.OBRAT_ID <= :ObrDo'
+      
+        'group by STR_MESTO.NAZIV, TIP_PROSTOR.NAZIV, REZERV_DOLOCILA.NAZ' +
+        'IV_OSEBA,'
+      '         TIP_GOST.NAZIV,TIP_PROGRAM.NAZIV, DRZAVA.NAZIV,'
+      '         nvl(PARTNER.NAZIV,'#39' individualni'#39'),'
+      '         nvl(STORITEV.NAZIV,'#39'ni storitve'#39'),'
+      
+        '         nvl(VRSTA_CENIKA.NAZIV,decode(nvl(REZERV_STORITVE.POGOD' +
+        'BA_ID,0),0,'#39'ni storitve'#39','#39'Pogodba '#39'||REZERV_STORITVE.POGODBA_ID)' +
+        '),'
+      '         REZERV_DOLOCILA.DATUM_ZAC,REZERV_DOLOCILA.TIP_OBROK_P'
+      'union'
+      
+        'select distinct '#39' '#39','#39' '#39','#39' '#39','#39' '#39','#39' '#39','#39' '#39','#39' '#39','#39' '#39','#39' '#39',sysdate,'#39' '#39',' +
+        '0,0 from tip_gost')
+    Params.Data = {
+      01000600054B61744F6400000000054B6174446F0000000003444F64000B0800
+      00007810E9BCCC4200010344446F000B08000000163D00BDCC420001054F6272
+      4F6400000000054F6272446F00000000}
+    Left = 692
+    Top = 48
+    object StringField1: TStringField
+      FieldName = 'NAZIV'
+      Size = 30
+    end
+    object StringField2: TStringField
+      FieldName = 'NAZIV_TG'
+      Size = 30
+    end
+    object StringField3: TStringField
+      FieldName = 'NAZIV_TP'
+      Size = 30
+    end
+    object StringField4: TStringField
+      FieldName = 'STORITEV'
+      Size = 30
+    end
+    object DateTimeField1: TDateTimeField
+      FieldName = 'DATUM_ZAC'
+    end
+    object FloatField1: TFloatField
+      FieldName = 'KOLIKO_SOB'
+    end
+    object FloatField2: TFloatField
+      FieldName = 'KOLIKO_OSEB'
+    end
+    object StringField5: TStringField
+      FieldName = 'PARTNER'
+      Size = 80
+    end
+    object StringField6: TStringField
+      FieldName = 'TIP_OBROK_P'
+      Size = 1
+    end
+  end
+  object sqlStatExcel: TFDQuery
+    ConnectionName = 'DBRECEPC'
+    SQL.Strings = (
+      'select STR_MESTO.NAZIV as NAZIV_OBR,'
+      '       TIP_PROSTOR.NAZIV, REZERV_DOLOCILA.NAZIV_OSEBA,'
+      
+        '       TIP_GOST.NAZIV as NAZIV_TG, TIP_PROGRAM.NAZIV as NAZIV_TP' +
+        ','
+      '       DRZAVA.NAZIV as NAZIV_DRZ,'
+      '       nvl(PARTNER.NAZIV,'#39' individualni'#39') as PARTNER,'
+      '       nvl(STORITEV.NAZIV,'#39'ni storitve'#39') as STORITEV,'
+      
+        '       nvl(VRSTA_CENIKA.NAZIV,decode(nvl(REZERV_STORITVE.POGODBA' +
+        '_ID,0),0,'#39'ni storitve'#39','#39'Pogodba '#39'||REZERV_STORITVE.POGODBA_ID)) ' +
+        'as CENIK,'
+      '       REZERV_DOLOCILA.DATUM_ZAC,REZERV_DOLOCILA.TIP_OBROK_P,'
+      '       SUM(REZERV_DOLOCILA.KOLIKO_SOB) as KOLIKO_SOB,'
+      '       SUM(REZERV_DOLOCILA.KOLIKO_OSEB) as KOLIKO_OSEB'
+      
+        'from REZERV_DOLOCILA,TIP_PROSTOR,REZERV_STORITVE,STORITEV,VRSTA_' +
+        'CENIKA,TIP_GOST,TIP_PROGRAM,PARTNER,STR_MESTO,DRZAVA'
+      
+        'where REZERV_DOLOCILA.TIP_PROSTORA = TIP_PROSTOR.TIP_PROSTOR_ID ' +
+        'and'
+      '      REZERV_DOLOCILA.TIP_GOST_ID = TIP_GOST.TIP_GOST_ID(+) and'
+      
+        '      REZERV_DOLOCILA.TIP_PROGRAM_ID = TIP_PROGRAM.TIP_PROGRAM_I' +
+        'D(+) and'
+      '      REZERV_DOLOCILA.PARTNER_ID = PARTNER.PARTNER_ID(+) and'
+      
+        '      REZERV_DOLOCILA.REZERVACIJA_ID = REZERV_STORITVE.REZERVACI' +
+        'JA_ID(+) and'
+      
+        '      REZERV_DOLOCILA.DOLOCILO_ID = REZERV_STORITVE.DOLOCILO_ID(' +
+        '+) and'
+      '      REZERV_STORITVE.POGODBA_ID = VRSTA_CENIKA.CENIK_ID(+) and'
+      '      REZERV_STORITVE.VRSTA_STORITVE(+) = 3 AND'
+      
+        '      REZERV_STORITVE.VRSTA_STORITVE = STORITEV.VRSTA_STORITVE(+' +
+        ') and'
+      '      REZERV_STORITVE.STORITEV_ID = STORITEV.STORITEV_ID(+) and'
+      '      REZERV_DOLOCILA.DRZAVA_ID = DRZAVA.DRZAVA_ID(+) and'
+      '      REZERV_DOLOCILA.OBRAT_ID = STR_MESTO.STR_MESTO_ID and'
+      '      nvl(REZERV_DOLOCILA.STATUS,'#39' '#39') <> '#39'S'#39' and'
+      '      nvl(REZERV_DOLOCILA.STATUS,'#39' '#39') <> '#39'V'#39' and'
+      '      REZERV_DOLOCILA.DATUM_ZAC >= :DOd and'
+      '      REZERV_DOLOCILA.DATUM_ZAC <= :DDo and'
+      '      REZERV_DOLOCILA.OBRAT_ID >= :ObrOd and'
+      '      REZERV_DOLOCILA.OBRAT_ID <= :ObrDo'
+      
+        'group by STR_MESTO.NAZIV, TIP_PROSTOR.NAZIV, REZERV_DOLOCILA.NAZ' +
+        'IV_OSEBA,'
+      '         TIP_GOST.NAZIV,TIP_PROGRAM.NAZIV, DRZAVA.NAZIV,'
+      '         nvl(PARTNER.NAZIV,'#39' individualni'#39'),'
+      '         nvl(STORITEV.NAZIV,'#39'ni storitve'#39'),'
+      
+        '         nvl(VRSTA_CENIKA.NAZIV,decode(nvl(REZERV_STORITVE.POGOD' +
+        'BA_ID,0),0,'#39'ni storitve'#39','#39'Pogodba '#39'||REZERV_STORITVE.POGODBA_ID)' +
+        '),'
+      '         REZERV_DOLOCILA.DATUM_ZAC,REZERV_DOLOCILA.TIP_OBROK_P'
+      '')
+    Params.Data = {
+      0100040003444F64000B08000000EA1C45D3CC4200010344446F000B08000000
+      A8AD7CD4CC420001054F62724F640003040033460F000001054F6272446F0003
+      040033460F000001}
+    Left = 808
+    Top = 48
+    object sqlStatExcelNAZIV_OBR: TStringField
+      DisplayLabel = 'Obrat'
+      FieldName = 'NAZIV_OBR'
+      Size = 30
+    end
+    object sqlStatExcelNAZIV_TG: TStringField
+      DisplayLabel = 'Tip gosta'
+      FieldName = 'NAZIV_TG'
+      Size = 30
+    end
+    object sqlStatExcelNAZIV_DRZ: TStringField
+      DisplayLabel = 'Drzava'
+      FieldName = 'NAZIV_DRZ'
+      Size = 40
+    end
+    object sqlStatExcelDATUM_ZAC: TDateTimeField
+      DisplayLabel = 'Prihod'
+      FieldName = 'DATUM_ZAC'
+    end
+    object sqlStatExcelKOLIKO_SOB: TFloatField
+      DisplayLabel = '`tevilo sob'
+      FieldName = 'KOLIKO_SOB'
+    end
+    object sqlStatExcelKOLIKO_OSEB: TFloatField
+      DisplayLabel = '`tevilo oseb'
+      FieldName = 'KOLIKO_OSEB'
+    end
+  end
+end

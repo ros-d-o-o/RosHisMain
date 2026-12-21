@@ -1,0 +1,1201 @@
+EurekaLog 6.1.04
+
+Application:
+-------------------------------------------------------
+  1.1 Start Date      : Mon, 20 Jun 2016 11:02:33 +0200
+  1.2 Name/Description: RecpMainH_old.exe
+  1.3 Version Number  : 2.0.0.18
+  1.4 Parameters      : IniRCPS.ini
+  1.5 Compilation Date: Mon, 20 Apr 2015 13:52:19 +0200
+  1.6 Up Time         : 47 seconds
+
+Exception:
+-----------------------------------------------------------
+  2.1 Date          : Mon, 20 Jun 2016 11:03:21 +0200
+  2.2 Address       : 00569945
+  2.3 Module Name   : RecpMainH_old.exe
+  2.4 Module Version: 2.0.0.18
+  2.5 Type          : EDBEngineError
+  2.6 Message       : Translate Error. Value out of bounds.
+  2.7 ID            : 3913
+  2.8 Count         : 1
+  2.9 Status        : New
+  2.10 Note         : 
+
+User:
+-------------------------------------------------------
+  3.1 ID        : ros
+  3.2 Name      : VM_D2007
+  3.3 Email     : 
+  3.4 Company   : 
+  3.5 Privileges: SeChangeNotifyPrivilege         - ON
+                  SeSecurityPrivilege             - OFF
+                  SeBackupPrivilege               - OFF
+                  SeRestorePrivilege              - OFF
+                  SeSystemtimePrivilege           - OFF
+                  SeShutdownPrivilege             - OFF
+                  SeRemoteShutdownPrivilege       - OFF
+                  SeTakeOwnershipPrivilege        - OFF
+                  SeDebugPrivilege                - OFF
+                  SeSystemEnvironmentPrivilege    - OFF
+                  SeSystemProfilePrivilege        - OFF
+                  SeProfileSingleProcessPrivilege - OFF
+                  SeIncreaseBasePriorityPrivilege - OFF
+                  SeLoadDriverPrivilege           - ON
+                  SeCreatePagefilePrivilege       - OFF
+                  SeIncreaseQuotaPrivilege        - OFF
+                  SeUndockPrivilege               - ON
+                  SeManageVolumePrivilege         - OFF
+                  SeImpersonatePrivilege          - ON
+                  SeCreateGlobalPrivilege         - ON
+
+Active Controls:
+--------------------------------------
+  4.1 Form Class   : TdlgDolocila
+  4.2 Form Text    : Doloèilo 366017-1
+  4.3 Control Class: TwwDBGrid
+  4.4 Control Text : 
+
+Computer:
+---------------------------------------------------------------------
+  5.1 Name          : IRD2007RECEPC
+  5.2 Total Memory  : 3071 Mb
+  5.3 Free Memory   : 2138 Mb
+  5.4 Total Disk    : 19,99 Gb
+  5.5 Free Disk     : 14,18 Gb
+  5.6 System Up Time: 4 days, 2 hours, 22 minutes, 57 seconds
+  5.7 Processor     : Intel(R) Xeon(R) CPU           E5420  @ 2.50GHz
+  5.8 Display Mode  : 1920 x 1200, 32 bit
+  5.9 Display DPI   : 96
+  5.10 Video Card   : VMware SVGA II (driver 12.1.8.0 - RAM 128 MB)
+  5.11 Printer      : HP LaserJet 5P (driver 6.1.7601.17514)
+
+Operating System:
+------------------------------------
+  6.1 Type    : Microsoft Windows XP
+  6.2 Build # : 2600
+  6.3 Update  : Service Pack 3
+  6.4 Language: Slovenian
+  6.5 Charset : 238
+
+Network:
+---------------------------------------------------
+  7.1 IP Address: 000.000.000.000 - 192.168.002.195
+  7.2 Submask   : 000.000.000.000 - 255.255.255.000
+  7.3 Gateway   : 000.000.000.000 - 192.168.002.254
+  7.4 DNS 1     : 000.000.000.000 - 192.168.002.015
+  7.5 DNS 2     : 000.000.000.000 - 192.168.003.013
+  7.6 DHCP      : ON              - ON             
+
+Call Stack Information:
+---------------------------------------------------------------------------------------------------------
+|Address |Module           |Unit                 |Class          |Procedure/Method            |Line     |
+---------------------------------------------------------------------------------------------------------
+|*Exception Thread: ID=21144; Priority=0; Class=; [Main]                                                |
+|-------------------------------------------------------------------------------------------------------|
+|00569945|RecpMainH_old.exe|                     |               |                            |         |
+|4BDE5BF4|IDAPI32.DLL      |                     |               |DbiGetField                 |         |
+|4BDE5BDD|IDAPI32.DLL      |                     |               |DbiGetField                 |         |
+|7C801897|kernel32.dll     |                     |               |ReadFile                    |         |
+|61428674|oranls11.dll     |                     |               |lxgcnvb                     |         |
+|61428666|oranls11.dll     |                     |               |lxgcnv                      |         |
+|6142864C|oranls11.dll     |                     |               |lxgcnv                      |         |
+|60F80CC0|oracore11.dll    |                     |               |lstclo                      |         |
+|07B72C72|MSVCR80.dll      |                     |               |__set_flsgetvalue           |         |
+|07B8C6FD|MSVCR80.dll      |                     |               |_isleadbyte_l               |         |
+|07B8C6F1|MSVCR80.dll      |                     |               |mbtowc                      |         |
+|61401270|oranls11.dll     |                     |               |lmsagbcmt                   |         |
+|614031E3|oranls11.dll     |                     |               |lmsatrm                     |         |
+|77F1EF2F|GDI32.dll        |                     |               |GetTextExtentPoint32A       |         |
+|77F159F8|GDI32.dll        |                     |               |GdiReleaseDC                |         |
+|7C910451|ntdll.dll        |                     |               |RtlReleasePebLock           |         |
+|7C910439|ntdll.dll        |                     |               |RtlAcquirePebLock           |         |
+|7C9020F5|ntdll.dll        |                     |               |memmove                     |         |
+|7C910451|ntdll.dll        |                     |               |RtlReleasePebLock           |         |
+|7C90DF18|ntdll.dll        |                     |               |ZwUnmapViewOfSection        |         |
+|7C90DF0E|ntdll.dll        |                     |               |ZwUnmapViewOfSection        |         |
+|7C9010E0|ntdll.dll        |                     |               |RtlLeaveCriticalSection     |         |
+|7C912C2B|ntdll.dll        |                     |               |LdrUnlockLoaderLock         |         |
+|7C912BD1|ntdll.dll        |                     |               |LdrUnlockLoaderLock         |         |
+|7C90F679|ntdll.dll        |                     |               |RtlNtStatusToDosErrorNoTeb  |         |
+|7C90F657|ntdll.dll        |                     |               |RtlNtStatusToDosError       |         |
+|7C90F65C|ntdll.dll        |                     |               |RtlNtStatusToDosError       |         |
+|7C90F679|ntdll.dll        |                     |               |RtlNtStatusToDosErrorNoTeb  |         |
+|7C90F657|ntdll.dll        |                     |               |RtlNtStatusToDosError       |         |
+|7C90F65C|ntdll.dll        |                     |               |RtlNtStatusToDosError       |         |
+|77124880|oleaut32.dll     |                     |               |SysFreeString               |         |
+|7E42C1D0|USER32.dll       |                     |               |DefWindowProcA              |         |
+|7E42C1E4|USER32.dll       |                     |               |DefWindowProcA              |         |
+|7C80A174|kernel32.dll     |                     |               |WideCharToMultiByte         |         |
+|7E42A993|USER32.dll       |                     |               |CallWindowProcA             |         |
+|7E42A97D|USER32.dll       |                     |               |CallWindowProcA             |         |
+|7E42C1D0|USER32.dll       |                     |               |DefWindowProcA              |         |
+|7E42C1E4|USER32.dll       |                     |               |DefWindowProcA              |         |
+|7C9010E0|ntdll.dll        |                     |               |RtlLeaveCriticalSection     |         |
+|7C809AC6|kernel32.dll     |                     |               |lstrlenW                    |         |
+|7C809AD1|kernel32.dll     |                     |               |lstrlenW                    |         |
+|7C80E4F7|kernel32.dll     |                     |               |GetModuleHandleW            |         |
+|7C9131D6|ntdll.dll        |                     |               |RtlUnlockHeap               |         |
+|7C9131F2|ntdll.dll        |                     |               |RtlUnlockHeap               |         |
+|77F17098|GDI32.dll        |                     |               |CreateCompatibleBitmap      |         |
+|77F16FE5|GDI32.dll        |                     |               |BitBlt                      |         |
+|77F18D98|GDI32.dll        |                     |               |GetObjectA                  |         |
+|77F18D8E|GDI32.dll        |                     |               |GetObjectA                  |         |
+|77F16B20|GDI32.dll        |                     |               |GetTextExtentPointW         |         |
+|7E43C7C6|USER32.dll       |                     |               |DrawTextExA                 |         |
+|7E41ADAD|USER32.dll       |                     |               |MBToWCSEx                   |         |
+|7E43C769|USER32.dll       |                     |               |DrawTextExA                 |         |
+|7E43C739|USER32.dll       |                     |               |DrawTextExA                 |         |
+|7E43C72B|USER32.dll       |                     |               |DrawTextA                   |         |
+|005E9FED|RecpMainH_old.exe|wwdbigrd.pas         |               |wwWriteTextLines            |1970[105]|
+|005FC086|RecpMainH_old.exe|wwdbigrd.pas         |TwwCustomDBGrid|Draw3DLines                 |10280[75]|
+|005EE87B|RecpMainH_old.exe|wwdbigrd.pas         |TwwCustomDBGrid|DoOnAfterDrawCell           |4284[36] |
+|77F16CBE|GDI32.dll        |                     |               |DeleteObject                |         |
+|7E429C79|USER32.dll       |                     |               |FillRect                    |         |
+|7E429011|USER32.dll       |                     |               |OffsetRect                  |         |
+|005E93DA|RecpMainH_old.exe|wwdbigrd.pas         |TwwCustomDBGrid|UseAlternateBuffering       |1484[1]  |
+|7E42C1E4|USER32.dll       |                     |               |DefWindowProcA              |         |
+|7C80A4A4|kernel32.dll     |                     |               |CompareStringW              |         |
+|00DC62CD|RecpMainH_old.exe|DialogDolocila.pas   |TdlgDolocila   |grdSubGostKeyDown           |3270[7]  |
+|005F3108|RecpMainH_old.exe|wwdbigrd.pas         |TwwCustomDBGrid|KeyDown                     |6024[5]  |
+|005F30AC|RecpMainH_old.exe|wwdbigrd.pas         |TwwCustomDBGrid|KeyDown                     |6019[0]  |
+|005BFA4C|RecpMainH_old.exe|wwdbgrid.pas         |TwwDBGrid      |KeyDown                     |2012[13] |
+|7C9010E0|ntdll.dll        |                     |               |RtlLeaveCriticalSection     |         |
+|7E4196C2|USER32.dll       |                     |               |DispatchMessageA            |         |
+|7E4196B8|USER32.dll       |                     |               |DispatchMessageA            |         |
+|00AE171C|RecpMainH_old.exe|DIALOGOSNOVA.pas     |TdlgOsnova     |IzvediOperacijo             |177[8]   |
+|00DB85DF|RecpMainH_old.exe|DialogDolocila.pas   |TdlgDolocila   |Spreminjanje                |408[5]   |
+|00DB8588|RecpMainH_old.exe|DialogDolocila.pas   |TdlgDolocila   |Spreminjanje                |403[0]   |
+|00BDCF75|RecpMainH_old.exe|FormRezervacije.pas  |TfrmRezervacije|btnSpreminjanjeDolocilaClick|502[8]   |
+|7E42B3FC|USER32.dll       |                     |               |CallNextHookEx              |         |
+|7E42B3C6|USER32.dll       |                     |               |CallNextHookEx              |         |
+|006AA959|RecpMainH_old.exe|dxHooks.pas          |TdxSystemHook  |ProcessHookProcs            |201[8]   |
+|7E4196C2|USER32.dll       |                     |               |DispatchMessageA            |         |
+|7E4196B8|USER32.dll       |                     |               |DispatchMessageA            |         |
+|00BDCD61|RecpMainH_old.exe|FormRezervacije.pas  |TfrmRezervacije|VnosRezervacij              |414[6]   |
+|00BDCD20|RecpMainH_old.exe|FormRezervacije.pas  |TfrmRezervacije|VnosRezervacij              |408[0]   |
+|00DFEFB4|RecpMainH_old.exe|Rezervacije.pas      |               |SeznamRezervacij            |342[5]   |
+|00DFEF70|RecpMainH_old.exe|Rezervacije.pas      |               |SeznamRezervacij            |337[0]   |
+|011E5534|RecpMainH_old.exe|MenuRezv.pas         |TfrmMenuRcp    |Button3Click                |54[1]    |
+|7E4186B9|USER32.dll       |                     |               |ReleaseDC                   |         |
+|7E4299D3|USER32.dll       |                     |               |NotifyWinEvent              |         |
+|7E4299CB|USER32.dll       |                     |               |NotifyWinEvent              |         |
+|7C90ECBA|ntdll.dll        |                     |               |RtlMultiByteToUnicodeN      |         |
+|7C90EB94|ntdll.dll        |                     |               |RtlAnsiStringToUnicodeString|         |
+|7C90D328|ntdll.dll        |                     |               |NtFindAtom                  |         |
+|7E42A993|USER32.dll       |                     |               |CallWindowProcA             |         |
+|7E42A97D|USER32.dll       |                     |               |CallWindowProcA             |         |
+|7C9010E0|ntdll.dll        |                     |               |RtlLeaveCriticalSection     |         |
+|7E4292DE|USER32.dll       |                     |               |SendMessageW                |         |
+|7E42929A|USER32.dll       |                     |               |SendMessageW                |         |
+|7E42A993|USER32.dll       |                     |               |CallWindowProcA             |         |
+|7E42A97D|USER32.dll       |                     |               |CallWindowProcA             |         |
+|7E42B3FC|USER32.dll       |                     |               |CallNextHookEx              |         |
+|7E4194DA|USER32.dll       |                     |               |GetCapture                  |         |
+|7E42B3C6|USER32.dll       |                     |               |CallNextHookEx              |         |
+|7E4196C2|USER32.dll       |                     |               |DispatchMessageA            |         |
+|7E4196B8|USER32.dll       |                     |               |DispatchMessageA            |         |
+|011E5BB9|RecpMainH_old.exe|FormRecpMainHotel.pas|TfrmRecpMain   |btnRezervacClick            |108[1]   |
+|77F159F8|GDI32.dll        |                     |               |GdiReleaseDC                |         |
+|7E4186B9|USER32.dll       |                     |               |ReleaseDC                   |         |
+|7E4299D3|USER32.dll       |                     |               |NotifyWinEvent              |         |
+|7E4299CB|USER32.dll       |                     |               |NotifyWinEvent              |         |
+|77F17F23|GDI32.dll        |                     |               |TextOutW                    |         |
+|7C90ECBA|ntdll.dll        |                     |               |RtlMultiByteToUnicodeN      |         |
+|7C90EB94|ntdll.dll        |                     |               |RtlAnsiStringToUnicodeString|         |
+|7C90D328|ntdll.dll        |                     |               |NtFindAtom                  |         |
+|7E42A993|USER32.dll       |                     |               |CallWindowProcA             |         |
+|7E42A97D|USER32.dll       |                     |               |CallWindowProcA             |         |
+|7C9010E0|ntdll.dll        |                     |               |RtlLeaveCriticalSection     |         |
+|7E4292DE|USER32.dll       |                     |               |SendMessageW                |         |
+|7E42929A|USER32.dll       |                     |               |SendMessageW                |         |
+|7E42A993|USER32.dll       |                     |               |CallWindowProcA             |         |
+|7E42A97D|USER32.dll       |                     |               |CallWindowProcA             |         |
+|7E42B3FC|USER32.dll       |                     |               |CallNextHookEx              |         |
+|7E4194DA|USER32.dll       |                     |               |GetCapture                  |         |
+|7E42B3C6|USER32.dll       |                     |               |CallNextHookEx              |         |
+|006AA959|RecpMainH_old.exe|dxHooks.pas          |TdxSystemHook  |ProcessHookProcs            |201[8]   |
+|7E4196C2|USER32.dll       |                     |               |DispatchMessageA            |         |
+|7E4196B8|USER32.dll       |                     |               |DispatchMessageA            |         |
+|011F0BF0|RecpMainH_old.exe|RecpMain.dpr         |               |                            |493[96]  |
+|7C90DCB8|ntdll.dll        |                     |               |ZwSetInformationThread      |         |
+---------------------------------------------------------------------------------------------------------
+
+Modules Information:
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+|Handle  |Name             |Description                                         |Version         |Size    |Modified           |Path                                                                                                |
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+|00280000|Normaliz.dll     |Unicode Normalization DLL                           |6.0.5441.0      |23552   |2011-07-13 17:06:06|C:\WINDOWS\system32                                                                                 |
+|00400000|RecpMainH_old.exe|                                                    |2.0.0.18        |28416512|2015-04-20 13:52:08|F:\delphap3_recepc\Programi_inst                                                                    |
+|026B0000|HITosebe.dll     |                                                    |1.2.0.7         |3281920 |2005-01-14 09:04:00|F:\delphap3_recepc\Programi_inst                                                                    |
+|029E0000|konica.dll       |                                                    |                |2089984 |2011-01-13 11:07:54|F:\delphap3_recepc\Programi_inst                                                                    |
+|02BF0000|BALLY.DLL        |                                                    |                |1665024 |2014-12-05 15:32:56|F:\delphap3_recepc\Programi_inst                                                                    |
+|037E0000|pcl5eres.dll     |PCL5e Printer Driver                                |0.3.5479.0      |1058816 |2008-03-13 05:52:06|C:\WINDOWS\System32\spool\DRIVERS\W32X86\3                                                          |
+|03920000|MasterCom.dll    |MasterCom DLL                                       |1.0.0.1         |106496  |2006-12-23 18:01:40|F:\delphap3_recepc\Programi_inst                                                                    |
+|07940000|odbcint.dll      |Microsoft Data Access - ODBC Resources              |3.525.1132.0    |94208   |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+|07A60000|OCI.dll          |Oracle Call Interface                               |11.2.0.1        |987136  |2010-04-02 07:42:34|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|07B70000|MSVCR80.dll      |Microsoft® C Runtime Library                        |8.0.50727.6195  |632656  |2011-05-14 02:17:40|C:\WINDOWS\WinSxS\x86_Microsoft.VC80.CRT_1fc8b3b9a1e18e3b_8.0.50727.6195_x-ww_44262b86              |
+|08090000|orageneric11.dll |Oracle RDBMS Generic Library                        |11.2.0.1        |12615680|2010-04-02 08:03:52|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|08CC0000|oran11.dll       |Oracle SQL*Net ORAN DLL                             |11.2.0.1        |4190208 |2010-03-31 07:56:50|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|090D0000|oranl11.dll      |Oracle SQL*Net ORANL DLL                            |11.2.0.1        |397312  |2010-03-31 07:56:04|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|09150000|orantcp11.dll    |Oracle SQL*Net ORANTCP DLL                          |11.2.0.1        |217088  |2010-03-31 07:56:10|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|091A0000|oranldap11.dll   |Oracle SQL*Net ORANLDAP DLL                         |11.2.0.1        |311296  |2010-03-31 07:56:46|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|09220000|orancrypt11.dll  |Oracle SQL*Net ORANCRYPT DLL                        |11.2.0.1        |118784  |2010-03-31 07:56:32|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|09260000|oranro11.dll     |Oracle SQL*Net ORANRO DLL                           |11.2.0.1        |307200  |2010-03-31 07:56:00|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|092C0000|oranhost11.dll   |Oracle SQL*Net ORANHOST DLL                         |11.2.0.1        |34816   |2010-03-31 07:56:40|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|092E0000|orancds11.dll    |Oracle SQL*Net ORANCDS DLL                          |11.2.0.1        |7680    |2010-03-31 07:54:58|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|09300000|orantns11.dll    |Oracle SQL*Net ORANTNS DLL                          |11.2.0.1        |51200   |2010-03-31 07:56:36|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|09340000|orapls11.dll     |Oracle PLS runtime Library                          |11.1.0.6        |4067328 |2010-04-02 08:00:50|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|10000000|MasterRD.dll     |MasterRD DLL                                        |1.0.0.1         |155648  |2007-04-16 18:41:50|F:\delphap3_recepc\Programi_inst                                                                    |
+|3D930000|wininet.dll      |Internet Extensions for Win32                       |8.0.6001.23580  |920064  |2014-03-06 19:59:24|C:\WINDOWS\system32                                                                                 |
+|3DFD0000|iertutil.dll     |Run time utility for Internet Explorer              |8.0.6001.23580  |2006016 |2014-03-06 19:59:22|C:\WINDOWS\system32                                                                                 |
+|4BDE0000|IDAPI32.DLL      |                                                    |5.2.0.2         |589312  |2001-05-10 20:00:00|C:\Program Files\Borland\Common Files\BDE                                                           |
+|4C5E0000|idsql32.DLL      |                                                    |5.2.0.2         |464896  |2001-05-10 20:00:00|C:\Program Files\Borland\Common Files\BDE                                                           |
+|4C9E0000|IDR20009.DLL     |                                                    |5.2.0.2         |116736  |2001-05-10 20:00:00|C:\Program Files\Borland\Common Files\BDE                                                           |
+|4D5E0000|SQLORA8.DLL      |                                                    |5.2.0.2         |453632  |2001-05-10 20:00:00|C:\Program Files\Borland\Common Files\BDE                                                           |
+|4E8E0000|BANTAM.DLL       |                                                    |1.0.0.8         |101376  |2001-05-10 20:00:00|C:\Program Files\Borland\Common Files\BDE                                                           |
+|4EC50000|gdiplus.dll      |Microsoft GDI+                                      |5.2.6002.23084  |1748992 |2013-04-10 12:45:44|C:\WINDOWS\WinSxS\x86_Microsoft.Windows.GdiPlus_6595b64144ccf1df_1.0.6002.23084_x-ww_f3f35550       |
+|59A60000|dbghelp.dll      |Windows Image Helper                                |5.1.2600.5512   |640000  |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+|5AD70000|uxtheme.dll      |Microsoft UxTheme Library                           |6.0.2900.5512   |218624  |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+|5B860000|NETAPI32.dll     |Net Win32 API DLL                                   |5.1.2600.6260   |339968  |2012-07-06 15:58:10|C:\WINDOWS\system32                                                                                 |
+|5D090000|comctl32.dll     |Common Controls Library                             |5.82.2900.6028  |617472  |2011-07-13 17:03:16|C:\WINDOWS\system32                                                                                 |
+|5EDD0000|olepro32.dll     |                                                    |5.1.2600.5512   |84992   |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+|60F00000|oracore11.dll    |Oracle CORE Library                                 |11.2.0.1        |978944  |2010-02-09 18:01:52|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|61400000|oranls11.dll     |Oracle NLS Runtime Library                          |11.1.0.6        |815104  |2010-02-10 07:03:02|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|61880000|oleacc.dll       |Active Accessibility Core Component                 |7.0.2600.6153   |220160  |2011-09-26 20:41:20|C:\WINDOWS\system32                                                                                 |
+|618C0000|orauts.dll       |Oracle CORE UTS PT Library                          |11.2.0.1        |9728    |2010-02-09 18:01:42|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|619B0000|oracommon11.dll  |Oracle RDBMS Common Library                         |11.2.0.1        |2301952 |2010-04-02 08:01:40|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|62BD0000|oracell11.dll    |Oracle SAGE shared library                          |11.1.0.6        |253952  |2010-04-02 03:18:28|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|62C10000|OraClient11.Dll  |Oracle RDBMS Client Library                         |11.2.0.1        |3780608 |2010-04-02 08:02:10|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|632B0000|orahasgen11.dll  |Oracle PCW generic Library                          |11.2.0.1        |3678208 |2010-04-01 11:53:14|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|638B0000|oraldapclnt11.dll|Oracle Internet Directory Client Library            |10.1.4.0        |1613824 |2010-01-29 05:50:48|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|642F0000|orannzsbb11.dll  |Oracle SQL*Net ORANNZSBB11 DLL                      |11.0.0.1        |1249280 |2010-01-29 05:51:00|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|64630000|oraocr11.dll     |Oracle OPSM OCR DLL                                 |11.2.0.1        |647168  |2010-04-01 09:10:18|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|646D0000|oraocrb11.dll    |Oracle OPSM OCRB DLL                                |11.2.0.1        |770048  |2010-04-01 09:10:08|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|64790000|oraocrutl11.dll  |Oracle OPSM OCRUTL DLL                              |11.2.0.1        |40960   |2010-04-01 09:09:58|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|650E0000|OraPlc11.Dll     |Oracle PLC runtime Library                          |11.1.0.6        |94208   |2010-04-02 08:00:08|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|65100000|oraplp11.dll     |Oracle PLP runtime Library                          |11.1.0.6        |2949120 |2010-04-02 08:01:12|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|65620000|oraslax11.dll    |Oracle SLAX runtime Library                         |11.1.0.6        |36930   |2010-01-13 05:45:26|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|65630000|orasnls11.dll    |Oracle SNLS Runtime Library                         |11.1.0.6        |192512  |2010-02-10 07:03:12|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|65690000|orasql11.dll     |Oracle SQL Runtime Library                          |11.1.0.6        |622592  |2010-04-02 07:39:26|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|65830000|oraunls11.dll    |Oracle UNLS Runtime Library                         |11.1.0.6        |106496  |2010-02-10 07:03:06|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|65850000|oravsn11.dll     |Oracle RDBMS Version Library                        |11.2.0.1        |8704    |2010-04-02 03:34:28|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|65910000|oraxml11.dll     |Oracle XML Library                                  |11.1.0.6        |3600384 |2010-01-11 03:10:30|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|65CB0000|orazt11.dll      |Oracle SQLNet SUPPORT DLL                           |11.1.0.1        |1601536 |2010-01-29 05:52:46|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|65E40000|oraztkg11.dll    |Oracle Kerberos/GSS-API DLL                         |11.1.0.1        |593920  |2010-01-29 05:51:14|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|662B0000|hnetcfg.dll      |Home Networking Configuration Manager               |5.1.2600.5589   |344064  |2011-07-13 17:03:24|C:\WINDOWS\system32                                                                                 |
+|6DD10000|UNIDRV.DLL       |Unidrv Printer Driver                               |0.3.7601.17514  |375296  |2010-11-20 14:21:34|C:\WINDOWS\System32\spool\DRIVERS\W32X86\3                                                          |
+|70280000|UNIDRVUI.DLL     |UniDriver User Interface                            |0.3.7601.17514  |747520  |2010-11-20 14:20:28|C:\WINDOWS\System32\spool\DRIVERS\W32X86\3                                                          |
+|71A50000|mswsock.dll      |Microsoft Windows Sockets 2.0 Service Provider      |5.1.2600.5625   |245248  |2011-07-13 17:04:02|C:\WINDOWS\system32                                                                                 |
+|71A90000|wshtcpip.dll     |Windows Sockets Helper DLL                          |5.1.2600.5512   |19456   |2008-04-14 14:00:00|C:\WINDOWS\System32                                                                                 |
+|71AA0000|WS2HELP.dll      |Windows Socket 2.0 Helper for Windows NT            |5.1.2600.5512   |19968   |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+|71AB0000|WS2_32.dll       |Windows Socket 2.0 32-Bit DLL                       |5.1.2600.5512   |82432   |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+|71AD0000|wsock32.dll      |Windows Socket 32-Bit DLL                           |5.1.2600.5512   |22528   |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+|71B20000|MPR.dll          |Multiple Provider Router DLL                        |5.1.2600.5512   |59904   |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+|73000000|winspool.drv     |Windows Spooler Driver                              |5.1.2600.5512   |146432  |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+|732E0000|RICHED32.DLL     |Wrapper Dll for Richedit 1.0                        |5.1.2600.0      |3584    |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+|74320000|odbc32.DLL       |Microsoft Data Access - ODBC Driver Manager         |3.525.3012.0    |253952  |2011-07-13 17:04:12|C:\WINDOWS\system32                                                                                 |
+|74720000|MSCTF.dll        |MSCTF Server DLL                                    |5.1.2600.5655   |299520  |2011-07-13 17:03:46|C:\WINDOWS\system32                                                                                 |
+|74E30000|RICHED20.dll     |Rich Text Edit Control, v3.0                        |5.30.23.1231    |433664  |2011-07-13 17:04:18|C:\WINDOWS\system32                                                                                 |
+|755C0000|msctfime.ime     |Microsoft Text Frame Work Service IME               |5.1.2600.5768   |177152  |2011-07-13 17:03:46|C:\WINDOWS\system32                                                                                 |
+|76380000|msimg32.dll      |GDIEXT Client DLL                                   |5.1.2600.5512   |4608    |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+|76390000|imm32.dll        |Windows XP IMM32 API Client DLL                     |5.1.2600.5512   |110080  |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+|763B0000|comdlg32.dll     |Common Dialogs DLL                                  |6.0.2900.5512   |276992  |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+|76600000|CSCDLL.dll       |Offline Network Agent                               |5.1.2600.5731   |102400  |2011-07-13 17:03:16|C:\WINDOWS\System32                                                                                 |
+|769C0000|USERENV.dll      |Userenv                                             |5.1.2600.5512   |727040  |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+|76B40000|winmm.dll        |MCI API DLL                                         |5.1.2600.6160   |176128  |2011-10-14 16:47:30|C:\WINDOWS\system32                                                                                 |
+|76BF0000|PSAPI.DLL        |Process Status Helper                               |5.1.2600.5512   |23040   |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+|76D60000|iphlpapi.dll     |IP Helper API                                       |5.1.2600.5512   |94720   |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+|76F20000|DNSAPI.dll       |DNS Client API DLL                                  |5.1.2600.6089   |149504  |2011-07-13 17:03:20|C:\WINDOWS\system32                                                                                 |
+|76F60000|WLDAP32.dll      |Win32 LDAP API DLL                                  |5.1.2600.5512   |172032  |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+|76FB0000|winrnr.dll       |LDAP RnR Provider DLL                               |5.1.2600.5512   |16896   |2008-04-14 14:00:00|C:\WINDOWS\System32                                                                                 |
+|76FC0000|rasadhlp.dll     |Remote Access AutoDial Helper                       |5.1.2600.5512   |7680    |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+|76FD0000|CLBCATQ.DLL      |                                                    |2001.12.4414.700|498688  |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+|77050000|COMRes.dll       |                                                    |2001.12.4414.700|792064  |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+|77120000|oleaut32.dll     |                                                    |5.1.2600.6341   |552448  |2013-01-26 05:55:10|C:\WINDOWS\system32                                                                                 |
+|773D0000|comctl32.dll     |User Experience Controls Library                    |6.0.2900.6028   |1054208 |2011-07-13 17:01:58|C:\WINDOWS\WinSxS\x86_Microsoft.Windows.Common-Controls_6595b64144ccf1df_6.0.2600.6028_x-ww_61e65202|
+|774E0000|ole32.dll        |Microsoft OLE for Windows                           |5.1.2600.6435   |1289728 |2013-08-05 15:30:32|C:\WINDOWS\system32                                                                                 |
+|77920000|SETUPAPI.dll     |Windows Setup API                                   |5.1.2600.5603   |985088  |2011-07-13 17:04:20|C:\WINDOWS\system32                                                                                 |
+|77A20000|cscui.dll        |Client Side Caching UI                              |5.1.2600.5512   |326656  |2008-04-14 14:00:00|C:\WINDOWS\System32                                                                                 |
+|77B40000|appHelp.dll      |Application Compatibility Client Library            |5.1.2600.5512   |125952  |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+|77C00000|version.dll      |Version Checking and File Installation Libraries    |5.1.2600.5512   |18944   |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+|77C10000|msvcrt.dll       |Windows NT CRT DLL                                  |7.0.2600.5701   |343040  |2011-07-13 17:04:00|C:\WINDOWS\system32                                                                                 |
+|77DD0000|ADVAPI32.dll     |Advanced Windows 32 Base API                        |5.1.2600.5755   |617472  |2011-07-13 17:03:10|C:\WINDOWS\system32                                                                                 |
+|77E70000|RPCRT4.dll       |Remote Procedure Call Runtime                       |5.1.2600.6477   |591360  |2013-11-07 07:38:52|C:\WINDOWS\system32                                                                                 |
+|77F10000|GDI32.dll        |GDI Client DLL                                      |5.1.2600.6460   |287744  |2013-10-09 15:12:48|C:\WINDOWS\system32                                                                                 |
+|77F60000|SHLWAPI.dll      |Shell Light-weight Utility Library                  |6.0.2900.5912   |474112  |2011-07-13 17:04:28|C:\WINDOWS\system32                                                                                 |
+|77FE0000|Secur32.dll      |Security Support Provider Interface                 |5.1.2600.5834   |56832   |2011-07-13 17:04:20|C:\WINDOWS\system32                                                                                 |
+|78130000|urlmon.dll       |OLE32 Extensions for Win32                          |8.0.6001.23580  |1216000 |2014-03-06 19:59:24|C:\WINDOWS\system32                                                                                 |
+|7C420000|MSVCP80.dll      |Microsoft® C++ Runtime Library                      |8.0.50727.6195  |554832  |2011-05-14 02:12:34|C:\WINDOWS\WinSxS\x86_Microsoft.VC80.CRT_1fc8b3b9a1e18e3b_8.0.50727.6195_x-ww_44262b86              |
+|7C800000|kernel32.dll     |Windows NT BASE API Client DLL                      |5.1.2600.6532   |993280  |2014-03-12 12:48:50|C:\WINDOWS\system32                                                                                 |
+|7C900000|ntdll.dll        |NT Layer DLL                                        |5.1.2600.6055   |718336  |2010-12-09 17:15:42|C:\WINDOWS\system32                                                                                 |
+|7C9C0000|shell32.dll      |Windows Shell Common Dll                            |6.0.2900.6242   |8463872 |2012-06-08 16:24:16|C:\WINDOWS\system32                                                                                 |
+|7DF70000|oledlg.dll       |Microsoft Windows(TM) OLE 2.0 User Interface Support|5.1.2600.5512   |122880  |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+|7E410000|USER32.dll       |Windows XP USER API Client DLL                      |5.1.2600.5512   |578560  |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Processes Information:
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+|ID   |Name                  |Description                             |Version        |Memory   |Priority|Threads|Path                                                |
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+|4    |System                |                                        |               |241664   |Normal  |59     |                                                    |
+|136  |wscntfy.exe           |Windows Security Center Notification App|5.1.2600.5512  |2334720  |Normal  |1      |C:\WINDOWS\system32                                 |
+|220  |openvpn-gui.exe       |                                        |1.0.3.0        |3158016  |Normal  |1      |C:\Program Files\Astaro\Astaro SSL VPN Client\bin   |
+|260  |ctfmon.exe            |CTF Loader                              |5.1.2600.5512  |3416064  |Normal  |1      |C:\WINDOWS\system32                                 |
+|340  |ApplicationUpdater.exe|Application Updater                     |24.4.0.3       |6270976  |Normal  |5      |C:\Program Files\Application Updater                |
+|368  |DeviceControlLog.exe  |DeviceControlLog.exe                    |3.9.0.0        |2609152  |Normal  |4      |C:\Program Files\epson\portcommunicationservice     |
+|448  |PCSVC.exe             |PCSVC.exe                               |3.9.0.0        |4476928  |Normal  |12     |C:\Program Files\epson\portcommunicationservice     |
+|676  |smss.exe              |                                        |               |442368   |Normal  |3      |\SystemRoot\System32                                |
+|800  |winlogon.exe          |                                        |               |6168576  |High    |16     |C:\WINDOWS\system32                                 |
+|844  |services.exe          |Services and Controller app             |5.1.2600.5922  |4009984  |Normal  |16     |C:\WINDOWS\system32                                 |
+|856  |lsass.exe             |LSA Shell (Export Version)              |5.1.2600.5512  |7208960  |Normal  |24     |C:\WINDOWS\system32                                 |
+|1016 |vmacthlp.exe          |VMware Activation Helper                |10.0.6.1643    |2707456  |Normal  |1      |C:\Program Files\VMware\VMware Tools                |
+|1032 |svchost.exe           |Generic Host Process for Win32 Services |5.1.2600.5512  |5828608  |Normal  |21     |C:\WINDOWS\system32                                 |
+|1052 |VGAuthService.exe     |VMware Guest Authentication Service     |10.0.0.20731   |9314304  |Normal  |2      |C:\Program Files\VMware\VMware Tools\VMware VGAuth  |
+|1160 |vmtoolsd.exe          |VMware Tools Core Service               |10.0.6.1643    |23683072 |High    |8      |C:\Program Files\VMware\VMware Tools                |
+|1240 |svchost.exe           |Generic Host Process for Win32 Services |5.1.2600.5512  |22536192 |Normal  |69     |C:\WINDOWS\System32                                 |
+|1696 |vmtoolsd.exe          |VMware Tools Core Service               |10.0.6.1643    |15310848 |Normal  |5      |C:\Program Files\VMware\VMware Tools                |
+|1764 |Explorer.EXE          |Windows Explorer                        |6.0.2900.5634  |25628672 |Normal  |12     |C:\WINDOWS                                          |
+|1900 |spoolsv.exe           |Spooler SubSystem App                   |5.1.2600.6024  |9539584  |Normal  |15     |C:\WINDOWS\system32                                 |
+|2640 |Toad.exe              |Toad for Oracle                         |11.5.0.56      |10850304 |Normal  |8      |C:\Program Files\Quest Software\Toad for Oracle 11.5|
+|3220 |taskmgr.exe           |Windows TaskManager                     |5.1.2600.5512  |3391488  |High    |3      |C:\WINDOWS\system32                                 |
+|24640|RecpMainH_old.exe     |                                        |2.0.0.18       |79560704 |Normal  |4      |F:\delphap3_recepc\Programi_inst                    |
+|25548|RecpMain.exe          |                                        |2.0.0.46       |108724224|Normal  |1      |F:\delphap3_recepc\BUILD                            |
+|26028|bds.exe               |CodeGear RAD Studio for Windows         |11.0.2902.10471|328413184|Normal  |14     |C:\Program Files\CodeGear\RAD Studio\5.0\bin        |
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Assembler Information:
+------------------------------------------------------------------
+00569930  and     bh, byte ptr [ebx]
+00569932  add     [eax], al
+00569934  push    ebx
+00569935  mov     ebx, eax
+00569937  mov     ecx, ebx
+00569939  mov     dl, $01
+0056993B  mov     eax, dword ptr [EDBEngineError]
+00569940  call    +$00000107
+00569945  call    -$00164076                       ; <-- EXCEPTION
+0056994A  pop     ebx
+0056994B  ret
+
+Registers:
+-----------------------------
+EAX: 0B4249E8   EDI: 026AE054
+EBX: 00002723   ESI: 0B415A50
+ECX: 0B424900   ESP: 026ABF74
+EDX: 0056994A   EIP: 00569945
+
+Stack:               Memory Dump:
+------------------   ---------------------------------------------------------------------------
+026ABF74: 0B21DA50 0B9A6E00: E8 8A BF E9 FF 5B C3 66 85 C0 74 05 E8 DE FF FF  .....[.f..t.....
+026ABF78: 00569956 0B9A6E10: FF C3 90 55 8B EC 53 56 84 D2 74 08 83 C4 F0 E8  ...U..SV..t.....
+026ABF7C: 0056F368 0B9A6E20: 57 B9 E9 FF 8B DA 8B F0 8B D6 8B 41 0C E8 ED AC  W..........A....
+026ABF80: 026ABFD8 0B9A6E30: EB FF 0F B7 45 10 66 89 46 04 8B 45 0C 89 46 08  ....E.f.F..E..F.
+026ABF84: 004057B0 0B9A6E40: 8D 46 0C 8B 55 08 E8 18 C8 E9 FF 8B C6 84 DB 74  .F..U..........t
+026ABF88: 026ABFD0 0B9A6E50: 0F E8 7D B9 E9 FF 64 8F 05 00 00 00 00 83 C4 0C  ..}...d.........
+026ABF8C: 026AE054 0B9A6E60: 8B C6 5E 5B 5D C2 0C 00 8D 40 00 55 8B EC 53 8B  ..^[]....@.U..S.
+026ABF90: 0B415A50 0B9A6E70: D8 85 DB 74 1D 8B 45 08 8B 40 FC 8B D3 8B 08 FF  ...t..E..@......
+026ABF94: 00567A10 0B9A6E80: 51 54 40 75 0D 8B 45 08 8B 40 FC 8B D3 8B 08 FF  QT@u..E..@......
+026ABF98: 00000000 0B9A6E90: 51 38 5B 5D C3 8B C0 55 8B EC 81 C4 7C FF FF FF  Q8[]...U....|...
+026ABF9C: 00000000 0B9A6EA0: 53 33 C9 89 8D 7C FF FF FF 8B DA 33 D2 55 68 3D  S3...|.....3.Uh=
+026ABFA0: 00000000 0B9A6EB0: 9A 56 00 64 FF 32 64 89 22 8D 55 80 52 50 E8 AE  .V.d.2d.".U.RP..
+026ABFA4: 00000000 0B9A6EC0: A7 FC FF 8B C3 8D 55 80 B9 80 00 00 00 E8 09 C8  ......U.........
+026ABFA8: 00000000 0B9A6ED0: E9 FF 8D 95 7C FF FF FF 8B 03 E8 B8 22 EA FF 33  ....|......."..3
+026ABFAC: 00000000 0B9A6EE0: C0 5A 59 59 64 89 10 68 44 9A 56 00 8D 85 7C FF  .ZYYd..hD.V...|.
+026ABFB0: 00000000 0B9A6EF0: FF FF E8 64 C5 E9 FF C3 E9 EE BC E9 FF EB ED 5B  ...d...........[
+
+
+
+EurekaLog 6.1.04
+
+Application:
+-------------------------------------------------------
+  1.1 Start Date      : Mon, 20 Jun 2016 11:02:33 +0200
+  1.2 Name/Description: RecpMainH_old.exe
+  1.3 Version Number  : 2.0.0.18
+  1.4 Parameters      : IniRCPS.ini
+  1.5 Compilation Date: Mon, 20 Apr 2015 13:52:19 +0200
+  1.6 Up Time         : 2 minutes, 22 seconds
+
+Exception:
+-----------------------------------------------------------
+  2.1 Date          : Mon, 20 Jun 2016 11:04:56 +0200
+  2.2 Address       : 00569945
+  2.3 Module Name   : RecpMainH_old.exe
+  2.4 Module Version: 2.0.0.18
+  2.5 Type          : EDBEngineError
+  2.6 Message       : Translate Error. Value out of bounds.
+  2.7 ID            : 7634
+  2.8 Count         : 1
+  2.9 Status        : New
+  2.10 Note         : 
+
+User:
+-------------------------------------------------------
+  3.1 ID        : ros
+  3.2 Name      : VM_D2007
+  3.3 Email     : 
+  3.4 Company   : 
+  3.5 Privileges: SeChangeNotifyPrivilege         - ON
+                  SeSecurityPrivilege             - OFF
+                  SeBackupPrivilege               - OFF
+                  SeRestorePrivilege              - OFF
+                  SeSystemtimePrivilege           - OFF
+                  SeShutdownPrivilege             - OFF
+                  SeRemoteShutdownPrivilege       - OFF
+                  SeTakeOwnershipPrivilege        - OFF
+                  SeDebugPrivilege                - OFF
+                  SeSystemEnvironmentPrivilege    - OFF
+                  SeSystemProfilePrivilege        - OFF
+                  SeProfileSingleProcessPrivilege - OFF
+                  SeIncreaseBasePriorityPrivilege - OFF
+                  SeLoadDriverPrivilege           - ON
+                  SeCreatePagefilePrivilege       - OFF
+                  SeIncreaseQuotaPrivilege        - OFF
+                  SeUndockPrivilege               - ON
+                  SeManageVolumePrivilege         - OFF
+                  SeImpersonatePrivilege          - ON
+                  SeCreateGlobalPrivilege         - ON
+
+Active Controls:
+--------------------------------------
+  4.1 Form Class   : TdlgDolocila
+  4.2 Form Text    : Doloèilo 366017-1
+  4.3 Control Class: TDBEdit
+  4.4 Control Text : 
+
+Computer:
+---------------------------------------------------------------------
+  5.1 Name          : IRD2007RECEPC
+  5.2 Total Memory  : 3071 Mb
+  5.3 Free Memory   : 2139 Mb
+  5.4 Total Disk    : 19,99 Gb
+  5.5 Free Disk     : 14,18 Gb
+  5.6 System Up Time: 4 days, 2 hours, 24 minutes, 28 seconds
+  5.7 Processor     : Intel(R) Xeon(R) CPU           E5420  @ 2.50GHz
+  5.8 Display Mode  : 1920 x 1200, 32 bit
+  5.9 Display DPI   : 96
+  5.10 Video Card   : VMware SVGA II (driver 12.1.8.0 - RAM 128 MB)
+  5.11 Printer      : HP LaserJet 5P (driver 6.1.7601.17514)
+
+Operating System:
+------------------------------------
+  6.1 Type    : Microsoft Windows XP
+  6.2 Build # : 2600
+  6.3 Update  : Service Pack 3
+  6.4 Language: Slovenian
+  6.5 Charset : 238
+
+Network:
+---------------------------------------------------
+  7.1 IP Address: 000.000.000.000 - 192.168.002.195
+  7.2 Submask   : 000.000.000.000 - 255.255.255.000
+  7.3 Gateway   : 000.000.000.000 - 192.168.002.254
+  7.4 DNS 1     : 000.000.000.000 - 192.168.002.015
+  7.5 DNS 2     : 000.000.000.000 - 192.168.003.013
+  7.6 DHCP      : ON              - ON             
+
+Call Stack Information:
+--------------------------------------------------------------------------------------------------------------
+|Address |Module           |Unit                 |Class                |Procedure/Method            |Line    |
+--------------------------------------------------------------------------------------------------------------
+|*Exception Thread: ID=21144; Priority=0; Class=; [Main]                                                     |
+|------------------------------------------------------------------------------------------------------------|
+|00569945|RecpMainH_old.exe|                     |                     |                            |        |
+|0103DFA8|RecpMainH_old.exe|dxXLSXExport.pas     |TdxXLSXDrawing       |AddImage                    |1618[0] |
+|010400F7|RecpMainH_old.exe|dxXLSXExport.pas     |TdxXLSXExportProvider|WriteData                   |2123[23]|
+|7C801897|kernel32.dll     |                     |                     |ReadFile                    |        |
+|7C910451|ntdll.dll        |                     |                     |RtlReleasePebLock           |        |
+|7C910439|ntdll.dll        |                     |                     |RtlAcquirePebLock           |        |
+|7C9020F5|ntdll.dll        |                     |                     |memmove                     |        |
+|7C910451|ntdll.dll        |                     |                     |RtlReleasePebLock           |        |
+|7C913C0F|ntdll.dll        |                     |                     |RtlGetFullPathName_U        |        |
+|7C90DF18|ntdll.dll        |                     |                     |ZwUnmapViewOfSection        |        |
+|7C90DF0E|ntdll.dll        |                     |                     |ZwUnmapViewOfSection        |        |
+|7C9010E0|ntdll.dll        |                     |                     |RtlLeaveCriticalSection     |        |
+|7C912C2B|ntdll.dll        |                     |                     |LdrUnlockLoaderLock         |        |
+|7C912BD1|ntdll.dll        |                     |                     |LdrUnlockLoaderLock         |        |
+|7C90F679|ntdll.dll        |                     |                     |RtlNtStatusToDosErrorNoTeb  |        |
+|7C90F657|ntdll.dll        |                     |                     |RtlNtStatusToDosError       |        |
+|7C90F65C|ntdll.dll        |                     |                     |RtlNtStatusToDosError       |        |
+|7C9131D6|ntdll.dll        |                     |                     |RtlUnlockHeap               |        |
+|7C9010E0|ntdll.dll        |                     |                     |RtlLeaveCriticalSection     |        |
+|7C9131F2|ntdll.dll        |                     |                     |RtlUnlockHeap               |        |
+|7C9131D6|ntdll.dll        |                     |                     |RtlUnlockHeap               |        |
+|7C9010E0|ntdll.dll        |                     |                     |RtlLeaveCriticalSection     |        |
+|7C9131F2|ntdll.dll        |                     |                     |RtlUnlockHeap               |        |
+|76399B2F|imm32.dll        |                     |                     |ImmUnlockClientImc          |        |
+|76399B22|imm32.dll        |                     |                     |ImmUnlockClientImc          |        |
+|76399F71|imm32.dll        |                     |                     |ImmUnlockIMC                |        |
+|76399F45|imm32.dll        |                     |                     |ImmUnlockIMC                |        |
+|7E433000|USER32.dll       |                     |                     |EditWndProc                 |        |
+|7C80A174|kernel32.dll     |                     |                     |WideCharToMultiByte         |        |
+|7C9131D6|ntdll.dll        |                     |                     |RtlUnlockHeap               |        |
+|7C9010E0|ntdll.dll        |                     |                     |RtlLeaveCriticalSection     |        |
+|7C9131F2|ntdll.dll        |                     |                     |RtlUnlockHeap               |        |
+|763998C3|imm32.dll        |                     |                     |ImmUnlockIMCC               |        |
+|77124880|oleaut32.dll     |                     |                     |SysFreeString               |        |
+|7E42F406|USER32.dll       |                     |                     |SendMessageA                |        |
+|7E42F3C2|USER32.dll       |                     |                     |SendMessageA                |        |
+|7C90ECBA|ntdll.dll        |                     |                     |RtlMultiByteToUnicodeN      |        |
+|7C90EB94|ntdll.dll        |                     |                     |RtlAnsiStringToUnicodeString|        |
+|7C90D328|ntdll.dll        |                     |                     |NtFindAtom                  |        |
+|7E430078|USER32.dll       |                     |                     |GetPropA                    |        |
+|7E4292DE|USER32.dll       |                     |                     |SendMessageW                |        |
+|7E42929A|USER32.dll       |                     |                     |SendMessageW                |        |
+|7E433000|USER32.dll       |                     |                     |EditWndProc                 |        |
+|7E42A993|USER32.dll       |                     |                     |CallWindowProcA             |        |
+|7E42A97D|USER32.dll       |                     |                     |CallWindowProcA             |        |
+|77125021|oleaut32.dll     |                     |                     |SafeArrayDestroy            |        |
+|77125017|oleaut32.dll     |                     |                     |SafeArrayDestroy            |        |
+|77124920|oleaut32.dll     |                     |                     |VariantClear                |        |
+|7712AA79|oleaut32.dll     |                     |                     |SafeArrayCreate             |        |
+|7C80A4A4|kernel32.dll     |                     |                     |CompareStringW              |        |
+|77124880|oleaut32.dll     |                     |                     |SysFreeString               |        |
+|77124920|oleaut32.dll     |                     |                     |VariantClear                |        |
+|00DBE58C|RecpMainH_old.exe|DialogDolocila.pas   |TdlgDolocila         |btnGostClick                |1642[11]|
+|00DBE4EC|RecpMainH_old.exe|DialogDolocila.pas   |TdlgDolocila         |btnGostClick                |1631[0] |
+|00DC291C|RecpMainH_old.exe|DialogDolocila.pas   |TdlgDolocila         |edNazivGostaKeyDown         |2322[5] |
+|7C9010E0|ntdll.dll        |                     |                     |RtlLeaveCriticalSection     |        |
+|7E4196C2|USER32.dll       |                     |                     |DispatchMessageA            |        |
+|7E4196B8|USER32.dll       |                     |                     |DispatchMessageA            |        |
+|00AE171C|RecpMainH_old.exe|DIALOGOSNOVA.pas     |TdlgOsnova           |IzvediOperacijo             |177[8]  |
+|00DB85DF|RecpMainH_old.exe|DialogDolocila.pas   |TdlgDolocila         |Spreminjanje                |408[5]  |
+|00DB8588|RecpMainH_old.exe|DialogDolocila.pas   |TdlgDolocila         |Spreminjanje                |403[0]  |
+|00BDCF75|RecpMainH_old.exe|FormRezervacije.pas  |TfrmRezervacije      |btnSpreminjanjeDolocilaClick|502[8]  |
+|7E42B3FC|USER32.dll       |                     |                     |CallNextHookEx              |        |
+|7E42B3C6|USER32.dll       |                     |                     |CallNextHookEx              |        |
+|006AA959|RecpMainH_old.exe|dxHooks.pas          |TdxSystemHook        |ProcessHookProcs            |201[8]  |
+|7E4196C2|USER32.dll       |                     |                     |DispatchMessageA            |        |
+|7E4196B8|USER32.dll       |                     |                     |DispatchMessageA            |        |
+|00BDCD61|RecpMainH_old.exe|FormRezervacije.pas  |TfrmRezervacije      |VnosRezervacij              |414[6]  |
+|00BDCD20|RecpMainH_old.exe|FormRezervacije.pas  |TfrmRezervacije      |VnosRezervacij              |408[0]  |
+|00DFEFB4|RecpMainH_old.exe|Rezervacije.pas      |                     |SeznamRezervacij            |342[5]  |
+|00DFEF70|RecpMainH_old.exe|Rezervacije.pas      |                     |SeznamRezervacij            |337[0]  |
+|011E5534|RecpMainH_old.exe|MenuRezv.pas         |TfrmMenuRcp          |Button3Click                |54[1]   |
+|7E4186B9|USER32.dll       |                     |                     |ReleaseDC                   |        |
+|7E4299D3|USER32.dll       |                     |                     |NotifyWinEvent              |        |
+|7E4299CB|USER32.dll       |                     |                     |NotifyWinEvent              |        |
+|7C90ECBA|ntdll.dll        |                     |                     |RtlMultiByteToUnicodeN      |        |
+|7C90EB94|ntdll.dll        |                     |                     |RtlAnsiStringToUnicodeString|        |
+|7C90D328|ntdll.dll        |                     |                     |NtFindAtom                  |        |
+|7E42A993|USER32.dll       |                     |                     |CallWindowProcA             |        |
+|7E42A97D|USER32.dll       |                     |                     |CallWindowProcA             |        |
+|7C9010E0|ntdll.dll        |                     |                     |RtlLeaveCriticalSection     |        |
+|7E4292DE|USER32.dll       |                     |                     |SendMessageW                |        |
+|7E42929A|USER32.dll       |                     |                     |SendMessageW                |        |
+|7E42A993|USER32.dll       |                     |                     |CallWindowProcA             |        |
+|7E42A97D|USER32.dll       |                     |                     |CallWindowProcA             |        |
+|7E42B3FC|USER32.dll       |                     |                     |CallNextHookEx              |        |
+|7E4194DA|USER32.dll       |                     |                     |GetCapture                  |        |
+|7E42B3C6|USER32.dll       |                     |                     |CallNextHookEx              |        |
+|7E4196C2|USER32.dll       |                     |                     |DispatchMessageA            |        |
+|7E4196B8|USER32.dll       |                     |                     |DispatchMessageA            |        |
+|011E5BB9|RecpMainH_old.exe|FormRecpMainHotel.pas|TfrmRecpMain         |btnRezervacClick            |108[1]  |
+|77F159F8|GDI32.dll        |                     |                     |GdiReleaseDC                |        |
+|7E4186B9|USER32.dll       |                     |                     |ReleaseDC                   |        |
+|7E4299D3|USER32.dll       |                     |                     |NotifyWinEvent              |        |
+|7E4299CB|USER32.dll       |                     |                     |NotifyWinEvent              |        |
+|77F17F23|GDI32.dll        |                     |                     |TextOutW                    |        |
+|7C90ECBA|ntdll.dll        |                     |                     |RtlMultiByteToUnicodeN      |        |
+|7C90EB94|ntdll.dll        |                     |                     |RtlAnsiStringToUnicodeString|        |
+|7C90D328|ntdll.dll        |                     |                     |NtFindAtom                  |        |
+|7E42A993|USER32.dll       |                     |                     |CallWindowProcA             |        |
+|7E42A97D|USER32.dll       |                     |                     |CallWindowProcA             |        |
+|7C9010E0|ntdll.dll        |                     |                     |RtlLeaveCriticalSection     |        |
+|7E4292DE|USER32.dll       |                     |                     |SendMessageW                |        |
+|7E42929A|USER32.dll       |                     |                     |SendMessageW                |        |
+|7E42A993|USER32.dll       |                     |                     |CallWindowProcA             |        |
+|7E42A97D|USER32.dll       |                     |                     |CallWindowProcA             |        |
+|7E42B3FC|USER32.dll       |                     |                     |CallNextHookEx              |        |
+|7E4194DA|USER32.dll       |                     |                     |GetCapture                  |        |
+|7E42B3C6|USER32.dll       |                     |                     |CallNextHookEx              |        |
+|006AA959|RecpMainH_old.exe|dxHooks.pas          |TdxSystemHook        |ProcessHookProcs            |201[8]  |
+|7E4196C2|USER32.dll       |                     |                     |DispatchMessageA            |        |
+|7E4196B8|USER32.dll       |                     |                     |DispatchMessageA            |        |
+|011F0BF0|RecpMainH_old.exe|RecpMain.dpr         |                     |                            |493[96] |
+|7C90DCB8|ntdll.dll        |                     |                     |ZwSetInformationThread      |        |
+--------------------------------------------------------------------------------------------------------------
+
+Modules Information:
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+|Handle  |Name             |Description                                         |Version         |Size    |Modified           |Path                                                                                                |
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+|00280000|Normaliz.dll     |Unicode Normalization DLL                           |6.0.5441.0      |23552   |2011-07-13 17:06:06|C:\WINDOWS\system32                                                                                 |
+|00400000|RecpMainH_old.exe|                                                    |2.0.0.18        |28416512|2015-04-20 13:52:08|F:\delphap3_recepc\Programi_inst                                                                    |
+|026B0000|HITosebe.dll     |                                                    |1.2.0.7         |3281920 |2005-01-14 09:04:00|F:\delphap3_recepc\Programi_inst                                                                    |
+|029E0000|konica.dll       |                                                    |                |2089984 |2011-01-13 11:07:54|F:\delphap3_recepc\Programi_inst                                                                    |
+|02BF0000|BALLY.DLL        |                                                    |                |1665024 |2014-12-05 15:32:56|F:\delphap3_recepc\Programi_inst                                                                    |
+|037E0000|pcl5eres.dll     |PCL5e Printer Driver                                |0.3.5479.0      |1058816 |2008-03-13 05:52:06|C:\WINDOWS\System32\spool\DRIVERS\W32X86\3                                                          |
+|03920000|MasterCom.dll    |MasterCom DLL                                       |1.0.0.1         |106496  |2006-12-23 18:01:40|F:\delphap3_recepc\Programi_inst                                                                    |
+|07940000|odbcint.dll      |Microsoft Data Access - ODBC Resources              |3.525.1132.0    |94208   |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+|07A60000|OCI.dll          |Oracle Call Interface                               |11.2.0.1        |987136  |2010-04-02 07:42:34|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|07B70000|MSVCR80.dll      |Microsoft® C Runtime Library                        |8.0.50727.6195  |632656  |2011-05-14 02:17:40|C:\WINDOWS\WinSxS\x86_Microsoft.VC80.CRT_1fc8b3b9a1e18e3b_8.0.50727.6195_x-ww_44262b86              |
+|08090000|orageneric11.dll |Oracle RDBMS Generic Library                        |11.2.0.1        |12615680|2010-04-02 08:03:52|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|08CC0000|oran11.dll       |Oracle SQL*Net ORAN DLL                             |11.2.0.1        |4190208 |2010-03-31 07:56:50|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|090D0000|oranl11.dll      |Oracle SQL*Net ORANL DLL                            |11.2.0.1        |397312  |2010-03-31 07:56:04|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|09150000|orantcp11.dll    |Oracle SQL*Net ORANTCP DLL                          |11.2.0.1        |217088  |2010-03-31 07:56:10|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|091A0000|oranldap11.dll   |Oracle SQL*Net ORANLDAP DLL                         |11.2.0.1        |311296  |2010-03-31 07:56:46|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|09220000|orancrypt11.dll  |Oracle SQL*Net ORANCRYPT DLL                        |11.2.0.1        |118784  |2010-03-31 07:56:32|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|09260000|oranro11.dll     |Oracle SQL*Net ORANRO DLL                           |11.2.0.1        |307200  |2010-03-31 07:56:00|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|092C0000|oranhost11.dll   |Oracle SQL*Net ORANHOST DLL                         |11.2.0.1        |34816   |2010-03-31 07:56:40|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|092E0000|orancds11.dll    |Oracle SQL*Net ORANCDS DLL                          |11.2.0.1        |7680    |2010-03-31 07:54:58|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|09300000|orantns11.dll    |Oracle SQL*Net ORANTNS DLL                          |11.2.0.1        |51200   |2010-03-31 07:56:36|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|09340000|orapls11.dll     |Oracle PLS runtime Library                          |11.1.0.6        |4067328 |2010-04-02 08:00:50|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|10000000|MasterRD.dll     |MasterRD DLL                                        |1.0.0.1         |155648  |2007-04-16 18:41:50|F:\delphap3_recepc\Programi_inst                                                                    |
+|3D930000|wininet.dll      |Internet Extensions for Win32                       |8.0.6001.23580  |920064  |2014-03-06 19:59:24|C:\WINDOWS\system32                                                                                 |
+|3DFD0000|iertutil.dll     |Run time utility for Internet Explorer              |8.0.6001.23580  |2006016 |2014-03-06 19:59:22|C:\WINDOWS\system32                                                                                 |
+|4BDE0000|IDAPI32.DLL      |                                                    |5.2.0.2         |589312  |2001-05-10 20:00:00|C:\Program Files\Borland\Common Files\BDE                                                           |
+|4C5E0000|idsql32.DLL      |                                                    |5.2.0.2         |464896  |2001-05-10 20:00:00|C:\Program Files\Borland\Common Files\BDE                                                           |
+|4C9E0000|IDR20009.DLL     |                                                    |5.2.0.2         |116736  |2001-05-10 20:00:00|C:\Program Files\Borland\Common Files\BDE                                                           |
+|4D5E0000|SQLORA8.DLL      |                                                    |5.2.0.2         |453632  |2001-05-10 20:00:00|C:\Program Files\Borland\Common Files\BDE                                                           |
+|4E8E0000|BANTAM.DLL       |                                                    |1.0.0.8         |101376  |2001-05-10 20:00:00|C:\Program Files\Borland\Common Files\BDE                                                           |
+|4EC50000|gdiplus.dll      |Microsoft GDI+                                      |5.2.6002.23084  |1748992 |2013-04-10 12:45:44|C:\WINDOWS\WinSxS\x86_Microsoft.Windows.GdiPlus_6595b64144ccf1df_1.0.6002.23084_x-ww_f3f35550       |
+|59A60000|dbghelp.dll      |Windows Image Helper                                |5.1.2600.5512   |640000  |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+|5AD70000|uxtheme.dll      |Microsoft UxTheme Library                           |6.0.2900.5512   |218624  |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+|5B860000|NETAPI32.dll     |Net Win32 API DLL                                   |5.1.2600.6260   |339968  |2012-07-06 15:58:10|C:\WINDOWS\system32                                                                                 |
+|5D090000|comctl32.dll     |Common Controls Library                             |5.82.2900.6028  |617472  |2011-07-13 17:03:16|C:\WINDOWS\system32                                                                                 |
+|5EDD0000|olepro32.dll     |                                                    |5.1.2600.5512   |84992   |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+|60F00000|oracore11.dll    |Oracle CORE Library                                 |11.2.0.1        |978944  |2010-02-09 18:01:52|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|61400000|oranls11.dll     |Oracle NLS Runtime Library                          |11.1.0.6        |815104  |2010-02-10 07:03:02|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|61880000|oleacc.dll       |Active Accessibility Core Component                 |7.0.2600.6153   |220160  |2011-09-26 20:41:20|C:\WINDOWS\system32                                                                                 |
+|618C0000|orauts.dll       |Oracle CORE UTS PT Library                          |11.2.0.1        |9728    |2010-02-09 18:01:42|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|619B0000|oracommon11.dll  |Oracle RDBMS Common Library                         |11.2.0.1        |2301952 |2010-04-02 08:01:40|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|62BD0000|oracell11.dll    |Oracle SAGE shared library                          |11.1.0.6        |253952  |2010-04-02 03:18:28|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|62C10000|OraClient11.Dll  |Oracle RDBMS Client Library                         |11.2.0.1        |3780608 |2010-04-02 08:02:10|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|632B0000|orahasgen11.dll  |Oracle PCW generic Library                          |11.2.0.1        |3678208 |2010-04-01 11:53:14|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|638B0000|oraldapclnt11.dll|Oracle Internet Directory Client Library            |10.1.4.0        |1613824 |2010-01-29 05:50:48|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|642F0000|orannzsbb11.dll  |Oracle SQL*Net ORANNZSBB11 DLL                      |11.0.0.1        |1249280 |2010-01-29 05:51:00|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|64630000|oraocr11.dll     |Oracle OPSM OCR DLL                                 |11.2.0.1        |647168  |2010-04-01 09:10:18|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|646D0000|oraocrb11.dll    |Oracle OPSM OCRB DLL                                |11.2.0.1        |770048  |2010-04-01 09:10:08|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|64790000|oraocrutl11.dll  |Oracle OPSM OCRUTL DLL                              |11.2.0.1        |40960   |2010-04-01 09:09:58|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|650E0000|OraPlc11.Dll     |Oracle PLC runtime Library                          |11.1.0.6        |94208   |2010-04-02 08:00:08|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|65100000|oraplp11.dll     |Oracle PLP runtime Library                          |11.1.0.6        |2949120 |2010-04-02 08:01:12|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|65620000|oraslax11.dll    |Oracle SLAX runtime Library                         |11.1.0.6        |36930   |2010-01-13 05:45:26|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|65630000|orasnls11.dll    |Oracle SNLS Runtime Library                         |11.1.0.6        |192512  |2010-02-10 07:03:12|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|65690000|orasql11.dll     |Oracle SQL Runtime Library                          |11.1.0.6        |622592  |2010-04-02 07:39:26|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|65830000|oraunls11.dll    |Oracle UNLS Runtime Library                         |11.1.0.6        |106496  |2010-02-10 07:03:06|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|65850000|oravsn11.dll     |Oracle RDBMS Version Library                        |11.2.0.1        |8704    |2010-04-02 03:34:28|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|65910000|oraxml11.dll     |Oracle XML Library                                  |11.1.0.6        |3600384 |2010-01-11 03:10:30|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|65CB0000|orazt11.dll      |Oracle SQLNet SUPPORT DLL                           |11.1.0.1        |1601536 |2010-01-29 05:52:46|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|65E40000|oraztkg11.dll    |Oracle Kerberos/GSS-API DLL                         |11.1.0.1        |593920  |2010-01-29 05:51:14|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|662B0000|hnetcfg.dll      |Home Networking Configuration Manager               |5.1.2600.5589   |344064  |2011-07-13 17:03:24|C:\WINDOWS\system32                                                                                 |
+|6DD10000|UNIDRV.DLL       |Unidrv Printer Driver                               |0.3.7601.17514  |375296  |2010-11-20 14:21:34|C:\WINDOWS\System32\spool\DRIVERS\W32X86\3                                                          |
+|70280000|UNIDRVUI.DLL     |UniDriver User Interface                            |0.3.7601.17514  |747520  |2010-11-20 14:20:28|C:\WINDOWS\System32\spool\DRIVERS\W32X86\3                                                          |
+|71A50000|mswsock.dll      |Microsoft Windows Sockets 2.0 Service Provider      |5.1.2600.5625   |245248  |2011-07-13 17:04:02|C:\WINDOWS\system32                                                                                 |
+|71A90000|wshtcpip.dll     |Windows Sockets Helper DLL                          |5.1.2600.5512   |19456   |2008-04-14 14:00:00|C:\WINDOWS\System32                                                                                 |
+|71AA0000|WS2HELP.dll      |Windows Socket 2.0 Helper for Windows NT            |5.1.2600.5512   |19968   |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+|71AB0000|WS2_32.dll       |Windows Socket 2.0 32-Bit DLL                       |5.1.2600.5512   |82432   |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+|71AD0000|wsock32.dll      |Windows Socket 32-Bit DLL                           |5.1.2600.5512   |22528   |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+|71B20000|MPR.dll          |Multiple Provider Router DLL                        |5.1.2600.5512   |59904   |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+|73000000|winspool.drv     |Windows Spooler Driver                              |5.1.2600.5512   |146432  |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+|732E0000|RICHED32.DLL     |Wrapper Dll for Richedit 1.0                        |5.1.2600.0      |3584    |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+|74320000|odbc32.DLL       |Microsoft Data Access - ODBC Driver Manager         |3.525.3012.0    |253952  |2011-07-13 17:04:12|C:\WINDOWS\system32                                                                                 |
+|74720000|MSCTF.dll        |MSCTF Server DLL                                    |5.1.2600.5655   |299520  |2011-07-13 17:03:46|C:\WINDOWS\system32                                                                                 |
+|74E30000|RICHED20.dll     |Rich Text Edit Control, v3.0                        |5.30.23.1231    |433664  |2011-07-13 17:04:18|C:\WINDOWS\system32                                                                                 |
+|755C0000|msctfime.ime     |Microsoft Text Frame Work Service IME               |5.1.2600.5768   |177152  |2011-07-13 17:03:46|C:\WINDOWS\system32                                                                                 |
+|76380000|msimg32.dll      |GDIEXT Client DLL                                   |5.1.2600.5512   |4608    |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+|76390000|imm32.dll        |Windows XP IMM32 API Client DLL                     |5.1.2600.5512   |110080  |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+|763B0000|comdlg32.dll     |Common Dialogs DLL                                  |6.0.2900.5512   |276992  |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+|76600000|CSCDLL.dll       |Offline Network Agent                               |5.1.2600.5731   |102400  |2011-07-13 17:03:16|C:\WINDOWS\System32                                                                                 |
+|769C0000|USERENV.dll      |Userenv                                             |5.1.2600.5512   |727040  |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+|76B40000|winmm.dll        |MCI API DLL                                         |5.1.2600.6160   |176128  |2011-10-14 16:47:30|C:\WINDOWS\system32                                                                                 |
+|76BF0000|PSAPI.DLL        |Process Status Helper                               |5.1.2600.5512   |23040   |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+|76D60000|iphlpapi.dll     |IP Helper API                                       |5.1.2600.5512   |94720   |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+|76F20000|DNSAPI.dll       |DNS Client API DLL                                  |5.1.2600.6089   |149504  |2011-07-13 17:03:20|C:\WINDOWS\system32                                                                                 |
+|76F60000|WLDAP32.dll      |Win32 LDAP API DLL                                  |5.1.2600.5512   |172032  |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+|76FB0000|winrnr.dll       |LDAP RnR Provider DLL                               |5.1.2600.5512   |16896   |2008-04-14 14:00:00|C:\WINDOWS\System32                                                                                 |
+|76FC0000|rasadhlp.dll     |Remote Access AutoDial Helper                       |5.1.2600.5512   |7680    |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+|76FD0000|CLBCATQ.DLL      |                                                    |2001.12.4414.700|498688  |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+|77050000|COMRes.dll       |                                                    |2001.12.4414.700|792064  |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+|77120000|oleaut32.dll     |                                                    |5.1.2600.6341   |552448  |2013-01-26 05:55:10|C:\WINDOWS\system32                                                                                 |
+|773D0000|comctl32.dll     |User Experience Controls Library                    |6.0.2900.6028   |1054208 |2011-07-13 17:01:58|C:\WINDOWS\WinSxS\x86_Microsoft.Windows.Common-Controls_6595b64144ccf1df_6.0.2600.6028_x-ww_61e65202|
+|774E0000|ole32.dll        |Microsoft OLE for Windows                           |5.1.2600.6435   |1289728 |2013-08-05 15:30:32|C:\WINDOWS\system32                                                                                 |
+|77920000|SETUPAPI.dll     |Windows Setup API                                   |5.1.2600.5603   |985088  |2011-07-13 17:04:20|C:\WINDOWS\system32                                                                                 |
+|77A20000|cscui.dll        |Client Side Caching UI                              |5.1.2600.5512   |326656  |2008-04-14 14:00:00|C:\WINDOWS\System32                                                                                 |
+|77B40000|appHelp.dll      |Application Compatibility Client Library            |5.1.2600.5512   |125952  |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+|77C00000|version.dll      |Version Checking and File Installation Libraries    |5.1.2600.5512   |18944   |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+|77C10000|msvcrt.dll       |Windows NT CRT DLL                                  |7.0.2600.5701   |343040  |2011-07-13 17:04:00|C:\WINDOWS\system32                                                                                 |
+|77DD0000|ADVAPI32.dll     |Advanced Windows 32 Base API                        |5.1.2600.5755   |617472  |2011-07-13 17:03:10|C:\WINDOWS\system32                                                                                 |
+|77E70000|RPCRT4.dll       |Remote Procedure Call Runtime                       |5.1.2600.6477   |591360  |2013-11-07 07:38:52|C:\WINDOWS\system32                                                                                 |
+|77F10000|GDI32.dll        |GDI Client DLL                                      |5.1.2600.6460   |287744  |2013-10-09 15:12:48|C:\WINDOWS\system32                                                                                 |
+|77F60000|SHLWAPI.dll      |Shell Light-weight Utility Library                  |6.0.2900.5912   |474112  |2011-07-13 17:04:28|C:\WINDOWS\system32                                                                                 |
+|77FE0000|Secur32.dll      |Security Support Provider Interface                 |5.1.2600.5834   |56832   |2011-07-13 17:04:20|C:\WINDOWS\system32                                                                                 |
+|78130000|urlmon.dll       |OLE32 Extensions for Win32                          |8.0.6001.23580  |1216000 |2014-03-06 19:59:24|C:\WINDOWS\system32                                                                                 |
+|7C420000|MSVCP80.dll      |Microsoft® C++ Runtime Library                      |8.0.50727.6195  |554832  |2011-05-14 02:12:34|C:\WINDOWS\WinSxS\x86_Microsoft.VC80.CRT_1fc8b3b9a1e18e3b_8.0.50727.6195_x-ww_44262b86              |
+|7C800000|kernel32.dll     |Windows NT BASE API Client DLL                      |5.1.2600.6532   |993280  |2014-03-12 12:48:50|C:\WINDOWS\system32                                                                                 |
+|7C900000|ntdll.dll        |NT Layer DLL                                        |5.1.2600.6055   |718336  |2010-12-09 17:15:42|C:\WINDOWS\system32                                                                                 |
+|7C9C0000|shell32.dll      |Windows Shell Common Dll                            |6.0.2900.6242   |8463872 |2012-06-08 16:24:16|C:\WINDOWS\system32                                                                                 |
+|7DF70000|oledlg.dll       |Microsoft Windows(TM) OLE 2.0 User Interface Support|5.1.2600.5512   |122880  |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+|7E410000|USER32.dll       |Windows XP USER API Client DLL                      |5.1.2600.5512   |578560  |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Processes Information:
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+|ID   |Name                  |Description                             |Version        |Memory   |Priority|Threads|Path                                                |
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+|4    |System                |                                        |               |241664   |Normal  |57     |                                                    |
+|136  |wscntfy.exe           |Windows Security Center Notification App|5.1.2600.5512  |2334720  |Normal  |1      |C:\WINDOWS\system32                                 |
+|220  |openvpn-gui.exe       |                                        |1.0.3.0        |3158016  |Normal  |1      |C:\Program Files\Astaro\Astaro SSL VPN Client\bin   |
+|260  |ctfmon.exe            |CTF Loader                              |5.1.2600.5512  |3416064  |Normal  |1      |C:\WINDOWS\system32                                 |
+|340  |ApplicationUpdater.exe|Application Updater                     |24.4.0.3       |6270976  |Normal  |5      |C:\Program Files\Application Updater                |
+|368  |DeviceControlLog.exe  |DeviceControlLog.exe                    |3.9.0.0        |2609152  |Normal  |4      |C:\Program Files\epson\portcommunicationservice     |
+|448  |PCSVC.exe             |PCSVC.exe                               |3.9.0.0        |4476928  |Normal  |12     |C:\Program Files\epson\portcommunicationservice     |
+|676  |smss.exe              |                                        |               |442368   |Normal  |3      |\SystemRoot\System32                                |
+|800  |winlogon.exe          |                                        |               |6168576  |High    |16     |C:\WINDOWS\system32                                 |
+|844  |services.exe          |Services and Controller app             |5.1.2600.5922  |4009984  |Normal  |16     |C:\WINDOWS\system32                                 |
+|856  |lsass.exe             |LSA Shell (Export Version)              |5.1.2600.5512  |7208960  |Normal  |24     |C:\WINDOWS\system32                                 |
+|1016 |vmacthlp.exe          |VMware Activation Helper                |10.0.6.1643    |2707456  |Normal  |1      |C:\Program Files\VMware\VMware Tools                |
+|1032 |svchost.exe           |Generic Host Process for Win32 Services |5.1.2600.5512  |5828608  |Normal  |21     |C:\WINDOWS\system32                                 |
+|1052 |VGAuthService.exe     |VMware Guest Authentication Service     |10.0.0.20731   |9314304  |Normal  |2      |C:\Program Files\VMware\VMware Tools\VMware VGAuth  |
+|1160 |vmtoolsd.exe          |VMware Tools Core Service               |10.0.6.1643    |23687168 |High    |8      |C:\Program Files\VMware\VMware Tools                |
+|1240 |svchost.exe           |Generic Host Process for Win32 Services |5.1.2600.5512  |22474752 |Normal  |69     |C:\WINDOWS\System32                                 |
+|1696 |vmtoolsd.exe          |VMware Tools Core Service               |10.0.6.1643    |15310848 |Normal  |5      |C:\Program Files\VMware\VMware Tools                |
+|1764 |Explorer.EXE          |Windows Explorer                        |6.0.2900.5634  |25628672 |Normal  |12     |C:\WINDOWS                                          |
+|1900 |spoolsv.exe           |Spooler SubSystem App                   |5.1.2600.6024  |9539584  |Normal  |15     |C:\WINDOWS\system32                                 |
+|2640 |Toad.exe              |Toad for Oracle                         |11.5.0.56      |10874880 |Normal  |8      |C:\Program Files\Quest Software\Toad for Oracle 11.5|
+|3220 |taskmgr.exe           |Windows TaskManager                     |5.1.2600.5512  |3391488  |High    |3      |C:\WINDOWS\system32                                 |
+|24640|RecpMainH_old.exe     |                                        |2.0.0.18       |80580608 |Normal  |4      |F:\delphap3_recepc\Programi_inst                    |
+|25548|RecpMain.exe          |                                        |2.0.0.46       |108736512|Normal  |1      |F:\delphap3_recepc\BUILD                            |
+|26028|bds.exe               |CodeGear RAD Studio for Windows         |11.0.2902.10471|328478720|Normal  |17     |C:\Program Files\CodeGear\RAD Studio\5.0\bin        |
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Assembler Information:
+------------------------------------------------------------------
+00569930  and     bh, byte ptr [ebx]
+00569932  add     [eax], al
+00569934  push    ebx
+00569935  mov     ebx, eax
+00569937  mov     ecx, ebx
+00569939  mov     dl, $01
+0056993B  mov     eax, dword ptr [EDBEngineError]
+00569940  call    +$00000107
+00569945  call    -$00164076                       ; <-- EXCEPTION
+0056994A  pop     ebx
+0056994B  ret
+
+Registers:
+-----------------------------
+EAX: 0B423FE0   EDI: 026AE0BC
+EBX: 00002723   ESI: 0B415A50
+ECX: 0B423F00   ESP: 026ABFDC
+EDX: 0056994A   EIP: 00569945
+
+Stack:               Memory Dump:
+------------------   ---------------------------------------------------------------------------
+026ABFDC: 0B21DA50 0B9A7130: E8 8A BF E9 FF 5B C3 66 85 C0 74 05 E8 DE FF FF  .....[.f..t.....
+026ABFE0: 00569956 0B9A7140: FF C3 90 55 8B EC 53 56 84 D2 74 08 83 C4 F0 E8  ...U..SV..t.....
+026ABFE4: 0056F368 0B9A7150: 57 B9 E9 FF 8B DA 8B F0 8B D6 8B 41 0C E8 ED AC  W..........A....
+026ABFE8: 026AC040 0B9A7160: EB FF 0F B7 45 10 66 89 46 04 8B 45 0C 89 46 08  ....E.f.F..E..F.
+026ABFEC: 004057B0 0B9A7170: 8D 46 0C 8B 55 08 E8 18 C8 E9 FF 8B C6 84 DB 74  .F..U..........t
+026ABFF0: 026AC038 0B9A7180: 0F E8 7D B9 E9 FF 64 8F 05 00 00 00 00 83 C4 0C  ..}...d.........
+026ABFF4: 026AE0BC 0B9A7190: 8B C6 5E 5B 5D C2 0C 00 8D 40 00 55 8B EC 53 8B  ..^[]....@.U..S.
+026ABFF8: 0B415A50 0B9A71A0: D8 85 DB 74 1D 8B 45 08 8B 40 FC 8B D3 8B 08 FF  ...t..E..@......
+026ABFFC: 00567A10 0B9A71B0: 51 54 40 75 0D 8B 45 08 8B 40 FC 8B D3 8B 08 FF  QT@u..E..@......
+026AC000: 00000000 0B9A71C0: 51 38 5B 5D C3 8B C0 55 8B EC 81 C4 7C FF FF FF  Q8[]...U....|...
+026AC004: 00000000 0B9A71D0: 53 33 C9 89 8D 7C FF FF FF 8B DA 33 D2 55 68 3D  S3...|.....3.Uh=
+026AC008: 00000000 0B9A71E0: 9A 56 00 64 FF 32 64 89 22 8D 55 80 52 50 E8 AE  .V.d.2d.".U.RP..
+026AC00C: 00000000 0B9A71F0: A7 FC FF 8B C3 8D 55 80 B9 80 00 00 00 E8 09 C8  ......U.........
+026AC010: 00000000 0B9A7200: E9 FF 8D 95 7C FF FF FF 8B 03 E8 B8 22 EA FF 33  ....|......."..3
+026AC014: 00000000 0B9A7210: C0 5A 59 59 64 89 10 68 44 9A 56 00 8D 85 7C FF  .ZYYd..hD.V...|.
+026AC018: 00000000 0B9A7220: FF FF E8 64 C5 E9 FF C3 E9 EE BC E9 FF EB ED 5B  ...d...........[
+
+
+
+EurekaLog 6.1.04
+
+Application:
+-------------------------------------------------------
+  1.1 Start Date      : Mon, 20 Jun 2016 11:02:33 +0200
+  1.2 Name/Description: RecpMainH_old.exe
+  1.3 Version Number  : 2.0.0.18
+  1.4 Parameters      : IniRCPS.ini
+  1.5 Compilation Date: Mon, 20 Apr 2015 13:52:19 +0200
+  1.6 Up Time         : 4 minutes, 28 seconds
+
+Exception:
+-----------------------------------------------------------
+  2.1 Date          : Mon, 20 Jun 2016 11:07:02 +0200
+  2.2 Address       : 00569945
+  2.3 Module Name   : RecpMainH_old.exe
+  2.4 Module Version: 2.0.0.18
+  2.5 Type          : EDBEngineError
+  2.6 Message       : Translate Error. Value out of bounds.
+  2.7 ID            : 7634
+  2.8 Count         : 1
+  2.9 Status        : New
+  2.10 Note         : 
+
+User:
+-------------------------------------------------------
+  3.1 ID        : ros
+  3.2 Name      : VM_D2007
+  3.3 Email     : 
+  3.4 Company   : 
+  3.5 Privileges: SeChangeNotifyPrivilege         - ON
+                  SeSecurityPrivilege             - OFF
+                  SeBackupPrivilege               - OFF
+                  SeRestorePrivilege              - OFF
+                  SeSystemtimePrivilege           - OFF
+                  SeShutdownPrivilege             - OFF
+                  SeRemoteShutdownPrivilege       - OFF
+                  SeTakeOwnershipPrivilege        - OFF
+                  SeDebugPrivilege                - OFF
+                  SeSystemEnvironmentPrivilege    - OFF
+                  SeSystemProfilePrivilege        - OFF
+                  SeProfileSingleProcessPrivilege - OFF
+                  SeIncreaseBasePriorityPrivilege - OFF
+                  SeLoadDriverPrivilege           - ON
+                  SeCreatePagefilePrivilege       - OFF
+                  SeIncreaseQuotaPrivilege        - OFF
+                  SeUndockPrivilege               - ON
+                  SeManageVolumePrivilege         - OFF
+                  SeImpersonatePrivilege          - ON
+                  SeCreateGlobalPrivilege         - ON
+
+Active Controls:
+--------------------------------------
+  4.1 Form Class   : TdlgDolocila
+  4.2 Form Text    : Doloèilo 366017-1
+  4.3 Control Class: TDBEdit
+  4.4 Control Text : 
+
+Computer:
+---------------------------------------------------------------------
+  5.1 Name          : IRD2007RECEPC
+  5.2 Total Memory  : 3071 Mb
+  5.3 Free Memory   : 2138 Mb
+  5.4 Total Disk    : 19,99 Gb
+  5.5 Free Disk     : 14,18 Gb
+  5.6 System Up Time: 4 days, 2 hours, 26 minutes, 34 seconds
+  5.7 Processor     : Intel(R) Xeon(R) CPU           E5420  @ 2.50GHz
+  5.8 Display Mode  : 1920 x 1200, 32 bit
+  5.9 Display DPI   : 96
+  5.10 Video Card   : VMware SVGA II (driver 12.1.8.0 - RAM 128 MB)
+  5.11 Printer      : HP LaserJet 5P (driver 6.1.7601.17514)
+
+Operating System:
+------------------------------------
+  6.1 Type    : Microsoft Windows XP
+  6.2 Build # : 2600
+  6.3 Update  : Service Pack 3
+  6.4 Language: Slovenian
+  6.5 Charset : 238
+
+Network:
+---------------------------------------------------
+  7.1 IP Address: 000.000.000.000 - 192.168.002.195
+  7.2 Submask   : 000.000.000.000 - 255.255.255.000
+  7.3 Gateway   : 000.000.000.000 - 192.168.002.254
+  7.4 DNS 1     : 000.000.000.000 - 192.168.002.015
+  7.5 DNS 2     : 000.000.000.000 - 192.168.003.013
+  7.6 DHCP      : ON              - ON             
+
+Call Stack Information:
+--------------------------------------------------------------------------------------------------------------
+|Address |Module           |Unit                 |Class                |Procedure/Method            |Line    |
+--------------------------------------------------------------------------------------------------------------
+|*Exception Thread: ID=21144; Priority=0; Class=; [Main]                                                     |
+|------------------------------------------------------------------------------------------------------------|
+|00569945|RecpMainH_old.exe|                     |                     |                            |        |
+|0103DFA8|RecpMainH_old.exe|dxXLSXExport.pas     |TdxXLSXDrawing       |AddImage                    |1618[0] |
+|010400F7|RecpMainH_old.exe|dxXLSXExport.pas     |TdxXLSXExportProvider|WriteData                   |2123[23]|
+|7C801897|kernel32.dll     |                     |                     |ReadFile                    |        |
+|7C910451|ntdll.dll        |                     |                     |RtlReleasePebLock           |        |
+|7C910439|ntdll.dll        |                     |                     |RtlAcquirePebLock           |        |
+|7C9020F5|ntdll.dll        |                     |                     |memmove                     |        |
+|7C910451|ntdll.dll        |                     |                     |RtlReleasePebLock           |        |
+|7C913C0F|ntdll.dll        |                     |                     |RtlGetFullPathName_U        |        |
+|7C90DF18|ntdll.dll        |                     |                     |ZwUnmapViewOfSection        |        |
+|7C90DF0E|ntdll.dll        |                     |                     |ZwUnmapViewOfSection        |        |
+|7C9010E0|ntdll.dll        |                     |                     |RtlLeaveCriticalSection     |        |
+|7C912C2B|ntdll.dll        |                     |                     |LdrUnlockLoaderLock         |        |
+|7C912BD1|ntdll.dll        |                     |                     |LdrUnlockLoaderLock         |        |
+|7C90F679|ntdll.dll        |                     |                     |RtlNtStatusToDosErrorNoTeb  |        |
+|7C90F657|ntdll.dll        |                     |                     |RtlNtStatusToDosError       |        |
+|7C90F65C|ntdll.dll        |                     |                     |RtlNtStatusToDosError       |        |
+|7C9131D6|ntdll.dll        |                     |                     |RtlUnlockHeap               |        |
+|7C9010E0|ntdll.dll        |                     |                     |RtlLeaveCriticalSection     |        |
+|7C9131F2|ntdll.dll        |                     |                     |RtlUnlockHeap               |        |
+|7C9131D6|ntdll.dll        |                     |                     |RtlUnlockHeap               |        |
+|7C9010E0|ntdll.dll        |                     |                     |RtlLeaveCriticalSection     |        |
+|7C9131F2|ntdll.dll        |                     |                     |RtlUnlockHeap               |        |
+|76399B2F|imm32.dll        |                     |                     |ImmUnlockClientImc          |        |
+|76399B22|imm32.dll        |                     |                     |ImmUnlockClientImc          |        |
+|76399F71|imm32.dll        |                     |                     |ImmUnlockIMC                |        |
+|76399F45|imm32.dll        |                     |                     |ImmUnlockIMC                |        |
+|7E433000|USER32.dll       |                     |                     |EditWndProc                 |        |
+|7C80A174|kernel32.dll     |                     |                     |WideCharToMultiByte         |        |
+|7C9131D6|ntdll.dll        |                     |                     |RtlUnlockHeap               |        |
+|7C9010E0|ntdll.dll        |                     |                     |RtlLeaveCriticalSection     |        |
+|7C9131F2|ntdll.dll        |                     |                     |RtlUnlockHeap               |        |
+|763998C3|imm32.dll        |                     |                     |ImmUnlockIMCC               |        |
+|77124880|oleaut32.dll     |                     |                     |SysFreeString               |        |
+|7E42F406|USER32.dll       |                     |                     |SendMessageA                |        |
+|7E42F3C2|USER32.dll       |                     |                     |SendMessageA                |        |
+|7C90ECBA|ntdll.dll        |                     |                     |RtlMultiByteToUnicodeN      |        |
+|7C90EB94|ntdll.dll        |                     |                     |RtlAnsiStringToUnicodeString|        |
+|7C90D328|ntdll.dll        |                     |                     |NtFindAtom                  |        |
+|7E430078|USER32.dll       |                     |                     |GetPropA                    |        |
+|7E4292DE|USER32.dll       |                     |                     |SendMessageW                |        |
+|7E42929A|USER32.dll       |                     |                     |SendMessageW                |        |
+|7E433000|USER32.dll       |                     |                     |EditWndProc                 |        |
+|7E42A993|USER32.dll       |                     |                     |CallWindowProcA             |        |
+|7E42A97D|USER32.dll       |                     |                     |CallWindowProcA             |        |
+|77125021|oleaut32.dll     |                     |                     |SafeArrayDestroy            |        |
+|77125017|oleaut32.dll     |                     |                     |SafeArrayDestroy            |        |
+|77124920|oleaut32.dll     |                     |                     |VariantClear                |        |
+|7712AA79|oleaut32.dll     |                     |                     |SafeArrayCreate             |        |
+|7C80A4A4|kernel32.dll     |                     |                     |CompareStringW              |        |
+|77124880|oleaut32.dll     |                     |                     |SysFreeString               |        |
+|77124920|oleaut32.dll     |                     |                     |VariantClear                |        |
+|00DBE58C|RecpMainH_old.exe|DialogDolocila.pas   |TdlgDolocila         |btnGostClick                |1642[11]|
+|00DBE4EC|RecpMainH_old.exe|DialogDolocila.pas   |TdlgDolocila         |btnGostClick                |1631[0] |
+|00DC291C|RecpMainH_old.exe|DialogDolocila.pas   |TdlgDolocila         |edNazivGostaKeyDown         |2322[5] |
+|7C9010E0|ntdll.dll        |                     |                     |RtlLeaveCriticalSection     |        |
+|7E4196C2|USER32.dll       |                     |                     |DispatchMessageA            |        |
+|7E4196B8|USER32.dll       |                     |                     |DispatchMessageA            |        |
+|00AE171C|RecpMainH_old.exe|DIALOGOSNOVA.pas     |TdlgOsnova           |IzvediOperacijo             |177[8]  |
+|00DB85DF|RecpMainH_old.exe|DialogDolocila.pas   |TdlgDolocila         |Spreminjanje                |408[5]  |
+|00DB8588|RecpMainH_old.exe|DialogDolocila.pas   |TdlgDolocila         |Spreminjanje                |403[0]  |
+|00BDCF75|RecpMainH_old.exe|FormRezervacije.pas  |TfrmRezervacije      |btnSpreminjanjeDolocilaClick|502[8]  |
+|7E42B3FC|USER32.dll       |                     |                     |CallNextHookEx              |        |
+|7E42B3C6|USER32.dll       |                     |                     |CallNextHookEx              |        |
+|006AA959|RecpMainH_old.exe|dxHooks.pas          |TdxSystemHook        |ProcessHookProcs            |201[8]  |
+|7E4196C2|USER32.dll       |                     |                     |DispatchMessageA            |        |
+|7E4196B8|USER32.dll       |                     |                     |DispatchMessageA            |        |
+|00BDCD61|RecpMainH_old.exe|FormRezervacije.pas  |TfrmRezervacije      |VnosRezervacij              |414[6]  |
+|00BDCD20|RecpMainH_old.exe|FormRezervacije.pas  |TfrmRezervacije      |VnosRezervacij              |408[0]  |
+|00DFEFB4|RecpMainH_old.exe|Rezervacije.pas      |                     |SeznamRezervacij            |342[5]  |
+|00DFEF70|RecpMainH_old.exe|Rezervacije.pas      |                     |SeznamRezervacij            |337[0]  |
+|011E5534|RecpMainH_old.exe|MenuRezv.pas         |TfrmMenuRcp          |Button3Click                |54[1]   |
+|7E4186B9|USER32.dll       |                     |                     |ReleaseDC                   |        |
+|7E4299D3|USER32.dll       |                     |                     |NotifyWinEvent              |        |
+|7E4299CB|USER32.dll       |                     |                     |NotifyWinEvent              |        |
+|7C90ECBA|ntdll.dll        |                     |                     |RtlMultiByteToUnicodeN      |        |
+|7C90EB94|ntdll.dll        |                     |                     |RtlAnsiStringToUnicodeString|        |
+|7C90D328|ntdll.dll        |                     |                     |NtFindAtom                  |        |
+|7E42A993|USER32.dll       |                     |                     |CallWindowProcA             |        |
+|7E42A97D|USER32.dll       |                     |                     |CallWindowProcA             |        |
+|7C9010E0|ntdll.dll        |                     |                     |RtlLeaveCriticalSection     |        |
+|7E4292DE|USER32.dll       |                     |                     |SendMessageW                |        |
+|7E42929A|USER32.dll       |                     |                     |SendMessageW                |        |
+|7E42A993|USER32.dll       |                     |                     |CallWindowProcA             |        |
+|7E42A97D|USER32.dll       |                     |                     |CallWindowProcA             |        |
+|7E42B3FC|USER32.dll       |                     |                     |CallNextHookEx              |        |
+|7E4194DA|USER32.dll       |                     |                     |GetCapture                  |        |
+|7E42B3C6|USER32.dll       |                     |                     |CallNextHookEx              |        |
+|7E4196C2|USER32.dll       |                     |                     |DispatchMessageA            |        |
+|7E4196B8|USER32.dll       |                     |                     |DispatchMessageA            |        |
+|011E5BB9|RecpMainH_old.exe|FormRecpMainHotel.pas|TfrmRecpMain         |btnRezervacClick            |108[1]  |
+|77F159F8|GDI32.dll        |                     |                     |GdiReleaseDC                |        |
+|7E4186B9|USER32.dll       |                     |                     |ReleaseDC                   |        |
+|7E4299D3|USER32.dll       |                     |                     |NotifyWinEvent              |        |
+|7E4299CB|USER32.dll       |                     |                     |NotifyWinEvent              |        |
+|77F17F23|GDI32.dll        |                     |                     |TextOutW                    |        |
+|7C90ECBA|ntdll.dll        |                     |                     |RtlMultiByteToUnicodeN      |        |
+|7C90EB94|ntdll.dll        |                     |                     |RtlAnsiStringToUnicodeString|        |
+|7C90D328|ntdll.dll        |                     |                     |NtFindAtom                  |        |
+|7E42A993|USER32.dll       |                     |                     |CallWindowProcA             |        |
+|7E42A97D|USER32.dll       |                     |                     |CallWindowProcA             |        |
+|7C9010E0|ntdll.dll        |                     |                     |RtlLeaveCriticalSection     |        |
+|7E4292DE|USER32.dll       |                     |                     |SendMessageW                |        |
+|7E42929A|USER32.dll       |                     |                     |SendMessageW                |        |
+|7E42A993|USER32.dll       |                     |                     |CallWindowProcA             |        |
+|7E42A97D|USER32.dll       |                     |                     |CallWindowProcA             |        |
+|7E42B3FC|USER32.dll       |                     |                     |CallNextHookEx              |        |
+|7E4194DA|USER32.dll       |                     |                     |GetCapture                  |        |
+|7E42B3C6|USER32.dll       |                     |                     |CallNextHookEx              |        |
+|006AA959|RecpMainH_old.exe|dxHooks.pas          |TdxSystemHook        |ProcessHookProcs            |201[8]  |
+|7E4196C2|USER32.dll       |                     |                     |DispatchMessageA            |        |
+|7E4196B8|USER32.dll       |                     |                     |DispatchMessageA            |        |
+|011F0BF0|RecpMainH_old.exe|RecpMain.dpr         |                     |                            |493[96] |
+|7C90DCB8|ntdll.dll        |                     |                     |ZwSetInformationThread      |        |
+--------------------------------------------------------------------------------------------------------------
+
+Modules Information:
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+|Handle  |Name             |Description                                         |Version         |Size    |Modified           |Path                                                                                                |
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+|00280000|Normaliz.dll     |Unicode Normalization DLL                           |6.0.5441.0      |23552   |2011-07-13 17:06:06|C:\WINDOWS\system32                                                                                 |
+|00400000|RecpMainH_old.exe|                                                    |2.0.0.18        |28416512|2015-04-20 13:52:08|F:\delphap3_recepc\Programi_inst                                                                    |
+|026B0000|HITosebe.dll     |                                                    |1.2.0.7         |3281920 |2005-01-14 09:04:00|F:\delphap3_recepc\Programi_inst                                                                    |
+|029E0000|konica.dll       |                                                    |                |2089984 |2011-01-13 11:07:54|F:\delphap3_recepc\Programi_inst                                                                    |
+|02BF0000|BALLY.DLL        |                                                    |                |1665024 |2014-12-05 15:32:56|F:\delphap3_recepc\Programi_inst                                                                    |
+|037E0000|pcl5eres.dll     |PCL5e Printer Driver                                |0.3.5479.0      |1058816 |2008-03-13 05:52:06|C:\WINDOWS\System32\spool\DRIVERS\W32X86\3                                                          |
+|03920000|MasterCom.dll    |MasterCom DLL                                       |1.0.0.1         |106496  |2006-12-23 18:01:40|F:\delphap3_recepc\Programi_inst                                                                    |
+|07940000|odbcint.dll      |Microsoft Data Access - ODBC Resources              |3.525.1132.0    |94208   |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+|07A60000|OCI.dll          |Oracle Call Interface                               |11.2.0.1        |987136  |2010-04-02 07:42:34|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|07B70000|MSVCR80.dll      |Microsoft® C Runtime Library                        |8.0.50727.6195  |632656  |2011-05-14 02:17:40|C:\WINDOWS\WinSxS\x86_Microsoft.VC80.CRT_1fc8b3b9a1e18e3b_8.0.50727.6195_x-ww_44262b86              |
+|08090000|orageneric11.dll |Oracle RDBMS Generic Library                        |11.2.0.1        |12615680|2010-04-02 08:03:52|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|08CC0000|oran11.dll       |Oracle SQL*Net ORAN DLL                             |11.2.0.1        |4190208 |2010-03-31 07:56:50|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|090D0000|oranl11.dll      |Oracle SQL*Net ORANL DLL                            |11.2.0.1        |397312  |2010-03-31 07:56:04|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|09150000|orantcp11.dll    |Oracle SQL*Net ORANTCP DLL                          |11.2.0.1        |217088  |2010-03-31 07:56:10|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|091A0000|oranldap11.dll   |Oracle SQL*Net ORANLDAP DLL                         |11.2.0.1        |311296  |2010-03-31 07:56:46|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|09220000|orancrypt11.dll  |Oracle SQL*Net ORANCRYPT DLL                        |11.2.0.1        |118784  |2010-03-31 07:56:32|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|09260000|oranro11.dll     |Oracle SQL*Net ORANRO DLL                           |11.2.0.1        |307200  |2010-03-31 07:56:00|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|092C0000|oranhost11.dll   |Oracle SQL*Net ORANHOST DLL                         |11.2.0.1        |34816   |2010-03-31 07:56:40|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|092E0000|orancds11.dll    |Oracle SQL*Net ORANCDS DLL                          |11.2.0.1        |7680    |2010-03-31 07:54:58|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|09300000|orantns11.dll    |Oracle SQL*Net ORANTNS DLL                          |11.2.0.1        |51200   |2010-03-31 07:56:36|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|09340000|orapls11.dll     |Oracle PLS runtime Library                          |11.1.0.6        |4067328 |2010-04-02 08:00:50|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|10000000|MasterRD.dll     |MasterRD DLL                                        |1.0.0.1         |155648  |2007-04-16 18:41:50|F:\delphap3_recepc\Programi_inst                                                                    |
+|3D930000|wininet.dll      |Internet Extensions for Win32                       |8.0.6001.23580  |920064  |2014-03-06 19:59:24|C:\WINDOWS\system32                                                                                 |
+|3DFD0000|iertutil.dll     |Run time utility for Internet Explorer              |8.0.6001.23580  |2006016 |2014-03-06 19:59:22|C:\WINDOWS\system32                                                                                 |
+|4BDE0000|IDAPI32.DLL      |                                                    |5.2.0.2         |589312  |2001-05-10 20:00:00|C:\Program Files\Borland\Common Files\BDE                                                           |
+|4C5E0000|idsql32.DLL      |                                                    |5.2.0.2         |464896  |2001-05-10 20:00:00|C:\Program Files\Borland\Common Files\BDE                                                           |
+|4C9E0000|IDR20009.DLL     |                                                    |5.2.0.2         |116736  |2001-05-10 20:00:00|C:\Program Files\Borland\Common Files\BDE                                                           |
+|4D5E0000|SQLORA8.DLL      |                                                    |5.2.0.2         |453632  |2001-05-10 20:00:00|C:\Program Files\Borland\Common Files\BDE                                                           |
+|4E8E0000|BANTAM.DLL       |                                                    |1.0.0.8         |101376  |2001-05-10 20:00:00|C:\Program Files\Borland\Common Files\BDE                                                           |
+|4EC50000|gdiplus.dll      |Microsoft GDI+                                      |5.2.6002.23084  |1748992 |2013-04-10 12:45:44|C:\WINDOWS\WinSxS\x86_Microsoft.Windows.GdiPlus_6595b64144ccf1df_1.0.6002.23084_x-ww_f3f35550       |
+|59A60000|dbghelp.dll      |Windows Image Helper                                |5.1.2600.5512   |640000  |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+|5AD70000|uxtheme.dll      |Microsoft UxTheme Library                           |6.0.2900.5512   |218624  |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+|5B860000|NETAPI32.dll     |Net Win32 API DLL                                   |5.1.2600.6260   |339968  |2012-07-06 15:58:10|C:\WINDOWS\system32                                                                                 |
+|5D090000|comctl32.dll     |Common Controls Library                             |5.82.2900.6028  |617472  |2011-07-13 17:03:16|C:\WINDOWS\system32                                                                                 |
+|5EDD0000|olepro32.dll     |                                                    |5.1.2600.5512   |84992   |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+|60F00000|oracore11.dll    |Oracle CORE Library                                 |11.2.0.1        |978944  |2010-02-09 18:01:52|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|61400000|oranls11.dll     |Oracle NLS Runtime Library                          |11.1.0.6        |815104  |2010-02-10 07:03:02|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|61880000|oleacc.dll       |Active Accessibility Core Component                 |7.0.2600.6153   |220160  |2011-09-26 20:41:20|C:\WINDOWS\system32                                                                                 |
+|618C0000|orauts.dll       |Oracle CORE UTS PT Library                          |11.2.0.1        |9728    |2010-02-09 18:01:42|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|619B0000|oracommon11.dll  |Oracle RDBMS Common Library                         |11.2.0.1        |2301952 |2010-04-02 08:01:40|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|62BD0000|oracell11.dll    |Oracle SAGE shared library                          |11.1.0.6        |253952  |2010-04-02 03:18:28|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|62C10000|OraClient11.Dll  |Oracle RDBMS Client Library                         |11.2.0.1        |3780608 |2010-04-02 08:02:10|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|632B0000|orahasgen11.dll  |Oracle PCW generic Library                          |11.2.0.1        |3678208 |2010-04-01 11:53:14|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|638B0000|oraldapclnt11.dll|Oracle Internet Directory Client Library            |10.1.4.0        |1613824 |2010-01-29 05:50:48|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|642F0000|orannzsbb11.dll  |Oracle SQL*Net ORANNZSBB11 DLL                      |11.0.0.1        |1249280 |2010-01-29 05:51:00|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|64630000|oraocr11.dll     |Oracle OPSM OCR DLL                                 |11.2.0.1        |647168  |2010-04-01 09:10:18|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|646D0000|oraocrb11.dll    |Oracle OPSM OCRB DLL                                |11.2.0.1        |770048  |2010-04-01 09:10:08|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|64790000|oraocrutl11.dll  |Oracle OPSM OCRUTL DLL                              |11.2.0.1        |40960   |2010-04-01 09:09:58|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|650E0000|OraPlc11.Dll     |Oracle PLC runtime Library                          |11.1.0.6        |94208   |2010-04-02 08:00:08|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|65100000|oraplp11.dll     |Oracle PLP runtime Library                          |11.1.0.6        |2949120 |2010-04-02 08:01:12|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|65620000|oraslax11.dll    |Oracle SLAX runtime Library                         |11.1.0.6        |36930   |2010-01-13 05:45:26|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|65630000|orasnls11.dll    |Oracle SNLS Runtime Library                         |11.1.0.6        |192512  |2010-02-10 07:03:12|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|65690000|orasql11.dll     |Oracle SQL Runtime Library                          |11.1.0.6        |622592  |2010-04-02 07:39:26|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|65830000|oraunls11.dll    |Oracle UNLS Runtime Library                         |11.1.0.6        |106496  |2010-02-10 07:03:06|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|65850000|oravsn11.dll     |Oracle RDBMS Version Library                        |11.2.0.1        |8704    |2010-04-02 03:34:28|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|65910000|oraxml11.dll     |Oracle XML Library                                  |11.1.0.6        |3600384 |2010-01-11 03:10:30|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|65CB0000|orazt11.dll      |Oracle SQLNet SUPPORT DLL                           |11.1.0.1        |1601536 |2010-01-29 05:52:46|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|65E40000|oraztkg11.dll    |Oracle Kerberos/GSS-API DLL                         |11.1.0.1        |593920  |2010-01-29 05:51:14|c:\oracle\product\11.2.0\client_1\bin                                                               |
+|662B0000|hnetcfg.dll      |Home Networking Configuration Manager               |5.1.2600.5589   |344064  |2011-07-13 17:03:24|C:\WINDOWS\system32                                                                                 |
+|6DD10000|UNIDRV.DLL       |Unidrv Printer Driver                               |0.3.7601.17514  |375296  |2010-11-20 14:21:34|C:\WINDOWS\System32\spool\DRIVERS\W32X86\3                                                          |
+|70280000|UNIDRVUI.DLL     |UniDriver User Interface                            |0.3.7601.17514  |747520  |2010-11-20 14:20:28|C:\WINDOWS\System32\spool\DRIVERS\W32X86\3                                                          |
+|71A50000|mswsock.dll      |Microsoft Windows Sockets 2.0 Service Provider      |5.1.2600.5625   |245248  |2011-07-13 17:04:02|C:\WINDOWS\system32                                                                                 |
+|71A90000|wshtcpip.dll     |Windows Sockets Helper DLL                          |5.1.2600.5512   |19456   |2008-04-14 14:00:00|C:\WINDOWS\System32                                                                                 |
+|71AA0000|WS2HELP.dll      |Windows Socket 2.0 Helper for Windows NT            |5.1.2600.5512   |19968   |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+|71AB0000|WS2_32.dll       |Windows Socket 2.0 32-Bit DLL                       |5.1.2600.5512   |82432   |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+|71AD0000|wsock32.dll      |Windows Socket 32-Bit DLL                           |5.1.2600.5512   |22528   |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+|71B20000|MPR.dll          |Multiple Provider Router DLL                        |5.1.2600.5512   |59904   |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+|73000000|winspool.drv     |Windows Spooler Driver                              |5.1.2600.5512   |146432  |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+|732E0000|RICHED32.DLL     |Wrapper Dll for Richedit 1.0                        |5.1.2600.0      |3584    |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+|74320000|odbc32.DLL       |Microsoft Data Access - ODBC Driver Manager         |3.525.3012.0    |253952  |2011-07-13 17:04:12|C:\WINDOWS\system32                                                                                 |
+|74720000|MSCTF.dll        |MSCTF Server DLL                                    |5.1.2600.5655   |299520  |2011-07-13 17:03:46|C:\WINDOWS\system32                                                                                 |
+|74E30000|RICHED20.dll     |Rich Text Edit Control, v3.0                        |5.30.23.1231    |433664  |2011-07-13 17:04:18|C:\WINDOWS\system32                                                                                 |
+|755C0000|msctfime.ime     |Microsoft Text Frame Work Service IME               |5.1.2600.5768   |177152  |2011-07-13 17:03:46|C:\WINDOWS\system32                                                                                 |
+|76380000|msimg32.dll      |GDIEXT Client DLL                                   |5.1.2600.5512   |4608    |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+|76390000|imm32.dll        |Windows XP IMM32 API Client DLL                     |5.1.2600.5512   |110080  |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+|763B0000|comdlg32.dll     |Common Dialogs DLL                                  |6.0.2900.5512   |276992  |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+|76600000|CSCDLL.dll       |Offline Network Agent                               |5.1.2600.5731   |102400  |2011-07-13 17:03:16|C:\WINDOWS\System32                                                                                 |
+|769C0000|USERENV.dll      |Userenv                                             |5.1.2600.5512   |727040  |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+|76B40000|winmm.dll        |MCI API DLL                                         |5.1.2600.6160   |176128  |2011-10-14 16:47:30|C:\WINDOWS\system32                                                                                 |
+|76BF0000|PSAPI.DLL        |Process Status Helper                               |5.1.2600.5512   |23040   |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+|76D60000|iphlpapi.dll     |IP Helper API                                       |5.1.2600.5512   |94720   |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+|76F20000|DNSAPI.dll       |DNS Client API DLL                                  |5.1.2600.6089   |149504  |2011-07-13 17:03:20|C:\WINDOWS\system32                                                                                 |
+|76F60000|WLDAP32.dll      |Win32 LDAP API DLL                                  |5.1.2600.5512   |172032  |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+|76FB0000|winrnr.dll       |LDAP RnR Provider DLL                               |5.1.2600.5512   |16896   |2008-04-14 14:00:00|C:\WINDOWS\System32                                                                                 |
+|76FC0000|rasadhlp.dll     |Remote Access AutoDial Helper                       |5.1.2600.5512   |7680    |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+|76FD0000|CLBCATQ.DLL      |                                                    |2001.12.4414.700|498688  |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+|77050000|COMRes.dll       |                                                    |2001.12.4414.700|792064  |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+|77120000|oleaut32.dll     |                                                    |5.1.2600.6341   |552448  |2013-01-26 05:55:10|C:\WINDOWS\system32                                                                                 |
+|773D0000|comctl32.dll     |User Experience Controls Library                    |6.0.2900.6028   |1054208 |2011-07-13 17:01:58|C:\WINDOWS\WinSxS\x86_Microsoft.Windows.Common-Controls_6595b64144ccf1df_6.0.2600.6028_x-ww_61e65202|
+|774E0000|ole32.dll        |Microsoft OLE for Windows                           |5.1.2600.6435   |1289728 |2013-08-05 15:30:32|C:\WINDOWS\system32                                                                                 |
+|77920000|SETUPAPI.dll     |Windows Setup API                                   |5.1.2600.5603   |985088  |2011-07-13 17:04:20|C:\WINDOWS\system32                                                                                 |
+|77A20000|cscui.dll        |Client Side Caching UI                              |5.1.2600.5512   |326656  |2008-04-14 14:00:00|C:\WINDOWS\System32                                                                                 |
+|77B40000|appHelp.dll      |Application Compatibility Client Library            |5.1.2600.5512   |125952  |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+|77C00000|version.dll      |Version Checking and File Installation Libraries    |5.1.2600.5512   |18944   |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+|77C10000|msvcrt.dll       |Windows NT CRT DLL                                  |7.0.2600.5701   |343040  |2011-07-13 17:04:00|C:\WINDOWS\system32                                                                                 |
+|77DD0000|ADVAPI32.dll     |Advanced Windows 32 Base API                        |5.1.2600.5755   |617472  |2011-07-13 17:03:10|C:\WINDOWS\system32                                                                                 |
+|77E70000|RPCRT4.dll       |Remote Procedure Call Runtime                       |5.1.2600.6477   |591360  |2013-11-07 07:38:52|C:\WINDOWS\system32                                                                                 |
+|77F10000|GDI32.dll        |GDI Client DLL                                      |5.1.2600.6460   |287744  |2013-10-09 15:12:48|C:\WINDOWS\system32                                                                                 |
+|77F60000|SHLWAPI.dll      |Shell Light-weight Utility Library                  |6.0.2900.5912   |474112  |2011-07-13 17:04:28|C:\WINDOWS\system32                                                                                 |
+|77FE0000|Secur32.dll      |Security Support Provider Interface                 |5.1.2600.5834   |56832   |2011-07-13 17:04:20|C:\WINDOWS\system32                                                                                 |
+|78130000|urlmon.dll       |OLE32 Extensions for Win32                          |8.0.6001.23580  |1216000 |2014-03-06 19:59:24|C:\WINDOWS\system32                                                                                 |
+|7C420000|MSVCP80.dll      |Microsoft® C++ Runtime Library                      |8.0.50727.6195  |554832  |2011-05-14 02:12:34|C:\WINDOWS\WinSxS\x86_Microsoft.VC80.CRT_1fc8b3b9a1e18e3b_8.0.50727.6195_x-ww_44262b86              |
+|7C800000|kernel32.dll     |Windows NT BASE API Client DLL                      |5.1.2600.6532   |993280  |2014-03-12 12:48:50|C:\WINDOWS\system32                                                                                 |
+|7C900000|ntdll.dll        |NT Layer DLL                                        |5.1.2600.6055   |718336  |2010-12-09 17:15:42|C:\WINDOWS\system32                                                                                 |
+|7C9C0000|shell32.dll      |Windows Shell Common Dll                            |6.0.2900.6242   |8463872 |2012-06-08 16:24:16|C:\WINDOWS\system32                                                                                 |
+|7DF70000|oledlg.dll       |Microsoft Windows(TM) OLE 2.0 User Interface Support|5.1.2600.5512   |122880  |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+|7E410000|USER32.dll       |Windows XP USER API Client DLL                      |5.1.2600.5512   |578560  |2008-04-14 14:00:00|C:\WINDOWS\system32                                                                                 |
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Processes Information:
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+|ID   |Name                  |Description                             |Version        |Memory   |Priority|Threads|Path                                                |
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+|4    |System                |                                        |               |241664   |Normal  |57     |                                                    |
+|136  |wscntfy.exe           |Windows Security Center Notification App|5.1.2600.5512  |2334720  |Normal  |1      |C:\WINDOWS\system32                                 |
+|220  |openvpn-gui.exe       |                                        |1.0.3.0        |3158016  |Normal  |1      |C:\Program Files\Astaro\Astaro SSL VPN Client\bin   |
+|260  |ctfmon.exe            |CTF Loader                              |5.1.2600.5512  |3416064  |Normal  |1      |C:\WINDOWS\system32                                 |
+|340  |ApplicationUpdater.exe|Application Updater                     |24.4.0.3       |6270976  |Normal  |5      |C:\Program Files\Application Updater                |
+|368  |DeviceControlLog.exe  |DeviceControlLog.exe                    |3.9.0.0        |2609152  |Normal  |4      |C:\Program Files\epson\portcommunicationservice     |
+|448  |PCSVC.exe             |PCSVC.exe                               |3.9.0.0        |4476928  |Normal  |12     |C:\Program Files\epson\portcommunicationservice     |
+|676  |smss.exe              |                                        |               |442368   |Normal  |3      |\SystemRoot\System32                                |
+|800  |winlogon.exe          |                                        |               |6176768  |High    |17     |C:\WINDOWS\system32                                 |
+|844  |services.exe          |Services and Controller app             |5.1.2600.5922  |4009984  |Normal  |16     |C:\WINDOWS\system32                                 |
+|856  |lsass.exe             |LSA Shell (Export Version)              |5.1.2600.5512  |7208960  |Normal  |24     |C:\WINDOWS\system32                                 |
+|1016 |vmacthlp.exe          |VMware Activation Helper                |10.0.6.1643    |2707456  |Normal  |1      |C:\Program Files\VMware\VMware Tools                |
+|1032 |svchost.exe           |Generic Host Process for Win32 Services |5.1.2600.5512  |5828608  |Normal  |21     |C:\WINDOWS\system32                                 |
+|1052 |VGAuthService.exe     |VMware Guest Authentication Service     |10.0.0.20731   |9314304  |Normal  |2      |C:\Program Files\VMware\VMware Tools\VMware VGAuth  |
+|1160 |vmtoolsd.exe          |VMware Tools Core Service               |10.0.6.1643    |23687168 |High    |8      |C:\Program Files\VMware\VMware Tools                |
+|1240 |svchost.exe           |Generic Host Process for Win32 Services |5.1.2600.5512  |22568960 |Normal  |73     |C:\WINDOWS\System32                                 |
+|1696 |vmtoolsd.exe          |VMware Tools Core Service               |10.0.6.1643    |15310848 |Normal  |5      |C:\Program Files\VMware\VMware Tools                |
+|1764 |Explorer.EXE          |Windows Explorer                        |6.0.2900.5634  |25632768 |Normal  |12     |C:\WINDOWS                                          |
+|1900 |spoolsv.exe           |Spooler SubSystem App                   |5.1.2600.6024  |9539584  |Normal  |15     |C:\WINDOWS\system32                                 |
+|2640 |Toad.exe              |Toad for Oracle                         |11.5.0.56      |10883072 |Normal  |8      |C:\Program Files\Quest Software\Toad for Oracle 11.5|
+|3220 |taskmgr.exe           |Windows TaskManager                     |5.1.2600.5512  |3391488  |High    |3      |C:\WINDOWS\system32                                 |
+|24640|RecpMainH_old.exe     |                                        |2.0.0.18       |80871424 |Normal  |4      |F:\delphap3_recepc\Programi_inst                    |
+|25548|RecpMain.exe          |                                        |2.0.0.46       |108740608|Normal  |1      |F:\delphap3_recepc\BUILD                            |
+|26028|bds.exe               |CodeGear RAD Studio for Windows         |11.0.2902.10471|328474624|Normal  |16     |C:\Program Files\CodeGear\RAD Studio\5.0\bin        |
+|26344|msfeedssync.exe       |Microsoft Feeds Synchronization         |8.0.6001.18702 |3284992  |Normal  |2      |C:\WINDOWS\system32                                 |
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Assembler Information:
+------------------------------------------------------------------
+00569930  and     bh, byte ptr [ebx]
+00569932  add     [eax], al
+00569934  push    ebx
+00569935  mov     ebx, eax
+00569937  mov     ecx, ebx
+00569939  mov     dl, $01
+0056993B  mov     eax, dword ptr [EDBEngineError]
+00569940  call    +$00000107
+00569945  call    -$00164076                       ; <-- EXCEPTION
+0056994A  pop     ebx
+0056994B  ret
+
+Registers:
+-----------------------------
+EAX: 0534AF00   EDI: 026AE0BC
+EBX: 00002723   ESI: 0B415A50
+ECX: 0534AF00   ESP: 026ABFDC
+EDX: 0056994A   EIP: 00569945
+
+Stack:               Memory Dump:
+------------------   ---------------------------------------------------------------------------
+026ABFDC: 0B21DA50 0B9A7350: E8 8A BF E9 FF 5B C3 66 85 C0 74 05 E8 DE FF FF  .....[.f..t.....
+026ABFE0: 00569956 0B9A7360: FF C3 90 55 8B EC 53 56 84 D2 74 08 83 C4 F0 E8  ...U..SV..t.....
+026ABFE4: 0056F368 0B9A7370: 57 B9 E9 FF 8B DA 8B F0 8B D6 8B 41 0C E8 ED AC  W..........A....
+026ABFE8: 026AC040 0B9A7380: EB FF 0F B7 45 10 66 89 46 04 8B 45 0C 89 46 08  ....E.f.F..E..F.
+026ABFEC: 004057B0 0B9A7390: 8D 46 0C 8B 55 08 E8 18 C8 E9 FF 8B C6 84 DB 74  .F..U..........t
+026ABFF0: 026AC038 0B9A73A0: 0F E8 7D B9 E9 FF 64 8F 05 00 00 00 00 83 C4 0C  ..}...d.........
+026ABFF4: 026AE0BC 0B9A73B0: 8B C6 5E 5B 5D C2 0C 00 8D 40 00 55 8B EC 53 8B  ..^[]....@.U..S.
+026ABFF8: 0B415A50 0B9A73C0: D8 85 DB 74 1D 8B 45 08 8B 40 FC 8B D3 8B 08 FF  ...t..E..@......
+026ABFFC: 00567A10 0B9A73D0: 51 54 40 75 0D 8B 45 08 8B 40 FC 8B D3 8B 08 FF  QT@u..E..@......
+026AC000: 00000000 0B9A73E0: 51 38 5B 5D C3 8B C0 55 8B EC 81 C4 7C FF FF FF  Q8[]...U....|...
+026AC004: 00000000 0B9A73F0: 53 33 C9 89 8D 7C FF FF FF 8B DA 33 D2 55 68 3D  S3...|.....3.Uh=
+026AC008: 00000000 0B9A7400: 9A 56 00 64 FF 32 64 89 22 8D 55 80 52 50 E8 AE  .V.d.2d.".U.RP..
+026AC00C: 00000000 0B9A7410: A7 FC FF 8B C3 8D 55 80 B9 80 00 00 00 E8 09 C8  ......U.........
+026AC010: 00000000 0B9A7420: E9 FF 8D 95 7C FF FF FF 8B 03 E8 B8 22 EA FF 33  ....|......."..3
+026AC014: 00000000 0B9A7430: C0 5A 59 59 64 89 10 68 44 9A 56 00 8D 85 7C FF  .ZYYd..hD.V...|.
+026AC018: 00000000 0B9A7440: FF FF E8 64 C5 E9 FF C3 E9 EE BC E9 FF EB ED 5B  ...d...........[
+
+
+

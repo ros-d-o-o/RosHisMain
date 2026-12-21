@@ -1,0 +1,23 @@
+accept Rac prompt 'racun: ' 
+accept Zap prompt 'zaporedni: ' 
+accept Vred prompt 'vrednost: ' 
+
+insert into RACUN_STORITVE 
+(RACUN_ID,RACUN_ZAP,POZICIJA,
+ VRSTA_STORITVE,STORITEV_ID,
+ CENA_SIT,CENA_VLT,CENA_TAKSE,KOLICINA,VALUTA_ID,
+ OBRAT_ID,STATUS,TARIFA_ID,DAVEK_PROC,CENIK_AI,
+ TIP_PLACILO_ID,VREDNOST_POPUSTA)
+values (&Rac,&Zap,99,
+        5,1,  
+        &Vred,0,0,1,705,
+        1,1,10,8,1,
+        1,0);
+
+update RACUNI set ZNESEK_RACUNA=ZNESEK_RACUNA + &Vred
+where RACUN_ID=&Rac and RACUN_ZAP=&Zap;
+
+update RACUNI_PLACILA set ZNESEK=ZNESEK + &Vred,
+                          NETO_ZNESEK=NETO_ZNESEK + &Vred,
+			  DEVIZNI_ZNESEK=DEVIZNI_ZNESEK + &Vred
+where RACUN_ID=&Rac and RACUN_ZAP=&Zap;

@@ -1,0 +1,243 @@
+object frmRezerv_poloznica: TfrmRezerv_poloznica
+  Left = 0
+  Top = 0
+  BorderIcons = [biSystemMenu]
+  Caption = 'Pla'#269'ilo na obroke'
+  ClientHeight = 291
+  ClientWidth = 299
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -13
+  Font.Name = 'Tahoma'
+  Font.Style = []
+  Position = poScreenCenter
+  OnShow = FormShow
+  TextHeight = 16
+  object cxGrid1: TcxGrid
+    Left = 0
+    Top = 84
+    Width = 299
+    Height = 142
+    Align = alClient
+    TabOrder = 0
+    OnEnter = cxGrid1Enter
+    OnExit = cxGrid1Exit
+    object cxGrid1DBTableView1: TcxGridDBTableView
+      Navigator.Buttons.CustomButtons = <>
+      ScrollbarAnnotations.CustomAnnotations = <>
+      DataController.DataSource = dmDolocila.dsR_obroki
+      DataController.Summary.DefaultGroupSummaryItems = <>
+      DataController.Summary.FooterSummaryItems = <>
+      DataController.Summary.SummaryGroups = <>
+      DataController.OnDataChanged = cxGrid1DBTableView1DataControllerDataChanged
+      OptionsData.Deleting = False
+      OptionsData.Inserting = False
+      OptionsSelection.InvertSelect = False
+      OptionsView.GroupByBox = False
+      OptionsView.Indicator = True
+      object cxGrid1DBTableView1REZERVACIJA_ID: TcxGridDBColumn
+        DataBinding.FieldName = 'REZERVACIJA_ID'
+        Visible = False
+      end
+      object cxGrid1DBTableView1ZNESEK: TcxGridDBColumn
+        DataBinding.FieldName = 'ZNESEK'
+        Width = 120
+      end
+      object cxGrid1DBTableView1DATUM: TcxGridDBColumn
+        DataBinding.FieldName = 'DATUM'
+        Width = 120
+      end
+      object cxGrid1DBTableView1REZ_POLOZ_ID: TcxGridDBColumn
+        DataBinding.FieldName = 'REZ_POLOZ_ID'
+        Visible = False
+      end
+    end
+    object cxGrid1Level1: TcxGridLevel
+      GridView = cxGrid1DBTableView1
+    end
+  end
+  object Panel2: TPanel
+    Left = 0
+    Top = 259
+    Width = 299
+    Height = 32
+    Align = alBottom
+    TabOrder = 1
+    object BtnOK: TBitBtn
+      Left = 70
+      Top = 3
+      Width = 75
+      Height = 25
+      Caption = 'OK'
+      Glyph.Data = {
+        BE060000424DBE06000000000000360400002800000024000000120000000100
+        0800000000008802000000000000000000000001000000010000000000000000
+        80000080000000808000800000008000800080800000C0C0C000C0DCC000F0CA
+        A600000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        000000000000000000000000000000000000F0FBFF00A4A0A000808080000000
+        FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00030303030303
+        0303030303030303030303030303030303030303030303030303030303030303
+        03030303030303030303030303030303030303030303FF030303030303030303
+        03030303030303040403030303030303030303030303030303F8F8FF03030303
+        03030303030303030303040202040303030303030303030303030303F80303F8
+        FF030303030303030303030303040202020204030303030303030303030303F8
+        03030303F8FF0303030303030303030304020202020202040303030303030303
+        0303F8030303030303F8FF030303030303030304020202FA0202020204030303
+        0303030303F8FF0303F8FF030303F8FF03030303030303020202FA03FA020202
+        040303030303030303F8FF03F803F8FF0303F8FF03030303030303FA02FA0303
+        03FA0202020403030303030303F8FFF8030303F8FF0303F8FF03030303030303
+        FA0303030303FA0202020403030303030303F80303030303F8FF0303F8FF0303
+        0303030303030303030303FA0202020403030303030303030303030303F8FF03
+        03F8FF03030303030303030303030303FA020202040303030303030303030303
+        0303F8FF0303F8FF03030303030303030303030303FA02020204030303030303
+        03030303030303F8FF0303F8FF03030303030303030303030303FA0202020403
+        030303030303030303030303F8FF0303F8FF03030303030303030303030303FA
+        0202040303030303030303030303030303F8FF03F8FF03030303030303030303
+        03030303FA0202030303030303030303030303030303F8FFF803030303030303
+        030303030303030303FA0303030303030303030303030303030303F803030303
+        0303030303030303030303030303030303030303030303030303030303030303
+        0303}
+      ModalResult = 1
+      NumGlyphs = 2
+      TabOrder = 0
+    end
+    object BtnCancel: TBitBtn
+      Left = 160
+      Top = 3
+      Width = 75
+      Height = 25
+      Kind = bkCancel
+      NumGlyphs = 2
+      TabOrder = 1
+    end
+  end
+  object Panel1: TPanel
+    Left = 0
+    Top = 0
+    Width = 299
+    Height = 84
+    Align = alTop
+    TabOrder = 2
+    object Label3: TLabel
+      Left = 8
+      Top = 16
+      Width = 100
+      Height = 16
+      AutoSize = False
+      Caption = 'Znesek avansa'
+    end
+    object Label2: TLabel
+      Left = 8
+      Top = 46
+      Width = 87
+      Height = 16
+      Caption = #352'tevilo obrokov'
+    end
+    object edZnesek: TcxCurrencyEdit
+      Left = 114
+      Top = 13
+      TabOrder = 0
+      OnExit = edZnesekExit
+      Width = 81
+    end
+    object edObrokov: TcxSpinEdit
+      Left = 114
+      Top = 43
+      Properties.MaxValue = 8.000000000000000000
+      Properties.MinValue = 1.000000000000000000
+      TabOrder = 1
+      Value = 1
+      OnExit = edObrokovExit
+      Width = 81
+    end
+  end
+  object Panel3: TPanel
+    Left = 0
+    Top = 226
+    Width = 299
+    Height = 33
+    Align = alBottom
+    TabOrder = 3
+    object Label29: TLabel
+      Left = 192
+      Top = 6
+      Width = 47
+      Height = 16
+      Caption = 'Obrokov'
+      Visible = False
+    end
+    object Obrokov: TLabel
+      Left = 256
+      Top = 6
+      Width = 30
+      Height = 16
+      Alignment = taCenter
+      AutoSize = False
+      Caption = '0'
+      Color = clLime
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -13
+      Font.Name = 'Tahoma'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+      Transparent = False
+      Visible = False
+    end
+    object Label31: TLabel
+      Left = 8
+      Top = 6
+      Width = 51
+      Height = 16
+      Caption = 'Vrednost'
+    end
+    object Vrednost: TLabel
+      Left = 71
+      Top = 6
+      Width = 89
+      Height = 16
+      Alignment = taCenter
+      AutoSize = False
+      Caption = '0'
+      Color = clLime
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -13
+      Font.Name = 'Tahoma'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+      Transparent = False
+    end
+  end
+end

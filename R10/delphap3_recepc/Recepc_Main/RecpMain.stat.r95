@@ -1,0 +1,32 @@
+[Stats]
+<<<<<<< .mine
+EditorSecs=185406
+DesignerSecs=16722
+InspectorSecs=11886
+CompileSecs=26861928
+OtherSecs=49995
+StartTime=19. 02. 2018 15:59:48
+||||||| .r29
+EditorSecs=10804
+DesignerSecs=577
+InspectorSecs=1577
+CompileSecs=3098115
+OtherSecs=5601
+StartTime=7. 08. 2017 09:47:03
+=======
+EditorSecs=11093
+DesignerSecs=639
+InspectorSecs=1584
+CompileSecs=3191852
+OtherSecs=5641
+StartTime=10. 08. 2017 14:44:56
+>>>>>>> .r30
+RealKeys=0
+EffectiveKeys=0
+<<<<<<< .mine
+DebugSecs=1880434
+||||||| .r29
+DebugSecs=16487
+=======
+DebugSecs=16960
+>>>>>>> .r30

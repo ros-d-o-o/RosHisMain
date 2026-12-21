@@ -1,0 +1,67 @@
+﻿object dmBazeROS: TdmBazeROS
+  OnCreate = dmBazeFaktureCreate
+  Left = 262
+  Top = 238
+  Height = 140
+  Width = 417
+  object dbRecepcija: TFDConnection
+    ConnectionDefName = 'RCP0'
+    Connected = True
+    ConnectionName = 'DBRECEPC'
+    HandleShared = True
+    LoginPrompt = False
+    Params.Strings = (
+      'USER NAME=RCP0'
+      'PASSWORD=RCP0')
+
+    TxOptions.Isolation = xiDirtyRead
+    Left = 44
+    Top = 24
+  end
+  object dbGastro: TFDConnection
+    ConnectionDefName = 'GAST0'
+    ConnectionName = 'GASTRO'
+    HandleShared = True
+    LoginPrompt = False
+    Params.Strings = (
+      'USER NAME=GAST0'
+      'PASSWORD=GAST0')
+
+    TxOptions.Isolation = xiDirtyRead
+    Left = 104
+    Top = 24
+  end
+  object Timer: TTimer
+    Enabled = False
+    Interval = 60000
+    OnTimer = TimerTimer
+    Left = 236
+    Top = 28
+  end
+  object dbZdravstvo: TFDConnection
+    ConnectionDefName = 'ZDR0'
+    ConnectionName = 'DBZDR'
+    HandleShared = True
+    LoginPrompt = False
+    Params.Strings = (
+      'USER NAME=ZDR0/ZDR0'
+      '')
+
+    TxOptions.Isolation = xiDirtyRead
+    Left = 164
+    Top = 24
+  end
+  object dbKronologija: TFDConnection
+    ConnectionDefName = 'GAST0'
+    ConnectionName = 'dbKronolog'
+    HandleShared = True
+    LoginPrompt = False
+    Params.Strings = (
+      'USER NAME=GAST0'
+      'PASSWORD=GAST0')
+
+    TxOptions.Isolation = xiDirtyRead
+    Left = 312
+    Top = 24
+  end
+end

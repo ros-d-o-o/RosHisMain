@@ -1,0 +1,54 @@
+Prijava/odjava/sprememba gesla
+
+na koncu glavnega programa:
+
+
+  if not dmPrijava.Prijava then
+     Application.Terminate
+  else
+    Application.Run;
+end.
+
+glavna forma:
+
+procedure TMainForm.FormShow(Sender: TObject);
+begin
+  UpostevajUporabnika;
+end;
+
+procedure TMainForm.miOdjavaClick(Sender: TObject);
+begin
+  dmPrijava.Odjava;
+  UpostevajUporabnika;
+end;
+
+procedure TMainForm.miPrijavaClick(Sender: TObject);
+begin
+  if dmPrijava.Prijava then
+    UpostevajUporabnika;
+end;
+
+procedure TMainForm.UpostevajUporabnika;
+var
+  Vidno : Boolean;
+begin
+  Vidno := dmPrijava.Uporabnik>0;
+  miPrijava.Visible := not Vidno;
+  miOdjava.Visible := Vidno;
+  miGosti.Visible := Vidno;
+  miProstori.Visible := Vidno;
+  miStoritve.Visible := Vidno;
+  miCeniki.Visible := Vidno;
+  miObrati.Visible := Vidno;
+  miOsebje.Visible := Vidno;
+  miValute.Visible := Vidno;
+  miRezervacije.Visible := Vidno;
+end;
+
+procedure TMainForm.Spremembagesla1Click(Sender: TObject);
+begin
+  dmPrijava.SpremembaGesla(True,True);
+end;
+
+
+

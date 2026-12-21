@@ -1,0 +1,22 @@
+Ver 2.0,QBE - Integra Visual Database Builder,0, 10, 1600, 1106,,,,,
+ , , - Distinct & Quote,,,,,
+    1, - Number of Tables,-1, -1, 553, 444, 545, 179,,,,
+SINT_POPUSTI.db,SINT_POPUSTI,20, 10, 137, 135,,,,,
+    4, - Number of Columns,,,,,,
+POPUST_ID,SINT_POPUSTI,                   1,     , ,,,
+     , - Number of Criteria,,,,,,
+DATUM,SINT_POPUSTI,                   1,     , ,,,
+     , - Number of Criteria,,,,,,
+STEVILO_NOCITEV,SINT_POPUSTI,                   1,     , ,,,
+     , - Number of Criteria,,,,,,
+ZNESEK,SINT_POPUSTI,                   1,     , ,,,
+     , - Number of Criteria,,,,,,
+     , - Number of Joins,,,,,,
+
+"SELECT Statement"
+,,,,,,,
+SELECT	SINT_POPUSTI."POPUST_ID" , 
+	SINT_POPUSTI."DATUM" , 
+	SINT_POPUSTI."STEVILO_NOCITEV" , 
+	SINT_POPUSTI."ZNESEK"
+FROM	"SINT_POPUSTI.db" SINT_POPUSTI,,,,,,,

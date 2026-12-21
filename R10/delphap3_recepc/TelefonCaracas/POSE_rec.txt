@@ -1,0 +1,256 @@
+***********************START**************************
+04.01.2007 22:04:23 ROS Anywhere  v1.0.4.166
+04.01.2007 22:04:23  Inicializacija POSElektronèek
+04.01.2007 22:04:23  Ini dump:
+INTERVAL BRANJA POSE: 1000ms
+POT DO POSE ZAHTEVKI: D:\POSE\ZAHTEVKI\
+POT DO POSE ODGOVORI: D:\POSE\ODGOVORI\
+POSE OBRAT: 1001011
+POSE BLAGAJNE ZA BRATI: 21,2,3
+POSE LOGIRAJ VSE: True
+04.01.2007 22:04:23  Pot do zahtevki. D:\POSE\ZAHTEVKI\ Dostop OK
+04.01.2007 22:04:23  Pot do odgovori.  D:\POSE\ODGOVORI\ Dostop OK
+04.01.2007 22:04:23  Blagajne za branje.
+   21
+   2
+   3
+04.01.2007 22:04:23  Obrati.
+   1001011
+04.01.2007 22:04:23 Inicializacija konèana.
+***********************START**************************
+04.01.2007 22:07:20 ROS Anywhere  v1.0.4.166
+04.01.2007 22:07:20  Inicializacija POSElektronèek
+04.01.2007 22:07:20  Ini dump:
+  INTERVAL BRANJA POSE: 1000ms
+  POT DO POSE ZAHTEVKI: D:\POSE\ZAHTEVKI\
+  POT DO POSE ODGOVORI: D:\POSE\ODGOVORI\
+  POSE OBRAT: 1001011
+  POSE BLAGAJNE ZA BRATI: 21,2,3
+  POSE LOGIRAJ VSE: True
+04.01.2007 22:07:20  Pot do zahtevki: D:\POSE\ZAHTEVKI\     - OK
+04.01.2007 22:07:20  Pot do odgovori.  D:\POSE\ODGOVORI\     - OK
+04.01.2007 22:07:20  Blagajne za branje.
+  21
+  2
+  3
+04.01.2007 22:07:20  Obrati.
+  1001011
+04.01.2007 22:07:20 Inicializacija konèana.
+
+
+***********************START**************************
+04.01.2007 22:09:11 ROS Anywhere  v1.0.4.166
+04.01.2007 22:09:11  Inicializacija POSElektronèek
+04.01.2007 22:09:11  Ini dump:
+  INTERVAL BRANJA POSE: 1000ms
+  POT DO POSE ZAHTEVKI: D:\POSE\ZAHTEVKI\
+  POT DO POSE ODGOVORI: D:\POSE\ODGOVORI\
+  POSE OBRAT: 1001011
+  POSE BLAGAJNE ZA BRATI: 21,2,3
+  POSE LOGIRAJ VSE: True
+04.01.2007 22:09:11  Pot do zahtevki: D:\POSE\ZAHTEVKI\     - OK
+04.01.2007 22:09:11  Pot do odgovori.  D:\POSE\ODGOVORI\     - OK
+04.01.2007 22:09:11  Blagajne za branje.
+  21
+  2
+  3
+04.01.2007 22:09:11  Obrati.
+  1001011
+04.01.2007 22:09:11 Inicializacija konèana.
+
+
+***********************START**************************
+04.01.2007 22:42:50 ROS Anywhere  v1.0.4.167
+04.01.2007 22:42:50  Inicializacija POSElektronèek
+04.01.2007 22:42:50  Ini dump:
+  INTERVAL BRANJA POSE: 1000ms
+  POT DO POSE ZAHTEVKI: D:\POSE\ZAHTEVKI\
+  POT DO POSE ODGOVORI: D:\POSE\ODGOVORI\
+  POSE OBRAT: 1001011
+  POSE BLAGAJNE ZA BRATI: 21,2,3
+  POSE LOGIRAJ VSE: True
+04.01.2007 22:42:50  Pot do zahtevki: D:\POSE\ZAHTEVKI\     - OK
+04.01.2007 22:42:50  Pot do odgovori.  D:\POSE\ODGOVORI\     - OK
+04.01.2007 22:42:50  Blagajne za branje:
+  21
+  2
+  3
+04.01.2007 22:42:50  Obrati:
+  1001011
+04.01.2007 22:42:50 Inicializacija konèana.
+
+
+***********************START**************************
+05.01.2007 21:45:29 ROS Anywhere  v1.0.4.167
+05.01.2007 21:45:29  Inicializacija POSElektronèek
+05.01.2007 21:45:29  Ini dump:
+  INTERVAL BRANJA POSE: 1000ms
+  POT DO POSE ZAHTEVKI: D:\POSE\ZAHTEVKI\
+  POT DO POSE ODGOVORI: D:\POSE\ODGOVORI\
+  POSE OBRAT: 1001011
+  POSE BLAGAJNE ZA BRATI: 21,2,3
+  POSE LOGIRAJ VSE: True
+  POSE BRISI NEPRAVILEN OBRAT: True
+05.01.2007 21:45:29  Pot do zahtevki: D:\POSE\ZAHTEVKI\     - OK
+05.01.2007 21:45:29  Pot do odgovori.  D:\POSE\ODGOVORI\     - OK
+05.01.2007 21:45:29  Blagajne za branje:
+  21
+  2
+  3
+05.01.2007 21:45:29  Obrati:
+  1001011
+05.01.2007 21:45:29 Inicializacija konèana.
+
+
+***********************START**************************
+15.01.2007 17:47:45 ROS Anywhere  v1.0.4.168
+15.01.2007 17:47:45  Inicializacija POSElektronèek
+15.01.2007 17:47:45  Ini dump:
+  INTERVAL BRANJA POSE: 1000ms
+  POT DO POSE ZAHTEVKI: D:\POSE\ZAHTEVKI\
+  POT DO POSE ODGOVORI: D:\POSE\ODGOVORI\
+  POSE OBRAT: 1001011
+  POSE BLAGAJNE ZA BRATI: 21,2,3
+  POSE LOGIRAJ VSE: True
+  POSE BRISI NEPRAVILEN OBRAT: True
+15.01.2007 17:47:45  Pot do zahtevki: D:\POSE\ZAHTEVKI\     - OK
+15.01.2007 17:47:45  Pot do odgovori.  D:\POSE\ODGOVORI\     - OK
+15.01.2007 17:47:45  Blagajne za branje:
+  21
+  2
+  3
+15.01.2007 17:47:45  Obrati:
+  1001011
+15.01.2007 17:47:45 Inicializacija konèana.
+
+
+***********************START**************************
+15.01.2007 18:35:56 ROS Anywhere  v1.0.4.168
+15.01.2007 18:35:56  Inicializacija POSElektronèek
+15.01.2007 18:35:56  Ini dump:
+  INTERVAL BRANJA POSE: 1000ms
+  POT DO POSE ZAHTEVKI: D:\POSE\ZAHTEVKI\
+  POT DO POSE ODGOVORI: D:\POSE\ODGOVORI\
+  POSE OBRAT: 1001011
+  POSE BLAGAJNE ZA BRATI: 21,2,3
+  POSE LOGIRAJ VSE: True
+  POSE BRISI NEPRAVILEN OBRAT: True
+15.01.2007 18:35:56  Pot do zahtevki: D:\POSE\ZAHTEVKI\     - OK
+15.01.2007 18:35:56  Pot do odgovori.  D:\POSE\ODGOVORI\     - OK
+15.01.2007 18:35:56  Blagajne za branje:
+  21
+  2
+  3
+15.01.2007 18:35:56  Obrati:
+  1001011
+15.01.2007 18:35:56 Inicializacija konèana.
+
+
+***********************START**************************
+15.01.2007 18:39:00 ROS Anywhere  v1.0.4.168
+15.01.2007 18:39:00  Inicializacija POSElektronèek
+15.01.2007 18:39:00  Ini dump:
+  INTERVAL BRANJA POSE: 1000ms
+  POT DO POSE ZAHTEVKI: D:\POSE\ZAHTEVKI\
+  POT DO POSE ODGOVORI: D:\POSE\ODGOVORI\
+  POSE OBRAT: 1001011
+  POSE BLAGAJNE ZA BRATI: 21,2,3
+  POSE LOGIRAJ VSE: True
+  POSE BRISI NEPRAVILEN OBRAT: True
+15.01.2007 18:39:00  Pot do zahtevki: D:\POSE\ZAHTEVKI\     - OK
+15.01.2007 18:39:00  Pot do odgovori.  D:\POSE\ODGOVORI\     - OK
+15.01.2007 18:39:00  Blagajne za branje:
+  21
+  2
+  3
+15.01.2007 18:39:00  Obrati:
+  1001011
+15.01.2007 18:39:00 Inicializacija konèana.
+
+
+***********************START**************************
+15.01.2007 18:53:57 ROS Anywhere  v1.0.4.168
+15.01.2007 18:53:57  Inicializacija POSElektronèek
+15.01.2007 18:53:57  Ini dump:
+  INTERVAL BRANJA POSE: 1000ms
+  POT DO POSE ZAHTEVKI: D:\POSE\ZAHTEVKI\
+  POT DO POSE ODGOVORI: D:\POSE\ODGOVORI\
+  POSE OBRAT: 1001011
+  POSE BLAGAJNE ZA BRATI: 21,2,3
+  POSE LOGIRAJ VSE: True
+  POSE BRISI NEPRAVILEN OBRAT: True
+15.01.2007 18:53:57  Pot do zahtevki: D:\POSE\ZAHTEVKI\     - OK
+15.01.2007 18:53:57  Pot do odgovori.  D:\POSE\ODGOVORI\     - OK
+15.01.2007 18:53:57  Blagajne za branje:
+  21
+  2
+  3
+15.01.2007 18:53:57  Obrati:
+  1001011
+15.01.2007 18:53:57 Inicializacija konèana.
+
+
+***********************START**************************
+15.01.2007 18:57:15 ROS Anywhere  v1.0.4.168
+15.01.2007 18:57:15  Inicializacija POSElektronèek
+15.01.2007 18:57:15  Ini dump:
+  INTERVAL BRANJA POSE: 1000ms
+  POT DO POSE ZAHTEVKI: D:\POSE\ZAHTEVKI\
+  POT DO POSE ODGOVORI: D:\POSE\ODGOVORI\
+  POSE OBRAT: 1001011
+  POSE BLAGAJNE ZA BRATI: 21,2,3
+  POSE LOGIRAJ VSE: True
+  POSE BRISI NEPRAVILEN OBRAT: True
+15.01.2007 18:57:15  Pot do zahtevki: D:\POSE\ZAHTEVKI\     - OK
+15.01.2007 18:57:15  Pot do odgovori.  D:\POSE\ODGOVORI\     - OK
+15.01.2007 18:57:15  Blagajne za branje:
+  21
+  2
+  3
+15.01.2007 18:57:15  Obrati:
+  1001011
+15.01.2007 18:57:15 Inicializacija konèana.
+
+
+***********************START**************************
+15.01.2007 19:00:59 ROS Anywhere  v1.0.4.168
+15.01.2007 19:00:59  Inicializacija POSElektronèek
+15.01.2007 19:00:59  Ini dump:
+  INTERVAL BRANJA POSE: 1000ms
+  POT DO POSE ZAHTEVKI: D:\POSE\ZAHTEVKI\
+  POT DO POSE ODGOVORI: D:\POSE\ODGOVORI\
+  POSE OBRAT: 1001011
+  POSE BLAGAJNE ZA BRATI: 21,2,3
+  POSE LOGIRAJ VSE: True
+  POSE BRISI NEPRAVILEN OBRAT: True
+15.01.2007 19:00:59  Pot do zahtevki: D:\POSE\ZAHTEVKI\     - OK
+15.01.2007 19:00:59  Pot do odgovori.  D:\POSE\ODGOVORI\     - OK
+15.01.2007 19:00:59  Blagajne za branje:
+  21
+  2
+  3
+15.01.2007 19:00:59  Obrati:
+  1001011
+15.01.2007 19:00:59 Inicializacija konèana.
+
+
+***********************START**************************
+15.01.2007 19:04:06 ROS Anywhere  v1.0.4.168
+15.01.2007 19:04:06  Inicializacija POSElektronèek
+15.01.2007 19:04:06  Ini dump:
+  INTERVAL BRANJA POSE: 1000ms
+  POT DO POSE ZAHTEVKI: D:\POSE\ZAHTEVKI\
+  POT DO POSE ODGOVORI: D:\POSE\ODGOVORI\
+  POSE OBRAT: 1001011
+  POSE BLAGAJNE ZA BRATI: 21,2,3
+  POSE LOGIRAJ VSE: True
+  POSE BRISI NEPRAVILEN OBRAT: True
+15.01.2007 19:04:06  Pot do zahtevki: D:\POSE\ZAHTEVKI\     - OK
+15.01.2007 19:04:06  Pot do odgovori.  D:\POSE\ODGOVORI\     - OK
+15.01.2007 19:04:06  Blagajne za branje:
+  21
+  2
+  3
+15.01.2007 19:04:06  Obrati:
+  1001011
+15.01.2007 19:04:06 Inicializacija konèana.

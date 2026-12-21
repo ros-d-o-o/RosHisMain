@@ -1,0 +1,433 @@
+--select sum(Rooms_Sold), sum(Total_Revenue) from ( 
+select   ZAS.OBRAT_ID as HOTEL, ZAS.DATUM,
+         nvl(KAP.KAPACITETA,0) as Physical_Capacity, 
+         nvl(KAP.NEUPORABNE,0) as Out_of_Order,
+     	 0.0 as Unavailable,
+         sum(ZAS.S_SOB) as S_SOB, 
+         sum(ZAS.ZAS_SOB) as Rooms_Sold, 
+    	 sum(ZAS.PROM_NOC) as Room_Revenue,
+    	 sum(ZAS.P_SOB) as Room_Arrivals, 
+    	 sum(ZAS.O_SOB) as Room_Departures, 
+    	 sum(ZAS.PROM) as Total_Revenue,
+    	 sum(ZAS.PROM)-sum(ZAS.PROM_NOC) as FB_Revenue,
+         sum(ZAS.STORNO) as Rooms_Cancelled, 
+         sum(ZAS.NO_SHOW) as Rooms_No_Showed 
+    from (select   OBRAT_ID, DATUM, SEGMENT_ID, NAZIV, 
+                   sum(S_SOB) as S_SOB, 
+                   decode(sign(sum(S_SOB) + sum(P_SOB) - sum(ZAS_SOB)),-1, sum(P_SOB)-(sum(S_SOB) + sum(P_SOB) - sum(ZAS_SOB)),sum(P_SOB)) as P_SOB,
+                   decode(sign(sum(S_SOB) + sum(P_SOB) - sum(ZAS_SOB)),-1, 0, (sum(S_SOB) + sum(P_SOB) - sum(ZAS_SOB))) O_SOB,
+                   sum(ZAS_SOB) as ZAS_SOB, 
+                   round(nvl(sum(PROM),0)*100/108.5, 2) as PROM,
+                   round(nvl(sum(PROM_NOC),0)*100/108.5, 2) as PROM_NOC,
+                   sum(STORNO) as STORNO, 
+                   sum(NO_SHOW) as NO_SHOW 
+              from (
+				    select P.OBRAT_ID, P.DATUM, P.SEGMENT_ID, S.NAZIV,  
+                           P.S_SOB, 
+						   P.P_SOB,
+						   P.O_SOB,
+						   P.ZAS_SOB,
+						   P.PROM,
+						   P.PROM_NOC,
+                           0.0 as STORNO,
+                           0.0 as NO_SHOW 
+                    from 
+                    (
+					select OBRAT_ID, DATUM, PROSTOR_ID, SEGMENT_ID,
+                           S_SOB, 
+                           case 
+     					    when ( 
+     							 (S_SOB=0 and ZAS_SOB=0 and (P_SOB<>0 or O_SOB<>0)) or 
+     							 (S_SOB=1 and ZAS_SOB=1 and (P_SOB<>0 or O_SOB<>0)) or 
+     							 (S_SOB=0 and ZAS_SOB=1) 
+     							 ) 
+     						then 1 
+     						else 0 
+     						end as P_SOB, 
+                           case 
+     					    when ( 
+     							 (S_SOB=0 and ZAS_SOB=0 and (P_SOB<>0 or O_SOB<>0)) or 
+     							 (S_SOB=1 and ZAS_SOB=1 and (P_SOB<>0 or O_SOB<>0)) or 
+     							 (S_SOB=1 and ZAS_SOB=0) 
+     							 ) 
+     						then 1 
+     						else 0 
+     						end as O_SOB, 
+						   ZAS_SOB,
+						   PROM,
+						   PROM_NOC
+					from (
+					select OBRAT_ID, DATUM, PROSTOR_ID, SEGMENT_ID,
+                           sum(S_SOB) as S_SOB,
+                           sum(P_SOB) as P_SOB,
+                           sum(O_SOB) as O_SOB,
+                           sum(ZAS_SOB) as ZAS_SOB,
+                           sum(PROM) as PROM,
+                           sum(PROM_NOC) as PROM_NOC
+                    from (
+					select distinct 
+                      OBRAT_ID, DATUM, PROSTOR_ID,
+                      min(SEGMENT_ID) over (partition by OBRAT_ID,DATUM,PROSTOR_ID,ZAS_SOB) as SEGMENT_ID,
+                      S_SOB,
+                      min(P_SOB) over (partition by OBRAT_ID,DATUM,PROSTOR_ID,ZAS_SOB) as P_SOB,
+                      min(O_SOB) over (partition by OBRAT_ID,DATUM,PROSTOR_ID,ZAS_SOB) as O_SOB,
+                      ZAS_SOB,
+                      sum(PROM) over (partition by OBRAT_ID,DATUM,PROSTOR_ID,ZAS_SOB) as PROM,
+                      sum(PROM_NOC) over (partition by OBRAT_ID,DATUM,PROSTOR_ID,ZAS_SOB) as PROM_NOC
+                    from  
+                    (
+					select   PREMESTITEV.OBRAT_ID, DATUM.DATUM, PREMESTITEV.PROSTOR_ID, TIP_GOST_TIP_PROGRAM.SEGMENT_ID, 
+                             0 as S_SOB, 
+                             count(distinct decode(DATUM.DATUM - TRUNC (PRIJAVA.DAT_PRI),
+                                                   0, PREMESTITEV.PROSTOR_ID, NULL )) as P_SOB,
+                             count(distinct decode(DATUM.DATUM - PRIJAVA.DAT_ODH,
+							 				       0, PREMESTITEV.PROSTOR_ID, NULL )) as O_SOB,
+                             count(distinct decode(DATUM.DATUM - PRIJAVA.DAT_ODH,
+							 				       0, NULL, PREMESTITEV.PROSTOR_ID )) as ZAS_SOB,
+           	                 sum(decode(DATUM.DATUM - PRIJAVA.DAT_ODH, 0, 0,
+                                            (decode(PREMESTITEV.VALUTA_ID, 978, PREMESTITEV.CENA_SIT, PREMESTITEV.CENA_VLT / nvl (T.TECAJ, 1))
+											 ) * (100 - nvl(REZERV_POPUST.POPUST,0)) / 100	)) as PROM,
+                             sum(decode(DATUM.DATUM - PRIJAVA.DAT_ODH,0,0,
+                                         (( (decode(PREMESTITEV.VALUTA_ID, 978, CENA_SEST.CENA, CENA_SEST.CENA / nvl(T.TECAJ,1)) 
+										      * (100-PREMESTITEV.AG_POPUST_ODS) / 100
+											) * (100-PREMESTITEV.POPUST_ODS) / 100
+										  )   * (100-nvl(REZERV_POPUST.POPUST,0)) / 100 ))) as PROM_NOC
+                        from DATUM,PREMESTITEV,PRIJAVA,TIP_GOST_TIP_PROGRAM,
+                             (select TECAJ.VALUTA_ID,
+                                       decode (3,
+                                               1, TECAJ.NAK_TEC_EFE,
+                                               2, TECAJ.NAK_TEC_CEK,
+                                               3, TECAJ.SRE_TEC,
+                                               4, TECAJ.PRO_TEC_EFE,
+                                               TECAJ.PRO_TEC_CEK ) / TECAJ.EM as TECAJ
+                                from TECAJ, TECAJNICA
+                               where TECAJNICA.TECAJNICA_ID = TECAJ.TECAJNICA_ID
+                                 and TECAJNICA.TECAJNICA_ID =
+                                                  (select MAX (TECAJNICA_ID)
+                                                     from TECAJNICA
+                                                    where DAT_VELJ_OD <= TRUNC(SYSDATE) )) T,
+                                     ( select REZERVACIJA_ID, 
+                                              P1 + (P2*(100-P1)/100) + (P3*(100-P1)/100*(100-P2)/100) + (P4*(100-P3)/100*(100-P2)/100*(100-P1)/100) as POPUST 
+                                       from ( 
+                                       select REZERVACIJA_ID, 
+                                              sum(decode(POZICIJA,1,ODSTOTEK,0)) as P1, 
+                                              sum(decode(POZICIJA,2,ODSTOTEK,0)) as P2, 
+                                              sum(decode(POZICIJA,3,ODSTOTEK,0)) as P3, 
+                                              sum(decode(POZICIJA,4,ODSTOTEK,0)) as P4 
+                                       from ( 
+                                       select REZERV_POPUSTI.POG_REZ_ID as REZERVACIJA_ID, REZERV_POPUSTI.DOLOCILO_ID, 
+                                              REZERV_POPUSTI.POPUST_ID, REZERV_POPUSTI.ODSTOTEK, REZERV_POPUSTI.ZNESEK, REZERV_POPUSTI.VALUTA_ID, REZERV_POPUSTI.POZICIJA 
+                                       from REZERV_POPUSTI,POPUST 
+                                       where REZERV_POPUSTI.POPUST_ID = POPUST.POPUST_ID 
+                                         and POPUST.VRSTA = 'R' 
+                                         and POPUST.STATUS = 3 
+                                       ) 
+                                       group by REZERVACIJA_ID 
+                                       ) 
+                            	 ) REZERV_POPUST,
+                            	 (select CENIK_SEST.CENIK_AI, CENIK_SESTAV_VR.VALUTA_ID, sum(CENIK_SESTAV_VR.CENA) as CENA
+                                    from CENIK_SEST,CENIK_SESTAV_VR
+                                   where CENIK_SEST.SES_CENIK_AI = CENIK_SESTAV_VR.SES_CENIK_AI(+) AND
+                                         CENIK_SEST.VRSTA_STORITVE = 1 
+                            	  group by CENIK_SEST.CENIK_AI, CENIK_SESTAV_VR.VALUTA_ID
+                            	 ) CENA_SEST 
+                       where PREMESTITEV.VALUTA_ID = T.VALUTA_ID(+)
+                         and PREMESTITEV.VALUTA_ID = CENA_SEST.VALUTA_ID(+)
+						 and PREMESTITEV.CENIK_AI = CENA_SEST.CENIK_AI(+)
+         				 and PRIJAVA.REZERVACIJA_ID = REZERV_POPUST.REZERVACIJA_ID(+) 
+                         and PREMESTITEV.PRIJAVA_ID = PRIJAVA.PRIJAVA_ID
+                         and PRIJAVA.TIP_GOST_ID = TIP_GOST_TIP_PROGRAM.TIP_GOST_ID(+)
+                         and PRIJAVA.TIP_PROGRAM_ID = TIP_GOST_TIP_PROGRAM.TIP_PROGRAM_ID(+)
+                         and (   (    PREMESTITEV.STATUS = 'N'
+                                  and (DATUM.DATUM between TRUNC (PREMESTITEV.DAT_ZAC)
+                                              and PREMESTITEV.DAT_KON - 1  )  )
+                              or (    PREMESTITEV.STATUS = 'B'
+                                  and (DATUM.DATUM between   TRUNC (PREMESTITEV.DAT_ZAC) + 1
+                                              and PREMESTITEV.DAT_KON  )  )
+                              or (    PREMESTITEV.STATUS = 'A'
+                                  and (DATUM.DATUM between TRUNC (PREMESTITEV.DAT_ZAC)
+                                              and PREMESTITEV.DAT_KON  )  )  )
+                         and PREMESTITEV.DAT_KON >= :DatOd
+                         and TRUNC (PREMESTITEV.DAT_ZAC) <= :DatDo
+                         and PREMESTITEV.PRIJAVLJEN IN ('N', 'D')
+                         and PREMESTITEV.VRSTA_PROSTORA = 0
+                         and PREMESTITEV.VRSTA_STORITVE = 3
+                         and (PREMESTITEV.OBRAT_ID = :Obrat or :Obrat = 0) 
+                         and DATUM.DATUM >= :DatOd 
+                         and DATUM.DATUM <= :DatDo
+                    group by PREMESTITEV.OBRAT_ID, DATUM.DATUM, PREMESTITEV.PROSTOR_ID, TIP_GOST_TIP_PROGRAM.SEGMENT_ID
+					)
+					UNION ALL
+					select distinct 
+                      OBRAT_ID, DATUM, PROSTOR_ID,
+                      min(SEGMENT_ID) over (partition by OBRAT_ID,DATUM,PROSTOR_ID,S_SOB) as SEGMENT_ID,
+                      S_SOB,
+                      P_SOB,
+                      O_SOB,
+                      ZAS_SOB,
+                      PROM,
+                      PROM_NOC
+                    from  
+                    (
+			        select   PREMESTITEV.OBRAT_ID, DATUM.DATUM+1 DATUM, PREMESTITEV.PROSTOR_ID, TIP_GOST_TIP_PROGRAM.SEGMENT_ID,  
+                             count(distinct decode(DATUM.DATUM - PRIJAVA.DAT_ODH, 
+							 				       0, NULL, PREMESTITEV.PROSTOR_ID)) as S_SOB, 
+                             0.0 as P_SOB, 
+                             0.0 as O_SOB, 
+                             0.0 as ZAS_SOB, 
+                             0.0 as PROM, 
+                             0.0 as PROM_NOC 
+                        from DATUM,PREMESTITEV,PRIJAVA,TIP_GOST_TIP_PROGRAM
+                       where PREMESTITEV.PRIJAVA_ID = PRIJAVA.PRIJAVA_ID
+                         and PRIJAVA.TIP_GOST_ID = TIP_GOST_TIP_PROGRAM.TIP_GOST_ID(+)
+                         and PRIJAVA.TIP_PROGRAM_ID = TIP_GOST_TIP_PROGRAM.TIP_PROGRAM_ID(+)
+                         and (   (    PREMESTITEV.STATUS = 'N'
+                                  and (DATUM.DATUM between TRUNC (PREMESTITEV.DAT_ZAC)
+                                              and PREMESTITEV.DAT_KON - 1  )  )
+                              or (    PREMESTITEV.STATUS = 'B'
+                                  and (DATUM.DATUM between   TRUNC (PREMESTITEV.DAT_ZAC) + 1
+                                              and PREMESTITEV.DAT_KON  )  )
+                              or (    PREMESTITEV.STATUS = 'A'
+                                  and (DATUM.DATUM between TRUNC (PREMESTITEV.DAT_ZAC)
+                                              and PREMESTITEV.DAT_KON  )  )  )
+                         and PREMESTITEV.DAT_KON >= :DatOd-1
+                         and TRUNC (PREMESTITEV.DAT_ZAC) <= :DatDo-1
+                         and PREMESTITEV.PRIJAVLJEN IN ('N', 'D')
+                         and PREMESTITEV.VRSTA_PROSTORA = 0
+                         and PREMESTITEV.VRSTA_STORITVE = 3
+                         and (PREMESTITEV.OBRAT_ID = :Obrat or :Obrat = 0) 
+                         and DATUM.DATUM >= :DatOd-1 
+                         and DATUM.DATUM <= :DatDo-1 
+                    group by PREMESTITEV.OBRAT_ID, DATUM.DATUM, PREMESTITEV.PROSTOR_ID, TIP_GOST_TIP_PROGRAM.SEGMENT_ID
+					having count(distinct decode(DATUM.DATUM - PRIJAVA.DAT_ODH, 0, NULL, PREMESTITEV.PROSTOR_ID)) <> 0
+					) )
+					group by OBRAT_ID, DATUM, PROSTOR_ID, SEGMENT_ID
+                    )
+					) P, (select distinct SEGMENT_ID,NAZIV from TIP_GOST_TIP_PROGRAM) S
+                    where P.SEGMENT_ID=S.SEGMENT_ID
+					UNION ALL
+		            select   REZERV_DOLOCILA.OBRAT_ID, DATUM.DATUM, TIP_GOST_TIP_PROGRAM.SEGMENT_ID, TIP_GOST_TIP_PROGRAM.NAZIV, 
+                             sum(decode (DATUM.DATUM - REZERV_DOLOCILA.DATUM_ZAC, 0, 0, (  REZERV_DOLOCILA.KOLIKO_SOB
+                                         - round (  decode (SIGN (  REZERV_DOLOCILA.KOLIKO_OSEB - REZERV_DOLOCILA.KORISTI_OSEB ),
+                                                     -1, REZERV_DOLOCILA.KOLIKO_OSEB, REZERV_DOLOCILA.KORISTI_OSEB )
+                                               / (  REZERV_DOLOCILA.KOLIKO_OSEB / REZERV_DOLOCILA.KOLIKO_SOB ) ) ) ) ) as S_SOB,
+                             sum(decode (DATUM.DATUM - REZERV_DOLOCILA.DATUM_ZAC, 0, (  REZERV_DOLOCILA.KOLIKO_SOB
+                                         - round (  decode (SIGN (  REZERV_DOLOCILA.KOLIKO_OSEB - REZERV_DOLOCILA.KORISTI_OSEB ),
+                                                     -1, REZERV_DOLOCILA.KOLIKO_OSEB, REZERV_DOLOCILA.KORISTI_OSEB )
+                                               / (  REZERV_DOLOCILA.KOLIKO_OSEB / REZERV_DOLOCILA.KOLIKO_SOB ) ) ), 0 ) ) as P_SOB,
+                             sum(decode (DATUM.DATUM - REZERV_DOLOCILA.DATUM_KON, 0, (  REZERV_DOLOCILA.KOLIKO_SOB
+                                         - round (  decode (SIGN (  REZERV_DOLOCILA.KOLIKO_OSEB - REZERV_DOLOCILA.KORISTI_OSEB ),
+                                                     -1, REZERV_DOLOCILA.KOLIKO_OSEB, REZERV_DOLOCILA.KORISTI_OSEB )
+                                               / (  REZERV_DOLOCILA.KOLIKO_OSEB / REZERV_DOLOCILA.KOLIKO_SOB ) ) ), 0 ) ) as O_SOB,
+                             sum(decode (DATUM.DATUM - REZERV_DOLOCILA.DATUM_KON, 0, 0, (  REZERV_DOLOCILA.KOLIKO_SOB
+                                         - round (  decode (SIGN (  REZERV_DOLOCILA.KOLIKO_OSEB - REZERV_DOLOCILA.KORISTI_OSEB ),
+                                                     -1, REZERV_DOLOCILA.KOLIKO_OSEB, REZERV_DOLOCILA.KORISTI_OSEB )
+                                               / (  REZERV_DOLOCILA.KOLIKO_OSEB / REZERV_DOLOCILA.KOLIKO_SOB ) ) ) ) ) as ZAS_SOB,
+                             sum(decode(DATUM.DATUM-REZERV_DOLOCILA.DATUM_KON, 0, 0, nvl(REZERV_DOLOCILA.VREDNOST,0))) as PROM, 
+                             sum(decode(DATUM.DATUM-REZERV_DOLOCILA.DATUM_KON, 0, 0, nvl(REZERV_DOLOCILA.VREDNOST_NOC,0))) as PROM_NOC,
+                             0.0 as STORNO,
+                             0.0 as NO_SHOW 
+                        from DATUM, REZERVACIJA,
+                             TIP_GOST_TIP_PROGRAM, 
+                             (select REZERV_DOLOCILA.REZERVACIJA_ID,
+                                     REZERV_DOLOCILA.OBRAT_ID,
+                                     REZERV_DOLOCILA.STATUS,
+                                     REZERV_DOLOCILA.DRZAVA_ID,
+                                     REZERV_DOLOCILA.VRSTA_PROSTORA,
+                                     REZERV_DOLOCILA.TIP_GOST_ID,
+									 REZERV_DOLOCILA.TIP_PROGRAM_ID,
+                                     REZERV_DOLOCILA.DATUM_ZAC,
+                                     REZERV_DOLOCILA.DATUM_KON,
+                                     REZERV_DOLOCILA.KOLIKO_SOB,
+                                     REZERV_DOLOCILA.KOLIKO_OSEB,
+                                     REZERV_DOLOCILA.KORISTI_OSEB,
+                                     REZERV_DOLOCILA.KOLIKO_OTROK, 
+									 (
+                                     (RS.CENA * decode(SIGN((REZERV_DOLOCILA.KOLIKO_OSEB-nvl(REZERV_DOLOCILA.KOLIKO_OTROK,0)-nvl(REZERV_DOLOCILA.KOLIKO_OTROK_1,0)-nvl(REZERV_DOLOCILA.KOLIKO_OTROK_2,0))-REZERV_DOLOCILA.KORISTI_OSEB), 
+                                             1, (REZERV_DOLOCILA.KOLIKO_OSEB-nvl(REZERV_DOLOCILA.KOLIKO_OTROK,0)-nvl(REZERV_DOLOCILA.KOLIKO_OTROK_1,0)-nvl(REZERV_DOLOCILA.KOLIKO_OTROK_2,0))-REZERV_DOLOCILA.KORISTI_OSEB, 
+                                             0) 
+                                      ) + 
+                                     (RS.CENA * decode(SIGN(nvl(REZERV_DOLOCILA.KOLIKO_OTROK,0)-REZERV_DOLOCILA.KORISTI_OSEB),1,nvl(REZERV_DOLOCILA.KOLIKO_OTROK,0)-REZERV_DOLOCILA.KORISTI_OSEB, 0)     * (100 - nvl(REZERV_DOLOCILA.POPUST_PROC,0)) / 100) + 
+                                     (RS.CENA * decode(SIGN(nvl(REZERV_DOLOCILA.KOLIKO_OTROK_1,0)-REZERV_DOLOCILA.KORISTI_OSEB),1,nvl(REZERV_DOLOCILA.KOLIKO_OTROK_1,0)-REZERV_DOLOCILA.KORISTI_OSEB, 0) * (100 - nvl(REZERV_DOLOCILA.POPUST_PROC_1,0)) / 100) + 
+                                     (RS.CENA * decode(SIGN(nvl(REZERV_DOLOCILA.KOLIKO_OTROK_2,0)-REZERV_DOLOCILA.KORISTI_OSEB),1,nvl(REZERV_DOLOCILA.KOLIKO_OTROK_2,0)-REZERV_DOLOCILA.KORISTI_OSEB, 0) * (100 - nvl(REZERV_DOLOCILA.POPUST_PROC_2,0)) / 100) 
+                                      ) * (100 - nvl(REZERV_POPUST.POPUST,0)) / 100 
+                                      as VREDNOST, 
+									 (
+                                     (RS.CENA_NOC * decode(SIGN((REZERV_DOLOCILA.KOLIKO_OSEB-nvl(REZERV_DOLOCILA.KOLIKO_OTROK,0)-nvl(REZERV_DOLOCILA.KOLIKO_OTROK_1,0)-nvl(REZERV_DOLOCILA.KOLIKO_OTROK_2,0))-REZERV_DOLOCILA.KORISTI_OSEB), 
+                                             1, (REZERV_DOLOCILA.KOLIKO_OSEB-nvl(REZERV_DOLOCILA.KOLIKO_OTROK,0)-nvl(REZERV_DOLOCILA.KOLIKO_OTROK_1,0)-nvl(REZERV_DOLOCILA.KOLIKO_OTROK_2,0))-REZERV_DOLOCILA.KORISTI_OSEB, 
+                                             0) 
+                                      ) + 
+                                     (RS.CENA_NOC * decode(SIGN(nvl(REZERV_DOLOCILA.KOLIKO_OTROK,0)-REZERV_DOLOCILA.KORISTI_OSEB),1,nvl(REZERV_DOLOCILA.KOLIKO_OTROK,0)-REZERV_DOLOCILA.KORISTI_OSEB, 0)     * (100 - nvl(REZERV_DOLOCILA.POPUST_PROC,0)) / 100) + 
+                                     (RS.CENA_NOC * decode(SIGN(nvl(REZERV_DOLOCILA.KOLIKO_OTROK_1,0)-REZERV_DOLOCILA.KORISTI_OSEB),1,nvl(REZERV_DOLOCILA.KOLIKO_OTROK_1,0)-REZERV_DOLOCILA.KORISTI_OSEB, 0) * (100 - nvl(REZERV_DOLOCILA.POPUST_PROC_1,0)) / 100) + 
+                                     (RS.CENA_NOC * decode(SIGN(nvl(REZERV_DOLOCILA.KOLIKO_OTROK_2,0)-REZERV_DOLOCILA.KORISTI_OSEB),1,nvl(REZERV_DOLOCILA.KOLIKO_OTROK_2,0)-REZERV_DOLOCILA.KORISTI_OSEB, 0) * (100 - nvl(REZERV_DOLOCILA.POPUST_PROC_2,0)) / 100) 
+                                      ) * (100 - nvl(REZERV_POPUST.POPUST,0)) / 100 
+                                      as VREDNOST_NOC 
+                                from REZERV_DOLOCILA,
+                                     (select   R.REZERVACIJA_ID,R.DOLOCILO_ID,
+											   sum(decode(R.VALUTA_ID, 978, R.CENA, R.CENA / nvl (T.TECAJ, 1) )) as CENA,
+											   sum(decode(R.VALUTA_ID, 978, R.CENA_NOC, R.CENA_NOC / nvl (T.TECAJ, 1) )) as CENA_NOC
+                                          from (select   REZERV_STORITVE.REZERVACIJA_ID,
+                                                         REZERV_STORITVE.DOLOCILO_ID,
+                                                         REZERV_STORITVE.VALUTA_ID,
+                                                         sum( CENIK_SEST.KOLICINA * CENIK_SESTAV_VR.CENA )
+                                                         / decode(sum(decode(CENIK_SEST.VRSTA_STORITVE, 1, CENIK_SEST.KOLICINA, 0 ) ), 0, 1,
+                                                                  sum(decode(CENIK_SEST.VRSTA_STORITVE, 1, CENIK_SEST.KOLICINA, 0 ) ) ) as CENA,
+                                                         sum( DECODE(CENIK_SEST.VRSTA_STORITVE,1,CENIK_SEST.KOLICINA * CENIK_SESTAV_VR.CENA,0) )
+                                                         / decode(sum(decode(CENIK_SEST.VRSTA_STORITVE, 1, CENIK_SEST.KOLICINA, 0 ) ), 0, 1,
+                                                                  sum(decode(CENIK_SEST.VRSTA_STORITVE, 1, CENIK_SEST.KOLICINA, 0 ) ) ) as CENA_NOC
+                                                    from REZERV_STORITVE, CENIK_SEST, CENIK_SESTAV_VR
+                                                   where CENIK_SEST.SES_CENIK_AI = CENIK_SESTAV_VR.SES_CENIK_AI
+                                                     and REZERV_STORITVE.VALUTA_ID = CENIK_SESTAV_VR.VALUTA_ID
+                                                     and REZERV_STORITVE.CENIK_AI = CENIK_SEST.CENIK_AI
+                                                group by REZERV_STORITVE.REZERVACIJA_ID,
+                                                         REZERV_STORITVE.DOLOCILO_ID,
+                                                         REZERV_STORITVE.VALUTA_ID) R,
+                                               (select TECAJ.VALUTA_ID,
+                                                         decode (3, 1, TECAJ.NAK_TEC_EFE,
+                                                                    2, TECAJ.NAK_TEC_CEK,
+                                                                    3, TECAJ.SRE_TEC,
+                                                                    4, TECAJ.PRO_TEC_EFE,
+                                                                       TECAJ.PRO_TEC_CEK )
+                                                       / TECAJ.EM as TECAJ
+                                                  from TECAJ, TECAJNICA
+                                                 where TECAJNICA.TECAJNICA_ID = TECAJ.TECAJNICA_ID
+                                                   and TECAJNICA.TECAJNICA_ID =
+                                                          (select MAX (TECAJNICA_ID ) from TECAJNICA
+                                                            where DAT_VELJ_OD <= TRUNC(SYSDATE) )) T
+                                         where R.VALUTA_ID = T.VALUTA_ID(+)
+                                      group by R.REZERVACIJA_ID, R.DOLOCILO_ID) RS,
+                                     ( select REZERVACIJA_ID, 
+                                              P1 + (P2*(100-P1)/100) + (P3*(100-P1)/100*(100-P2)/100) + (P4*(100-P3)/100*(100-P2)/100*(100-P1)/100) as POPUST 
+                                       from ( 
+                                       select REZERVACIJA_ID, 
+                                              sum(decode(POZICIJA,1,ODSTOTEK,0)) as P1, 
+                                              sum(decode(POZICIJA,2,ODSTOTEK,0)) as P2, 
+                                              sum(decode(POZICIJA,3,ODSTOTEK,0)) as P3, 
+                                              sum(decode(POZICIJA,4,ODSTOTEK,0)) as P4 
+                                       from ( 
+                                       select REZERV_POPUSTI.POG_REZ_ID as REZERVACIJA_ID, REZERV_POPUSTI.DOLOCILO_ID, 
+                                              REZERV_POPUSTI.POPUST_ID, REZERV_POPUSTI.ODSTOTEK, REZERV_POPUSTI.ZNESEK, REZERV_POPUSTI.VALUTA_ID, REZERV_POPUSTI.POZICIJA 
+                                       from REZERV_POPUSTI,POPUST 
+                                       where REZERV_POPUSTI.POPUST_ID = POPUST.POPUST_ID 
+                                         and POPUST.VRSTA = 'R' 
+                                         and POPUST.STATUS = 3 
+                                       ) 
+                                       group by REZERVACIJA_ID 
+                                       ) 
+                            	 ) REZERV_POPUST 
+                               where REZERV_DOLOCILA.REZERVACIJA_ID = RS.REZERVACIJA_ID(+)
+                                 and REZERV_DOLOCILA.DOLOCILO_ID = RS.DOLOCILO_ID(+)
+         						 and REZERV_DOLOCILA.REZERVACIJA_ID = REZERV_POPUST.REZERVACIJA_ID(+) 
+								 ) REZERV_DOLOCILA
+                       where REZERVACIJA.REZERVACIJA_ID = REZERV_DOLOCILA.REZERVACIJA_ID
+                         and REZERV_DOLOCILA.TIP_GOST_ID = TIP_GOST_TIP_PROGRAM.TIP_GOST_ID(+)
+                         and REZERV_DOLOCILA.TIP_PROGRAM_ID = TIP_GOST_TIP_PROGRAM.TIP_PROGRAM_ID(+)
+                         and nvl(REZERV_DOLOCILA.STATUS, ' ') <> 'S'
+						 and nvl(REZERVACIJA.STATUS, ' ') NOT IN ('U','V')
+                         and REZERV_DOLOCILA.DATUM_KON >= :DatOd
+                         and REZERV_DOLOCILA.DATUM_ZAC <= :DatDo
+                         and REZERV_DOLOCILA.DATUM_ZAC >= TRUNC(SYSDATE)
+                         and DATUM.DATUM between REZERV_DOLOCILA.DATUM_ZAC
+                                             and REZERV_DOLOCILA.DATUM_KON
+                         and (REZERV_DOLOCILA.OBRAT_ID = :Obrat OR :Obrat = 0) 
+						 and DATUM.DATUM >= :DatOd 
+						 and DATUM.DATUM <= :DatDo 
+                    group by REZERV_DOLOCILA.OBRAT_ID, DATUM.DATUM, TIP_GOST_TIP_PROGRAM.SEGMENT_ID, TIP_GOST_TIP_PROGRAM.NAZIV
+					UNION ALL
+		            select   REZERV_DOLOCILA.OBRAT_ID, DATUM.DATUM, TIP_GOST_TIP_PROGRAM.SEGMENT_ID, TIP_GOST_TIP_PROGRAM.NAZIV,
+                             0.0 as S_SOB, 
+                             0.0 as P_SOB, 
+                             0.0 as O_SOB, 
+                             0.0 as ZAS_SOB, 
+                             0.0 as PROM, 
+                             0.0 as PROM_NOC, 
+                             sum(decode (DATUM.DATUM - REZERV_DOLOCILA.DATUM_ZAC, 0, REZERV_DOLOCILA.KOLIKO_SOB, 0)) as STORNO,
+                             0.0 as NO_SHOW 
+                        from DATUM, REZERVACIJA,
+                             TIP_GOST_TIP_PROGRAM, REZERV_DOLOCILA 
+                       where REZERVACIJA.REZERVACIJA_ID = REZERV_DOLOCILA.REZERVACIJA_ID
+                         and REZERV_DOLOCILA.TIP_GOST_ID = TIP_GOST_TIP_PROGRAM.TIP_GOST_ID(+)
+                         and REZERV_DOLOCILA.TIP_PROGRAM_ID = TIP_GOST_TIP_PROGRAM.TIP_PROGRAM_ID(+)
+                         and nvl(REZERV_DOLOCILA.STATUS, ' ') = 'S'
+						 and nvl(REZERVACIJA.STATUS, ' ') NOT IN ('U','V')
+                         and REZERV_DOLOCILA.DATUM_ZAC >= :DatOd
+                         and REZERV_DOLOCILA.DATUM_ZAC <= :DatDo
+                         and DATUM.DATUM between REZERV_DOLOCILA.DATUM_ZAC
+                                             and REZERV_DOLOCILA.DATUM_KON
+                         and (REZERV_DOLOCILA.OBRAT_ID = :Obrat OR :Obrat = 0) 
+						 and DATUM.DATUM >= :DatOd 
+						 and DATUM.DATUM <= :DatDo 
+                    group by REZERV_DOLOCILA.OBRAT_ID, DATUM.DATUM, TIP_GOST_TIP_PROGRAM.SEGMENT_ID, TIP_GOST_TIP_PROGRAM.NAZIV
+					UNION ALL
+		            select   REZERV_DOLOCILA.OBRAT_ID, DATUM.DATUM, TIP_GOST_TIP_PROGRAM.SEGMENT_ID, TIP_GOST_TIP_PROGRAM.NAZIV,
+                             0.0 as S_SOB, 
+                             0.0 as P_SOB, 
+                             0.0 as O_SOB, 
+                             0.0 as ZAS_SOB, 
+                             0.0 as PROM, 
+                             0.0 as PROM_NOC, 
+                             0.0 as STORNO,
+                             sum(decode (DATUM.DATUM - REZERV_DOLOCILA.DATUM_ZAC, 0, (  REZERV_DOLOCILA.KOLIKO_SOB
+                                         - round (  decode (SIGN (  REZERV_DOLOCILA.KOLIKO_OSEB - REZERV_DOLOCILA.KORISTI_OSEB ),
+                                                     -1, REZERV_DOLOCILA.KOLIKO_OSEB, REZERV_DOLOCILA.KORISTI_OSEB )
+                                               / (  REZERV_DOLOCILA.KOLIKO_OSEB / REZERV_DOLOCILA.KOLIKO_SOB ) ) ), 0 ) ) as NO_SHOW
+                        from DATUM, REZERVACIJA,
+                             TIP_GOST_TIP_PROGRAM, REZERV_DOLOCILA 
+                       where REZERVACIJA.REZERVACIJA_ID = REZERV_DOLOCILA.REZERVACIJA_ID
+                         and REZERV_DOLOCILA.TIP_GOST_ID = TIP_GOST_TIP_PROGRAM.TIP_GOST_ID(+)
+                         and REZERV_DOLOCILA.TIP_PROGRAM_ID = TIP_GOST_TIP_PROGRAM.TIP_PROGRAM_ID(+)
+                         and nvl(REZERV_DOLOCILA.STATUS, ' ') <> 'S'
+						 and nvl(REZERVACIJA.STATUS, ' ') NOT IN ('U','V')
+						 and REZERV_DOLOCILA.KOLIKO_OSEB > REZERV_DOLOCILA.KORISTI_OSEB
+                         and REZERV_DOLOCILA.DATUM_ZAC < TRUNC(SYSDATE)
+                         and REZERV_DOLOCILA.DATUM_ZAC >= :DatOd
+                         and REZERV_DOLOCILA.DATUM_ZAC <= :DatDo
+                         and DATUM.DATUM between REZERV_DOLOCILA.DATUM_ZAC
+                                             and REZERV_DOLOCILA.DATUM_KON
+                         and (REZERV_DOLOCILA.OBRAT_ID = :Obrat OR :Obrat = 0) 
+						 and DATUM.DATUM >= :DatOd 
+						 and DATUM.DATUM <= :DatDo 
+                    group by REZERV_DOLOCILA.OBRAT_ID, DATUM.DATUM, TIP_GOST_TIP_PROGRAM.SEGMENT_ID, TIP_GOST_TIP_PROGRAM.NAZIV
+					) Z
+          group by OBRAT_ID,DATUM,SEGMENT_ID, NAZIV
+		union
+        (select STR_MESTO.STR_MESTO_ID OBRAT_ID, DATUM.DATUM, TIP_GOST_TIP_PROGRAM.SEGMENT_ID, TIP_GOST_TIP_PROGRAM.NAZIV,
+               0.0 as S_SOB, 
+        	   0.0 as P_SOB, 
+        	   0.0 as O_SOB, 
+        	   0.0 as ZAS_SOB, 
+               0.0 as PROM,
+               0.0 as PROM_NOC,
+               0.0 as STORNO,
+               0.0 as NO_SHOW 
+        from STR_MESTO, DATUM, (select distinct SEGMENT_ID, NAZIV from TIP_GOST_TIP_PROGRAM) TIP_GOST_TIP_PROGRAM 
+        where STR_MESTO.TIP_STR_MESTO = 14
+          and (STR_MESTO.STR_MESTO_ID = :Obrat OR :Obrat = 0) 
+          and DATUM.DATUM >= :DatOd 
+          and DATUM.DATUM <= :DatDo)
+		  ) ZAS,
+		(select P.OBRAT_ID, I.DATUM, 
+  		        greatest(P.KAPACITETA,I.KAPACITETA_DAN) as KAPACITETA, 
+        	        I.KAPACITETA_DAN,
+			greatest(P.KAPACITETA,I.KAPACITETA_DAN)-I.KAPACITETA_DAN as NEUPORABNE
+         from 
+         (select OBRAT_ID, count(PROSTOR_ID) KAPACITETA 
+            from PROSTOR
+           where VRSTA_PROSTORA=0
+          group by OBRAT_ID) P, 
+         (select OBRAT_ID, DATUM, sum(KAPACITETA) KAPACITETA_DAN
+            from INVERTI 
+           where INVERTI.PROSTOR_ID = 0
+          group by OBRAT_ID, DATUM) I
+         where P.OBRAT_ID = I.OBRAT_ID
+           and (I.OBRAT_ID = :Obrat OR :Obrat = 0) 
+           and I.DATUM >= :DatOd 
+           and I.DATUM <= :DatDo 
+        ) KAP
+where ZAS.OBRAT_ID = KAP.OBRAT_ID(+) 
+  and ZAS.DATUM = KAP.DATUM(+) 		  
+group by ZAS.OBRAT_ID, ZAS.DATUM,		  
+         KAP.KAPACITETA, KAP.NEUPORABNE
+order by ZAS.OBRAT_ID,
+         ZAS.DATUM
+--)

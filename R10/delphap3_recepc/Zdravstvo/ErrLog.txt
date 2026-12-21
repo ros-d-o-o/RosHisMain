@@ -1,0 +1,7 @@
+<02.11.1999 10:16:01>: Key violation.
+ORA-00001: unique constraint (ZDR0.IN00_DEL_MEST) violated
+<02.11.1999 10:17:13>: Translate Error. Value out of bounds.
+<02.11.1999 10:17:27>: Translate Error. Value out of bounds.
+<02.11.1999 10:17:53>: Translate Error. Value out of bounds.
+<02.11.1999 10:32:45>: Key violation.
+ORA-00001: unique constraint (ZDR0.IN00_ZGODOVINA) violated

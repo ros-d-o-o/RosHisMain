@@ -1,0 +1,8707 @@
+unit DialogPrijave;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs, 
+  DialogOsnova, StdCtrls, Buttons, ExtCtrls, ComCtrls, Mask, DBCtrls, wwdbedit, 
+  Wwdotdot, Wwdbcomb, Db, Wwtable, wwdbdatetimepicker, Wwquery, Wwdatsrc, 
+  wwdblook, Menus, Grids, FireDAC.Stan.Intf, FireDAC.Stan.Option, 
+  FireDAC.Stan.Param, FireDAC.Stan.Error, FireDAC.DatS, FireDAC.Phys.Intf, 
+  FireDAC.DApt.Intf, FireDAC.Stan.Async, FireDAC.DApt, FireDAC.Comp.DataSet, 
+  FireDAC.Comp.Client;
+
+//{$DEFINE HIT_GOST}
+
+type
+  TdlgPrijave = class(TdlgOsnova)
+    Panel1: TPanel;
+    ScrollBox1: TScrollBox;
+    Label1: TLabel;
+    PRIJAVA_ID: TDBEdit;
+    Panel2: TPanel;
+    Panel3: TPanel;
+    Panel4: TPanel;
+    Label2: TLabel;
+    GOST_ID: TDBEdit;
+    Label3: TLabel;
+    podatki2: TEdit;
+    Label4: TLabel;
+    podatki3: TEdit;
+    Label5: TLabel;
+    Label6: TLabel;
+    Label7: TLabel;
+    podatki4: TEdit;
+    podatki5: TEdit;
+    SpeedButton1: TSpeedButton;
+    btnOK_vpis: TBitBtn;
+    btnOK_ohrani: TBitBtn;
+    sqlPrijava: TFDQuery;
+    sqlPrijavaVRSTA_STORITVE: TFloatField;
+    sqlPrijavaPRIJAVLJEN: TStringField;
+    sqlPrijavaSTATUS: TStringField;
+    sqlPrijavaNAC_OBR_STORITEV: TFloatField;
+    sqlPrijavaDAT_ZAC: TDateTimeField;
+    sqlPrijavaDAT_KON: TDateTimeField;
+    sqlPrijavaCENA_SIT: TFloatField;
+    sqlPrijavaKOLICINA: TFloatField;
+    sqlPrijavaCENA_VLT: TFloatField;
+    sqlPrijavaVALUTA_ID: TFloatField;
+    sqlPrijavaOBLIKA_STORITVE: TFloatField;
+    Edit1: TEdit;
+    Edit2: TEdit;
+    pnlIme: TPanel;
+    podatki1: TEdit;
+    sqlCeniki: TFDQuery;
+    sqlCenikiNAZIV: TStringField;
+    sqlCenikiCENIK_ID: TFloatField;
+    lblF4: TSpeedButton;
+    lblF5: TSpeedButton;
+    popGost: TPopupMenu;
+    miHotelska: TMenuItem;
+    miIgralniska: TMenuItem;
+    Button1: TBitBtn;
+    Panel5: TPanel;
+    Label8: TLabel;
+    REZERVACIJA_ID: TDBEdit;
+    Label9: TLabel;
+    POSTAVKA_ID: TDBEdit;
+    Label10: TLabel;
+    SKUPINA_ID: TDBEdit;
+    skupina: TEdit;
+    Label11: TLabel;
+    TIP_GOST_ID: TDBEdit;
+    tip_gosta: TEdit;
+    Label31: TLabel;
+    TIP_PROGRAM_ID: TDBEdit;
+    tip_program: TEdit;
+    Panel6: TPanel;
+    Panel7: TPanel;
+    prihodOd: TLabel;
+    Label12: TLabel;
+    DAT_PRI: TDBEdit;
+    Label14: TLabel;
+    CAS_PRI: TEdit;
+    Label16: TLabel;
+    TIP_OBROK_P: TwwDBComboBox;
+    Label19: TLabel;
+    Label13: TLabel;
+    DAT_ODH: TDBEdit;
+    Label15: TLabel;
+    CAS_ODH: TwwDBEdit;
+    Label17: TLabel;
+    TIP_OBROK_O: TwwDBComboBox;
+    Label23: TLabel;
+    TIP_PROSTOR_ID: TEdit;
+    TIPPROSTORA: TEdit;
+    Label24: TLabel;
+    PROSTOR_ID: TEdit;
+    Label20: TLabel;
+    ALI_ZASEDA_LEZ: TwwDBComboBox;
+    Label30: TLabel;
+    KOLICINA: TEdit;
+    Label22: TLabel;
+    VALUTA_ID: TEdit;
+    VALUTA: TEdit;
+    Label34: TLabel;
+    cbPogodbaID: TwwDBLookupCombo;
+    Label25: TLabel;
+    STORITEV_ID: TEdit;
+    STORITEV: TEdit;
+    CenaStoritve_B: TEdit;
+    ov1: TLabel;
+    Label26: TLabel;
+    DAJATEV1_ID: TEdit;
+    DAJATEV1: TEdit;
+    CenaDajatve1: TEdit;
+    ov2: TLabel;
+    Label27: TLabel;
+    DAJATEV2_ID: TEdit;
+    cbPrijavnina: TComboBox;
+    DAJATEV2: TEdit;
+    CenaDajatve2: TEdit;
+    ov3: TLabel;
+    Label28: TLabel;
+    POPUST_ID: TEdit;
+    POPUST: TEdit;
+    POPUST_ODS: TEdit;
+    Label21: TLabel;
+    ZnizanaCena_B: TEdit;
+    ov4: TLabel;
+    Label33: TLabel;
+    cbObroki: TComboBox;
+    Label18: TLabel;
+    cmbFiksnaCena: TwwDBComboBox;
+    Label29: TLabel;
+    JEZIKOVNA_SKUPINA: TEdit;
+    JEZIKOVNASKUPINA: TEdit;
+    Label32: TLabel;
+    DBEdit1: TDBEdit;
+    tip_prodkanal: TEdit;
+    Label35: TLabel;
+    TIP_PK_ID: TDBEdit;
+    Panel8: TPanel;
+    grdDodatne: TStringGrid;
+    btnDS: TButton;
+    wwDBDateTimePicker1: TwwDBDateTimePicker;
+    wwDBDateTimePicker2: TwwDBDateTimePicker;
+    StDni: TLabel;
+    edDni: TEdit;
+    lblF7: TSpeedButton;
+    Label36: TLabel;
+    DBLookupComboBox1: TDBLookupComboBox;
+    LegaSobe: TLabel;
+    Label37: TLabel;
+    DBEdit2: TDBEdit;
+    lbl_K_vr: TLabel;
+    lbl_K: TLabel;
+    lbl_R: TLabel;
+    lbl_R_vr: TLabel;
+    Label38: TLabel;
+    edProdajnik: TDBEdit;
+    edNazivProdajnik: TEdit;
+    procedure GOST_IDChange(Sender: TObject);
+    procedure FormActivate(Sender: TObject);
+    procedure SKUPINA_IDExit(Sender: TObject);
+    procedure SKUPINA_IDChange(Sender: TObject);
+    procedure SKUPINA_IDKeyDown(Sender: TObject; var Key: Word;
+      Shift: TShiftState);
+    procedure TIP_GOST_IDExit(Sender: TObject);
+    procedure TIP_GOST_IDChange(Sender: TObject);
+    procedure TIP_GOST_IDKeyDown(Sender: TObject; var Key: Word;
+      Shift: TShiftState);
+    procedure JEZIKOVNA_SKUPINAKeyDown(Sender: TObject; var Key: Word;
+      Shift: TShiftState);
+    procedure JEZIKOVNA_SKUPINAChange(Sender: TObject);
+    procedure JEZIKOVNA_SKUPINAExit(Sender: TObject);
+    procedure VALUTA_IDKeyDown(Sender: TObject; var Key: Word;
+      Shift: TShiftState);
+    procedure VALUTA_IDExit(Sender: TObject);
+    procedure VALUTA_IDChange(Sender: TObject);
+    procedure TIP_PROSTOR_IDChange(Sender: TObject);
+    procedure TIP_PROSTOR_IDExit(Sender: TObject);
+    procedure TIP_PROSTOR_IDKeyDown(Sender: TObject; var Key: Word;
+      Shift: TShiftState);
+    procedure PROSTOR_IDKeyDown(Sender: TObject; var Key: Word;
+      Shift: TShiftState);
+    procedure PROSTOR_IDExit(Sender: TObject);
+    procedure FormShow(Sender: TObject);
+    procedure podatki1KeyDown(Sender: TObject; var Key: Word;
+      Shift: TShiftState);
+    procedure STORITEV_IDKeyDown(Sender: TObject; var Key: Word;
+      Shift: TShiftState);
+    procedure DAJATEV1_IDKeyDown(Sender: TObject; var Key: Word;
+      Shift: TShiftState);
+    procedure DAJATEV2_IDKeyDown(Sender: TObject; var Key: Word;
+      Shift: TShiftState);
+    procedure btnOkClick(Sender: TObject);
+    procedure STORITEV_IDExit(Sender: TObject);
+    procedure DAT_ODHExit(Sender: TObject);
+    procedure DAJATEV1_IDExit(Sender: TObject);
+    procedure DAJATEV2_IDExit(Sender: TObject);
+    procedure DAJATEV2_IDChange(Sender: TObject);
+    procedure POPUST_IDKeyDown(Sender: TObject; var Key: Word;
+      Shift: TShiftState);
+    procedure POPUST_IDExit(Sender: TObject);
+    procedure POPUST_IDChange(Sender: TObject);
+    procedure REZERVACIJA_IDKeyDown(Sender: TObject; var Key: Word;
+      Shift: TShiftState);
+    procedure REZERVACIJA_IDExit(Sender: TObject);
+    procedure REZERVACIJA_IDChange(Sender: TObject);
+    procedure FormKeyDown(Sender: TObject; var Key: Word;
+      Shift: TShiftState);
+    procedure STORITEV_IDChange(Sender: TObject);
+    procedure DAJATEV1_IDChange(Sender: TObject);
+    procedure FormCloseQuery(Sender: TObject; var CanClose: Boolean);
+    procedure DAT_PRIChange(Sender: TObject);
+    procedure DAT_PRIExit(Sender: TObject);
+    procedure SpeedButton1Click(Sender: TObject);
+    procedure TIP_PROGRAM_IDChange(Sender: TObject);
+    procedure TIP_PROGRAM_IDExit(Sender: TObject);
+    procedure TIP_PROGRAM_IDKeyDown(Sender: TObject; var Key: Word;
+      Shift: TShiftState);
+    procedure FormCreate(Sender: TObject);
+    procedure POPUST_ODSExit(Sender: TObject);
+    procedure btnOK_ohraniClick(Sender: TObject);
+    procedure btnOK_vpisClick(Sender: TObject);
+    procedure pnlButtonsEnter(Sender: TObject);
+    procedure DAT_PRIEnter(Sender: TObject);
+    procedure cbPogodbaIDChange(Sender: TObject);
+    procedure cbPogodbaIDExit(Sender: TObject);
+    procedure Edit1Exit(Sender: TObject);
+    procedure Edit2Exit(Sender: TObject);
+    procedure pnlImeEnter(Sender: TObject);
+    procedure pnlImeExit(Sender: TObject);
+    procedure podatki1Exit(Sender: TObject);
+    procedure POPUST_ODSChange(Sender: TObject);
+    procedure ZnizanaCena_BExit(Sender: TObject);
+    procedure cbObrokiEnter(Sender: TObject);
+    procedure cbObrokiExit(Sender: TObject);
+    procedure Button1Click(Sender: TObject);
+    procedure lblF4Click(Sender: TObject);
+    procedure miHotelskaClick(Sender: TObject);
+    procedure miIgralniskaClick(Sender: TObject);
+    procedure lblF5Click(Sender: TObject);
+    procedure FormPaint(Sender: TObject);
+    procedure TIP_PK_IDChange(Sender: TObject);
+    procedure TIP_PK_IDExit(Sender: TObject);
+    procedure TIP_PK_IDKeyDown(Sender: TObject; var Key: Word;
+      Shift: TShiftState);
+    procedure btnDSClick(Sender: TObject);
+    procedure FormClose(Sender: TObject; var Action: TCloseAction);
+    procedure grdDodatneKeyDown(Sender: TObject; var Key: Word;
+      Shift: TShiftState);
+    procedure lblF7Click(Sender: TObject);
+    procedure DBLookupComboBox1Exit(Sender: TObject);
+    procedure cbPogodbaIDEnter(Sender: TObject);
+    procedure edProdajnikChange(Sender: TObject);
+    procedure edProdajnikExit(Sender: TObject);
+    procedure edProdajnikKeyDown(Sender: TObject; var Key: Word;
+      Shift: TShiftState);
+  private
+    { Private declarations }
+    IdiVen,Stop : boolean;
+    FKart_ai : LongInt;
+    FNovaPrijava : Boolean;
+    SpremembaP_TG : boolean;
+    FTestiraj : Boolean;
+    FNacObrac, ObracunTT_rez : integer;
+    StatGost_rez : string;
+    StatOdobril_rez : integer;
+    FDolzinaPaketa : integer;
+    Pogodba_id, Sifrapogodbe : Integer;
+    PogodbaRezervacije : Boolean;
+    Gost : String;
+    OsnovaBivanja:Double;
+    Daj1Cena:Double;
+    Daj2Cena:Double;
+    PopustOds:Double;
+    Storitev_ai:LongInt;
+    Dajatev1_ai:LongInt;
+    Dajatev2_ai:LongInt;
+    TekocaValutaTT : Integer;
+    PrvoBivanje,PrvoBivanje_ai,PrvaValuta,PrvaSoba,PrviTipPr,PrviPopust:Integer;
+    OblikaPaketa,OdbitekNaDan : Integer;
+    PrviObrokP,PrviObrokO,PrviZaseda : string;
+    PrvaValTT,PrvaTT1_ai,PrvaTT2_ai:Integer;
+    PrviPrihod,PrviOdhod:TDateTime;
+    PrviObroki:string;
+    PrvaCenaBiv,PrvaCenaDaj1,PrvaCenaDaj2:Double;
+    PrviPopustOds,PrviAgPopust:Double;
+    RezervacijaTipa,RezervacijaSobe,RezSobeOK : Integer;{stevilka sobe, ki ji zmanjsamo inverte rezervacije}
+    Oskupina,Otipgosta,Otipprogram,OProdKanal,Orezervacija,Opostavka,OPostrezba,ONosilec:integer;
+    ODatPri,Odatodh:TDateTime;
+    OobrokP,OobrokO,Oalizaseda,OOpomba:string;
+    AgPopust : Double;
+    Dni,OstaneDni : integer;
+    PrenesiDS_rez : boolean;
+    DodatnoLezisce : boolean;
+    Drz_id_rez : integer;
+    ObrokiSave : integer;
+    SifPog_Curr : integer;
+    procedure zacetek;
+    procedure PreveriCenoIzRez(Pog_ID,S_ID : integer);
+    procedure PripraviPremestitev;
+    function AliJeGostPrijavljen:boolean;
+    procedure KontrolaMirovanja;
+    procedure PostaviPorociloZaKuhinjo;
+    procedure PotrditevPremestitve;
+    procedure PotrditevPrijave;
+    procedure PotrditevStorno;
+    procedure KeyDown(var Key: Word; Shift: TShiftState); override;
+    Function PrepisRezervacije(RezervacijaId,DolociloId:LongInt):boolean;
+    procedure PopravljanjePodatkovGosta;
+    procedure PopravljanjePodatkovGostaHIT;
+    procedure PomocInsertaGosta;
+    procedure PomocEditaGosta;
+    Procedure DolocisteviloPaketov;
+    Procedure DolocisteviloPaketovPodaljsanja;
+    procedure Osvezi_AI_IzCenika;
+    procedure DolociPostrezbo;
+    function Storitev_Ni_popust : boolean;
+    procedure PostaviOtroskiPopust(brisi : boolean;Soba : LongInt);
+    procedure Kontrola_DodLezezisce_PostaviPopust(Tip,Soba : LongInt);
+    procedure DolociSaldoZaPopravek;
+    procedure DolociSaldoZaPopravekCene;
+    function PodatkiOK : boolean;
+    procedure PostaviDajatve(Vpis : boolean; SifBiv,AiBiv : Integer);
+    procedure Postavi_cbPogodbaID;
+    procedure PrikazVsebineGosta;
+    procedure PostaviVidnostZnizaneCene;
+    procedure PrikazCRM(G_id:double);
+    function PoisciOproscenOK : boolean;
+    procedure IzpisiObrazec(ID : integer);
+    procedure PrenesiDodatneStoritveGostu;
+    procedure PredlagajCenik(Tip:integer);
+    procedure PreveriCenik_kategorija;
+    procedure PrikaziStDni;
+    procedure PrikaziCRM_HOTEL;
+    procedure PrikaziClanKluba;
+  public
+    { Public declarations }
+    KasnejsiPrihod : boolean;
+    property NovaPrijava: Boolean Read FNovaPrijava Write FNovaPrijava;
+    procedure PripraviPodatkeOhranitve;
+    procedure Obdelaj_KampStopnico(TipP,Soba : Integer; novi : boolean; DatumOd : TDateTime);
+    function FormatFloatPopust(Pop : Double) : string;
+
+    function Dodajanje:Boolean;override;
+    function Spreminjanje:Boolean;override;
+    function Vpogled:Boolean;override;
+  end;
+
+const skupinskinacinobracuna=0;
+
+var
+  dlgPrijave: TdlgPrijave;
+
+implementation
+
+uses
+  DataPrijava, {$IFDEF HIT_GOST}
+  HITosebe_API, {$ENDIF}
+  DialogDodatneStoritve, FormPrenosREZ, FormQR_Obrazec_Morje, 
+  DialogDodajStoritev, OdjavaGlob, UnitPrevod, FormPotrdiBox, 
+  FormQR_Obrazec_Sava, FormOpombeCrmGost, RecpGlob;
+
+{$R *.DFM}
+
+
+function TdlgPrijave.Dodajanje:Boolean;
+begin
+  Caption := dlgPrijave.Glava(0);
+  dlgPrijave.ZascitiPanelo(false);
+  dlgPrijave.PostaviZacetniFokus;
+  dmPrijave.tblPrijave.Insert;
+
+  Result := ShowModal = mrOk;
+end;
+
+function TdlgPrijave.Spreminjanje:Boolean;
+begin
+  dmPrijave.tblPrijave.Close;
+  dmPrijave.tblPrijave.Open;
+
+  Caption := dlgPrijave.Glava(1);
+  dlgPrijave.ZascitiPanelo(false);
+  dlgPrijave.PostaviZacetniFokus;
+  dmPrijave.tblPrijave.Edit;
+
+  Result := ShowModal = mrOk;
+end;
+
+function TdlgPrijave.Vpogled : Boolean;
+begin
+  dmPrijave.tblPrijave.Close;
+  dmPrijave.tblPrijave.Open;
+
+  Caption := dlgPrijave.Glava(3);
+  dlgPrijave.ZascitiPanelo(true);
+//  dlgPrijave.PostaviZacetniFokus;
+  btnOk.Visible := true;
+  ActiveControl := btnOK;
+
+  Result := ShowModal = mrOk;
+end;
+
+
+procedure TdlgPrijave.PripraviPodatkeOhranitve;
+begin
+    Oskupina:=dmPrijave.tblPrijaveSKUPINA_ID.asinteger;
+    Otipgosta:=dmPrijave.tblPrijaveTIP_GOST_ID.asinteger;
+    Otipprogram:=dmPrijave.tblPrijaveTIP_PROGRAM_ID.asinteger;
+    OProdKanal:=dmPrijave.tblPrijaveTIP_PK_ID.asinteger;
+    ONosilec:=dmPrijave.tblPrijaveNOSILEC_ID.asinteger;
+    Orezervacija:=dmPrijave.tblPrijaveREZERVACIJA_ID.asinteger;
+    Opostavka:=dmPrijave.tblPrijavePOSTAVKA_ID.asinteger;
+    ODatPri:=dmPrijave.tblPrijaveDAT_PRI.value;
+    Odatodh:=dmPrijave.tblPrijaveDAT_ODH.value;
+    OobrokP:=dmPrijave.tblPrijaveTIP_OBROK_P.asstring;
+    OobrokO:=dmPrijave.tblPrijaveTIP_OBROK_O.asstring;
+    OPostrezba:=cbObroki.ItemIndex;
+    Oalizaseda:=dmPrijave.tblPrijaveALI_ZASEDA_LEZ.asstring;
+    OOpomba:=dmPrijave.tblPrijaveOpomba.asstring;
+
+    {ohrani gosta}
+    {if (Recepcija_prm='KAMP') OR (Recepcija_prm='BLED_GHT')  then}
+      dlggosti.OhraniGosta_id := dmPrijave.TblPrijaveGost_Id.Value;
+end;
+
+function sifraSpola:integer;
+begin
+  if dmPrijave.tblPrijaveALI_ZASEDA_LEZ.asstring='N' then result:=$FF else
+    if TekociSpol='M' then result:=0 else result:=1;
+end;
+
+function PrvaSifraSpola:integer;
+begin
+  if dlgPrijave.PrviZaseda='N' then result:=$FF else
+    if TekociSpol='M' then result:=0 else result:=1;
+end;
+
+procedure TdlgPrijave.KontrolaMirovanja;
+var
+  Tekst : string;
+begin
+  Tekst := '';
+
+  dmsql.query('select RACUNI.RACUN_ID, GOST.NAZIV as ImeGosta, STR_MESTO.NAZIV as Obrat, RACUNI.DATUM_RACUNA '+
+                'from RACUNI, GOST, STR_MESTO '+
+               'where RACUNI.STATUS = 4 '+
+                ' and RACUNI.GOST_ID = GOST.GOST_ID '+
+                ' and RACUNI.OBRAT_ID = STR_MESTO.STR_MESTO_ID '+
+                ' and RACUNI.GOST_ID = '+FloatToStr(dmPrijave.tblPrijaveGost_id.Value),'DBRECEPC');
+
+  if (not dmsql.Prazno) then begin
+    Tekst :=   PrevedenTekst('Gost  ')+Trim(dmsql.sql.fieldbyname('ImeGosta').AsString)+
+               PrevedenTekst('  ima raèun v mirovanju (št.: ')+IntToStr(dmsql.sql.fieldbyname('RACUN_ID').AsInteger)+
+               PrevedenTekst(',  datum: ')+DateToStr(dmsql.sql.fieldbyname('DATUM_RACUNA').AsDateTime)+
+               ', '+Trim(dmsql.sql.fieldbyname('Obrat').AsString)+') !';
+  end;
+
+  if PlaciloDolg_prm <> 0 then begin
+
+    dmsql.query(KonvertSQL.Prevedi_SQL(
+                'select RACUNI.RACUN_ID, GOST.NAZIV as ImeGosta, STR_MESTO.NAZIV as Obrat, RACUNI.DATUM_RACUNA '+
+                  'from RACUNI, RACUNI_PLACILA, GOST, STR_MESTO '+
+                 'where RACUNI.STATUS in (1,2) '+
+                  ' and nvl(RACUNI.DAVCNASTEVILKA,0) <> 99 '+
+                  ' and RACUNI.GOST_ID = GOST.GOST_ID '+
+                  ' and RACUNI.OBRAT_ID = STR_MESTO.STR_MESTO_ID '+
+                  ' and RACUNI.RACUN_ID = RACUNI_PLACILA.RACUN_ID '+
+                  ' and RACUNI.RACUN_ZAP = RACUNI_PLACILA.RACUN_ZAP '+
+                  ' and RACUNI_PLACILA.TIP_PLACILO_ID = '+IntToStr(PlaciloDolg_prm)+
+                  ' and RACUNI.GOST_ID = '+FloatToStr(dmPrijave.tblPrijaveGost_id.Value)),'DBRECEPC');
+
+    if (not dmsql.Prazno) then begin
+      if Tekst <> '' then
+        Tekst := Tekst + #13#13;
+
+      Tekst := Tekst +
+                 PrevedenTekst('Gost  ')+Trim(dmsql.sql.fieldbyname('ImeGosta').AsString)+
+                 PrevedenTekst('  ima raèun v dolgu (št.: ')+IntToStr(dmsql.sql.fieldbyname('RACUN_ID').AsInteger)+
+                 PrevedenTekst(',  datum: ')+DateToStr(dmsql.sql.fieldbyname('DATUM_RACUNA').AsDateTime)+
+                 ', '+Trim(dmsql.sql.fieldbyname('Obrat').AsString)+') !';
+    end;
+  end;
+
+  if Tekst <> '' then
+    frmPotrdiBox.PotrdiOpozorilo(Tekst, true);
+//    MessageDlg(Tekst ,mtWarning,[mbOk],0);
+end;
+
+procedure TdlgPrijave.PrikaziCRM_HOTEL;
+begin
+//  if (Recepcija_prm='HIT') AND (dmPrijave.tblPrijaveGost_id.Value <> 0) AND ObstajaCRM_HOTEL(0, dmPrijave.tblPrijaveGost_id.Value) then
+//    ListaCRM_HOTEL(0, dmPrijave.tblPrijaveGost_id.Value);
+end;
+
+procedure TdlgPrijave.PrikaziClanKluba;
+var
+  NivoKluba, Tekst : string;
+begin
+  if (Recepcija_prm='HIT') AND CheckClanKluba_prm AND (dmPrijave.tblPrijaveGost_id.Value <> 0) then begin
+    if JeClakKluba(dmPrijave.tblPrijaveGost_id.Value, NivoKluba) then begin
+
+      Tekst :=   PrevedenTekst('Gost  ')+NazivGostaIzSifranta(dmPrijave.tblPrijaveGost_id.Value)+
+                 PrevedenTekst(' je imetnik kartice  -  ')+ NivoKluba + '    ';
+
+      MessageDlg(Tekst ,mtWarning,[mbOk],0);
+    end;
+  end;
+end;
+
+function TdlgPrijave.AliJeGostPrijavljen:boolean;
+var
+  Tekst : string;
+begin
+  dmsql.query('SELECT PRIJAVLJEN FROM PRIJAVA WHERE GOST_ID='+
+              FloatToStr(dmPrijave.tblPrijaveGost_id.Value)+' AND PRIJAVLJEN=''D''','DBRECEPC');
+  if (not dmsql.Prazno) AND
+     (dmsql.sql.fieldbyname('PRIJAVLJEN').AsString = 'D') then begin
+    if Prevedi_prm then
+      Tekst := 'Birani gost je veè prijavljen!'
+    else
+      Tekst := 'Izbrani gost je že prijavljen!';
+
+    MessageDlg(PrevedenTekst(Tekst),mtError,[mbOk],0);
+    result:=true;
+
+    if Priimek__Ime_prm then begin
+      ActiveControl := Edit2;
+      Edit2.SelectAll;
+    end
+    else begin
+      ActiveControl:=Podatki1;
+      Podatki1.SelectAll;
+    end;
+  end
+  else begin
+    KontrolaMirovanja;
+//    PrikaziCRM_HOTEL;
+    PrikaziClanKluba;
+
+    result := false;
+  end;
+end;
+
+Procedure TdlgPrijave.DolocisteviloPaketov;
+var dnevi:integer;
+begin
+  Dnevi:=trunc(int(tekociOdhod)-int(TekociPrihod));
+  dmsql.query('SELECT KOLICINA FROM CENIK_SEST WHERE (VRSTA_STORITVE<3) AND (CENIK_AI='+
+               IntToStr(Storitev_ai)+')','DBRECEPC');
+  if dmsql.sql.fieldbyname('KOLICINA').Asinteger=0
+    then Dni:=1
+    else Dni:=dmsql.sql.fieldbyname('KOLICINA').Asinteger;
+  FdolzinaPaketa:=Dni;
+{----------koliko paketov-------}
+  OstaneDni := dnevi mod Dni;
+  if (dnevi mod Dni)=0                                { èe se paket izide veè krat}
+    then kolicina.text:=inttostr(dnevi div Dni)
+    else if (dnevi div Dni)=0                         { èe ni niti za en paket}
+          then kolicina.text:='1'
+          else if (((dnevi mod Dni) / Dni)>0.5) AND (OblikaPaketa=0) AND (not Odbitek_prm)
+            then kolicina.text:=IntToStr((dnevi div Dni)+1)
+            else kolicina.text:=IntToStr(dnevi div Dni);
+
+
+end;
+
+Procedure TdlgPrijave.DolocisteviloPaketovPodaljsanja;
+var dnevi:integer;
+begin
+  Dnevi:=trunc(int(tekociOdhod)-int(PrviOdhod));
+  dmsql.query('SELECT KOLICINA FROM CENIK_SEST WHERE (VRSTA_STORITVE<3) AND (CENIK_AI='+
+               IntToStr(Storitev_ai)+')','DBRECEPC');
+  if dmsql.sql.fieldbyname('KOLICINA').Asinteger=0
+    then Dni:=1
+    else Dni:=dmsql.sql.fieldbyname('KOLICINA').Asinteger;
+  FdolzinaPaketa:=Dni;
+{----------koliko paketov-------}
+
+  OstaneDni := dnevi mod Dni;
+  if (dnevi mod Dni)=0                                { èe se paket izide veè krat}
+    then kolicina.text:=inttostr(dnevi div Dni)
+    else if (((dnevi mod Dni) / Dni)>0.75){0.5} AND (OblikaPaketa=0) AND (not Odbitek_prm)
+      then begin
+           kolicina.text:=IntToStr((dnevi div Dni)+1);
+           OstaneDni:=0;
+      end
+      else kolicina.text:=IntToStr(dnevi div Dni);
+end;
+
+Procedure IzprazniInverteRezervacije(RezervacijaId,DolociloId,TipPr,ProstorId:LongInt;DatZac,DatKon:TDateTime;M_Z:integer);
+var status,zaseda,spol:string;
+    SeSob, modul:double;
+    kdaj,potrjena,rezervirana,kolikooseb,kolikosob,koristioseb:integer;
+
+  function PrviVpisSobe : boolean;
+  var
+    Napaka, Prosto_L : LongInt;
+  begin
+     Result := Invert_KontrolaProsto(TekociObrat,0,TipPr,ProstorId,
+                                     DatZac,DatKon,
+                                     1, { operacija zasedanja }
+                                     1, { koliko oseb }
+                                     $FF,
+                                     Napaka, Prosto_L);
+  end;
+
+begin
+{ izprazni inverte rezervacije }
+  if dmprijave.tblprijaverezervacija_id.asinteger>0 then
+    if DolociloObstaja(RezervacijaId,DolociloId,status,zaseda,spol,kolikooseb,kolikosob,koristioseb) then begin
+      if not ((status='U')OR(status='V')OR(status='W')) then begin    {status U je ponudba, ki ne zasede invertov}
+        if (status='P') OR (status='R') OR (status='A') then begin potrjena:=1;rezervirana:=0;end
+                                                        else begin potrjena:=0;rezervirana:=1;end;
+        {modul:=kolikooseb/kolikosob;
+        if frac(modul)=0 then kdaj:=trunc(modul) else kdaj:=trunc(modul)+1;}
+
+        try
+          dmsql.query('select count(distinct PREMESTITEV.PROSTOR_ID) as SOB '+
+                      'from PRIJAVA,PREMESTITEV '+
+                      'where PREMESTITEV.VRSTA_STORITVE = 3 '+
+                       ' and PREMESTITEV.PRIJAVLJEN = '+#39+'D'+#39+
+                       ' and PREMESTITEV.STATUS = '+#39+'A'+#39+
+                       ' and PREMESTITEV.PRIJAVA_ID = PRIJAVA.PRIJAVA_ID '+
+                       ' and PREMESTITEV.OBRAT_ID = PRIJAVA.OBRAT_ID '+
+                       ' and PRIJAVA.OBRAT_ID = '+IntToStr(TekociObrat) +
+                       ' and PRIJAVA.PRIJAVA_ID <> '+IntToStr(TekocaPrijava) +
+                       ' and PRIJAVA.REZERVACIJA_ID = '+IntToStr(RezervacijaId) +
+                       ' and PRIJAVA.POSTAVKA_ID = '+IntToStr(DolociloId),'DBRECEPC');
+          if (not dmsql.Prazno) then begin
+            if (dmsql.sql.fieldbyname('SOB').AsInteger=0) AND (koristioseb>0) then
+              SeSob := Trunc((kolikooseb-koristioseb) / (kolikooseb/kolikosob))
+            else
+              SeSob := kolikosob - dmsql.sql.fieldbyname('SOB').AsInteger;
+          end
+          else
+            SeSob := Trunc((kolikooseb-koristioseb) / (kolikooseb/kolikosob));
+        except
+          SeSob := kolikosob;
+        end;
+
+{ tip rezervacije }
+        if (PrviVpisSobe OR (Zaseda='D')) AND (SeSob>0) then begin
+          if Zaseda='D' then begin
+            if spol='Z' then
+              M_Z := 1
+            else
+              M_Z := 0;
+          end;
+          Invert_Zasedi (TekociObrat,0,dlgPrijave.RezervacijaTipa{TipPr},0,DatZac,DatKon,0,rezervirana,potrjena,M_Z);
+        end;
+        PostaviKoristiOsebDolocila(RezervacijaId,DolociloId,koristioseb+1);
+{ soba rezervacije }
+	if (dlgPrijave.RezervacijaSobe>-999999) then begin
+          if dlgPrijave.RezSobeOK>-999999 then
+            Invert_Zasedi (TekociObrat,0,dlgPrijave.RezervacijaTipa{TipPr},dlgPrijave.RezervacijaSobe{ProstorId},DatZac,DatKon,0,rezervirana,potrjena,M_Z);
+          PostaviKoristiOsebProstori(RezervacijaId,DolociloId,dlgPrijave.RezervacijaTipa{TipPr},dlgPrijave.RezervacijaSobe{ProstorId});
+        end
+        else if status='Z' then begin  { napotnica }
+          PostaviProstorRezervacije(RezervacijaId,DolociloId,TipPr,ProstorId);
+        end;
+      end;
+    end;
+end;
+{!}
+Function CenaSPopustom(ZacCena,Procent,AgPop:Double):Double;
+begin
+  Result:=ZacCena;
+
+  if Procent<>0 then
+    Result := Result - (Result*Procent/100);
+
+  if AgPop<>0 then
+    Result := Result - (Result*AgPop/100);
+end;
+
+Function CenaBivAllPopusti(ZacCena:Double):Double;
+var CenaDajatev:Double;
+begin
+  Result:=ZacCena;
+
+  if dlgPrijave.AgPopust<>0 then
+    Result := Result - (Result*dlgPrijave.AgPopust/100);
+
+  if dlgPrijave.PopustOds<>0 then begin
+    cenadajatev:=OsnovnaCenaDajatevIzBivanja(dlgPrijave.Storitev_ai,TekocaValuta);
+    Result := Result - ((Result-CenaDajatev)*dlgPrijave.PopustOds/100);
+  end;
+end;
+
+Function CenaBivSPopustom(ZacCena:Double):Double;
+var CenaDajatev:Double;
+begin
+  if dlgPrijave.PopustOds<>0 then begin
+    cenadajatev:=OsnovnaCenaDajatevIzBivanja(dlgPrijave.Storitev_ai,TekocaValuta);
+    Result:=ZacCena-((ZacCena-CenaDajatev)*dlgPrijave.PopustOds/100);
+  end
+  else
+    Result:=ZacCena;
+end;
+
+procedure TdlgPrijave.PostaviVidnostZnizaneCene;
+var
+  PopustId : Integer;
+begin
+  PopustId:=0;
+  try
+    if popust_id.text='' then PopustId:=0
+                         else PopustId:=StrToInt(Popust_id.text);
+  except
+  end;
+
+  ZnizanaCena_B.Visible := PopustId<>0;
+  ov4.Visible := PopustId<>0;
+  ZnizanaCena_B.Enabled := ZnizanaCena_B.Visible AND (dlgPrijave.PopustOds=0);
+end;
+
+procedure TdlgPrijave.PrikazCRM(G_id:double);
+var Nivo : string;
+    Stanje : double;
+begin
+  if SAVA_Tocka_prm AND (G_id<>0) AND JeCRM_Gost(G_id, Nivo, Stanje) then begin
+
+    lbl_R_vr.Caption := Nivo;
+    lbl_K_vr.Caption := FormatFloat('##,###,##0.00', Stanje);
+
+    lbl_R.Visible := true;
+    lbl_R_vr.Visible := true;
+    lbl_K.Visible := true;
+    lbl_K_vr.Visible := true;
+    lblF7.Visible := true;
+
+    if AutoCRM_opombe_prm AND FNovaPrijava then
+      lblF7Click(Self);
+  end
+  else begin
+    lbl_R.Visible := false;
+    lbl_R_vr.Visible := false;
+    lbl_K.Visible := false;
+    lbl_K_vr.Visible := false;
+    lblF7.Visible := false;
+  end;
+end;
+
+procedure TdlgPrijave.GOST_IDChange(Sender: TObject);
+begin
+  podatki1.text:='';
+  podatki2.text:='';
+  podatki3.text:='';
+  podatki4.text:='';
+  podatki5.text:='';
+  Edit1.text:='';
+  Edit2.text:='';
+  PrikazCRM(0);
+end;
+
+
+procedure TdlgPrijave.PreveriCenoIzRez(Pog_ID,S_ID : integer);
+var
+  Rez_Pog_id, Rez_S_ID, Rez_C_AI, S_ai : integer;
+  Rez_Cena, Cenik_Cena : double;
+begin
+  dmsql.query('select POGODBA_ID, STORITEV_ID, CENIK_AI, CENA from REZERV_STORITVE '+
+              ' where REZERVACIJA_ID = ' + IntToStr(dmPrijave.tblPrijaveREZERVACIJA_ID.AsInteger) +
+                ' and DOLOCILO_ID = ' + IntToStr(dmPrijave.tblPrijavePOSTAVKA_ID.AsInteger),'DBRECEPC');
+
+  Rez_Pog_id := dmsql.sql.fieldbyname('POGODBA_ID').AsInteger;
+  Rez_S_ID := dmsql.sql.fieldbyname('STORITEV_ID').AsInteger;
+  Rez_C_AI := dmsql.sql.fieldbyname('CENIK_AI').AsInteger;
+  Rez_Cena := dmsql.sql.fieldbyname('CENA').AsFloat;
+
+  if (Pog_ID = Rez_Pog_id) AND (S_ID = Rez_S_ID) then begin
+
+    Cenik_Cena := CenaStoritveNaDan(Pog_ID,TekociObrat,
+                                   3,S_ID,TekocaValuta,DatumCenika,S_ai);
+
+    if (Cenik_Cena <> Rez_cena) AND (Cenik_Cena <> 0) then
+      AgPopust := 100 - (Rez_cena * 100 / Cenik_Cena);
+
+  end
+  else
+    AgPopust := 0;
+
+  PrviAgPopust:=AgPopust;
+end;
+
+procedure TdlgPrijave.PripraviPremestitev;
+var st_gosta : double;
+    drzava,cenikai,daj1ai,daj2ai:integer;
+    Naziv,Priimek,Ime,naslov,kraj,rojen,opomba,spol,Dokum,Obroki:string;
+    jezikId,valutaId,valutaIdTT,tipprostorId,prostorId,storitevId,Dajatev1Id,Dajatev2Id,PopustId,pogodbaId:integer;
+    OsnCena, cena,cenad1,cenad2,popods,cenadajatev:double;
+begin
+  SpremembaP_TG := false;
+  FTestiraj    := False;
+  DatumCenika  := DatumAktualnegaCenika(TekociObrat);
+  DatumObracuna:=Trunc(DatumZadnjegaObracuna(Tekociobrat));
+  TekocaPrijava:= dmPrijave.tblPrijavePRIJAVA_ID.asinteger;
+  PrviPrihod   := dmPrijave.tblPrijaveDAT_PRI.value;
+  PrviOdhod    := dmPrijave.tblPrijaveDAT_ODH.value;
+  PrviObrokP   := dmPrijave.tblPrijaveTIP_OBROK_P.asstring;
+  PrviObrokO   := dmPrijave.tblPrijaveTIP_OBROK_O.asstring;
+  PrviZaseda   := dmPrijave.tblPrijaveALI_ZASEDA_LEZ.AsString;
+
+  if scrollbox1.enabled then begin
+    Activecontrol:= skupina_id;
+    dmPrijave.tblPrijaveDAT_PRI.value:=DatumObracuna;
+  end;
+  TekociPrihod := dmPrijave.tblPrijaveDAT_PRI.value;
+  TekociOdhod  := dmPrijave.tblPrijaveDAT_ODH.value;
+  if PodatkiGosta(StrToFloat(GOST_ID.text),Naziv,Priimek,Ime,naslov,kraj,rojen,opomba,drzava,spol,Dokum) then begin
+    Podatki1.text:=Naziv;
+    Edit1.Text:=Priimek;
+    Edit2.Text:=Ime;
+    if Recepcija_prm='HIT' then begin
+      Podatki2.text:=Naslov + ' - ' +Kraj;
+      Podatki3.text:=Dokum;
+      Podatki4.text:=Rojen;
+    end
+    else begin
+      Podatki2.text:=Naslov;
+      Podatki3.text:=Kraj;
+      Podatki4.text:=Rojen;
+    end;
+    Podatki5.text:=Opomba;
+    PrikazCRM(dmPrijave.tblPrijaveGost_id.Value);
+    DrzavaId:=drzava;
+    TekociSpol:=spol;
+    dmsql.query('SELECT DAT_ROJSTVA FROM GOST WHERE GOST_ID='+FloatToStr(dmPrijave.TblPrijaveGost_id.Value),'DBRECEPC');
+    if not dmsql.Prazno then
+      DatRojen := dmsql.sql.fieldbyname('DAT_ROJSTVA').AsDateTime;
+
+    DBEdit1.Hint := dmPrijave.tblPrijaveOPOMBA.AsString;
+  end
+  else begin
+    Podatki1.text:='';
+    Podatki2.text:='';
+    Podatki3.text:='';
+    Podatki4.text:='';
+    Podatki5.text:='';
+    PrikazCRM(0);
+    Edit1.text:='';
+    Edit2.text:='';
+  end;
+  if PodatkiBivanjaPrijave(TekocaPrijava,jezikId,valutaId,valutaIdTT,tipprostorId,prostorId,storitevId,Dajatev1Id,Dajatev2Id,PopustId,pogodbaId,cenikai,daj1ai,daj2ai,cena,cenad1,cenad2,popods,AgPopust,Obroki) then begin
+    PrvoBivanje:=storitevId;
+    PrvoBivanje_ai:=cenikai;
+    PrvaValuta:=ValutaId;
+    PrviPopust:=PopustId;
+    PrvaSoba:=ProstorId;
+    PrviTipPr:=TipProstorId;
+    Jezikovna_skupina.text:=inttostr(jezikId);
+    valuta_id.text:=inttostr(valutaId);
+    TekocaValuta:=ValutaId;
+    TekocaValutaTT:=ValutaIdTT;
+    ov2.caption:=OznakaValute(TekocaValutaTT);
+    ov3.caption:=ov2.caption;
+    PrviObroki := Obroki;
+    cbObroki.ItemIndex := dmPremestitve.IndeksOdObrokov(Obroki);
+
+    {if ValutaDajatveSIT_prm then
+      TekocaValutaTT := VodilnaValuta_prm
+    else
+      TekocaValutaTT := TekocaValuta;}
+    tip_prostor_id.text:=inttostr(tipprostorId);
+    Prostor_id.text:=inttostr(prostorId);
+    storitev_id.text:=inttostr(storitevId);
+    if dajatev1Id=0 then begin dajatev1_id.Text:=''; CenaDajatve1.text:=''; end
+                    else dajatev1_id.text:=inttostr(dajatev1Id);
+    if dajatev2Id=0 then begin dajatev2_id.Text:=''; CenaDajatve2.text:=''; end
+                    else dajatev2_id.text:=inttostr(dajatev2id);
+    if popustId=0 then popust_id.text:=''
+                  else begin
+                         popust_id.text:=inttostr(popustId);
+                         PopustOds:=popods;
+                         Popust_ods.text:=FormatFloatPopust(popods);
+                       end;
+    if dmPrijave.TblPrijaveREZERVACIJA_ID.asinteger=0 then PogodbaRezervacije:=False
+                                                      else PogodbaRezervacije:=True;
+    sifrapogodbe:=pogodbaId;
+    Postavi_cbPogodbaID;
+    Storitev_ai:=cenikai;
+    PrvaValTT:=ValutaIdTT;
+    PrvaTT1_ai:=daj1ai;
+    PrvaTT2_ai:=daj2ai;
+    Dajatev1_ai:=daj1ai;Dajatev2_ai:=daj2ai;
+
+    PrvaCenaBiv := cena;
+    PrvaCenaDaj1 := cenad1;
+    PrvaCenaDaj2 := cenad2;
+
+    Daj1Cena:=cenad1;Daj2Cena:=cenad2;
+    PrviPopustOds:=popods;
+    PrviAgPopust:=AgPopust;
+
+    if EksaktnaCenaIzRez_prm AND (dmPrijave.tblPrijaveREZERVACIJA_ID.AsInteger <> 0) then begin
+      PreveriCenoIzRez(sifrapogodbe,storitevId);
+    end;
+
+    PopustOds:=popods;
+    cenaDajatev:=OsnovnaCenaDajatevIzBivanja(Storitev_ai,TekocaValuta);
+    cena:=cena-CenaDajatev;
+    if popods<>100 then
+      OsnovaBivanja:=(cena*100)/(100-popods)
+    else
+      OsnovaBivanja:=OsnovnaCenaBivanja(PrvoBivanje_ai,TekocaValuta);
+    OsnovaBivanja:=OsnovaBivanja+CenaDajatev;
+    DolociSteviloPaketov;
+
+
+    storitev.text:=NazivStoritve_Oblika(3,storitevId,OblikaPaketa,OdbitekNaDan);
+    CenaStoritve_B.text:=FormatFloat('##,###,##0.00',OsnovaBivanja);
+    ZnizanaCena_B.text:=FormatFloat('##,###,##0.00',CenaBivSPopustom(OsnovaBivanja));
+
+    if AgPopust<>0 then begin
+      if AgPopust<>100 then
+        OsnovaBivanja:=(OsnovaBivanja*100)/(100-AgPopust)
+      else
+        OsnovaBivanja:=OsnovnaCenaBivanja(PrvoBivanje_ai,TekocaValuta);
+    end;
+
+
+    if SkrijPogodbeneCene(SifraPogodbe) then begin
+      CenaStoritve_B.Visible := false;
+      ov1.Visible := false;
+      ZnizanaCena_B.Visible := false;
+      ov4.Visible := false;
+    end
+    else begin
+      CenaStoritve_B.Visible := true;
+      ov1.Visible := true;
+      PostaviVidnostZnizaneCene;
+    end;
+
+    if dajatev1Id<>0 then begin
+                            dajatev1.text:=NazivStoritve(4,dajatev1Id);
+                            CenaDajatve1.text:=FormatFloat('##,###,##0.00',Daj1Cena);
+                          end;
+    if dajatev2Id<>0 then begin
+                            dajatev2.text:=NazivStoritve(4,dajatev2Id);
+                            CenaDajatve2.text:=FormatFloat('##,###,##0.00',Daj2Cena);
+                          end;
+  end else begin
+    Jezikovna_skupina.text:='';
+    valuta_id.text:='';
+    tip_prostor_id.text:='';Prostor_id.text:='';
+    storitev_id.text:='';
+    dajatev1_id.text:='';dajatev2_id.text:='';
+    popust_id.text:='';
+    sifrapogodbe:=IND_CENIK;
+    Postavi_cbPogodbaID;
+    PogodbaRezervacije:=False;
+    Storitev_ai:=0;OsnovaBivanja:=0;
+    Dajatev1_ai:=0;Dajatev2_ai:=0;
+    Daj1Cena:=0;Daj2Cena:=0;
+    PopustOds:=0;
+    AgPopust := 0;
+  end;
+  PrikaziStDni;
+end;
+
+procedure TdlgPrijave.DolociPostrezbo;
+var
+  Z,K,V,SifraZ,SifraK,SifraV:Integer;
+begin
+  try
+    if ((Recepcija_prm='PALACE')OR(Recepcija_prm='FDRIA')) AND (PopustOds=100) AND ( (Date - Int(DatRojen)) < (Status_otrok_prm * 365) ) then
+      cbObroki.ItemIndex := 0
+    else begin
+      DolociObrokeStoritve(Storitev_ai,Z,K,V,SifraZ,SifraK,SifraV);
+      cbObroki.ItemIndex := dmPremestitve.IndeksOdObrokov(IntToStr(Z)+
+                                                          IntToStr(K)+
+                                                          IntToStr(V));
+    end;
+  except
+  end
+end;
+
+function TdlgPrijave.Storitev_Ni_popust : boolean;
+var
+  Vrednost,err:Integer;
+begin
+  Result := false;
+
+  if (Recepcija_prm='CATEZ') AND (storitev_id.text <> '') then begin
+    Val(Storitev_id.text,Vrednost,err);
+    if err=0 then begin
+      dmsql.query('select NI_POPUST from storitev where VRSTA_STORITVE=3 '+
+                    ' and STORITEV_ID='+IntToStr(Vrednost),'DBRECEPC');
+
+      Result := dmsql.sql.fieldbyname('NI_POPUST').AsInteger = 1;
+      if Result then
+        Popust_id.text:='';
+
+    end;
+  end;
+end;
+
+procedure TdlgPrijave.PostaviOtroskiPopust(brisi : boolean;Soba : LongInt);
+var
+  Year, ItaOseba : Integer;
+  Podan,OK : boolean;
+  PopustID : LongInt;
+begin
+  if Storitev_Ni_popust then Exit;
+
+  if dmPrijave.TblPrijaveGost_id.Value<>0 then begin
+    DatRojen := Date-20*356;
+    dmsql.query('SELECT DAT_ROJSTVA FROM GOST WHERE GOST_ID='+FloatToStr(dmPrijave.TblPrijaveGost_id.Value),'DBRECEPC');
+    if not dmsql.Prazno then
+      DatRojen := dmsql.sql.fieldbyname('DAT_ROJSTVA').AsDateTime;
+  end;
+
+  Year := Trunc((Date-DatRojen)/365);
+
+  if brisi then
+    Popust_id.text:='';
+
+  Podan := false;
+  PopustID := 0;
+  OK := false;
+
+  if RezOtrokPopust_prm AND (dmPrijave.tblPrijaveREZERVACIJA_ID.asinteger<>0) then begin
+
+    ItaOseba := 1;
+    if Soba<>0 then begin
+      dmsql.query(KonvertSQL.Prevedi_SQL(
+                  'select count(PRIJAVA.PRIJAVA_ID) as ST_G '+
+                   ' from PRIJAVA, PREMESTITEV '+
+                   'where PRIJAVA.PRIJAVA_ID = PREMESTITEV.PRIJAVA_ID '+
+                    ' and PREMESTITEV.VRSTA_STORITVE = 3 '+
+                    ' and PREMESTITEV.STATUS = '+#39+'A'+#39+
+                    ' and PRIJAVA.PRIJAVLJEN = '+#39+'D'+#39+
+                    ' and PREMESTITEV.PROSTOR_ID = '+IntToStr(Soba)+
+                    ' and PRIJAVA.REZERVACIJA_ID = '+IntToStr(dmPrijave.tblPrijaveREZERVACIJA_ID.asinteger)+
+                    ' and PRIJAVA.POSTAVKA_ID = '+IntToStr(dmPrijave.tblPrijavePOSTAVKA_ID.asinteger)),'DBRECEPC');
+      if not dmsql.Prazno then
+        ItaOseba := dmsql.sql.FieldByName('ST_G').AsInteger+1;
+    end;
+
+    dmsql.query(KonvertSQL.Prevedi_SQL(
+                'select round((KOLIKO_OSEB-KOLIKO_OTROK-KOLIKO_OTROK_1-KOLIKO_OTROK_2)/KOLIKO_SOB) as ODRASLI, '+
+                       'round(KOLIKO_OTROK/KOLIKO_SOB) as OTROK_1, POPUST_ID as P_ID_1, POPUST_PROC as P_PROC_1, '+
+	               'round(KOLIKO_OTROK_1/KOLIKO_SOB) as OTROK_2, POPUST_ID_1 as P_ID_2, POPUST_PROC_1 as P_PROC_2, '+
+	               'round(KOLIKO_OTROK_2/KOLIKO_SOB) as OTROK_3, POPUST_ID_2 as P_ID_3, POPUST_PROC_2 as P_PROC_3 '+
+                 ' from REZERV_DOLOCILA '+
+                 'where REZERVACIJA_ID = '+IntToStr(dmPrijave.tblPrijaveREZERVACIJA_ID.asinteger)+
+                  ' and DOLOCILO_ID = '+IntToStr(dmPrijave.tblPrijavePOSTAVKA_ID.asinteger)),'DBRECEPC');
+    if (not dmsql.Prazno) AND
+       ( (dmsql.sql.FieldByName('OTROK_1').AsInteger<>0) OR
+         (dmsql.sql.FieldByName('OTROK_2').AsInteger<>0) OR
+         (dmsql.sql.FieldByName('OTROK_3').AsInteger<>0) ) then begin
+
+      Podan := true;
+
+      if ItaOseba > dmsql.sql.FieldByName('ODRASLI').AsInteger then begin
+        ItaOseba := ItaOseba - dmsql.sql.FieldByName('ODRASLI').AsInteger;
+        if ItaOseba <= dmsql.sql.FieldByName('OTROK_1').AsInteger then
+          PopustID := dmsql.sql.FieldByName('P_ID_1').AsInteger
+        else if ItaOseba <= (dmsql.sql.FieldByName('OTROK_1').AsInteger+
+                             dmsql.sql.FieldByName('OTROK_2').AsInteger) then
+          PopustID := dmsql.sql.FieldByName('P_ID_2').AsInteger
+        else if ItaOseba <= (dmsql.sql.FieldByName('OTROK_1').AsInteger+
+                             dmsql.sql.FieldByName('OTROK_2').AsInteger+
+                             dmsql.sql.FieldByName('OTROK_3').AsInteger) then
+          PopustID := dmsql.sql.FieldByName('P_ID_3').AsInteger;
+
+      end;
+    end;
+  end;
+
+
+  if (not Podan) AND ((Recepcija_prm = 'CATEZ') OR PopustObrat_prm) then begin
+    try
+      if DodatnoLezisce then
+        dmsql.query(KonvertSQL.Prevedi_SQL(
+                    'SELECT POPUST.POPUST_ID,decode(nvl(POPUST_OBRAT.ODSTOTEK,0),0,POPUST.ODSTOTEK,POPUST_OBRAT.ODSTOTEK) ODSTOTEK,'+
+                           'POPUST.LETO_OD,POPUST.LETO_DO,POPUST.DODATNO_L '+
+                     ' FROM POPUST,POPUST_OBRAT WHERE POPUST.VRSTA='+#39+'P'+#39+
+                      ' AND POPUST.POPUST_ID=POPUST_OBRAT.POPUST_ID '+
+                      ' AND POPUST_OBRAT.OBRAT_ID='+IntToStr(TekociObrat) +
+                    ' order by POPUST.DODATNO_L desc,POPUST.POPUST_ID'),'DBRECEPC')
+      else
+        dmsql.query(KonvertSQL.Prevedi_SQL(
+                    'SELECT POPUST.POPUST_ID,decode(nvl(POPUST_OBRAT.ODSTOTEK,0),0,POPUST.ODSTOTEK,POPUST_OBRAT.ODSTOTEK) ODSTOTEK,'+
+                           'POPUST.LETO_OD,POPUST.LETO_DO,POPUST.DODATNO_L '+
+                     ' FROM POPUST,POPUST_OBRAT WHERE POPUST.VRSTA='+#39+'P'+#39+
+                      ' AND POPUST.POPUST_ID=POPUST_OBRAT.POPUST_ID '+
+                      ' AND POPUST_OBRAT.OBRAT_ID='+IntToStr(TekociObrat) +
+                      ' AND POPUST.DODATNO_L='+#39+'N'+#39+
+                    ' order by POPUST.POPUST_ID'),'DBRECEPC');
+
+      OK := (not dmsql.Prazno);
+    except
+      OK := false;
+    end;
+  end
+  else
+    OK := false;
+
+
+  if (not Podan) AND (not OK) AND (dmPrijave.tblPrijaveRezervacija_id.asinteger<>0) AND (Pogodba_id<>0) then begin
+(*
+select * from REZERV_POPUSTI WHERE POG_REZ_ID IN (
+select REZERVACIJA_ID from rezervacija where pogodba_ID=54)
+*)
+    try
+      if DodatnoLezisce then
+        dmsql.query('SELECT POGODBA_POPUSTI.POPUST_ID,POGODBA_POPUSTI.ODSTOTEK,POGODBA_POPUSTI.LETO_OD,POGODBA_POPUSTI.LETO_DO,POPUST.DODATNO_L '+
+                     ' FROM POGODBA_POPUSTI,POPUST WHERE POPUST.VRSTA='+#39+'P'+#39+
+                      ' AND POGODBA_POPUSTI.POPUST_ID = POPUST.POPUST_ID '+
+                      ' AND POGODBA_POPUSTI.POG_REZ_ID='+IntToStr(Pogodba_id) +
+                    ' order by POPUST.DODATNO_L desc,POGODBA_POPUSTI.POPUST_ID','DBRECEPC')
+      else
+        dmsql.query('SELECT POGODBA_POPUSTI.POPUST_ID,POGODBA_POPUSTI.ODSTOTEK,POGODBA_POPUSTI.LETO_OD,POGODBA_POPUSTI.LETO_DO,POPUST.DODATNO_L  '+
+                     ' FROM POGODBA_POPUSTI,POPUST WHERE POPUST.VRSTA='+#39+'P'+#39+
+                      ' AND POGODBA_POPUSTI.POPUST_ID = POPUST.POPUST_ID '+
+                      ' AND POGODBA_POPUSTI.POG_REZ_ID='+IntToStr(Pogodba_id) +
+                      ' AND POPUST.DODATNO_L='+#39+'N'+#39+
+                    ' order by POGODBA_POPUSTI.POPUST_ID','DBRECEPC');
+
+      OK := (not dmsql.Prazno);
+    except
+      OK := false;
+    end;
+  end;
+
+
+
+  if (not Podan) AND (not OK) then begin
+    if DodatnoLezisce then
+      dmsql.query('SELECT POPUST_ID,ODSTOTEK,LETO_OD,LETO_DO,DODATNO_L FROM POPUST WHERE VRSTA='+#39+'P'+#39+
+                  ' order by DODATNO_L desc,POPUST_ID','DBRECEPC')
+    else
+      dmsql.query('SELECT POPUST_ID,ODSTOTEK,LETO_OD,LETO_DO,DODATNO_L FROM POPUST WHERE VRSTA='+#39+'P'+#39+
+                  ' AND DODATNO_L='+#39+'N'+#39+
+                  ' order by POPUST_ID','DBRECEPC');
+  end;
+
+  if (not Podan) then begin
+    OK := false;
+
+    while (not dmsql.sql.EOF) AND (not OK) do begin
+      if (Year >= dmsql.sql.FieldByName('LETO_OD').asinteger) AND
+         (Year < dmsql.sql.FieldByName('LETO_DO').asinteger) then begin
+
+        PopustID := dmsql.sql.FieldByName('POPUST_ID').AsInteger;
+        Podan := true;
+
+        if DodatnoLezisce then begin
+          if dmsql.sql.FieldByName('DODATNO_L').AsString='D' then
+            OK := true;
+        end
+        else
+          OK := true;
+      end;
+
+      dmsql.SQL.next;
+    end;
+  end;
+
+  if Podan AND (PopustID<>0) then
+    Popust_id.text:=inttostr(PopustID);
+end;
+
+procedure TdlgPrijave.Kontrola_DodLezezisce_PostaviPopust(Tip,Soba : LongInt);
+var
+  Napaka, Prosto_L : LongInt;
+begin
+  if FNovaPrijava then begin
+    if Soba<>0 then begin
+      Invert_KontrolaProsto(TekociObrat,0,Tip,Soba,
+                            TekociPrihod,TekociOdhod,
+                            1, { operacija zasedanja }
+                            1, { koliko oseb }
+                            $FF,
+                            Napaka, Prosto_L);
+
+      if Napaka = 2 then
+        DodatnoLezisce := true
+      else
+        DodatnoLezisce := false;
+    end
+    else
+      DodatnoLezisce := false;
+
+    PostaviOtroskiPopust(true, Soba);
+  end;
+end;
+
+procedure TdlgPrijave.zacetek;
+var drzava: integer;
+    Naziv,Priimek,Ime, naslov, kraj, opomba, rojen, spol,Dokum : string;
+    Tip,status,nadstropje:integer;
+    Lega : string;
+begin
+  pnlButtons.Enabled := true;
+  SpremembaP_TG := false;
+  DodatnoLezisce := false;
+  Drz_id_rez := DrzavaDomaci_prm;
+  ObracunTT_rez := ObracunTT_prm;
+  StatGost_rez := '';
+  StatOdobril_rez := 0;
+
+  FTestiraj := False;
+  gost:='---';
+  podatki1.Text:='';
+  Edit1.text:='';
+  Edit2.text:='';
+  LegaSobe.Caption := '';
+  KrajRojen := '';
+
+  dmPremestitve.Dieta:=0;
+  dmPremestitve.DietaID:=0;
+  dmPremestitve.Flambe:=0;
+
+  FKart_ai := 0;
+  DatumCenika  := DatumAktualnegaCenika(TekociObrat);
+
+
+  if ZapisiDef_prm then begin
+    if DefTGEvent_prm<>0 then begin
+      dmprijave.tblPrijaveTIP_GOST_ID.AsInteger := DefTGEvent_prm;
+    end;
+
+    if DefTPEvent_prm<>0 then begin
+      dmprijave.tblPrijaveTIP_PROGRAM_ID.AsInteger := DefTPEvent_prm;
+    end;
+
+    if DefPKEvent_prm<>0 then begin
+      dmprijave.tblPrijaveTIP_PK_ID.AsInteger := DefPKEvent_prm;
+    end;
+  end;
+
+  if izbranasoba=-9999 then begin
+    dmPrijave.tblPrijaveSKUPINA_ID.asinteger:=Oskupina;
+    dmPrijave.tblPrijaveTIP_GOST_ID.asinteger:=Otipgosta;
+    dmPrijave.tblPrijaveTIP_PROGRAM_ID.asinteger:=Otipprogram;
+    dmPrijave.tblPrijaveTIP_PK_ID.asinteger:=OProdKanal;
+    dmPrijave.tblPrijaveNOSILEC_ID.asinteger:=ONosilec;
+    dmPrijave.tblPrijaveREZERVACIJA_ID.asinteger:=Orezervacija;
+    dmPrijave.tblPrijavePOSTAVKA_ID.asinteger:=Opostavka;
+    if KasnejsiPrihod then begin
+      dmPrijave.tblPrijaveDAT_PRI.value:=ODatPri;
+      TekociPrihod:=dmPrijave.tblPrijaveDAT_PRI.value;
+      DatumCenika :=dmPrijave.tblPrijaveDAT_PRI.value;
+    end;
+    dmPrijave.tblPrijaveDAT_ODH.value:=Odatodh;
+    dmPrijave.tblPrijaveTIP_OBROK_P.asstring:=OobrokP;
+    dmPrijave.tblPrijaveTIP_OBROK_O.asstring:=OobrokO;
+    cbObroki.ItemIndex:=OPostrezba;
+    dmPrijave.tblPrijaveALI_ZASEDA_LEZ.asstring:=Oalizaseda;
+    dmPrijave.tblPrijaveOpomba.asstring:=OOpomba;
+    TekociOdhod := dmPrijave.TblPrijavedat_odh.value;
+
+    if PrijavaDodatno_prm AND (not PrijavaDodatnoOhrani_prm) then begin
+      if grdDodatne.Visible then
+        dlgPrijave.Top := dlgPrijave.Top + 50;
+
+      Panel8.Visible := FNovaPrijava;
+      grdDodatne.Visible := false;
+
+      if not TipProdKanal_prm then
+        dlgPrijave.Height := 640
+      else
+        dlgPrijave.Height := 666;
+
+      if Prij_Dokument_prm then
+        dlgPrijave.Height := dlgPrijave.Height + 28;
+    end;
+
+
+  end
+  else if izbranasoba=-9 then begin
+    dmPrijave.tblPrijaveSKUPINA_ID.asinteger:=Oskupina;
+    dmPrijave.tblPrijaveTIP_GOST_ID.asinteger:=Otipgosta;
+    dmPrijave.tblPrijaveTIP_PROGRAM_ID.asinteger:=Otipprogram;
+    dmPrijave.tblPrijaveTIP_PK_ID.asinteger:=OProdKanal;
+    dmPrijave.tblPrijaveNOSILEC_ID.asinteger:=ONosilec;
+    dmPrijave.tblPrijaveREZERVACIJA_ID.asinteger:=Orezervacija;
+    dmPrijave.tblPrijavePOSTAVKA_ID.asinteger:=Opostavka;
+    dmPrijave.tblPrijaveTIP_OBROK_P.asstring:=OobrokP;
+    dmPrijave.tblPrijaveTIP_OBROK_O.asstring:=OobrokO;
+    cbObroki.ItemIndex:=OPostrezba;
+    dmPrijave.tblPrijaveALI_ZASEDA_LEZ.asstring:=Oalizaseda;
+    dmPrijave.tblPrijaveOpomba.asstring:=OOpomba;
+    TekociOdhod := dmPrijave.TblPrijavedat_odh.value;
+    dmPrijave.TblPrijaveGost_Id.Value := dlggosti.OhraniGosta_id;
+    if PodatkiGosta(StrToFloat(GOST_ID.text),Naziv,Priimek,Ime,naslov,kraj,rojen,opomba,drzava,spol,Dokum) then begin
+      Podatki1.text:=Naziv;
+      Edit1.text:=Priimek;
+      Edit2.text:=Ime;
+      if Recepcija_prm='HIT' then begin
+        Podatki2.text:=Naslov + ' - ' +Kraj;
+        Podatki3.text:=Dokum;
+        Podatki4.text:=Rojen;
+      end
+      else begin
+        Podatki2.text:=Naslov;
+        Podatki3.text:=Kraj;
+        Podatki4.text:=Rojen;
+      end;
+      Podatki5.text:=Opomba;
+      PrikazCRM(dmPrijave.tblPrijaveGost_id.Value);
+      DrzavaId:=drzava;
+      TekociSpol:=spol;
+    end;
+  end
+  else begin
+    TekociSpol := '';
+    SifraPogodbe:=IND_CENIK;
+    Postavi_cbPogodbaID;
+    PogodbaRezervacije:=False;
+    kolicina.text:='1';
+    valuta_id.text:='';
+    storitev.text:='';
+    Storitev_ai:=0;
+    CenaStoritve_B.Visible := true;
+    ov1.Visible := true;
+    ZnizanaCena_B.Visible := false;
+    ov4.Visible := false;
+    jezikovna_skupina.text:='';
+    storitev_id.text:='';
+    dajatev1_id.text:='';
+    dajatev2_id.text:='';
+    popust_id.text:='';
+    AgPopust:=0;
+    cbObroki.ItemIndex := 0;
+    tip_prostor_id.text:='';
+    if izbranasoba>0 then PROSTOR_ID.text:=inttostr(izbranasoba)
+                     else PROSTOR_ID.text:='';
+  end;
+
+  if IzbranaRez<>0 then begin
+    dmPrijave.tblPrijaveRezervacija_id.asinteger:=IzbranaRez;
+    dmPrijave.tblPrijavePostavka_id.asinteger:=IzbranaRez_dol;
+    FKart_ai := IzbranKart_ai;
+    if IzbranGost_id<>0 then
+      dmPrijave.tblPrijaveGOST_ID.Value:=IzbranGost_id;
+    podatki1.Text:=IzbraniNazivGosta;
+    dmGosti.RazbijPiimekImeGosta(IzbraniNazivGosta, Priimek,Ime);
+    Edit1.text:=Priimek;
+    Edit2.text:=Ime;
+    DrzavaId:=Drz_id_rez;
+    PrepisRezervacije(IzbranaRez,IzbranaRez_dol);
+  end
+  else if IzbranKart_ai<>0 then begin
+    FKart_ai := IzbranKart_ai;
+    if IzbranGost_id<>0 then
+      dmPrijave.tblPrijaveGOST_ID.Value:=IzbranGost_id;
+    podatki1.Text:=IzbraniNazivGosta;
+    dmGosti.RazbijPiimekImeGosta(IzbraniNazivGosta, Priimek,Ime);
+    Edit1.text:=Priimek;
+    Edit2.text:=Ime;
+
+    dmPrijave.tblPrijaveSKUPINA_ID.Asinteger:=dmKartPrij.sqlPripravaKPPLACNIK_ID.AsInteger;
+    if SobaObstaja(TekociObrat,0,izbranasoba,tip,status,nadstropje,Lega) then begin
+      Tip_prostor_id.text:=inttostr(tip);
+      Tipprostora.text:=NazivTipaSobe(tip);
+    end;
+    PROSTOR_ID.text:=inttostr(izbranasoba);
+    dmPrijave.tblPrijaveDAT_ODH.AsDateTime:=dmKartPrij.sqlPripravaKPDAT_ODH.AsDateTime;
+    TekociOdhod  := dmPrijave.tblPrijaveDAT_ODH.value;
+  end
+  else begin
+    IzbraniNazivGosta := '';
+  end;
+
+  if izbranasoba=-9 then
+    activecontrol:=REZERVACIJA_ID
+  else begin
+    if Priimek__Ime_prm then
+      ActiveControl := Edit1
+    else
+      ActiveControl:=Podatki1;
+
+    if HIT_GOST_prm then begin
+      podatki1.Text := '';
+      FTestiraj := True;
+      pnlImeExit(Self);
+    end;
+  end;
+
+  PrikaziStDni;
+  FTestiraj := true;
+end;
+
+procedure TdlgPrijave.FormActivate(Sender: TObject);
+begin
+  FTestiraj := True;
+  dlggosti.OhraniGosta_id := 0;
+end;
+
+procedure TdlgPrijave.PomocEditaGosta;
+var
+  OK : boolean;
+begin
+  dlgGosti.IzPrijave := true;
+  OK := dlgGosti.spreminjanje;
+  if OK OR HIT_GOST_prm then
+    with dmGosti do begin
+      dmPrijave.tblPrijaveGOST_ID.Value:=tblGostiGost_id.Value;
+      podatki1.text:=tblGostiNaziv.asstring;
+      Edit1.Text:=tblGostiPriimek.AsString;
+      Edit2.Text:=tblGostiIme.AsString;
+      if Recepcija_prm='HIT' then begin
+        Podatki2.text:=tblGostiNas_ulica.asstring+' - '+tblGostiNas_posta.asstring+' '+tblGostiNas_kraj.asstring;;
+        Podatki3.text:=tblGostiTIP_OS_DOK.AsString+' '+tblGostiID_OS_DOK.AsString;
+        Podatki4.text:=tblGostiDat_rojstva.asstring+' '+tblGostiKraj_rojstva.asstring;
+      end
+      else begin
+        Podatki2.text:=tblGostiNas_ulica.asstring;
+        Podatki3.text:=tblGostiNas_posta.asstring+' '+tblGostiNas_kraj.asstring;
+        Podatki4.text:=tblGostiDat_rojstva.asstring+' '+tblGostiKraj_rojstva.asstring;
+      end;
+      Podatki5.text:=tblGostiOpomba.asstring;
+      PrikazCRM(dmPrijave.tblPrijaveGost_id.Value);
+      DrzavaId:=tblGostiDrzava_Id.asInteger;
+      Tekocispol:=tblGostiSPOL.asstring;
+      gost:=Podatki1.text;
+    end;
+    {else
+      gost:='---';}
+
+  if Priimek__Ime_prm then begin
+    ActiveControl := Edit2;
+    Edit2.SelectAll;
+  end
+  else begin
+    ActiveControl:=Podatki1;
+    Podatki1.SelectAll;
+  end;
+end;
+
+procedure TdlgPrijave.PopravljanjePodatkovGostaHIT;
+begin
+{$IFDEF HIT_GOST}
+  if Priimek__Ime_prm then
+    Podatki1.text := Trim(Trim(Edit1.Text) + ' ' + Trim(Edit2.Text));
+
+  if not(gost_id.text='0') then begin
+    dmGosti.aktivengost:=StrToFloat(Gost_id.text);
+
+    if HIT_GOST_OK(dmGosti.aktivengost, dmGosti.tblgostiSTALNOST.AsString,dmGosti.tblgostiOSEBA_ID_STAT.AsInteger) then begin
+      dmGosti.tblgosti.Close;
+      dmGosti.tblgosti.Open;
+      ActiveControl := Edit2;
+      Edit2.SelectAll;
+      with dmGosti do begin
+        dmPrijave.tblPrijaveGOST_ID.Value:=tblGostiGost_id.Value;
+        podatki1.text:=tblGostiNaziv.asstring;
+        Edit1.Text:=tblGostiPriimek.AsString;
+        Edit2.Text:=tblGostiIme.AsString;
+        if Recepcija_prm='HIT' then begin
+          Podatki2.text:=tblGostiNas_ulica.asstring+' - '+tblGostiNas_posta.asstring+' '+tblGostiNas_kraj.asstring;;
+          Podatki3.text:=tblGostiTIP_OS_DOK.AsString+' '+tblGostiID_OS_DOK.AsString;
+          Podatki4.text:=tblGostiDat_rojstva.asstring+' '+tblGostiKraj_rojstva.asstring;
+        end
+        else begin
+          Podatki2.text:=tblGostiNas_ulica.asstring;
+          Podatki3.text:=tblGostiNas_posta.asstring+' '+tblGostiNas_kraj.asstring;
+          Podatki4.text:=tblGostiDat_rojstva.asstring+' '+tblGostiKraj_rojstva.asstring;
+        end;
+        Podatki5.text:=tblGostiOpomba.asstring;
+        PrikazCRM(dmPrijave.tblPrijaveGost_id.Value);
+        DrzavaId:=tblGostiDrzava_Id.asInteger;
+        Tekocispol:=tblGostiSPOL.asstring;
+        gost:=Podatki1.text;
+      end;
+    end;
+
+    if Priimek__Ime_prm then begin
+      ActiveControl := Edit2;
+      Edit2.SelectAll;
+    end
+    else begin
+      ActiveControl:=Podatki1;
+      Podatki1.SelectAll;
+    end;
+
+    if AliJeGostPrijavljen then gost:='---'
+    else begin
+      gost:=Podatki1.text;
+      activecontrol:=REZERVACIJA_ID;
+    end;
+  end;
+{$ENDIF}
+end;
+
+procedure TdlgPrijave.PopravljanjePodatkovGosta;
+var Naziv,Priimek,Ime,naslov,kraj,rojen,opomba,spol_g,Dokum:string;
+    st_gosta : double;
+    drzava:integer;
+begin
+  if Priimek__Ime_prm then
+    Podatki1.text := Trim(Trim(Edit1.Text) + ' ' + Trim(Edit2.Text));
+
+  if not(gost_id.text='0') then begin
+    dmGosti.aktivengost:=StrToFloat(Gost_id.text);
+    dmGosti.tblgosti.Close;
+    dmGosti.tblgosti.Open;
+    PomocEditaGosta;
+    if AliJeGostPrijavljen then gost:='---'
+    else begin
+      gost:=Podatki1.text;
+      activecontrol:=REZERVACIJA_ID;
+    end;
+  end
+
+  else begin
+    Podatki1.text := dmGosti.PocistiTekst(Podatki1.text);
+
+    naziv:=podatki1.text;
+    if dmGosti.PrikaziGosta(Naziv,Priimek,Ime,st_gosta,drzava,naslov,kraj,rojen,opomba,spol_g,Dokum) then begin
+      dmGosti.aktivengost:=st_gosta;
+      dmGosti.tblgosti.Close;
+      dmGosti.tblgosti.Open;
+      PomocEditaGosta;
+      if AliJeGostPrijavljen then gost:='---'
+      else begin
+        gost:=Podatki1.text;
+        activecontrol:=REZERVACIJA_ID;
+      end;
+    end
+
+    else begin
+      PomocInsertaGosta;
+      if gost='---' then exit;
+      if AliJeGostPrijavljen then gost:='---'
+      else begin
+        gost:=Podatki1.text;
+        activecontrol:=REZERVACIJA_ID;
+      end;
+    end;
+  end;
+end;
+
+procedure TdlgPrijave.PomocInsertaGosta;
+begin
+  dlgGosti.PriimekInImeGosta:=Trim(podatki1.text);
+  dlgGosti.PriimekGosta:=Trim(Edit1.text);
+  dlgGosti.ImeGosta:=Trim(Edit2.text);
+
+  if (Trim(podatki1.text)='') OR (Trim(podatki4.text)='') then begin
+    DatRojen := 0;
+    if (Recepcija_prm='HIT') OR (Recepcija_prm='BLED_GHT') then
+      DrzavaId := 0;
+  end;
+    {DatRojen := Date;}
+
+  if HIT_GOST_prm then begin
+{$IFDEF HIT_GOST}
+    if HIT_GOST_OK(0, StatGost_rez,StatOdobril_rez) then begin
+      dmGosti.tblgosti.Close;
+      dmGosti.tblgosti.Open;
+      with dmGosti do begin
+        dmPrijave.tblPrijaveGOST_ID.Value:=tblGostiGost_id.Value;
+        podatki1.text:=tblGostiNaziv.asstring;
+        Edit1.Text:=tblGostiPriimek.AsString;
+        Edit2.Text:=tblGostiIme.AsString;
+        if Recepcija_prm='HIT' then begin
+          Podatki2.text:=tblGostiNas_ulica.asstring+' - '+tblGostiNas_posta.asstring+' '+tblGostiNas_kraj.asstring;;
+          Podatki3.text:=tblGostiTIP_OS_DOK.AsString+' '+tblGostiID_OS_DOK.AsString;
+          Podatki4.text:=tblGostiDat_rojstva.asstring+' '+tblGostiKraj_rojstva.asstring;
+        end
+        else begin
+          Podatki2.text:=tblGostiNas_ulica.asstring;
+          Podatki3.text:=tblGostiNas_posta.asstring+' '+tblGostiNas_kraj.asstring;
+          Podatki4.text:=tblGostiDat_rojstva.asstring+' '+tblGostiKraj_rojstva.asstring;
+        end;
+        Podatki5.text:=tblGostiOpomba.asstring;
+        PrikazCRM(dmPrijave.tblPrijaveGost_id.Value);
+        DrzavaId:=tblGostiDrzava_Id.asInteger;
+        Tekocispol:=tblGostiSPOL.asstring;
+        gost:=Podatki1.text;
+
+        if AliJeGostPrijavljen then gost:='---'
+        else begin
+          gost:=Podatki1.text;
+          activecontrol:=REZERVACIJA_ID;
+        end;
+      end;
+
+      {if Priimek__Ime_prm then begin
+        ActiveControl := Edit1;
+        Edit1.SelectAll;
+      end
+      else begin
+        ActiveControl:=Podatki1;
+        Podatki1.SelectAll;
+      end;}
+
+    end
+    else begin
+      gost:='---';
+
+      if Priimek__Ime_prm then begin
+        ActiveControl := Edit1;
+        Edit1.SelectAll;
+      end
+      else begin
+        ActiveControl:=Podatki1;
+        Podatki1.SelectAll;
+      end;
+      IdiVen := true;
+      Close;
+    end;
+{$ENDIF}
+  end
+
+  else begin
+    dlgGosti.IzPrijave := true;
+    if dlgGosti.dodajanje then begin
+      with dmGosti do begin
+        dmPrijave.tblPrijaveGOST_ID.Value:=tblGostiGost_id.Value;
+        podatki1.text:=tblGostiNaziv.asstring;
+        Edit1.Text:=tblGostiPriimek.AsString;
+        Edit2.Text:=tblGostiIme.AsString;
+        if Recepcija_prm='HIT' then begin
+          Podatki2.text:=tblGostiNas_ulica.asstring+' - '+tblGostiNas_posta.asstring+' '+tblGostiNas_kraj.asstring;;
+          Podatki3.text:=tblGostiTIP_OS_DOK.AsString+' '+tblGostiID_OS_DOK.AsString;
+          Podatki4.text:=tblGostiDat_rojstva.asstring+' '+tblGostiKraj_rojstva.asstring;
+        end
+        else begin
+          Podatki2.text:=tblGostiNas_ulica.asstring;
+          Podatki3.text:=tblGostiNas_posta.asstring+' '+tblGostiNas_kraj.asstring;
+          Podatki4.text:=tblGostiDat_rojstva.asstring+' '+tblGostiKraj_rojstva.asstring;
+        end;
+        Podatki5.text:=tblGostiOpomba.asstring;
+        PrikazCRM(dmPrijave.tblPrijaveGost_id.Value);
+        DrzavaId:=tblGostiDrzava_Id.asInteger;
+        Tekocispol:=tblGostiSPOL.asstring;
+        gost:=Podatki1.text;
+      end
+    end
+    else begin
+      gost:='---';
+
+      if Priimek__Ime_prm then begin
+        ActiveControl := Edit1;
+        Edit1.SelectAll;
+      end
+      else begin
+        ActiveControl:=Podatki1;
+        Podatki1.SelectAll;
+      end;
+    end;
+  end;
+end;
+
+procedure TdlgPrijave.PrikazVsebineGosta;
+var Obrat_save,Obrat:integer;
+    st_gosta : double;
+    CurrPrij,Val_save,Prij_save : LongInt;
+begin
+  if dmPrijave.tblPrijaveGost_id.Value=0 then Exit;
+  try
+    if DlgDodatneStoritve = nil then begin
+       DlgDodatneStoritve:=TDlgDodatneStoritve.create(self);
+       Prevedi_formo(11, DlgDodatneStoritve);
+    end;
+
+    Obrat_save := TekociObrat;
+    if Recepcija_prm='HIT' then
+      Obrat := TekociObrat
+    else
+      Obrat := 0;
+    st_gosta := dmPrijave.tblPrijaveGost_id.Value;
+
+    Val_save  := TekocaValuta;
+    Prij_save := TekocaPrijava;
+
+    if ListaPrijavGosta(Obrat,st_gosta,CurrPrij,TekociObrat) then begin
+      TekocaPrijava := CurrPrij;
+      TekocaValuta:=VodilnaValuta_prm;
+      DlgDodatneStoritve.IzpisDodatnih:=False;
+      DlgDodatneStoritve.Showmodal;
+    end;
+
+    TekocaValuta := Val_save;
+    TekocaPrijava := Prij_save;
+    TekociObrat := Obrat_save;
+  finally
+    DlgDodatneStoritve.Free;
+    DlgDodatneStoritve:=Nil;
+  end;
+end;
+
+procedure TdlgPrijave.podatki1KeyDown(Sender: TObject; var Key: Word;
+  Shift: TShiftState);
+var Naziv,Priimek,Ime,naslov,kraj,rojen,opomba:string;
+    st_gosta : double;
+    drz_id:integer;
+    spo,Dokum:string;
+    ok:boolean;
+
+begin
+  case key of
+    VK_F2 : if not HIT_GOST_prm then begin
+              Key:=0;
+              if ListaVsehGostov(st_gosta,Naziv,naslov,kraj,rojen,opomba,drz_id,spo) then
+              if PodatkiGosta(st_gosta,Naziv,Priimek,Ime,naslov,kraj,rojen,opomba,drz_id,spo,Dokum) then begin
+                dmPrijave.tblPrijaveGOST_ID.Value:=st_gosta;
+                podatki1.text:=naziv;
+                Edit1.Text:=Priimek;
+                Edit2.Text:=Ime;
+                if Recepcija_prm='HIT' then begin
+                  Podatki2.text:=Naslov + ' - ' +Kraj;
+                  Podatki3.text:=Dokum;
+                  Podatki4.text:=Rojen;
+                end
+                else begin
+                  Podatki2.text:=Naslov;
+                  Podatki3.text:=Kraj;
+                  Podatki4.text:=Rojen;
+                end;
+                Podatki5.text:=opomba;
+                PrikazCRM(dmPrijave.tblPrijaveGost_id.Value);
+                DrzavaId:=drz_id;
+                TekociSpol:=spo;
+                if AliJeGostPrijavljen then gost:='---'
+                else begin
+                  gost:=Podatki1.text;
+                  activecontrol:=REZERVACIJA_ID;
+                end;
+              end;
+              Podatki1.selectall;
+            end;
+    VK_F4 : begin
+              PopravljanjePodatkovGosta;
+
+            end;
+    VK_F6 : begin
+              PopravljanjePodatkovGostaHIT;
+
+            end;
+    VK_F5 : begin
+              PrikazVsebineGosta;
+
+            end;
+    VK_F7 : begin
+              lblF7Click(self);
+
+            end;
+    VK_F3 : begin
+              SpeedButton1Click(self);
+            end;
+  end;
+end;
+
+
+procedure TdlgPrijave.pnlImeEnter(Sender: TObject);
+var Nivo : string;
+    Stanje : double;
+begin
+  lblF4.Visible := true;
+  lblF5.Visible := dmPrijave.tblPrijaveGost_id.Value<>0;
+//  lblF7.Visible := SAVA_Tocka_prm AND (dmPrijave.tblPrijaveGost_id.Value<>0) AND JeCRM_Gost(dmPrijave.tblPrijaveGost_id.Value, Nivo, Stanje);
+                   //(Recepcija_prm='HIT') AND (dmPrijave.tblPrijaveGost_id.Value<>0);
+
+  Ftestiraj := True;
+  SpeedButton1.enabled:=True;
+  {if not(gost='---') then gost:=Podatki1.text;}
+  if (gost='---') OR (IzbraniNazivGosta<>'') then begin
+    gost:='---';
+    {IzbraniNazivGosta := '';}
+  end
+  else
+    gost:=Podatki1.text;
+end;
+
+procedure TdlgPrijave.pnlImeExit(Sender: TObject);
+var st_gosta : double;
+    drzava:LongInt;
+    Naziv,Priimek,Ime,naslov,kraj,rojen,opomba,spol_g,Dokum:string;
+    jezik,valuta:integer;
+
+  procedure ObdelajPopust;
+  var Soba,err,Vrednost:integer;
+      Tip,status,nadstropje:integer;
+      Lega : string;
+  begin
+    Val(Prostor_id.text,Soba,err);
+    if err=0 then begin
+      if not SobaObstaja(TekociObrat,0,Soba,Tip,status,nadstropje,Lega) then begin
+        Soba := 0; Tip := 0;
+      end;
+    end
+    else begin
+      Soba := 0; Tip := 0;
+    end;
+
+    {PostaviOtroskiPopust(true);}
+    Kontrola_DodLezezisce_PostaviPopust(Tip,Soba);
+
+    Val(Storitev_id.text,Vrednost,err);
+    if err=0 then
+      PostaviDajatve(true, Vrednost,Storitev_ai);
+  end;
+
+  procedure PreveriGostaIzPredpriprave;
+  var
+    Soba,Tip,status,nadstropje:integer;
+    Lega : string;
+    st_gosta : double;
+    Skupina_id,Prostorid, RezId,DolId : LongInt;
+    Datpri,Datodh : TDateTime;
+    Naziv : string;
+  begin
+    dmsql.query('select KART_AI,PROSTOR_ID,DAT_PRI,DAT_ODH,PLACNIK_ID,REZERVACIJA_ID,DOLOCILO_ID from KARTPRIJ '+
+                'where IMEGOSTA like ''%'+DvaApostrofa(Podatki1.text)+'%'''+
+                 ' and OBRAT_ID = '+IntToStr(TekociObrat)+
+                 ' and TIP_KART=''P''','DBRECEPC');
+    if (not dmsql.Prazno) then begin
+      FKart_ai  := dmsql.sql.fieldbyname('KART_AI').AsInteger;
+      RezId     := dmsql.sql.fieldbyname('REZERVACIJA_ID').AsInteger;
+      DolId     := dmsql.sql.fieldbyname('DOLOCILO_ID').AsInteger;
+      Skupina_id:= dmsql.sql.fieldbyname('PLACNIK_ID').AsInteger;
+      Datpri    := dmsql.sql.fieldbyname('DAT_PRI').AsDateTime;
+      Datodh    := dmsql.sql.fieldbyname('DAT_ODH').AsDateTime;
+      Prostorid := dmsql.sql.fieldbyname('PROSTOR_ID').AsInteger;
+    end
+
+    else if dmPrijave.tblPrijaveGost_id.Value <> 0 then begin
+      dmsql.query('select KART_AI,PROSTOR_ID,DAT_PRI,DAT_ODH,PLACNIK_ID,REZERVACIJA_ID,DOLOCILO_ID from KARTPRIJ '+
+                  'where PRIJAVA_ID = '+FloatToStr(dmPrijave.tblPrijaveGost_id.Value)+
+                   ' and OBRAT_ID = '+IntToStr(TekociObrat)+
+                   ' and TIP_KART=''P''','DBRECEPC');
+      if (not dmsql.Prazno) then begin
+        FKart_ai  := dmsql.sql.fieldbyname('KART_AI').AsInteger;
+        RezId     := dmsql.sql.fieldbyname('REZERVACIJA_ID').AsInteger;
+        DolId     := dmsql.sql.fieldbyname('DOLOCILO_ID').AsInteger;
+        Skupina_id:= dmsql.sql.fieldbyname('PLACNIK_ID').AsInteger;
+        Datpri    := dmsql.sql.fieldbyname('DAT_PRI').AsDateTime;
+        Datodh    := dmsql.sql.fieldbyname('DAT_ODH').AsDateTime;
+        Prostorid := dmsql.sql.fieldbyname('PROSTOR_ID').AsInteger;
+      end;
+    end;
+
+    if (FKart_ai = 0) AND (dmPrijave.tblPrijaveREZERVACIJA_ID.asinteger <> 0) then begin
+      dmsql.query('select count(1) as CNT from KARTPRIJ '+
+                  'where REZERVACIJA_ID = '+IntToStr(dmPrijave.tblPrijaveREZERVACIJA_ID.asinteger)+
+                   ' and DOLOCILO_ID = '+IntToStr(dmPrijave.tblPrijavePOSTAVKA_ID.asinteger)+
+                   ' and OBRAT_ID = '+IntToStr(TekociObrat)+
+                   ' and TIP_KART=''P''','DBRECEPC');
+      if (not dmsql.Prazno) AND (dmsql.sql.fieldbyname('CNT').AsInteger = 1) then begin
+        dmsql.query('select KART_AI,PROSTOR_ID,DAT_PRI,DAT_ODH,PLACNIK_ID,REZERVACIJA_ID,DOLOCILO_ID from KARTPRIJ '+
+                    'where REZERVACIJA_ID = '+IntToStr(dmPrijave.tblPrijaveREZERVACIJA_ID.asinteger)+
+                     ' and DOLOCILO_ID = '+IntToStr(dmPrijave.tblPrijavePOSTAVKA_ID.asinteger)+
+                     ' and OBRAT_ID = '+IntToStr(TekociObrat)+
+                     ' and TIP_KART=''P''','DBRECEPC');
+        if (not dmsql.Prazno) then begin
+          FKart_ai  := dmsql.sql.fieldbyname('KART_AI').AsInteger;
+          RezId     := dmsql.sql.fieldbyname('REZERVACIJA_ID').AsInteger;
+          DolId     := dmsql.sql.fieldbyname('DOLOCILO_ID').AsInteger;
+          Skupina_id:= dmsql.sql.fieldbyname('PLACNIK_ID').AsInteger;
+          Datpri    := dmsql.sql.fieldbyname('DAT_PRI').AsDateTime;
+          Datodh    := dmsql.sql.fieldbyname('DAT_ODH').AsDateTime;
+          Prostorid := dmsql.sql.fieldbyname('PROSTOR_ID').AsInteger;
+        end;
+      end
+      else if (not dmsql.Prazno) AND (dmsql.sql.fieldbyname('CNT').AsInteger > 1) then begin
+        { izbira iz liste }
+        IzbiraPredPripravePrekoGosta(TekociObrat,
+                                     dmPrijave.tblPrijaveREZERVACIJA_ID.asinteger,
+                                     dmPrijave.tblPrijavePOSTAVKA_ID.asinteger, 0,
+                                     FKart_ai,st_gosta,Naziv,Skupina_id,Prostorid,Datpri,Datodh,RezId,DolId);
+      end;
+    end;
+
+
+    if FKart_ai <> 0 then begin
+      IzbranKart_ai := FKart_ai;
+      if dmPrijave.tblPrijaveREZERVACIJA_ID.asinteger=0 then begin
+        dmPrijave.tblPrijaveREZERVACIJA_ID.asinteger := RezId;
+        dmPrijave.tblPrijavePOSTAVKA_ID.asinteger := DolId;
+        dmPrijave.tblPrijaveSKUPINA_ID.Asinteger := Skupina_id;
+      end;
+
+      {dmPrijave.tblPrijaveDAT_PRI.AsDateTime:=Datpri;}
+      dmPrijave.tblPrijaveDAT_ODH.AsDateTime:=DatOdh;
+      {TekociPrihod := dmPrijave.tblPrijaveDAT_PRI.value;}
+      TekociOdhod  := dmPrijave.tblPrijaveDAT_ODH.value;
+
+      if (PROSTOR_ID.text = '') OR (izbranasoba<>ProstorId) then begin
+        Soba := ProstorId;
+        if SobaObstaja(TekociObrat,0,Soba, tip,status,nadstropje,Lega) then begin
+          Tip_prostor_id.text:=inttostr(tip);
+          Tipprostora.text:=NazivTipaSobe(tip);
+        end;
+        PROSTOR_ID.text:=inttostr(Soba);
+        izbranasoba := Soba;
+      end;
+
+    end;
+  end;
+
+begin
+  lblF4.Visible := false;
+  lblF5.Visible := false;
+//  lblF7.Visible := false;
+
+  if (not FTestiraj)or(activecontrol=btnCancel) then Exit;
+
+  if (Trim(podatki1.text)='') {OR HIT_GOST_prm} then begin
+    pomocInsertaGosta;
+    if gost='---' then exit;
+    if AliJeGostPrijavljen then begin
+      gost:='---'; exit;
+    end
+    else
+      gost:=Podatki1.text;
+  end
+  else if not(podatki1.text=gost) then begin
+    Naziv:=Trim(Podatki1.text);
+    Priimek:=Trim(Edit1.Text);
+    Ime:=Trim(Edit2.Text);
+    if dmGosti.PrikaziGosta(Naziv,Priimek,Ime,st_gosta,drzava,naslov,kraj,rojen,opomba,spol_g,Dokum) then begin
+      dmPrijave.tblPrijaveGost_id.Value:=st_gosta;
+      Podatki1.text:=Naziv;
+      Edit1.Text:=Priimek;
+      Edit2.Text:=Ime;
+      if Recepcija_prm='HIT' then begin
+        Podatki2.text:=Naslov + ' - ' +Kraj;
+        Podatki3.text:=Dokum;
+        Podatki4.text:=Rojen;
+      end
+      else begin
+        Podatki2.text:=Naslov;
+        Podatki3.text:=Kraj;
+        Podatki4.text:=Rojen;
+      end;
+      Podatki5.text:=Opomba;
+      PrikazCRM(dmPrijave.tblPrijaveGost_id.Value);
+      DrzavaId:=drzava;
+      TekociSpol:=spol_g;
+      if AliJeGostPrijavljen then begin
+        gost:='---'; exit;
+      end
+      else
+        gost:=Podatki1.text;
+
+    end
+    else if (not HitraPrijava_prm) then begin
+      pomocInsertaGosta;
+      if gost='---' then exit;
+      if AliJeGostPrijavljen then begin
+        gost:='---'; exit;
+      end
+      else
+        gost:=Podatki1.text;
+    end
+    else begin
+      dmPrijave.tblPrijaveGost_id.Value:=0;
+      Podatki1.text:=Naziv;
+      Edit1.Text:=Priimek;
+      Edit2.Text:=Ime;
+      Podatki2.text:='';
+      Podatki3.text:='';
+      Podatki4.text:='';
+      Podatki5.text:='';
+      PrikazCRM(0);
+      DrzavaId:=Drz_id_rez;
+      DlgSpoli.Top := dlgPrijave.Top + Panel1.Height + podatki1.Top + podatki1.Height + 30;
+      DlgSpoli.Left := dlgPrijave.Left + Panel4.Width;
+      DlgSpoli.Oblika := 0;
+      if DlgSpoli.showmodal=mrOK then begin
+        gost:=Podatki1.text;
+        Podatki4.text:=DateToStr(DatRojen) + ' ' + KrajRojen;
+      end
+      else begin
+        gost := '---';
+        if Priimek__Ime_prm then begin
+          ActiveControl := Edit1;
+          Edit1.SelectAll;
+        end
+        else begin
+          ActiveControl:=Podatki1;
+          Podatki1.SelectAll;
+        end;
+        Exit;
+      end;
+    end;
+  end;
+
+  if IzbranaSoba<>-9999 then begin
+    NazivDrzave(DrzavaID,jezik,valuta);
+    if DefValuta_prm <> 0 then
+      TekocaValuta := DefValuta_prm
+    else
+      TekocaValuta:=valuta;
+    if ValutaDajatveSIT_prm then
+      TekocaValutaTT := VodilnaValuta_prm
+    else
+      TekocaValutaTT := TekocaValuta;
+    Valuta_id.text:=inttostr(TekocaValuta);
+    jezikovna_skupina.text:=inttostr(jezik);
+  end;
+  SpeedButton1.enabled:=False;
+
+  if (PisiMetra_prm OR PisiVCVision_prm OR PisiInhova_prm OR PisiDataPan_prm OR PisiProTrade_prm OR
+      PisiOnity_prm OR PisiGantner_prm OR PisiKonica_prm) AND (FKart_ai=0) AND (not ObvezenGost_prm) then
+    PreveriGostaIzPredpriprave
+  else if (PisiMetra_prm OR PisiVCVision_prm OR PisiInhova_prm OR PisiDataPan_prm OR PisiProTrade_prm OR
+           PisiOnity_prm OR PisiGantner_prm OR PisiKonica_prm) AND (FKart_ai<>0) AND (IzbranGost_id<>0) AND (DmPrijave.TblPrijaveGost_Id.Value<>IzbranGost_id) then
+    FKart_ai:=0;
+
+  ObdelajPopust;
+end;
+
+procedure TdlgPrijave.podatki1Exit(Sender: TObject);
+var
+  Priimek,Ime : string;
+begin
+  if (not FTestiraj)or(ActiveControl=btnCancel) then Exit;
+
+  Podatki1.text := dmGosti.PocistiTekst(Podatki1.text);
+
+  dmGosti.RazbijPiimekImeGosta(Podatki1.text, Priimek,Ime);
+  Edit1.text:=Priimek;
+  Edit2.text:=Ime;
+
+end;
+
+procedure TdlgPrijave.Edit1Exit(Sender: TObject);
+begin
+  if (not FTestiraj)or(ActiveControl=btnCancel) then Exit;
+
+  Edit1.Text := dmGosti.PocistiTekst(Edit1.Text);
+
+  if Edit1.Text = '' then begin
+    pomocInsertaGosta; exit;
+  end
+  else begin
+    Podatki1.text := Trim(Trim(Edit1.Text) + ' ' + Trim(Edit2.Text));
+  end;
+
+end;
+
+procedure TdlgPrijave.Edit2Exit(Sender: TObject);
+begin
+  if (not FTestiraj)or(ActiveControl=btnCancel) then Exit;
+
+  Edit2.Text := dmGosti.PocistiTekst(Edit2.Text);
+
+  Podatki1.text := Trim(Trim(Edit1.Text) + ' ' + Trim(Edit2.Text));
+
+end;
+
+
+procedure TdlgPrijave.SKUPINA_IDExit(Sender: TObject);
+var
+  Tekst : string;
+begin
+  if not FTestiraj then Exit;
+  skupina.text:=NazivPartnerja(dmprijave.tblprijaveskupina_id.asinteger);
+  if(not((skupina_id.text='0')or(skupina_id.text='')))and(skupina.text='')then begin
+    if Prevedi_prm then
+      Tekst := 'Agencija ili grupa ne postoji!'
+    else
+      Tekst := 'Vnešena številka skupine ne obstaja!';
+
+    MessageDlg(PrevedenTekst(Tekst),mtError,[mbOk],0);
+    ActiveControl:=Skupina_id;
+    Skupina_id.SelectAll;
+  end;
+end;
+
+procedure TdlgPrijave.SKUPINA_IDChange(Sender: TObject);
+begin
+  skupina.text:=NazivPartnerja(dmprijave.tblprijaveskupina_id.asinteger);
+end;
+
+procedure TdlgPrijave.SKUPINA_IDKeyDown(Sender: TObject; var Key: Word;
+  Shift: TShiftState);
+var Partner:integer;
+    Naziv:string;
+    OK : boolean;
+begin
+  case key of
+    VK_F2 : begin
+              Key:=0;
+              if ListaPartnerjev(Partner,naziv) then begin
+                DmPrijave.TblPrijaveSkupina_id.AsInteger:=Partner;
+                Skupina.text:=Naziv;
+              end;
+            end;
+    VK_F4 : if NoviKreditor_prm then begin
+              Key:=0;
+              try
+                if frmDodajPartner = nil then begin
+                  frmDodajPartner:=TfrmDodajPartner.create(self);
+                  Prevedi_formo(14, frmDodajPartner);
+                end;
+
+                Partner := DmPrijave.TblPrijaveSkupina_id.AsInteger;
+                if Partner = 0 then
+                  OK := frmDodajPartner.VstaviPartnerja(TekociObrat,TekocaOseba, Partner)
+                else
+                  OK := frmDodajPartner.VsebinaVstaviPartnerja(TekociObrat,TekocaOseba, Partner);
+
+                if OK then
+                  DmPrijave.TblPrijaveSkupina_id.AsInteger:=Partner;
+              finally
+                frmDodajPartner.Free;
+                frmDodajPartner:=Nil;
+              end;
+            end;
+  end;
+end;
+
+procedure TdlgPrijave.Osvezi_AI_IzCenika;
+var
+  Vrednost,err:Integer;
+  OsnCena : Double;
+
+  procedure KontrolaBivanja;
+  var
+    Obrat : Integer;
+  begin
+    Val(Storitev_id.text,Vrednost,err);
+    if err=0 then begin
+
+      Obrat := TekociObrat;
+      if (Recepcija_prm='CATEZ') AND (Storitev_ai <> 0) then begin
+        dmsql.query('select OBRAT_ID from CENIK where CENIK_AI='+IntToStr(Storitev_ai),'DBRECEPC');
+        if (not dmsql.Prazno) AND
+           (dmsql.sql.fieldbyname('OBRAT_ID').AsInteger <> 0) then
+          Obrat := dmsql.sql.fieldbyname('OBRAT_ID').AsInteger;
+      end;
+
+      OsnCena := CenaStoritveNaDan(SifraPogodbe,Obrat,
+                                   3,Vrednost,TekocaValuta,DatumCenika,Storitev_ai);
+      if AgPopust<>0 then
+        OsnCena := OsnCena * (100-AgPopust) / 100;
+      CenaStoritve_B.text:=FormatFloat('##,###,##0.00',OsnCena);
+      ZnizanaCena_B.text:=FormatFloat('##,###,##0.00',CenaBivSPopustom(OsnCena));
+
+      OsnovaBivanja:=OsnovnaCenaBivanja(Storitev_ai,TekocaValuta);
+      DolocisteviloPaketov;
+
+      if Storitev_ai = 0 then begin
+        storitev_id.text := '';
+        Storitev.text := '';
+      end;
+    end;
+  end;
+
+  procedure KontrolaDajatve_1;
+  begin
+    Val(dajatev1_id.text,Vrednost,err);
+    if err=0 then begin
+      Daj1Cena:=CenaStoritveNaDan(IND_CENIK{SifraPogodbe},TekociObrat,
+                                  4,Vrednost,TekocaValutaTT,DatumCenika,Dajatev1_ai);
+      CenaDajatve1.text:=FormatFloat('##,###,##0.00',Daj1Cena);
+
+      if Dajatev1_ai = 0 then begin
+        dajatev1_id.text := '';
+        Dajatev1.text := '';
+      end;
+    end;
+  end;
+
+  procedure KontrolaDajatve_2;
+  begin
+    Val(dajatev2_id.text,Vrednost,err);
+    if err=0 then begin
+      Daj2Cena:=CenaStoritveNaDan(IND_CENIK{SifraPogodbe},TekociObrat,
+                                  4,Vrednost,TekocaValutaTT,DatumCenika,Dajatev2_ai);
+      CenaDajatve2.text:=FormatFloat('##,###,##0.00',Daj2Cena);
+
+      if Dajatev2_ai = 0 then begin
+        dajatev2_id.text := '';
+        Dajatev2.text := '';
+      end;
+    end;
+  end;
+
+begin
+  if storitev_id.text <> '' then
+    KontrolaBivanja;
+
+  if dajatev1_id.text <> '' then
+    KontrolaDajatve_1;
+
+  if dajatev2_id.text <> '' then
+    KontrolaDajatve_2;
+end;
+
+procedure TdlgPrijave.TIP_GOST_IDExit(Sender: TObject);
+var vrstacenik:integer;
+    Tekst : string;
+
+  function PostavljenCenikTP : boolean;
+  var
+    VrstaCenika : Integer;
+  begin
+    Result := false;
+
+    if PrikazCenikov_prm AND (DmPrijave.TblPrijaveTip_program_id.AsInteger<>0) then begin
+      NazivTipaPrograma(DmPrijave.TblPrijaveTip_program_id.AsInteger,VrstaCenika);
+      if VrstaCenika<>0 then begin
+        SifraPogodbe:=VrstaCenika;
+        Postavi_cbPogodbaID;
+        Result := true;
+      end;
+    end;
+  end;
+
+begin
+  if not FTestiraj then Exit;
+  tip_gosta.text:=NazivTipaGostaAktiv(DmPrijave.TblPrijaveTip_gost_id.AsInteger,FNacObrac,vrstacenik);
+  if(tip_gosta.text='')then begin
+    if Prevedi_prm then
+      Tekst := 'Tip gosta ne postoji!'
+    else
+      Tekst := 'Vnešena številka tipa gosta ne obstaja!';
+
+    MessageDlg(PrevedenTekst(Tekst),mtError,[mbOk],0);
+    ActiveControl:=Tip_gost_id;
+    Tip_gost_id.SelectAll;
+  end
+  else if PogodbaRezervacije=False then begin
+    if FNovaPrijava AND (not PostavljenCenikTP) then begin
+      SifraPogodbe:=IND_CENIK-vrstacenik;
+      Postavi_cbPogodbaID;
+    end;
+    Osvezi_AI_IzCenika;
+
+    if Recepcija_prm='KRKA_ZDR' then
+      SpremembaP_TG :=  frmPrijavaTipi.ObdelajTipeGostov(DmPrijave.TblPrijaveTip_gost_id.AsInteger,
+                                                         tip_gosta.text, FNovaPrijava);
+
+  end;
+end;
+
+procedure TdlgPrijave.TIP_GOST_IDChange(Sender: TObject);
+var stevilo,err,vrstacenik:integer;
+begin
+  Val(tip_gost_id.text,stevilo,err);
+  if err=0 then tip_gosta.text:=NazivTipaGostaAktiv(stevilo,FNacObrac,vrstacenik)
+           else tip_gosta.text:='';
+end;
+
+procedure TdlgPrijave.TIP_GOST_IDKeyDown(Sender: TObject; var Key: Word;
+  Shift: TShiftState);
+var sifra:integer;
+    naziv:string;
+begin
+  case key of
+    VK_F2 : begin
+              Key:=0;
+              if ListaTipovGosta(sifra,naziv) then begin
+                DmPrijave.TblPrijaveTip_gost_id.AsInteger:=sifra;
+                Tip_gosta.text:=naziv;
+              end;
+            end;
+  end;
+end;
+
+procedure TdlgPrijave.TIP_PROGRAM_IDChange(Sender: TObject);
+var stevilo,err, VrstaCenika:integer;
+begin
+  Val(tip_program_id.text,stevilo,err);
+  if err=0 then tip_program.text:=NazivTipaProgramaAktiv(DmPrijave.TblPrijaveTip_gost_id.AsInteger, stevilo,VrstaCenika)
+           else tip_program.text:='';
+end;
+
+procedure TdlgPrijave.TIP_PROGRAM_IDExit(Sender: TObject);
+var
+  Tekst : string;
+  VrstaCenika,NObr : integer;
+begin
+  if not FTestiraj then Exit;
+  tip_program.text:=NazivTipaProgramaAktiv(DmPrijave.TblPrijaveTip_gost_id.AsInteger, DmPrijave.TblPrijaveTip_program_id.AsInteger,VrstaCenika);
+  if(tip_program.text='')then begin
+    if Prevedi_prm then
+      Tekst := 'Tip programa ne postoji!'
+    else
+      Tekst := 'Vnešena številka tipa programa ne obstaja!';
+
+    MessageDlg(PrevedenTekst(Tekst),mtError,[mbOk],0);
+    ActiveControl:=Tip_program_id;
+    Tip_program_id.SelectAll;
+  end
+  else if (PogodbaRezervacije=False) OR
+          ( (Recepcija_prm='CATEZ') AND  (SifraPogodbe>MAX_POG_CENIK) ) then begin
+    if (FNovaPrijava AND PrikazCenikov_prm) OR (Recepcija_prm='CATEZ') then begin
+      if VrstaCenika<>0 then
+        SifraPogodbe:=VrstaCenika
+      else begin
+        if NazivTipaGosta(DmPrijave.TblPrijaveTip_gost_id.AsInteger,NObr,VrstaCenika)<>'' then
+          SifraPogodbe:=IND_CENIK-VrstaCenika;
+      end;
+      Postavi_cbPogodbaID;
+    end;
+    Osvezi_AI_IzCenika;
+  end;
+end;
+
+procedure TdlgPrijave.TIP_PROGRAM_IDKeyDown(Sender: TObject; var Key: Word;
+  Shift: TShiftState);
+var sifra:integer;
+    naziv:string;
+begin
+  case key of
+    VK_F2 : begin
+              Key:=0;
+              if ListaTipovProgramov(DmPrijave.TblPrijaveTip_gost_id.AsInteger, sifra,naziv) then begin
+                DmPrijave.TblPrijaveTip_program_id.AsInteger:=sifra;
+                Tip_program.text:=naziv;
+              end;
+            end;
+  end;
+end;
+
+procedure TdlgPrijave.JEZIKOVNA_SKUPINAKeyDown(Sender: TObject;
+  var Key: Word; Shift: TShiftState);
+var sifra:integer;
+    naziv:string;
+begin
+  case key of
+    VK_F2 : begin
+              Key:=0;
+              if ListaJezikovnihSkupin(sifra,naziv) then begin
+                Jezikovna_Skupina.text:=inttostr(sifra);
+                JezikovnaSkupina.text:=naziv;
+              end;
+            end;
+  end;
+end;
+
+procedure TdlgPrijave.JEZIKOVNA_SKUPINAChange(Sender: TObject);
+var stevilo,err:integer;
+begin
+  Val(jezikovna_skupina.text,stevilo,err);
+  if err=0 then JezikovnaSkupina.text:=NazivJezikovneSkupine(stevilo)
+           else JezikovnaSkupina.text:='';
+end;
+
+procedure TdlgPrijave.JEZIKOVNA_SKUPINAExit(Sender: TObject);
+var stevilo,err:integer;
+    Tekst : string;
+begin
+  if not FTestiraj then Exit;
+  Val(jezikovna_skupina.text,stevilo,err);
+  if err=0 then begin
+    JezikovnaSkupina.text:=NazivJezikovneSkupine(stevilo);
+    if(JezikovnaSkupina.text='')then begin
+      if Prevedi_prm then
+        Tekst := 'Birani unos ne postoji!'
+      else
+        Tekst := 'Vnešena številka jezikovne skupine ne obstaja!';
+
+      MessageDlg(PrevedenTekst(Tekst),mtError,[mbOk],0);
+      ActiveControl:=Jezikovna_Skupina;
+      Jezikovna_Skupina.SelectAll;
+    end;
+  end else begin
+      if Prevedi_prm then
+        Tekst := 'Birani znaki nisu brojke!'
+      else
+        Tekst := 'Vnešeni znaki niso številke!';
+      MessageDlg(PrevedenTekst(Tekst),mtError,[mbOk],0);
+      ActiveControl:=Jezikovna_Skupina;
+      Jezikovna_Skupina.SelectAll;
+  end;
+end;
+
+procedure TdlgPrijave.VALUTA_IDKeyDown(Sender: TObject; var Key: Word;
+  Shift: TShiftState);
+var sifra:integer;
+    naziv,oznaka:string;
+begin
+  case key of
+    VK_F2 : begin
+              Key:=0;
+              if ListaValut(sifra,naziv,oznaka) then begin
+                Valuta_id.text:=inttostr(sifra);
+                Valuta.text:=naziv;
+                ov1.caption:=oznaka;
+                ov2.caption:=oznaka;
+                ov3.caption:=oznaka;
+                ov4.caption:=oznaka;
+                TekocaValuta:=sifra;
+                if ValutaDajatveSIT_prm then begin
+                  TekocaValutaTT := VodilnaValuta_prm;
+                  ov2.caption:=SIT_str;
+                  ov3.caption:=SIT_str;
+                end
+                else
+                  TekocaValutaTT := TekocaValuta;
+              end;
+            end;
+  end;
+end;
+
+procedure TdlgPrijave.VALUTA_IDExit(Sender: TObject);
+var stevilo,err:integer;
+    Tekst,oznaka:string;
+begin
+  if not FTestiraj then Exit;
+  Val(Valuta_id.text,stevilo,err);
+  if err=0 then begin
+    Valuta.text:=NazivValute(stevilo,oznaka);
+    if(Valuta.text='')then begin
+      if Prevedi_prm then
+        Tekst := 'Birani unos ne postoji!'
+      else
+        Tekst := 'Vnešena številka valute ne obstaja!';
+
+      MessageDlg(PrevedenTekst(Tekst),mtError,[mbOk],0);
+      ActiveControl:=Valuta_id;
+      Valuta_id.SelectAll;
+    end else begin
+      TekocaValuta:=stevilo;
+      ov1.caption:=oznaka;
+      ov4.caption:=oznaka;
+    {  ov2.caption:=oznaka;
+      ov3.caption:=oznaka;
+      if ValutaDajatveSIT_prm then begin
+        TekocaValutaTT := VodilnaValuta_prm;
+        ov2.caption:=SIT_str;
+        ov3.caption:=SIT_str;
+      end
+      else
+        TekocaValutaTT := TekocaValuta;  !!!!!!}
+    end;
+  end else begin
+      if Prevedi_prm then
+        Tekst := 'Birani znaki nisu brojke!'
+      else
+        Tekst := 'Vnešeni znaki niso številke!';
+      MessageDlg(PrevedenTekst(Tekst),mtError,[mbOk],0);
+      ActiveControl:=Valuta_id;
+      Valuta_id.SelectAll;
+  end;
+end;
+
+procedure TdlgPrijave.VALUTA_IDChange(Sender: TObject);
+var stevilo,err:integer;
+    oznaka:string;
+begin
+  Storitev_id.text:='';
+  Dajatev1_id.text:='';
+  Dajatev2_id.text:='';
+  Val(Valuta_id.text,stevilo,err);
+  if err=0 then begin
+    Valuta.text:=NazivValute(stevilo,oznaka);
+    if not(Valuta.text='')then begin
+      ov1.caption:=oznaka;
+      ov2.caption:=oznaka;
+      ov3.caption:=oznaka;
+      ov4.caption:=oznaka;
+      TekocaValuta:=stevilo;
+      if ValutaDajatveSIT_prm then begin
+        TekocaValutaTT := VodilnaValuta_prm;
+        ov2.caption:=SIT_str;
+        ov3.caption:=SIT_str;
+      end
+      else
+        TekocaValutaTT := TekocaValuta;
+    end;
+  end else Valuta.text:='';
+end;
+
+procedure TdlgPrijave.PredlagajCenik(Tip:integer);
+var
+  Kat : integer;
+begin
+  if CenikKategorija_prm AND
+    ( (dmPrijave.TblPrijaveREZERVACIJA_ID.asinteger=0) OR
+      ((dmPrijave.TblPrijaveREZERVACIJA_ID.asinteger<>0) AND (Storitev_id.text = '')) ) then begin
+
+    Kat := KategorijaTipaProstora(0,0,Tip);
+
+    try
+      dmsql.Query(KonvertSQL.Prevedi_SQL(
+                  'select VRSTA_CENIKA.CENIK_ID, VRSTA_CENIKA.NAZIV '+
+                   ' from VRSTA_CENIKA,VRSTA_CENIKA_OBRAT '+
+                  ' where VRSTA_CENIKA.VRSTA < 2 '+
+                    ' and VRSTA_CENIKA.REC_ZDR = 1 '+
+                    ' and VRSTA_CENIKA.CENIK_ID = VRSTA_CENIKA_OBRAT.CENIK_ID '+
+                    ' and VRSTA_CENIKA_OBRAT.OBRAT_ID = ' + inttostr(TekociObrat) +
+                    ' and decode(VRSTA_CENIKA_OBRAT.KATEGORIJA_ID,0,'+inttostr(Kat)+',VRSTA_CENIKA_OBRAT.KATEGORIJA_ID) = '+inttostr(Kat)),'dbRecepc');
+
+      if (not dmsql.Prazno) AND (dmSQL.sql.fieldbyname('CENIK_ID').AsInteger <> 0) then begin
+        sifrapogodbe:=dmSQL.sql.fieldbyname('CENIK_ID').AsInteger;
+        Postavi_cbPogodbaID;
+      end;
+    except
+    end;
+  end;
+end;
+
+procedure TdlgPrijave.PreveriCenik_kategorija;
+var
+  Kat,Tip,err : integer;
+  Tekst : string;
+begin
+  if CenikKategorija_prm then begin
+
+    Val(Tip_prostor_id.text,Tip,err);
+    Kat := KategorijaTipaProstora(0,0,Tip);
+
+    try
+      dmsql.Query(KonvertSQL.Prevedi_SQL(
+                  'select VRSTA_CENIKA.CENIK_ID, VRSTA_CENIKA.NAZIV, VRSTA_CENIKA_OBRAT.OBRAT_ID '+
+                   ' from VRSTA_CENIKA,VRSTA_CENIKA_OBRAT '+
+                  ' where VRSTA_CENIKA.VRSTA < 2 '+
+                    ' and VRSTA_CENIKA.REC_ZDR = 1 '+
+                    ' and VRSTA_CENIKA.CENIK_ID = ' + inttostr(sifrapogodbe) +
+                    ' and VRSTA_CENIKA.CENIK_ID = VRSTA_CENIKA_OBRAT.CENIK_ID(+) '+
+                    ' and nvl(VRSTA_CENIKA_OBRAT.OBRAT_ID,'+inttostr(TekociObrat)+') = '+inttostr(TekociObrat) +
+                    ' and decode(nvl(VRSTA_CENIKA_OBRAT.KATEGORIJA_ID,0),0,'+inttostr(Kat)+',VRSTA_CENIKA_OBRAT.KATEGORIJA_ID) = '+inttostr(Kat)),'dbRecepc');
+
+      {if (not dmsql.Prazno) AND (dmSQL.sql.fieldbyname('CENIK_ID').AsInteger <> 0) AND
+         (sifrapogodbe <> dmSQL.sql.fieldbyname('CENIK_ID').AsInteger) AND
+         (dmSQL.sql.fieldbyname('OBRAT_ID').Value <> null) then begin}
+      if (dmsql.Prazno) OR (dmSQL.sql.fieldbyname('CENIK_ID').AsInteger <> sifrapogodbe) then begin
+
+        if Prevedi_prm then
+          Tekst := 'Vrsta cenika ni skladna s kategorija objekta!'
+        else
+          Tekst := 'Vrsta cenika ni skladna s kategorijo objekta!';
+
+        MessageDlg(PrevedenTekst(Tekst),mtError,[mbOk],0);
+
+      end;
+    except
+    end;
+  end;
+end;
+
+procedure TdlgPrijave.TIP_PROSTOR_IDChange(Sender: TObject);
+var stevilo,err:integer;
+begin
+  Prostor_id.text:='';
+  Val(Tip_prostor_id.text,stevilo,err);
+  if err=0 then Tipprostora.text:=NazivTipaSobe(stevilo)
+           else TipProstora.text:='';
+end;
+
+procedure TdlgPrijave.TIP_PROSTOR_IDExit(Sender: TObject);
+var stevilo,err:integer;
+    Tekst : string;
+begin
+  if not FTestiraj then Exit;
+  if not(Tip_prostor_id.text='') then begin
+    Val(Tip_prostor_id.text,stevilo,err);
+    if err=0 then begin
+      Tipprostora.text:=NazivTipaSobe(stevilo);
+      if(Tipprostora.text='')then begin
+        if Prevedi_prm then
+          Tekst := 'Tip soba ne postoji!'
+        else
+          Tekst := 'Vnešena številka tipa prostora ne obstaja!';
+
+        MessageDlg(PrevedenTekst(Tekst),mtError,[mbOk],0);
+        ActiveControl:=Tip_prostor_id;
+        Tip_prostor_id.SelectAll;
+      end;
+    end else begin
+      if Prevedi_prm then
+        Tekst := 'Birani znaki nisu brojke!'
+      else
+        Tekst := 'Vnešeni znaki niso številke!';
+      MessageDlg(PrevedenTekst(Tekst),mtError,[mbOk],0);
+      ActiveControl:=Tip_prostor_id;
+      Tip_prostor_id.SelectAll;
+    end;
+
+    if FNovaPrijava AND (ActiveControl<>Tip_prostor_id) then
+      PredlagajCenik(stevilo);
+
+  end;
+end;
+
+procedure TdlgPrijave.TIP_PROSTOR_IDKeyDown(Sender: TObject; var Key: Word;
+  Shift: TShiftState);
+var sifra:integer;
+    naziv:string;
+begin
+  case key of
+    VK_F2 : begin
+              Key:=0;
+              if ListaTipovSob(tekociobrat,0,sifra,naziv) then begin
+                Tip_Prostor_id.text:=inttostr(sifra);
+                Tipprostora.text:=naziv;
+              end;
+            end;
+  end;
+end;
+
+procedure TdlgPrijave.PROSTOR_IDKeyDown(Sender: TObject; var Key: Word;
+  Shift: TShiftState);
+var Soba,Tip,status,err:integer;
+    st_gosta : double;
+    prijavaId:integer;
+    naziv,naslov,kraj,rojen,opomba:string;
+begin
+  case key of
+    VK_F2 : begin
+              Key:=0;
+              if tip_prostor_id.text='' then begin
+                if ListaVsehSob(tekociobrat,0,Soba,Tip,status) then Prostor_id.text:=inttostr(Soba);
+              end else begin
+                val(tip_prostor_id.text,tip,err);
+                if ListaSobTipa(Tekociobrat,0,tip,Soba,status) then Prostor_id.text:=inttostr(Soba);
+               end;
+            end;
+    VK_F3 : begin
+              Key:=0;
+              if ListaVsehSob(tekociobrat,0,Soba,Tip,status) then Prostor_id.text:=inttostr(Soba);
+            end;
+    VK_F4 : begin
+              if dmPrijave.tblPrijaveREZERVACIJA_ID.asinteger>0 then
+                if ListaRezerviranihSob(dmPrijave.tblPrijaveREZERVACIJA_ID.asinteger,dmPrijave.tblPrijavePOSTAVKA_ID.asinteger,soba,tip) then Prostor_id.text:=inttostr(Soba);
+            end;
+    VK_F5 : begin
+              val(prostor_id.text,soba,err);
+              if err=0 then ListaGostovVSobi(Tekociobrat,Soba,st_gosta,naziv,naslov,kraj,rojen,opomba,prijavaID);
+            end;
+  end;
+end;
+
+function Priselitev(tip,soba:integer):boolean;
+var
+  Napaka, Prosto_L,KolikoR,KolikoP : LongInt;
+  StatusS, M_Z : integer;
+  Tekst : string;
+  OdDatuma : TDateTime;
+
+  function SobaJeNeuporabne : boolean;
+  begin
+    Result := false;
+
+    try
+      dmSQL.Query('select PROSTOR_ID from PROSTOR ' +
+                   'where PROSTOR_ID = '+IntToStr(Soba) +
+                    ' and OBRAT_ID = '+IntToStr(TekociObrat) +
+                    ' and STATUS_N = 3 '+
+                    ' and DAT_NEUPORAB_OD < '+FormatSQLDate(TekociOdhod) +
+                    ' and DAT_NEUPORAB_DO > '+FormatSQLDate(TekociPrihod),'dbRecepc');
+
+      Result := (not dmSQL.Prazno) AND
+                (dmSQL.SQL.FieldByName('PROSTOR_ID').AsInteger = Soba);
+
+    except
+    end;
+  end;
+
+begin
+  M_Z:=SifraSpola;
+  StatusS := StatusSobe(tekociObrat,0,soba);
+
+  if StatusS = 1 then begin
+    Result:=True;
+    if dlgPrijave.FNovaPrijava OR (dlgPrijave.PrvaSoba<>soba) then begin
+
+      dmsql.query('select GOST.NAZIV from PREMESTITEV,PRIJAVA,GOST '+
+                  'where PREMESTITEV.PRIJAVA_ID = PRIJAVA.PRIJAVA_ID '+
+                   ' and PREMESTITEV.OBRAT_ID = PRIJAVA.OBRAT_ID '+
+                   ' and PRIJAVA.GOST_ID = GOST.GOST_ID '+
+                   ' and PREMESTITEV.OBRAT_ID = '+IntToStr(TekociObrat) +
+                   ' and PREMESTITEV.VRSTA_STORITVE = 3 '+
+                   ' and PREMESTITEV.PRIJAVLJEN = '+#39+'D'+#39+
+                   ' and PREMESTITEV.STATUS = '+#39+'A'+#39+
+                   ' and PREMESTITEV.PROSTOR_ID = '+IntToStr(Soba) +
+                   ' order by PREMESTITEV.PRIJAVA_ID','DBRECEPC');
+      if (not dmsql.Prazno) AND
+         (dmsql.sql.fieldbyname('NAZIV').AsString <> '') then begin
+        if Prevedi_prm then
+          Tekst := PrevedenTekst('U sobi je gost  " ')+dmsql.sql.fieldbyname('NAZIV').AsString+PrevedenTekst(' " !  Dali dodam gosta?')
+        else
+          Tekst := PrevedenTekst('V sobi je gost  " ')+dmsql.sql.fieldbyname('NAZIV').AsString+PrevedenTekst(' " !  Priselitev?');
+      end
+      else begin
+        if Prevedi_prm then
+          Tekst := PrevedenTekst('Soba nije slobodna!  Dali dodam gosta?')
+        else
+          Tekst := PrevedenTekst('Soba ni prazna!  Priselitev?');
+      end;
+
+      if MessageDlg(Tekst,mtConfirmation,[mbYes,mbNo],0)=mrYes then
+        Result:=True
+      else
+        Result:=False;
+    end;
+
+    if SobaJeNeuporabne then begin
+      if Prevedi_prm then
+        Tekst := 'Soba je neupotrebljiva! '
+      else
+        Tekst := 'Soba je neuporabna! ';
+
+      MessageDlg(PrevedenTekst(Tekst),mtError,[mbOk],0);
+      Result:=False;
+    end;
+
+    if Result AND (not dlgPrijave.FNovaPrijava) then begin
+{------------------------------------------------------------
+select GOST.NAZIV,PRIJAVA.DAT_PRI,PRIJAVA.DAT_ODH from PREMESTITEV,PRIJAVA,GOST
+                  where PREMESTITEV.PRIJAVA_ID = PRIJAVA.PRIJAVA_ID
+                    and PREMESTITEV.OBRAT_ID = PRIJAVA.OBRAT_ID
+                    and PRIJAVA.GOST_ID = GOST.GOST_ID
+                    and PREMESTITEV.OBRAT_ID = 1001011
+                    and PREMESTITEV.VRSTA_STORITVE = 3
+                    and PREMESTITEV.PRIJAVLJEN ='D'
+                    and PREMESTITEV.STATUS = 'A'
+                    and PREMESTITEV.PROSTOR_ID = 1120
+					and PREMESTITEV.DAT_KON >= to_date('18.02.2003','dd.mm.yyyy')
+                   order by PREMESTITEV.PRIJAVA_ID
+---------------------------------------------------------------                   }
+      dmsql.query('select PREMESTITEV.DAT_KON from PREMESTITEV '+
+                  'where PREMESTITEV.OBRAT_ID = '+IntToStr(TekociObrat) +
+                   ' and PREMESTITEV.VRSTA_STORITVE = 3 '+
+                   ' and PREMESTITEV.PRIJAVLJEN = '+#39+'D'+#39+
+                   ' and PREMESTITEV.STATUS = '+#39+'A'+#39+
+                   ' and PREMESTITEV.DAT_KON > '+FormatSQLDate(Date) +
+                   ' and PREMESTITEV.PROSTOR_ID = '+IntToStr(Soba) +
+                   ' order by PREMESTITEV.DAT_KON DESC','DBRECEPC');
+      if (dmsql.Prazno) OR
+         (dmsql.sql.fieldbyname('DAT_KON').AsDateTime < TekociOdhod) then begin
+
+        if dmsql.sql.fieldbyname('DAT_KON').AsDateTime > TekociPrihod then
+          OdDatuma := dmsql.sql.fieldbyname('DAT_KON').AsDateTime
+        else
+          OdDatuma := TekociPrihod;
+
+        Result := Invert_Prosto(TekociObrat,0,Tip,Soba,
+                                {TekociPrihod}OdDatuma,TekociOdhod,
+                                0, { operacija zasedanja }
+                                1, { koliko oseb }
+                                M_Z,
+                                Napaka, Prosto_L);
+      end;
+    end;
+
+  end
+
+  else if (StatusS = 3) OR SobaJeNeuporabne then begin
+    if Prevedi_prm then
+      Tekst := 'Soba je neupotrebljiva! '
+    else
+      Tekst := 'Soba je neuporabna! ';
+
+    MessageDlg(PrevedenTekst(Tekst),mtError,[mbOk],0);
+    Result:=False;
+  end
+
+  else begin
+    Result:=True;
+
+    if StatusS = 2 then begin
+      if Prevedi_prm then
+        Tekst := 'Soba nije oèišèena! Prijava gosta?'
+      else
+        Tekst := 'Soba ni oèišèena! Prijava gosta?';
+
+      if MessageDlg(PrevedenTekst(Tekst),mtConfirmation,[mbYes,mbNo],0)=mrYes then
+        Result:=True
+      else
+        Result:=False;
+    end;
+
+    if Result then   { RezervacijaSobe}
+      if Soba <> dlgPrijave.RezervacijaSobe then
+        Result := Invert_Prosto(TekociObrat,0,Tip,Soba,
+                                TekociPrihod,TekociOdhod,
+                                0, { operacija zasedanja }
+                                1, { koliko oseb }
+                                M_Z,
+                                Napaka, Prosto_L);
+  end;
+
+  if Result then
+    dlgPrijave.Kontrola_DodLezezisce_PostaviPopust(Tip,Soba);
+
+end;
+
+procedure TdlgPrijave.PROSTOR_IDExit(Sender: TObject);
+var Soba,err:integer;
+    tip,status,nadstropje:integer;
+    Tekst,Lega : string;
+
+  procedure PoisciInPostaviStoritev;
+  var
+    Biv : LongInt;
+  begin
+    try
+      dmSQL.Query('SELECT BIVANJE FROM PROSTOR WHERE OBRAT_ID='+inttostr(TekociObrat)+' AND PROSTOR_ID='+inttostr(Soba),'DBRECEPC');
+
+      if (not dmSQL.Prazno) AND
+         (dmSQL.SQL.FieldByName('BIVANJE').AsInteger<>0) then begin
+
+        Biv := dmSQL.SQL.FieldByName('BIVANJE').AsInteger;
+
+        storitev_id.text:=inttostr(Biv);
+        storitev.text:=NazivStoritve(3,Biv);
+
+        OsnovaBivanja := CenaStoritveNaDan(sifrapogodbe,TekociObrat,3,Biv,TekocaValuta,DatumCenika,Storitev_ai);
+
+        CenaStoritve_B.text:=FormatFloat('##,###,##0.00',OsnovaBivanja);
+
+        if (SifPrijavnina_prm<>0) AND (DefoltPrijavnina_prm=1) then
+          cbPrijavnina.ItemIndex := 0;
+      end;
+    except
+    end;
+  end;
+
+begin
+  if not FTestiraj then Exit;
+
+  Val(Prostor_id.text,Soba,err);
+  if (ActiveControl=TIP_PROSTOR_ID) AND ((err<>0) OR (Soba=0)) then Exit;
+
+  if err=0 then begin
+    if SobaObstaja(TekociObrat,0,Soba,tip,status,nadstropje,Lega) then begin
+      LegaSobe.Caption := Lega;
+      if Tip_prostor_id.text='' then begin
+        Tip_prostor_id.text:=inttostr(tip);
+        Tipprostora.text:=NazivTipaSobe(tip);
+        Prostor_id.text:=inttostr(soba);
+        if not Priselitev(tip,soba) then begin
+          ActiveControl:=dlgPrijave.Prostor_id;
+          Prostor_id.SelectAll;
+        end;
+      end else begin
+        if not(Tip_prostor_id.text=inttostr(tip)) then begin
+          if Prevedi_prm then
+            Tekst := 'Tip sobe ne odgovara! Dali odabrem drugi tip sobe?'
+          else
+            Tekst := 'Tip prostora ni ustrezen! Ali doloèim ustrezen tip?';
+
+          if MessageDlg(PrevedenTekst(Tekst),mtConfirmation,[mbYes,mbNo],0)=mrYes then begin
+            Tip_prostor_id.text:=inttostr(tip);
+            Tipprostora.text:=NazivTipaSobe(tip);
+            Prostor_id.text:=inttostr(soba);
+            if not Priselitev(tip,soba) then begin
+              ActiveControl:=dlgPrijave.Prostor_id;
+              Prostor_id.SelectAll;
+            end;
+          end else begin
+            ActiveControl:=Prostor_id;
+            Prostor_id.SelectAll;
+          end;
+        end else if not Priselitev(tip,soba) then begin
+                          ActiveControl:=dlgPrijave.Prostor_id;
+                          Prostor_id.SelectAll;
+                        end;
+      end;
+
+      if FNovaPrijava AND (ActiveControl<>Prostor_id) then
+        PredlagajCenik(tip);
+
+      if FNovaPrijava AND (ActiveControl<>Prostor_id) AND (storitev_id.text='') then
+        PoisciInPostaviStoritev;
+    end
+    else begin
+      if Prevedi_prm then
+        Tekst := 'Broj sobe ne postoji!'
+      else
+        Tekst := 'Vnešena številka prostora ne obstaja!';
+
+      MessageDlg(PrevedenTekst(Tekst),mtError,[mbOk],0);
+      ActiveControl:=Prostor_id;
+      Prostor_id.SelectAll;
+    end;
+  end else begin
+      if Prevedi_prm then
+        Tekst := 'Birani znaki nisu brojke!'
+      else
+        Tekst := 'Vnešeni znaki niso številke!';
+      MessageDlg(PrevedenTekst(Tekst),mtError,[mbOk],0);
+      ActiveControl:=Prostor_id;
+      Prostor_id.SelectAll;
+  end;
+end;
+
+
+function PrivilegijOK : boolean;
+begin
+  Result := true;
+
+  if Prioriteta_prm then begin
+    Result := false;
+
+    if AppGlob.Privilegiji <> '' then
+      Result := AppGlob.Privilegiji[1] = 'X'
+  end;
+end;
+
+procedure TdlgPrijave.FormShow(Sender: TObject);
+begin
+  if grdDodatne.Visible then begin
+    grdDodatne.Cells[1,0] := PrevedenTekst('Šifra');
+    grdDodatne.Cells[2,0] := PrevedenTekst('Storitev');
+    grdDodatne.Cells[3,0] := PrevedenTekst('Kolièina');
+    grdDodatne.Cells[4,0] := PrevedenTekst('Cena');
+    grdDodatne.Cells[5,0] := PrevedenTekst('Znesek');
+    grdDodatne.Cells[6,0] := PrevedenTekst('Valuta');
+    grdDodatne.Cells[7,0] := PrevedenTekst('Oblika');
+    grdDodatne.Cells[8,0] := PrevedenTekst('Naèin obraèuna');
+  end;
+
+  if PrintObrazec_prm then
+    Button1.Caption := PrevedenTekst('Prijavnica');
+
+
+  IdiVen := false;
+
+  if (not ZahtevaDajatve2_prm) AND (SifPrijavnina_prm<>0) then begin
+    Label27.Visible := false;
+    cbPrijavnina.Visible := false;
+  end;
+
+  if PrijavaDodatno_prm then begin
+    Panel8.Visible := FNovaPrijava;
+    grdDodatne.Visible := false;
+
+    if not TipProdKanal_prm then
+      dlgPrijave.Height := 640
+    else
+      dlgPrijave.Height := 666;
+
+    if Prij_Dokument_prm then
+      dlgPrijave.Height := dlgPrijave.Height + 28;
+  end;
+
+  sqlCeniki.Close;
+  sqlCeniki.paramByName('MaxPogCen').AsInteger:=MAX_POG_CENIK;
+  sqlCeniki.paramByName('Obrat').AsInteger:=dmPrijave.tblPrijaveOBRAT_ID.AsInteger;
+  sqlCeniki.paramByName('DatOd').AsDateTime:=dmPrijave.tblPrijaveDAT_PRI.value;
+  sqlCeniki.paramByName('DatDo').AsDateTime:=dmPrijave.tblPrijaveDAT_ODH.value;
+  sqlCeniki.Open;
+
+  FKart_ai := 0;
+  StatusBar.Panels[0].text:=PrevedenTekst('Obrat: ')+TekociNazivObrata;
+  StatusBar.Panels[1].text:=PrevedenTekst('Receptor: ')+TekociNazivOsebe;
+  if FNovaPrijava then begin
+                    Button1.Visible := false;
+                    Panel3.enabled:=True;
+                    Rezervacija_id.enabled:=True;
+                    Dat_pri.enabled:=False;
+                    if KasnejsiPrihod then begin
+                      Dat_pri.enabled:=true;
+                      {dmPrijave.tblPrijave['DAT_PRI'] := null;}
+                    end;
+                    if Prevedi_prm then
+                      prihodOd.Caption:=PrevedenTekst('Dolazak :')
+                    else
+                      prihodOd.Caption:=PrevedenTekst('Prihod :');
+                    SpeedButton1.enabled:=True;
+                    btnOk.Visible := false;
+                    btnOK_vpis.Visible := true;
+                    btnOK_ohrani.Visible := true;
+
+                    if (not ZahtevaDajatve2_prm) AND (SifPrijavnina_prm<>0) then begin
+                      Label27.Visible := true;
+                      Label27.Caption := PrevedenTekst('Prijavnina :');
+                      cbPrijavnina.Visible := true;
+                      cbPrijavnina.ItemIndex := DefoltPrijavnina_prm;
+                    end;
+
+                    zacetek;
+                  end else begin
+              //      if not KasnejsiPrihod then
+              //        KasnejsiPrihod:=Recepcija_prm='DELFIN';
+
+                    Panel3.enabled:=False;
+                    lblF4.Visible := false;
+                    lblF5.Visible := false;
+                    lblF7.Visible := false;
+                    Button1.Visible := HIT_GOST_prm OR PrintObrazec_prm;
+
+             //       Rezervacija_id.enabled:=dlgPrijave.KasnejsiPrihod;
+
+                    Dat_pri.enabled:=True;
+                    if Prevedi_prm then
+                      prihodOd.Caption:=PrevedenTekst('Selidba :')
+                    else
+                      prihodOd.Caption:=PrevedenTekst('Selitev :');
+                    SpeedButton1.enabled:=False;
+                    btnOk.Visible := true;
+                    btnOK_vpis.Visible := false;
+                    btnOK_ohrani.Visible := false;
+
+                    Pripravipremestitev;
+
+                    if izbranasoba=-9 then begin
+                      {dlgPrijave.Refresh;}
+                      PripraviPodatkeOhranitve;
+                      NovaPrijava:=true;
+
+                      if dmprijave.tblprijave.State <> dsBrowse then
+                        dmprijave.tblprijave.Cancel;
+                      dmprijave.tblprijave.insert;
+
+                      Panel3.enabled:=True;
+                      Rezervacija_id.enabled:=True;
+                      Dat_pri.enabled:=False;
+                      if Prevedi_prm then
+                        prihodOd.Caption:=PrevedenTekst('Dolazak :')
+                      else
+                        prihodOd.Caption:=PrevedenTekst('Prihod :');
+                      SpeedButton1.enabled:=True;
+                      btnOk.Visible := false;
+                      btnOK_vpis.Visible := true;
+                      btnOK_ohrani.Visible := true;
+
+                      zacetek;
+                    end;
+                  end;
+
+
+  if cbPogodbaID.Visible then
+    cbPogodbaID.Enabled := PrivilegijOK;
+
+  POPUST_ID.ReadOnly := not PrivilegijOK;
+
+
+  if HIT_GOST_prm then begin
+    Edit1.ReadOnly := true;
+    Edit2.ReadOnly := true;
+    podatki1.ReadOnly := true;
+  end;
+end;
+
+procedure TdlgPrijave.STORITEV_IDKeyDown(Sender: TObject; var Key: Word;
+  Shift: TShiftState);
+var vrstastor,stor,ceni_ai,Valuta,TipPr:Longint;
+    cena:Double;
+begin
+  vrstastor := 0; stor := 0;
+  try
+    TipPr:=strtoint(tip_prostor_id.text);
+  except
+    TipPr:=0;
+  end;
+
+  case key of
+    VK_F2 : begin
+              Key:=0;
+              if IzberiStoritevCenika(3,         { 3 - BIVANJE }
+                          SifraPogodbe,
+                          TekociObrat,
+                          TekocaValuta,
+                          TipPr,
+                          DatumCenika,true,
+                          vrstastor,stor,Valuta,ceni_ai,cena) then begin
+                if TekocaValuta<>Valuta then begin
+                  TekocaValuta:=Valuta;
+                  Valuta_id.text := IntToStr(TekocaValuta);
+                end;
+                storitev_id.text:=inttostr(stor);
+                storitev.text:=NazivStoritve_Oblika(3,stor,OblikaPaketa,OdbitekNaDan);
+                Storitev_ai:=ceni_ai;
+                {CenaStoritve_B.text:=FormatFloat('##,###,##0.00',CenaStoritve(ceni_ai,TekocaValuta));}
+                CenaStoritve_B.text:=FormatFloat('##,###,##0.00',Cena);
+                ZnizanaCena_B.text:=FormatFloat('##,###,##0.00',CenaBivSPopustom(Cena));
+                if SkrijPogodbeneCene(SifraPogodbe) then begin
+                  CenaStoritve_B.Visible := false;
+                  ov1.Visible := false;
+                  ZnizanaCena_B.Visible := false;
+                  ov4.Visible := false;
+                end
+                else begin
+                  CenaStoritve_B.Visible := true;
+                  ov1.Visible := true;
+                  PostaviVidnostZnizaneCene;
+                end;
+                OsnovaBivanja:=OsnovnaCenaBivanja(Storitev_ai,TekocaValuta);
+                DolociPostrezbo;
+              end;
+            end;
+  end;
+end;
+
+procedure TdlgPrijave.DAJATEV1_IDKeyDown(Sender: TObject; var Key: Word;
+  Shift: TShiftState);
+var vrstastor,stor,ceni_ai,Valuta:Longint;
+    cena:Double;
+begin
+  vrstastor := 0; stor := 0;
+  case key of
+    VK_F2 : begin
+              Key:=0;
+              if IzberiStoritevCenika(4,         { 4 - DAJATVE }
+                          IND_CENIK{SifraPogodbe},
+                          TekociObrat,
+                          TekocaValutaTT, 0,
+                          DatumCenika,false,
+                          vrstastor,stor,Valuta,ceni_ai,cena) then begin
+
+                dajatev1_id.text:=inttostr(stor);
+                dajatev1.text:=NazivStoritve(4,stor);
+                Dajatev1_ai:=ceni_ai;
+
+                if TekocaValutaTT<>Valuta then begin
+                  TekocaValutaTT:=Valuta;
+                  ov2.caption:=OznakaValute(TekocaValutaTT);
+                  ov3.caption:=ov2.caption;
+                  {if not ValutaDajatveSIT_prm then
+                    Valuta_id.text := IntToStr(TekocaValutaTT);}
+                  Daj1Cena:=CenaStoritve(Dajatev1_ai,TekocaValutaTT);
+                  CenaDajatve1.text:=FormatFloat('##,###,##0.00',Daj1Cena);
+
+                  if dajatev2_id.Text<>''then begin
+                    Daj2Cena:=CenaStoritve(Dajatev2_ai,TekocaValutaTT);
+                    CenaDajatve2.text:=FormatFloat('##,###,##0.00',Daj2Cena);
+                  end;
+                end
+                else begin
+                  Daj1Cena:=CenaStoritve(Dajatev1_ai,TekocaValutaTT);
+                  CenaDajatve1.text:=FormatFloat('##,###,##0.00',Daj1Cena);
+                end;
+              end;
+            end;
+  end;
+end;
+
+procedure TdlgPrijave.DAJATEV2_IDKeyDown(Sender: TObject; var Key: Word;
+  Shift: TShiftState);
+var vrstastor,stor,ceni_ai,Valuta:Longint;
+    cena:Double;
+begin
+  vrstastor := 0; stor := 0;
+  case key of
+    VK_F2 : begin
+              Key:=0;
+              if IzberiStoritevCenika(4,         { 4 - DAJATVE }
+                          IND_CENIK{SifraPogodbe},
+                          TekociObrat,
+                          TekocaValutaTT, 0,
+                          DatumCenika,false,
+                          vrstastor,stor,Valuta,ceni_ai,cena) then begin
+
+                dajatev2_id.text:=inttostr(stor);
+                dajatev2.text:=NazivStoritve(4,stor);
+                Dajatev2_ai:=ceni_ai;
+
+                if TekocaValutaTT<>Valuta then begin
+                  TekocaValutaTT:=Valuta;
+                  ov2.caption:=OznakaValute(TekocaValutaTT);
+                  ov3.caption:=ov2.caption;
+                  {if not ValutaDajatveSIT_prm then
+                    Valuta_id.text := IntToStr(TekocaValuta);}
+                  Daj2Cena:=CenaStoritve(Dajatev2_ai,TekocaValutaTT);
+                  CenaDajatve2.text:=FormatFloat('##,###,##0.00',Daj2Cena);
+
+                  if dajatev1_id.Text<>''then begin
+                    Daj1Cena:=CenaStoritve(Dajatev1_ai,TekocaValutaTT);
+                    CenaDajatve1.text:=FormatFloat('##,###,##0.00',Daj1Cena);
+                  end;
+                end
+                else begin
+                  Daj2Cena:=CenaStoritve(Dajatev2_ai,TekocaValutaTT);
+                  CenaDajatve2.text:=FormatFloat('##,###,##0.00',Daj2Cena);
+                end;
+              end;
+            end;
+  end;
+end;
+
+function NovaPozicija(P_ID : LongInt)  : Integer;
+begin
+  Result := 1;
+  dmSQL.Query('select Max(PREMESTITEV_ID) as POZICIJA from PREMESTITEV'+
+              ' where PRIJAVA_ID='+IntToStr(P_ID), 'DBRECEPC');
+
+  if (not dmSQL.Prazno) AND
+     (dmSQL.SQL.FieldByName('POZICIJA').AsInteger<>0) then
+    Result := dmSQL.SQL.FieldByName('POZICIJA').AsInteger + 1;
+end;
+
+function TdlgPrijave.PoisciOproscenOK : boolean;
+begin
+  Result := false;
+  try
+    if OproscenJeTG_TP_prm = 0 then
+      dmsql.query('SELECT OPROSCEN FROM TIP_GOST WHERE TIP_GOST_ID='+IntToStr(DmPrijave.TblPrijaveTIP_GOST_ID.AsInteger),'DBRECEPC')
+    else
+      dmsql.query('SELECT OPROSCEN FROM TIP_PROGRAM WHERE TIP_PROGRAM_ID='+IntToStr(DmPrijave.TblPrijaveTIP_PROGRAM_ID.AsInteger),'DBRECEPC');
+
+    if not dmsql.Prazno then
+      Result := dmsql.sql.fieldbyname('OPROSCEN').AsString = '1';
+  except
+  end;
+end;
+
+function NacinObracunaStoritve(TG_ID : LongInt) : LongInt;
+begin
+  Result := 0;
+  dmSQL.Query('select TIP_GOST.NAC_OBR_STORITEV from TIP_GOST'+
+              ' where TIP_GOST.TIP_GOST_ID = '+IntToStr(TG_ID), 'DBRECEPC');
+
+  if (not dmSQL.Prazno) then
+    Result := dmSQL.SQL.FieldByName('NAC_OBR_STORITEV').AsInteger;
+end;
+
+function VpisStoritveGostuOK(PrijavaID,ObratID,ObracStor,Vrsta,Storitev,CenikAI : LongInt;
+                             Kolicina, ValutaId : LongInt; CenaStor : Double;
+                             Racun,Izvor,Receptor : LongInt) : boolean;
+var
+  Pozicija : LongInt;
+  Sedaj : TDateTime;
+  CenaStorSIT_str,CenaStorVLT_str : string;
+begin
+  Result := false;
+
+  try
+    Sedaj := Now;
+    if ValutaId=VodilnaValuta_prm then begin
+      str(CenaStor:13:2,CenaStorSIT_str);
+      str(0,CenaStorVLT_str);
+    end
+    else begin
+      str(0,CenaStorSIT_str);
+      str(CenaStor:13:2,CenaStorVLT_str);
+    end;
+    Pozicija := NovaPozicija(PrijavaID);
+
+    dmSQL.Exec('insert into PREMESTITEV '+
+               '(PRIJAVA_ID,PREMESTITEV_ID,OBRAT_ID,STATUS,PRIJAVLJEN,IZPIS_DANE,NAC_OBR_STORITEV,'+
+                'DAT_ZAC,DAT_KON,VRSTA_PROSTORA,VRSTA_STORITVE,STORITEV_ID,CENIK_AI,'+
+                'KOLICINA,VALUTA_ID,CENA_SIT,CENA_VLT,POGODBA_ID,OSEBA_ID,RECEPTOR_ID) '+
+               'values ('+IntToStr(PrijavaID)+','+
+                          IntToStr(Pozicija)+','+
+                          IntToStr(ObratID)+','+
+                          #39+'N'+#39+',' + #39+'D'+#39+',' + '0' +','+
+                          IntToStr(ObracStor)+','+
+                          FormatSQLDateTime(Sedaj)+','+
+                          FormatSQLDateTime(Sedaj)+','+
+                         '0' +','+
+                          IntToStr(Vrsta)+','+
+                          IntToStr(Storitev)+','+
+                          IntToStr(CenikAI)+','+
+                          IntToStr(Kolicina)+','+
+                          IntToStr(ValutaId)+','+
+                          CenaStorSIT_str+','+
+                          CenaStorVLT_str+','+
+                          IntToStr(Racun)+','+
+                          IntToStr(Izvor)+','+
+                          IntToStr(Receptor)+')', 'DBRECEPC');
+    Result := true;
+  except
+  end;
+end;
+
+procedure PrenesiTelefoneGostu(Soba : LongInt);
+var
+  Telefon,Cenik_ai,ObracStor : LongInt;
+  I : Integer;
+begin
+  if (Recepcija_prm<>'ZDR_DOM') OR (dmprijave.tblPrijaveALI_ZASEDA_LEZ.AsString<>'D') then begin
+    Telefon := dmCheckPTT.TelefonVSobi(Soba,TekociObrat);
+
+    if Telefon <> 0 then begin
+
+      with dmPremestitve do begin
+        dsPrenosNPL.DataSet := sqlPTT_Sobe;
+
+        sqlPTT_Sobe.Close;
+        sqlPTT_Sobe.paramByName('Stor').AsInteger := SifraPTT_prm;
+        sqlPTT_Sobe.paramByName('Tele').AsInteger := Telefon;
+        sqlPTT_Sobe.paramByName('Date').AsDateTime := Date;
+        sqlPTT_Sobe.ParamByName('VValuta').AsInteger := VodilnaValuta_prm;
+        sqlPTT_Sobe.ParamByName('Firma').AsInteger := RecpGlob.FirmaObrat;
+        sqlPTT_Sobe.Open;
+
+        if not sqlPTT_Sobe.EOF then begin
+
+          frmPrenos.grdPrenos.Columns[1].width := 88;
+          frmPrenos.grdPrenos.Columns[2].Width := 0;
+          frmPrenos.grdPrenos.Columns[7].Width := 0;
+          if frmPrenos.PotrdiPrenos(2) then begin
+            CenaStoritveNaDan(IND_CENIK,TekociObrat,Dodatne,SifraPTT_prm,VodilnaValuta_prm,DatumCenika, Cenik_ai);
+            ObracStor := NacinObracunaStoritve(dmprijave.tblPrijaveTIP_GOST_ID.AsInteger);
+
+            with frmPrenos.grdPrenos, frmPrenos.grdPrenos.datasource.dataset do begin
+              if SelectedRows.Count > 0 then begin
+                for I:= 0 to SelectedRows.Count-1 do begin
+                  GotoBookmark(TBookmark(SelectedRows.items[i]));
+
+                  VpisStoritveGostuOK(dmprijave.tblPrijavePRIJAVA_ID.AsInteger,TekociObrat,ObracStor,
+                                      Dodatne,SifraPTT_prm,Cenik_ai,
+                                      sqlPTT_Sobe.FieldByName('KOLIKO').AsInteger,
+                                      sqlPTT_Sobe.FieldByName('VALUTA_ID').AsInteger,
+                                      sqlPTT_Sobe.FieldByName('CENA').AsFloat,
+                                      IND_CENIK,TekociObrat,TekocaOseba);
+
+                  dmCheckPTT.OznaciStatusImpulza(sqlPTT_Sobe.FieldByName('CENIK_AI').AsInteger,
+                                                 dmprijave.tblPrijavePRIJAVA_ID.AsInteger);
+                end;
+              end
+              else begin
+                sqlPTT_Sobe.First;
+                while not sqlPTT_Sobe.EOF do begin
+                  VpisStoritveGostuOK(dmprijave.tblPrijavePRIJAVA_ID.AsInteger,TekociObrat,ObracStor,
+                                      Dodatne,SifraPTT_prm,Cenik_ai,
+                                      sqlPTT_Sobe.FieldByName('KOLIKO').AsInteger,
+                                      sqlPTT_Sobe.FieldByName('VALUTA_ID').AsInteger,
+                                      sqlPTT_Sobe.FieldByName('CENA').AsFloat,
+                                      IND_CENIK,TekociObrat,TekocaOseba);
+
+                  dmCheckPTT.OznaciStatusImpulza(sqlPTT_Sobe.FieldByName('CENIK_AI').AsInteger,
+                                                 dmprijave.tblPrijavePRIJAVA_ID.AsInteger);
+
+                  sqlPTT_Sobe.Next;
+                end;
+              end;
+            end;
+
+          end;
+          frmPrenos.grdPrenos.Columns[1].width := 60;
+          frmPrenos.grdPrenos.Columns[2].Width := 60;
+          frmPrenos.grdPrenos.Columns[7].Width := 70;
+        end;
+
+        sqlPTT_Sobe.Close;
+      end;
+
+    end;
+  end;
+end;
+
+procedure PrenesiNeplacaneStorGosta;
+var
+  Pozicija,ObracStor : LongInt;
+  I : Integer;
+begin
+  with dmPremestitve do begin
+(*  ta stavek v Palace - poèasno delovanje; 13.03.2007 spremenjen
+select GOST.NAZIV as ImeGosta, PREMESTITEV.VRSTA_STORITVE, PREMESTITEV.STORITEV_ID,
+       STORITEV.NAZIV as Storitev, PREMESTITEV.DAT_ZAC,PREMESTITEV.DAT_KON,
+       PREMESTITEV.KOLICINA, PREMESTITEV.CENA_SIT,
+       PREMESTITEV.CENA_VLT, PREMESTITEV.VALUTA_ID,
+       PREMESTITEV.PRIJAVA_ID, PREMESTITEV.PREMESTITEV_ID, PRIJAVA.GOST_ID,
+       PREMESTITEV.OBRAT_ID, PREMESTITEV.CENIK_AI, PREMESTITEV.POGODBA_ID,
+       PREMESTITEV.OBLIKA_STORITVE
+from PREMESTITEV, PRIJAVA, GOST, STORITEV
+where PREMESTITEV.PRIJAVA_ID=PRIJAVA.PRIJAVA_ID and
+      PREMESTITEV.PRIJAVLJEN<>PRIJAVA.PRIJAVLJEN and
+      PREMESTITEV.VRSTA_STORITVE>4 and
+      PREMESTITEV.PRIJAVLJEN='D' and
+      PREMESTITEV.RACUN_ID_PLACILO is null and
+      ( ((PREMESTITEV.VRSTA_STORITVE=4 OR PREMESTITEV.OBLIKA_STORITVE=1) AND (PREMESTITEV.CENA_SIT<>0 or PREMESTITEV.CENA_VLT<>0) AND Trunc(PREMESTITEV.DAT_ZAC)<>Trunc(PREMESTITEV.DAT_KON) ) OR
+        (PREMESTITEV.VRSTA_STORITVE>4 AND (PREMESTITEV.KOLICINA*PREMESTITEV.CENA_SIT<>0 or PREMESTITEV.KOLICINA*PREMESTITEV.CENA_VLT<>0) ) ) and
+      PREMESTITEV.IZPIS_DANE = 0 and
+      PRIJAVA.GOST_ID = GOST.GOST_ID and
+      PREMESTITEV.VRSTA_STORITVE = STORITEV.VRSTA_STORITVE(+) and
+      PREMESTITEV.STORITEV_ID = STORITEV.STORITEV_ID(+) and
+      PRIJAVA.GOST_ID = :Gost and
+      PRIJAVA.OBRAT_ID = :Obrat
+order by PREMESTITEV.DAT_ZAC
+
+  ta stavek v Èatežu - poèasno delovanje; 17.03.2010 spremenjen PREMESTITEV.OBRAT_ID=:Obrat
+select GOST.NAZIV as ImeGosta,
+       PREMESTITEV.VRSTA_STORITVE, PREMESTITEV.STORITEV_ID,
+       STORITEV.NAZIV as Storitev, PREMESTITEV.DAT_ZAC,PREMESTITEV.DAT_KON,
+       PREMESTITEV.KOLICINA, PREMESTITEV.CENA_SIT,
+       PREMESTITEV.CENA_VLT, PREMESTITEV.VALUTA_ID,
+       PREMESTITEV.PRIJAVA_ID, PREMESTITEV.PREMESTITEV_ID, PRIJAVA.GOST_ID,
+       PREMESTITEV.OBRAT_ID, PREMESTITEV.CENIK_AI, PREMESTITEV.POGODBA_ID,
+       PREMESTITEV.OBLIKA_STORITVE
+from  GOST, STORITEV, PREMESTITEV, PRIJAVA
+where PRIJAVA.GOST_ID = GOST.GOST_ID and
+      PREMESTITEV.VRSTA_STORITVE = STORITEV.VRSTA_STORITVE(+) and
+      PREMESTITEV.STORITEV_ID = STORITEV.STORITEV_ID(+) and
+      ( ((PREMESTITEV.VRSTA_STORITVE=4 OR PREMESTITEV.OBLIKA_STORITVE=1) AND (PREMESTITEV.CENA_SIT<>0 or PREMESTITEV.CENA_VLT<>0) AND Trunc(PREMESTITEV.DAT_ZAC)<>Trunc(PREMESTITEV.DAT_KON) ) OR
+        (PREMESTITEV.VRSTA_STORITVE>4 AND (PREMESTITEV.KOLICINA*PREMESTITEV.CENA_SIT<>0 or PREMESTITEV.KOLICINA*PREMESTITEV.CENA_VLT<>0) ) ) and
+      PREMESTITEV.PRIJAVLJEN<>PRIJAVA.PRIJAVLJEN and
+      PREMESTITEV.IZPIS_DANE = 0 and
+      PREMESTITEV.RACUN_ID_PLACILO is null and
+      PREMESTITEV.VRSTA_STORITVE>4 and
+      PRIJAVA.OBRAT_ID = PREMESTITEV.OBRAT_ID and
+      PRIJAVA.PRIJAVA_ID=PREMESTITEV.PRIJAVA_ID and
+      PRIJAVA.PRIJAVLJEN = 'N' and
+      PRIJAVA.OBRAT_ID = :Obrat and
+      PRIJAVA.GOST_ID = :Gost
+order by PREMESTITEV.DAT_ZAC
+*)
+
+    dsPrenosNPL.DataSet := sqlPrenosNPL;
+    sqlPrenosNPL.Close;
+    sqlPrenosNPL.paramByName('Gost').AsFloat := dmprijave.tblPrijaveGOST_ID.Value;
+    sqlPrenosNPL.paramByName('Obrat').AsInteger := TekociObrat;
+    sqlPrenosNPL.Open;
+
+    if not sqlPrenosNPL.EOF then begin
+
+     // with frmPrenos.grdPrenos, frmPrenos.grdPrenos.datasource.dataset do begin
+     //   DisableControls;	{Disable hitrejše izvajanje}
+     //   SelectAll;	        { Oznaèimo vse }
+     //   EnableControls;	{ Re-enable grid }
+     // end;
+
+      frmPrenos.grdPrenos.Columns[1].width := 88;
+      if frmPrenos.PotrdiPrenos(1) then begin
+        ObracStor := NacinObracunaStoritve(dmprijave.tblPrijaveTIP_GOST_ID.AsInteger);
+
+        with frmPrenos.grdPrenos, frmPrenos.grdPrenos.datasource.dataset do begin
+          if SelectedRows.Count > 0 then begin
+            for I:= 0 to SelectedRows.Count-1 do begin
+              GotoBookmark(TBookmark(SelectedRows.items[i]));
+              Pozicija := NovaPozicija(dmprijave.tblPrijavePRIJAVA_ID.AsInteger);
+
+              dmsql.exec('UPDATE PREMESTITEV SET PRIJAVA_ID='+IntToStr(dmprijave.tblPrijavePRIJAVA_ID.AsInteger)+
+                                              ', PREMESTITEV_ID='+IntToStr(Pozicija)+
+                                              ', NAC_OBR_STORITEV='+IntToStr(ObracStor)+
+                                              ', STATUS='+#39+'N'+#39+
+                          ' WHERE PRIJAVA_ID='+IntToStr(sqlPrenosNPLPRIJAVA_ID.AsInteger)+
+                            ' AND PREMESTITEV_ID='+IntToStr(sqlPrenosNPLPREMESTITEV_ID.AsInteger),'DBRECEPC');
+            end;
+          end
+          else begin
+            sqlPrenosNPL.First;
+            while not sqlPrenosNPL.EOF do begin
+
+              Pozicija := NovaPozicija(dmprijave.tblPrijavePRIJAVA_ID.AsInteger);
+
+              dmsql.exec('UPDATE PREMESTITEV SET PRIJAVA_ID='+IntToStr(dmprijave.tblPrijavePRIJAVA_ID.AsInteger)+
+                                              ', PREMESTITEV_ID='+IntToStr(Pozicija)+
+                                              ', NAC_OBR_STORITEV='+IntToStr(ObracStor)+
+                                              ', STATUS='+#39+'N'+#39+
+                          ' WHERE PRIJAVA_ID='+IntToStr(sqlPrenosNPLPRIJAVA_ID.AsInteger)+
+                            ' AND PREMESTITEV_ID='+IntToStr(sqlPrenosNPLPREMESTITEV_ID.AsInteger),'DBRECEPC');
+
+              sqlPrenosNPL.Next;
+            end;
+          end;
+        end;
+
+      end;
+      frmPrenos.grdPrenos.Columns[1].width := 60;
+    end;
+    sqlPrenosNPL.Close;
+  end;
+end;
+
+procedure PodajPrenosRezerviraneStorGostu;
+var
+  Kontrola : integer;
+begin
+  with dmPremestitve do
+    if dlgPrijave.FNovaPrijava then begin
+
+      if KontrolaKoristiStor_prm then begin
+        Kontrola := 1;
+        dmsql.query('select KOLIKO_OSEB, KORISTI_OSEB from REZERV_DOLOCILA '+
+                    ' where REZERVACIJA_ID='+IntToStr(dmPrijave.tblPrijaveREZERVACIJA_ID.asinteger)+
+                      ' and DOLOCILO_ID='+IntToStr(dmPrijave.tblPrijavePOSTAVKA_ID.asinteger),'DBRECEPC');
+        if (not dmSQL.Prazno) then begin
+          if (dmSQL.SQL.FieldByName('KORISTI_OSEB').AsInteger>=dmSQL.SQL.FieldByName('KOLIKO_OSEB').AsInteger) then
+            Kontrola := 0
+          else if (dmSQL.SQL.FieldByName('KORISTI_OSEB').AsInteger+1=dmSQL.SQL.FieldByName('KOLIKO_OSEB').AsInteger) then
+            Kontrola := 2;
+        end;
+      end
+      else
+        Kontrola := 0;
+
+
+      dlgPrijave.PrenesiDS_rez := true;
+
+    {  dsPrenosNPL.DataSet := sqlPrenosREZ;}
+      sqlPrenosREZ_osn.Close;
+      sqlPrenosREZ_osn.paramByName('Rez').AsInteger := dmPrijave.tblPrijaveREZERVACIJA_ID.asinteger;
+      sqlPrenosREZ_osn.paramByName('Dol').AsInteger := dmPrijave.tblPrijavePOSTAVKA_ID.asinteger;
+      if Recepcija_prm = 'PALACE' then
+        sqlPrenosREZ_osn.paramByName('Samoplacnik').AsString := IntToStr(SifPlacSam_prm)
+      else
+        sqlPrenosREZ_osn.paramByName('Samoplacnik').AsString := '999';
+      sqlPrenosREZ_osn.paramByName('Kontrola').AsInteger := Kontrola;
+      sqlPrenosREZ_osn.Open;
+      DmPremestitve.PolniRez;
+
+      if not sqlPrenosREZ.EOF then begin
+
+        {frmPrenos.grdPrenos.Columns[1].Width := 0;
+        frmPrenos.grdPrenos.Columns[2].Width := 0;
+        frmPrenos.grdPrenos.Columns[5].Width := 0;
+        {sqlPrenosREZZNESEK.Visible := false;}
+
+        if frmPrenosREZ.PotrdiPrenosREZ(3) then
+          dlgPrijave.PrenesiDS_rez := true
+        else
+          dlgPrijave.PrenesiDS_rez := false;
+        {frmPrenos.grdPrenos.Columns[1].width := 60;
+        frmPrenos.grdPrenos.Columns[2].Width := 60;
+        frmPrenos.grdPrenos.Columns[5].Width := 64;}
+      end
+      else begin
+        sqlPrenosREZ_osn.Close;
+        sqlPrenosREZ.Close;
+      end;
+    end;
+end;
+
+procedure PrenesiRezerviraneStorGostu(Pop_id : integer; Pop_proc : Double);
+var
+  Pozicija,ObracStor,Obracun : LongInt;
+  P_id : integer;
+  P_proc, Cena : Double;
+  I, SM : Integer;
+  OK : boolean;
+
+  procedure VpisStoritveGostu;
+  var
+    Cen_AI, Oblika, Iti : integer;
+  begin
+    with dmPremestitve do begin
+
+(*      if (sqlPrenosREZPREMESTITEV_ID.AsInteger <> 0) OR {storitev vedno hotelska : CAS_NORM=1}
+         (sqlPrenosREZVRSTA_STORITVE.AsInteger = Zdr_stor) OR
+         (sqlPrenosREZVRSTA_STORITVE.AsInteger = Zdravstvo) then
+        Obracun := 0
+      else
+        Obracun := ObracStor;   *)
+
+      if (sqlPrenosREZPREMESTITEV_ID.AsInteger <> 0) then {storitev vedno hotelska : CAS_NORM=1}
+        Obracun := 0
+      else if sqlPrenosREZ['NAC_OBR_STORITEV'] = null then begin
+        if (sqlPrenosREZVRSTA_STORITVE.AsInteger = Zdr_stor) OR
+           (sqlPrenosREZVRSTA_STORITVE.AsInteger = Zdravstvo) then
+          Obracun := 0
+        else
+          Obracun := ObracStor;
+      end
+      else
+        Obracun := sqlPrenosREZNAC_OBR_STORITEV.AsInteger;
+
+      PostaviStrMestoStoritve(TekociObrat,sqlPrenosREZVRSTA_STORITVE.AsInteger,sqlPrenosREZSTORITEV_ID.AsInteger, SM);
+      if SM=0 then
+        SM := TekociObrat;
+
+      if (sqlPrenosREZVRSTA_STORITVE.AsInteger = Paketi) AND (sqlPrenosREZOBLIKA_STORITVE.AsInteger=1) then begin
+
+        P_id := Pop_id;
+        P_proc := Pop_proc;
+
+        Iti := 1;
+        repeat
+          Cena := CenaPaketa_OblikaStor(sqlPrenosREZPOGODBA_ID.AsInteger,
+                                        sqlPrenosREZOBRAT_ID.AsInteger,
+                                        sqlPrenosREZVRSTA_STORITVE.AsInteger,
+                                        sqlPrenosREZSTORITEV_ID.AsInteger,
+                                        sqlPrenosREZVALUTA_ID.AsInteger,
+                                        1, Trunc(TekociPrihod),TekociOdhod,
+                                        Cen_AI, Oblika);
+          if sqlPrenosREZAG_POPUST_ODS.AsFloat <> 0 then
+            Cena := Cena * (100-sqlPrenosREZAG_POPUST_ODS.AsFloat) / 100;
+          Cena := Cena - (Cena*Pop_proc/100);
+
+          TekocaPremestitev:=SteviloPremestitev(TekocaPrijava);
+          DmPremestitve.ZapisiVPremestitve(0,0,0,0,0,sqlPrenosREZPOGODBA_ID.AsInteger,
+                                           sqlPrenosREZVRSTA_STORITVE.AsInteger,
+                                           sqlPrenosREZSTORITEV_ID.AsInteger,
+                                           sqlPrenosREZCENIK_AI.AsInteger,
+                                           Cena,
+                                           0,0,
+                                           'A',TekociPrihod,TekociOdhod,Obracun,
+                                           1,P_id,P_proc,0,0,sqlPrenosREZVALUTA_ID.AsInteger,'','D', 0, SM);
+
+
+          Cena := CenaPaketa_OblikaStor(sqlPrenosREZPOGODBA_ID.AsInteger,
+                                        sqlPrenosREZOBRAT_ID.AsInteger,
+                                        sqlPrenosREZVRSTA_STORITVE.AsInteger,
+                                        sqlPrenosREZSTORITEV_ID.AsInteger,
+                                        sqlPrenosREZVALUTA_ID.AsInteger,
+                                        0, Trunc(TekociPrihod),TekociOdhod,
+                                        Cen_AI, Oblika);
+          if sqlPrenosREZAG_POPUST_ODS.AsFloat <> 0 then
+            Cena := Cena * (100-sqlPrenosREZAG_POPUST_ODS.AsFloat) / 100;
+          Cena := Cena - (Cena*Pop_proc/100);
+
+          TekocaPremestitev:=SteviloPremestitev(TekocaPrijava);
+          DmPremestitve.ZapisiVPremestitve(-1,0,0,0,0,sqlPrenosREZPOGODBA_ID.AsInteger,
+                                           sqlPrenosREZVRSTA_STORITVE.AsInteger,
+                                           sqlPrenosREZSTORITEV_ID.AsInteger,
+                                           sqlPrenosREZCENIK_AI.AsInteger,
+                                           Cena,
+                                           1 {sqlPrenosREZKOLIKO.AsInteger},0,
+                                           'N',Now,Now,Obracun,
+                                           0,P_id,P_proc,0,0,sqlPrenosREZVALUTA_ID.AsInteger,'','D', 0, SM);
+
+          Inc(Iti);
+        until Iti > sqlPrenosREZKOLICINA.AsInteger;
+      end
+      else begin
+        if sqlPrenosREZVRSTA_STORITVE.AsInteger = Paketi then begin
+          Cena := CenaStoritveNaDan_Paket(sqlPrenosREZPOGODBA_ID.AsInteger,
+                                          sqlPrenosREZOBRAT_ID.AsInteger,
+                                          sqlPrenosREZVRSTA_STORITVE.AsInteger,
+                                          sqlPrenosREZSTORITEV_ID.AsInteger,
+                                          sqlPrenosREZVALUTA_ID.AsInteger,
+                                          Trunc(TekociPrihod),TekociOdhod,
+                                          Cen_AI, Oblika);
+          if sqlPrenosREZAG_POPUST_ODS.AsFloat <> 0 then
+            Cena := Cena * (100-sqlPrenosREZAG_POPUST_ODS.AsFloat) / 100;
+        end
+        else
+          Cena := sqlPrenosREZCENA.AsFloat;
+
+        if sqlPrenosREZVRSTA_STORITVE.AsInteger = Paketi {> 5} then begin
+          P_id := Pop_id;
+          P_proc := Pop_proc;
+          Cena := Cena - (Cena*Pop_proc/100);
+        end
+        else begin
+          P_id := 0;
+          P_proc := 0;
+        end;
+
+        if sqlPrenosREZOBLIKA_STORITVE.AsInteger=1 then begin
+
+          Iti := 1;
+          repeat
+            TekocaPremestitev:=SteviloPremestitev(TekocaPrijava);
+            DmPremestitve.ZapisiVPremestitve(0,0,0,0,0,sqlPrenosREZPOGODBA_ID.AsInteger,
+                                             sqlPrenosREZVRSTA_STORITVE.AsInteger,
+                                             sqlPrenosREZSTORITEV_ID.AsInteger,
+                                             sqlPrenosREZCENIK_AI.AsInteger,
+                                             Cena,
+                                             0,0,
+                                             'A',TekociPrihod,TekociOdhod,Obracun,
+                                             1,P_id,P_proc,0,0,sqlPrenosREZVALUTA_ID.AsInteger,'','D', 0, SM);
+            Inc(Iti);
+          until Iti > sqlPrenosREZKOLICINA.AsInteger;
+        end
+        else begin
+          if sqlPrenosREZKOLICINA.AsInteger <> 0 then begin
+            TekocaPremestitev:=SteviloPremestitev(TekocaPrijava);
+            DmPremestitve.ZapisiVPremestitve(-1,0,0,0,0,sqlPrenosREZPOGODBA_ID.AsInteger,
+                                             sqlPrenosREZVRSTA_STORITVE.AsInteger,
+                                             sqlPrenosREZSTORITEV_ID.AsInteger,
+                                             sqlPrenosREZCENIK_AI.AsInteger,
+                                             Cena,
+                                             sqlPrenosREZKOLICINA.AsInteger,0,
+                                             'N',Now,Now,Obracun,
+                                             0,P_id,P_proc,0,0,sqlPrenosREZVALUTA_ID.AsInteger,'','D', 0, SM);
+          end;
+        end;
+      end;
+
+      PostaviKoristiStoritve(dmPrijave.tblPrijaveREZERVACIJA_ID.asinteger,
+                             dmPrijave.tblPrijavePOSTAVKA_ID.asinteger,
+                             sqlPrenosREZVRSTA_STORITVE.AsInteger,
+                             sqlPrenosREZSTORITEV_ID.AsInteger,
+                             sqlPrenosREZKOLICINA.AsInteger);
+    end;
+  end;
+
+begin
+  with dmPremestitve do begin
+    OK := false;
+
+    if sqlPrenosREZ.Active then
+      OK := dlgPrijave.PrenesiDS_rez
+    else begin
+      {dsPrenosNPL.DataSet := sqlPrenosREZ;}
+      sqlPrenosREZ_osn.Close;
+      sqlPrenosREZ_osn.paramByName('Rez').AsInteger := dmPrijave.tblPrijaveREZERVACIJA_ID.asinteger;
+      sqlPrenosREZ_osn.paramByName('Dol').AsInteger := dmPrijave.tblPrijavePOSTAVKA_ID.asinteger;
+      sqlPrenosREZ_osn.Open;
+      DmPremestitve.PolniRez;
+
+      if not sqlPrenosREZ.EOF then begin
+
+       // with frmPrenos.grdPrenos, frmPrenos.grdPrenos.datasource.dataset do begin
+       //   DisableControls;	{Disable hitrejše izvajanje}
+       //   SelectAll;	        { Oznaèimo vse }
+       //   EnableControls;	{ Re-enable grid }
+       // end;
+
+        frmPrenos.grdPrenos.Columns[1].width := 0;
+        frmPrenos.grdPrenos.Columns[2].Width := 0;
+        frmPrenos.grdPrenos.Columns[5].Width := 0;
+        if frmPrenos.PotrdiPrenos(3) then
+          OK := true;
+       end;
+    end;
+
+    if OK then begin
+      ObracStor := NacinObracunaStoritve(dmprijave.tblPrijaveTIP_GOST_ID.AsInteger);
+
+      with frmPrenosREZ.grdPrenos, frmPrenosREZ.grdPrenos.datasource.dataset do begin
+        if SelectedRows.Count > 0 then begin
+          for I:= 0 to SelectedRows.Count-1 do begin
+            GotoBookmark(TBookmark(SelectedRows.items[i]));
+
+            VpisStoritveGostu;
+
+          end;
+        end
+        else begin
+          sqlPrenosREZ.First;
+          while not sqlPrenosREZ.EOF do begin
+
+            VpisStoritveGostu;
+
+            sqlPrenosREZ.Next;
+          end;
+        end;
+      end;
+    end;
+    frmPrenos.grdPrenos.Columns[1].width := 60;
+    frmPrenos.grdPrenos.Columns[2].Width := 60;
+    frmPrenos.grdPrenos.Columns[5].Width := 64;
+    sqlPrenosREZ_osn.Close;
+    sqlPrenosREZ.Close;
+  end;
+end;
+
+
+procedure Obdelaj_DoplaciloSoba(Soba,Tip : Integer; Popust : double);
+var
+  Cenik_ai, ObracStor, Valuta, SifraDPL, SM : LongInt;
+  Cena : Double;
+
+  procedure Vpisi_Dolacilo_Gostu;
+  begin
+    dmsql.Query('select STORITEV_ID_DPL from TIP_PROSTOR where TIP_PROSTOR_ID='+IntToStr(Tip), 'DBRECEPC');
+    if (not dmSQL.Prazno) AND (dmSQL.SQL.FieldByName('STORITEV_ID_DPL').AsInteger<>0) then begin
+      SifraDPL := dmSQL.SQL.FieldByName('STORITEV_ID_DPL').AsInteger;
+
+      dmSQL.Query('select PREMESTITEV_ID from PREMESTITEV '+
+                  'where VRSTA_STORITVE = '+IntToStr(Dodatne)+
+                   ' and STORITEV_ID = '+IntToStr(SifraDPL)+
+                   ' and STATUS = '+#39+'A'+#39+
+                   ' and PRIJAVA_ID = '+IntToStr(TekocaPrijava), 'DBRECEPC');
+
+      if (dmSQL.Prazno) then begin
+        if TekocaValuta = VodilnaValuta_prm then begin
+          Valuta := VodilnaValuta_prm;
+          Cena := CenaStoritveNaDan(IND_CENIK,TekociObrat,Dodatne,SifraDPL,Valuta,DatumCenika, Cenik_ai);
+        end
+        else begin
+          Valuta := TekocaValuta;
+          Cena := CenaStoritveNaDan(IND_CENIK,TekociObrat,Dodatne,SifraDPL,Valuta,DatumCenika, Cenik_ai);
+          if Cena = 0 then begin
+            Valuta := VodilnaValuta_prm;
+            Cena := CenaStoritveNaDan(IND_CENIK,TekociObrat,Dodatne,SifraDPL,Valuta,DatumCenika, Cenik_ai);
+          end;
+        end;
+
+        if DoplacTP_NaOsebo_prm AND (Popust<>0) then
+          Cena := Cena - (Cena*Popust/100);
+
+        ObracStor := NacinObracunaStoritve(dmprijave.tblPrijaveTIP_GOST_ID.AsInteger);
+
+        {PostaviStrMestoStoritve(TekociObrat,Dodatne, SifraDPL, SM);
+        if SM=0 then
+          SM := TekociObrat;}
+
+        TekocaPremestitev:=SteviloPremestitev(TekocaPrijava);
+        DmPremestitve.ZapisiVPremestitve(0,0,0,0,0,IND_CENIK,
+                                         Dodatne, SifraDPL, Cenik_ai,Cena,
+                                         0,0,'A',
+                                         TekociPrihod,TekociOdhod,ObracStor,
+                                         1,0,0,0,0,Valuta,'','D', 0, TekociObrat);
+      end;
+    end;
+  end;
+
+begin
+  if DoplacTP_NaOsebo_prm then
+    Vpisi_Dolacilo_Gostu
+
+  else begin
+    dmsql.Query('select PRIJAVA_ID from PREMESTITEV '+
+                'where PREMESTITEV.OBRAT_ID = '+IntToStr(TekociObrat) +
+                 ' and PREMESTITEV.VRSTA_STORITVE = 3 '+
+                 ' and PREMESTITEV.PRIJAVLJEN = '+#39+'D'+#39+
+                 ' and PREMESTITEV.STATUS = '+#39+'A'+#39+
+                 ' and PREMESTITEV.PROSTOR_ID = '+IntToStr(Soba) +
+                 ' and PRIJAVA_ID <> '+IntToStr(TekocaPrijava), 'DBRECEPC');
+
+    if dmSQL.Prazno then
+      Vpisi_Dolacilo_Gostu;
+  end;
+end;
+
+procedure TdlgPrijave.Obdelaj_KampStopnico(TipP,Soba : Integer; novi : boolean; DatumOd : TDateTime);
+var
+  Sql1:TFDQuery;
+  StGostov, Stor_Stopnica,
+  Stor_PrviGost, Prijava_PrviGost,
+  StorAi_PrviGost, Pogodba_PrviGost,
+  Valuta_PrviGost, Jezik_PrviGost, PopustId_PrviGost : Integer;
+  OsnCena,CenaBivanja,CenaDodStor,Procent, PopustOds_PrviGost, AgPopust_PrviGost : Double;
+  Obroki_PrviGost : string;
+  stevecKolicine,Pop_Id, NaDan : integer;
+  EnDan:boolean;
+
+  function SteviloGostovVSobi : Integer;
+  begin
+    Result := 0;
+    dmsql.Query('select count(1) as CNT from PREMESTITEV,PRIJAVA,GOST '+
+                'where PRIJAVA.GOST_ID = GOST.GOST_ID '+
+                 ' and Sign(Trunc(SysDate) - GOST.DAT_ROJSTVA  - (4 * 365)) = 1 '+
+                 ' and PREMESTITEV.OBRAT_ID = PRIJAVA.OBRAT_ID '+
+		 ' and PREMESTITEV.PRIJAVA_ID = PRIJAVA.PRIJAVA_ID '+
+                 ' and PREMESTITEV.OBRAT_ID = '+IntToStr(TekociObrat) +
+                 ' and PREMESTITEV.VRSTA_STORITVE = 3 '+
+                 ' and PREMESTITEV.PRIJAVLJEN = '+#39+'D'+#39+
+                 ' and PREMESTITEV.STATUS = '+#39+'A'+#39+
+                 ' and PREMESTITEV.PROSTOR_ID = '+IntToStr(Soba), 'DBRECEPC');
+
+    {dmsql.Query('select count(1) as CNT from PREMESTITEV '+
+                'where PREMESTITEV.OBRAT_ID = '+IntToStr(TekociObrat) +
+                 ' and PREMESTITEV.VRSTA_STORITVE = 3 '+
+                 ' and PREMESTITEV.PRIJAVLJEN = '+#39+'D'+#39+
+                 ' and PREMESTITEV.STATUS = '+#39+'A'+#39+
+                 ' and PREMESTITEV.PROSTOR_ID = '+IntToStr(Soba), 'DBRECEPC');
+                 {' and PRIJAVA_ID <> '+IntToStr(TekocaPrijava), 'DBRECEPC');}
+
+    if (not dmSQL.Prazno) AND (dmSQL.SQL.FieldByName('CNT').AsInteger <> 0) then
+      Result := dmSQL.SQL.FieldByName('CNT').AsInteger;
+  end;
+
+  function StoritevZaStGostov(T_P, StGostov : Integer) : Integer;
+  begin
+    Result := 0;
+
+    dmsql.Query('select STORITEV.STORITEV_ID from STORITEV, TIP_PROSTOR_STORITEV '+
+                'where TIP_PROSTOR_STORITEV.STORITEV_ID = STORITEV.STORITEV_ID '+
+                 ' and TIP_PROSTOR_STORITEV.TIP_PROSTOR_ID = '+IntToStr(T_P) +
+                 ' and STORITEV.CENA_NA_SOBO <> 0 and STORITEV.VRSTA_STORITVE=3 '+
+                 ' and STORITEV.PLANSKA_CENA <= '+IntToStr(StGostov) +
+                 ' and STORITEV.MINIMALNACENA >= '+IntToStr(StGostov), 'DBRECEPC');
+
+    if (not dmSQL.Prazno) AND (dmSQL.SQL.FieldByName('STORITEV_ID').AsInteger <> 0) then
+      Result := dmSQL.SQL.FieldByName('STORITEV_ID').AsInteger;
+
+   { else begin
+
+      dmsql.Query('select STORITEV_ID from STORITEV '+
+                  'where CENA_NA_SOBO <> 0 and VRSTA_STORITVE=3 '+
+                   ' and PLANSKA_CENA <= '+IntToStr(StGostov) +
+                   ' and MINIMALNACENA >= '+IntToStr(StGostov), 'DBRECEPC');
+
+      if (not dmSQL.Prazno) AND (dmSQL.SQL.FieldByName('STORITEV_ID').AsInteger <> 0) then
+        Result := dmSQL.SQL.FieldByName('STORITEV_ID').AsInteger;
+
+    end; }
+  end;
+
+  function StoritevPrvegaGosta : Integer;
+  begin
+    Result := 0;
+    dmsql.Query('select PREMESTITEV.PRIJAVA_ID, PREMESTITEV.STORITEV_ID,PREMESTITEV.CENIK_AI,'+
+                       'PREMESTITEV.POGODBA_ID, PREMESTITEV.JEZIKOVNA_SKUPINA, PREMESTITEV.VALUTA_ID,'+
+	               'PREMESTITEV.POPUST_ID, PREMESTITEV.POPUST_ODS, PREMESTITEV.AG_POPUST_ODS,'+
+                       'PREMESTITEV.OBROKI, PREMESTITEV.DAT_KON, STORITEV.CENA_NA_SOBO '+
+                ' from PREMESTITEV, STORITEV '+
+                'where PREMESTITEV.VRSTA_STORITVE = STORITEV.VRSTA_STORITVE'+
+                 ' and PREMESTITEV.STORITEV_ID = STORITEV.STORITEV_ID'+
+                 ' and PREMESTITEV.OBRAT_ID = '+IntToStr(TekociObrat) +
+                 ' and PREMESTITEV.VRSTA_STORITVE = 3 '+
+                 ' and PREMESTITEV.PRIJAVLJEN = '+#39+'D'+#39+
+                 ' and PREMESTITEV.STATUS = '+#39+'A'+#39+
+                 ' and PREMESTITEV.PROSTOR_ID = '+IntToStr(Soba) +
+                 ' and STORITEV.CENA_NA_SOBO = 1 '+
+                 ' and STORITEV.MINIMALNACENA <> 0 and STORITEV.PLANSKA_CENA <> 0 '+
+                ' order by PRIJAVA_ID', 'DBRECEPC');
+
+    if (not dmSQL.Prazno) AND (dmSQL.SQL.FieldByName('STORITEV_ID').AsInteger <> 0) then begin
+      Result := dmSQL.SQL.FieldByName('STORITEV_ID').AsInteger;
+
+      Prijava_PrviGost := dmSQL.SQL.FieldByName('PRIJAVA_ID').AsInteger;
+      StorAi_PrviGost := dmSQL.SQL.FieldByName('CENIK_AI').AsInteger;
+      Pogodba_PrviGost := dmSQL.SQL.FieldByName('POGODBA_ID').AsInteger;
+      Valuta_PrviGost := dmSQL.SQL.FieldByName('VALUTA_ID').AsInteger;
+      Jezik_PrviGost := dmSQL.SQL.FieldByName('JEZIKOVNA_SKUPINA').AsInteger;
+      PopustId_PrviGost := dmSQL.SQL.FieldByName('POPUST_ID').AsInteger;
+      PopustOds_PrviGost := dmSQL.SQL.FieldByName('POPUST_ODS').AsFloat;
+      AgPopust_PrviGost := dmSQL.SQL.FieldByName('AG_POPUST_ODS').AsFloat;
+      Obroki_PrviGost := dmSQL.SQL.FieldByName('OBROKI').AsString;
+      TekociOdhod := dmSQL.SQL.FieldByName('DAT_KON').AsDateTime;
+    end;
+  end;
+
+  procedure ZamenjajStoriterPrvemuGostu(Stor1, Stor2 : integer);
+  var
+    Iti, SM : Integer;
+  begin
+    {Odstranimo premestitve planirane naprej}
+    TekocaPrijava := Prijava_PrviGost;
+    TekocaPremestitev:=SteviloPremestitev(TekocaPrijava);
+    DatumCenika  := DatumAktualnegaCenika(TekociObrat);
+    DatumObracuna:=Trunc(DatumZadnjegaObracuna(Tekociobrat));
+
+    TekociPrihod := DatumOd;
+
+    BrisiStatusB(Prijava_PrviGost);
+
+    BrisiDodatneStoritve(Prijava_PrviGost,StorAi_PrviGost,trunc(TekociPrihod)+1);
+
+
+    {Premestitve z statusom A priredimo Dat_kon in status èe je potrebno}
+    if trunc(TekociPrihod)<=DatumObracuna
+      then dmsql.exec('UPDATE PREMESTITEV SET DAT_KON='+FormatSQLDate(TekociPrihod)+
+                           ', STATUS='+#39+'N'+#39+
+                      ' WHERE PRIJAVA_ID='+IntToStr(Prijava_PrviGost)+
+                        ' AND VRSTA_STORITVE = 3 ' +
+                        ' AND STATUS='+#39+'A'+#39,'DBRECEPC')
+      else dmsql.exec('UPDATE PREMESTITEV SET DAT_KON='+FormatSQLDate(TekociPrihod)+
+                      ' WHERE PRIJAVA_ID='+IntToStr(Prijava_PrviGost)+
+                        ' AND VRSTA_STORITVE = 3 ' +
+                        ' AND STATUS='+#39+'A'+#39,'DBRECEPC');
+
+
+    OsnCena := CenaStoritveNaDan(Pogodba_PrviGost,TekociObrat,3,Stor_Stopnica,Valuta_PrviGost,DatumCenika,StorAi_PrviGost);
+    CenaBivanja:=OsnovnaCenaBivanja(StorAi_PrviGost,Valuta_PrviGost);
+    NazivStoritve_Oblika(3,Stor_Stopnica,OblikaPaketa,OdbitekNaDan);
+    DolocisteviloPaketov;
+
+  {  Zapis Bivanja }
+    if trunc(TekociPrihod)<=DatumObracuna
+      then DmPremestitve.ZapisiVPremestitve(0,0,TipP,Soba,Jezik_PrviGost,Pogodba_PrviGost,3,Stor_Stopnica,StorAi_PrviGost,
+                                            CenaSPopustom(CenaBivanja,PopustOds_PrviGost,AgPopust_PrviGost),0,0,'A',TekociPrihod,TekociOdhod,skupinskinacinobracuna,0,PopustId_PrviGost,PopustOds_PrviGost,0,AgPopust_PrviGost,Valuta_PrviGost,
+                                            Obroki_PrviGost,'D', 0,TekociObrat)
+      else DmPremestitve.ZapisiVPremestitve(0,0,TipP,Soba,Jezik_PrviGost,Pogodba_PrviGost,3,Stor_Stopnica,StorAi_PrviGost,
+                                            CenaSPopustom(CenaBivanja,PopustOds_PrviGost,AgPopust_PrviGost),0,0,'B',TekociPrihod,TekociOdhod,skupinskinacinobracuna,0,PopustId_PrviGost,PopustOds_PrviGost,0,AgPopust_PrviGost,Valuta_PrviGost,
+                                            Obroki_PrviGost,'D', 0,TekociObrat);
+
+  {  Zapis Dodatnih in zdravstvenih storitev èe se je storitev ali valuta spremenila}
+
+    Sql1:=TFDQuery.create(Self);
+    Sql1.Sql.clear;
+    Sql1.sql.Add('SELECT VRSTA_STORITVE,STORITEV_ID,KOLICINA,IZPIS_DANE,SES_CENIK_AI,DOVOLJEN_POPUST FROM CENIK_SEST WHERE (CENIK_AI='+
+                  IntToStr(StorAi_PrviGost)+') AND (VRSTA_STORITVE>4)');
+    sql1.ConnectionName:='DBRECEPC';
+    sql1.Open;
+
+    while not(sql1.EOF) do begin
+      CenaDodStor:=CenaSestavine(sql1.fieldbyname('SES_CENIK_AI').AsInteger,Valuta_PrviGost);
+      stevecKolicine:=0;
+
+      if (sql1.fieldbyname('DOVOLJEN_POPUST').AsInteger = 1) then begin     {ni dovoljen popust}
+        Pop_Id := 0;
+        Procent := 0;
+      end
+      else begin
+        Pop_Id := PopustId_PrviGost;
+        Procent := PopustOds_PrviGost;
+      end;
+
+      PostaviStrMestoStoritve(TekociObrat,sql1.fieldbyname('VRSTA_STORITVE').asinteger,sql1.fieldbyname('STORITEV_ID').asinteger, SM);
+      if SM=0 then
+        SM := TekociObrat;
+
+      EnDan := false; {Odbitek_prm AND ((Trunc(TekociOdhod)-Trunc(PrviPrihod))=1) AND (OdbitekNaDan<>1);}
+
+      while not(stevecKolicine=strtoint(kolicina.text))do begin
+
+        if (sql1.fieldbyname('KOLICINA').asinteger=1)and (Dni>1) and
+           ( (sql1.fieldbyname('VRSTA_STORITVE').asinteger=6) OR {èe je ena zdravstvena}
+             ((sql1.fieldbyname('VRSTA_STORITVE').asinteger=5)AND(CenaDodStor=0)) )
+            then begin
+              if sql1.fieldbyname('VRSTA_STORITVE').asinteger=6 then
+                NaDan := DmPremestitve.NaTretjiDan(Fdolzinapaketa)
+              else
+                NaDan := Fdolzinapaketa;
+              DmPremestitve.ZapisiVPremestitve(NaDan,0,TipP,Soba,Jezik_PrviGost,Pogodba_PrviGost,
+                            sql1.fieldbyname('VRSTA_STORITVE').asinteger,
+                            sql1.fieldbyname('STORITEV_ID').asinteger,
+                            sql1.fieldbyname('SES_CENIK_AI').AsInteger,
+                            CenaSPopustom(CenaDodStor,Procent,AgPopust_PrviGost),
+                            (sql1.fieldbyname('KOLICINA').asinteger),
+                            sql1.fieldbyname('IZPIS_DANE').AsInteger,'N',
+                            {TekociPrihod+((steveckolicine)*FdolzinaPaketa),TekociOdhod,}
+                            TekociPrihod+((steveckolicine)*Fdolzinapaketa),
+                            TekociOdhod-((strtoint(kolicina.text)-steveckolicine-1)*Fdolzinapaketa),
+                            skupinskinacinobracuna,0,Pop_Id,Procent,0,AgPopust_PrviGost,Valuta_PrviGost,'','D', StorAi_PrviGost,SM);
+            end
+            else begin
+              if not (Odbitek_prm AND (CenaDodStor=0) AND EnDan) then
+                DmPremestitve.ZapisiVPremestitve(0,0,TipP,Soba,Jezik_PrviGost,Pogodba_PrviGost,
+                              sql1.fieldbyname('VRSTA_STORITVE').asinteger,
+                              sql1.fieldbyname('STORITEV_ID').asinteger,
+                              sql1.fieldbyname('SES_CENIK_AI').AsInteger,
+                              CenaSPopustom(CenaDodStor,Procent,AgPopust_PrviGost),
+                              (sql1.fieldbyname('KOLICINA').asinteger),
+                              sql1.fieldbyname('IZPIS_DANE').AsInteger,'N',
+                              {TekociPrihod+((steveckolicine)*FdolzinaPaketa),TekociOdhod,}
+                              TekociPrihod+((steveckolicine)*Fdolzinapaketa),
+                              TekociOdhod-((strtoint(kolicina.text)-steveckolicine-1)*Fdolzinapaketa),
+                              skupinskinacinobracuna,0,Pop_Id,Procent,0,AgPopust_PrviGost,Valuta_PrviGost,'','D', StorAi_PrviGost,SM);
+            end;
+        stevecKolicine:=StevecKolicine+1;
+      end;
+
+      if (OstaneDni>0) AND (sql1.fieldbyname('KOLICINA').asinteger=1) AND (Dni>1) AND (OblikaPaketa=1) AND
+         (sql1.fieldbyname('VRSTA_STORITVE').asinteger=5) AND (CenaDodStor=0) then begin
+
+        CenaDodStor := DolociPovpCenoPribitka(TekociObrat,StorAi_PrviGost,
+                                              sql1.fieldbyname('VRSTA_STORITVE').asinteger,
+                                              sql1.fieldbyname('STORITEV_ID').asinteger,
+                                              Valuta_PrviGost,Fdolzinapaketa,TekociPrihod);
+        for Iti:=1 to OstaneDni do
+                DmPremestitve.ZapisiVPremestitve(0,0,TipP,Soba,Jezik_PrviGost,Pogodba_PrviGost,
+                              sql1.fieldbyname('VRSTA_STORITVE').asinteger,
+                              sql1.fieldbyname('STORITEV_ID').asinteger,
+                              sql1.fieldbyname('SES_CENIK_AI').AsInteger,
+                              CenaSPopustom(CenaDodStor,Procent,AgPopust_PrviGost),
+                              (sql1.fieldbyname('KOLICINA').asinteger),
+                              sql1.fieldbyname('IZPIS_DANE').AsInteger,'N',
+                              {TekociPrihod+((steveckolicine)*FdolzinaPaketa),TekociOdhod,}
+                              TekociPrihod+((steveckolicine)*Fdolzinapaketa) + (Iti-1),
+                              TekociOdhod-((strtoint(kolicina.text)-steveckolicine-1)*Fdolzinapaketa) + (Iti-1),
+                              skupinskinacinobracuna,0,Pop_Id,Procent,0,AgPopust_PrviGost,Valuta_PrviGost,'','D', StorAi_PrviGost,SM);
+      end;
+
+      sql1.next;
+    end;
+    sql1.free;
+  end;
+
+begin
+  StGostov := SteviloGostovVSobi;
+
+  if (novi AND (StGostov = KampStopnica_prm)) {4} OR
+     ((not novi) AND (StGostov = KampStopnica_prm-1)) {3} then begin
+
+    Stor_Stopnica := StoritevZaStGostov(TipP, StGostov);
+    Stor_PrviGost := StoritevPrvegaGosta;
+
+    if (Stor_Stopnica<>0) AND (Stor_PrviGost<>0) AND (Stor_Stopnica<>Stor_PrviGost) then
+      ZamenjajStoriterPrvemuGostu(Stor_PrviGost, Stor_Stopnica);
+
+  end;
+end;
+
+procedure Obdelaj_SU(Soba,Tip,Cenik : Integer; novi : boolean);
+var
+  Cenik_ai, ObracStor, Valuta, SifraSU : LongInt;
+  Cena : Double;
+  PrijId,PremId : LongInt;
+
+  procedure PodajCeno_SU;
+  begin
+    { cena iz podanega cenika }
+    if TekocaValuta = VodilnaValuta_prm then begin
+      Valuta := VodilnaValuta_prm;
+      Cena := CenaStoritveNaDan(Cenik,TekociObrat,Dodatne,SifraSU,Valuta,DatumCenika, Cenik_ai);
+    end
+    else begin
+      Valuta := TekocaValuta;
+      Cena := CenaStoritveNaDan(Cenik,TekociObrat,Dodatne,SifraSU,Valuta,DatumCenika, Cenik_ai);
+      if Cena = 0 then begin
+        Valuta := VodilnaValuta_prm;
+        Cena := CenaStoritveNaDan(Cenik,TekociObrat,Dodatne,SifraSU,Valuta,DatumCenika, Cenik_ai);
+      end;
+    end;
+
+    if Cena = 0 then begin
+      { cena iz podanega cenika je 0 --> išèemo iz IND_CENIK }
+      if TekocaValuta = VodilnaValuta_prm then begin
+        Valuta := VodilnaValuta_prm;
+        Cena := CenaStoritveNaDan(IND_CENIK,TekociObrat,Dodatne,SifraSU,Valuta,DatumCenika, Cenik_ai);
+      end
+      else begin
+        Valuta := TekocaValuta;
+        Cena := CenaStoritveNaDan(IND_CENIK,TekociObrat,Dodatne,SifraSU,Valuta,DatumCenika, Cenik_ai);
+        if Cena = 0 then begin
+          Valuta := VodilnaValuta_prm;
+          Cena := CenaStoritveNaDan(IND_CENIK,TekociObrat,Dodatne,SifraSU,Valuta,DatumCenika, Cenik_ai);
+        end;
+      end;
+    end;
+  end;
+
+  procedure Vpisi_SU_Gostu;
+  begin
+   { dmsql.Query('select SU.STORITEV_ID '+
+                'from PREMESTITEV,STORITEV S, STORITEV SU '+
+                'where PREMESTITEV.VRSTA_STORITVE = S.VRSTA_STORITVE '+
+                 ' and PREMESTITEV.STORITEV_ID = S.STORITEV_ID '+
+                 ' and PREMESTITEV.VRSTA_STORITVE = 3 '+
+                 ' and PREMESTITEV.STATUS = '+#39+'A'+#39+
+                 ' and PREMESTITEV.PRIJAVA_ID = '+IntToStr(TekocaPrijava) +
+                 ' and S.TARIFA_ID = SU.TARIFA_ID '+
+                 ' and SU.VRSTA_STORITVE = 5 '+
+                 ' and SU.STORITEV_ID in ('+IntToStr(Sif_SU_prm)+','+IntToStr(Sif_SU_0_prm)+')', 'DBRECEPC');
+    if not dmSQL.Prazno then
+      SifraSU := dmSQL.SQL.FieldByName('STORITEV_ID').AsInteger
+    else }
+
+    dmsql.Query('select STORITEV_ID_SU from TIP_PROSTOR where TIP_PROSTOR_ID='+IntToStr(Tip), 'DBRECEPC');
+    if (not dmSQL.Prazno) AND (dmSQL.SQL.FieldByName('STORITEV_ID_SU').AsInteger>0) then begin
+      SifraSU := dmSQL.SQL.FieldByName('STORITEV_ID_SU').AsInteger;
+
+      PodajCeno_SU;
+      if Cena=0 then begin
+        SifraSU := Sif_SU_prm;
+        PodajCeno_SU;
+      end;
+    end
+    else if (not dmSQL.Prazno) AND (dmSQL.SQL.FieldByName('STORITEV_ID_SU').AsInteger<0) then begin
+      Exit;
+    end
+    else begin
+      SifraSU := Sif_SU_prm;
+      PodajCeno_SU;
+    end;
+
+
+    dmSQL.Query('select PREMESTITEV_ID,DAT_ZAC,RACUN_ID_PLACILO from PREMESTITEV '+
+                'where VRSTA_STORITVE = '+IntToStr(Dodatne)+
+                 ' and STORITEV_ID = '+IntToStr(SifraSU)+
+                 ' and STATUS = '+#39+'A'+#39+
+                 ' and PRIJAVA_ID = '+IntToStr(TekocaPrijava), 'DBRECEPC');
+
+    if (dmSQL.Prazno) then begin
+      if dmPrijave.tblPrijaveALI_ZASEDA_LEZ.asstring='N' then begin
+
+        ObracStor := NacinObracunaStoritve(dmprijave.tblPrijaveTIP_GOST_ID.AsInteger);
+
+        TekocaPremestitev:=SteviloPremestitev(TekocaPrijava);
+        DmPremestitve.ZapisiVPremestitve(0,0,0,0,0,IND_CENIK,
+                                         Dodatne, SifraSU, Cenik_ai,CenaSPopustom(Cena,0,dlgPrijave.AgPopust),
+                                         0,0,'A',
+                                         TekociPrihod,TekociOdhod,ObracStor,
+                                         1,0,0,0,dlgPrijave.AgPopust,Valuta,'','D', 0,TekociObrat);
+      end;
+    end
+    else begin
+      if (dmPrijave.tblPrijaveALI_ZASEDA_LEZ.asstring='D') AND (dmSQL.SQL.FieldByName('RACUN_ID_PLACILO').AsInteger=0) then begin
+        PremId := dmSQL.SQL.FieldByName('PREMESTITEV_ID').AsInteger;
+
+        if Trunc(dmSQL.SQL.FieldByName('DAT_ZAC').AsDateTime) >= Trunc(TekociPrihod) then
+          dmSQL.Exec('delete from PREMESTITEV '+
+                           'where PRIJAVA_ID='+IntToStr(TekocaPrijava)+
+                            ' and PREMESTITEV_ID='+IntToStr(PremId),'DBRECEPC')
+        else
+          dmsql.exec('UPDATE PREMESTITEV SET DAT_KON='+FormatSQLDate(TekociPrihod)+
+                                          ', STATUS='+#39+'N'+#39+
+                           'where PRIJAVA_ID='+IntToStr(TekocaPrijava)+
+                            ' and PREMESTITEV_ID='+IntToStr(PremId),'DBRECEPC');
+      end;
+    end;
+  end;
+
+  procedure BrisiAliKrajsaj_SU_Gostu;
+  begin
+   { dmsql.Query('select SU.STORITEV_ID '+
+                'from PREMESTITEV,STORITEV S, STORITEV SU '+
+                'where PREMESTITEV.VRSTA_STORITVE = S.VRSTA_STORITVE '+
+                 ' and PREMESTITEV.STORITEV_ID = S.STORITEV_ID '+
+                 ' and PREMESTITEV.VRSTA_STORITVE = 3 '+
+                 ' and PREMESTITEV.STATUS = '+#39+'A'+#39+
+                 ' and PREMESTITEV.PRIJAVA_ID = '+IntToStr(PrijId) +
+                 ' and S.TARIFA_ID = SU.TARIFA_ID '+
+                 ' and SU.VRSTA_STORITVE = 5 '+
+                 ' and SU.STORITEV_ID in ('+IntToStr(Sif_SU_prm)+','+IntToStr(Sif_SU_0_prm)+')', 'DBRECEPC');
+    if not dmSQL.Prazno then
+      SifraSU := dmSQL.SQL.FieldByName('STORITEV_ID').AsInteger
+    else }
+
+    dmsql.Query('select STORITEV_ID_SU from TIP_PROSTOR where TIP_PROSTOR_ID='+IntToStr(Tip), 'DBRECEPC');
+    if (not dmSQL.Prazno) AND (dmSQL.SQL.FieldByName('STORITEV_ID_SU').AsInteger>0) then begin
+      SifraSU := dmSQL.SQL.FieldByName('STORITEV_ID_SU').AsInteger;
+
+      PodajCeno_SU;
+      if Cena=0 then
+        SifraSU := Sif_SU_prm;
+    end
+    else if (not dmSQL.Prazno) AND (dmSQL.SQL.FieldByName('STORITEV_ID_SU').AsInteger<0) then begin
+      Exit;
+    end
+    else
+      SifraSU := Sif_SU_prm;
+
+
+    dmSQL.Query('select PREMESTITEV_ID,DAT_ZAC,RACUN_ID_PLACILO from PREMESTITEV '+
+                'where VRSTA_STORITVE = '+IntToStr(Dodatne)+
+                 ' and STORITEV_ID = '+IntToStr(SifraSU)+
+                 ' and STATUS = '+#39+'A'+#39+
+                 ' and PRIJAVA_ID = '+IntToStr(PrijId), 'DBRECEPC');
+
+    if (not dmSQL.Prazno) AND (dmSQL.SQL.FieldByName('RACUN_ID_PLACILO').AsInteger=0)  then begin
+      PremId := dmSQL.SQL.FieldByName('PREMESTITEV_ID').AsInteger;
+
+      if Trunc(dmSQL.SQL.FieldByName('DAT_ZAC').AsDateTime) >= Trunc(TekociPrihod) then
+        dmSQL.Exec('delete from PREMESTITEV '+
+                         'where PRIJAVA_ID='+IntToStr(PrijId)+
+                          ' and PREMESTITEV_ID='+IntToStr(PremId),'DBRECEPC')
+      else
+        dmsql.exec('UPDATE PREMESTITEV SET DAT_KON='+FormatSQLDate(TekociPrihod)+
+                                        ', STATUS='+#39+'N'+#39+
+                         'where PRIJAVA_ID='+IntToStr(PrijId)+
+                          ' and PREMESTITEV_ID='+IntToStr(PremId),'DBRECEPC');
+
+    end;
+  end;
+
+begin
+  dmsql.Query('select PRIJAVA_ID from PREMESTITEV '+
+              'where PREMESTITEV.OBRAT_ID = '+IntToStr(TekociObrat) +
+               ' and PREMESTITEV.VRSTA_STORITVE = 3 '+
+               ' and PREMESTITEV.PRIJAVLJEN = '+#39+'D'+#39+
+               ' and PREMESTITEV.STATUS = '+#39+'A'+#39+
+               ' and PREMESTITEV.PROSTOR_ID = '+IntToStr(Soba) +
+               ' and PRIJAVA_ID <> '+IntToStr(TekocaPrijava), 'DBRECEPC');
+
+  if dmSQL.Prazno then begin
+    if novi then
+      Vpisi_SU_Gostu
+    else begin
+      PrijId := TekocaPrijava;
+      BrisiAliKrajsaj_SU_Gostu;
+    end;
+  end
+  else begin
+    if novi then begin
+      PrijId := dmSQL.SQL.FieldByName('PRIJAVA_ID').AsInteger;
+      BrisiAliKrajsaj_SU_Gostu;
+    end;
+  end;
+end;
+
+
+procedure PrenesiDoplaciloNadstandard(Storitev,TipProstor : integer);
+var
+  Cenik_ai, ObracStor, Valuta : LongInt;
+  Cena : Double;
+begin
+  if dlgPrijave.PoisciOproscenOK AND
+     ( (Sif_Stor_Doplac_prm=0) OR
+       ((Sif_Stor_Doplac_prm<>0) AND (Storitev=Sif_Stor_Doplac_prm)) ) AND
+     ( (Sif_TP_NeDoplac_prm=0) OR
+       ((Sif_TP_NeDoplac_prm<>0) AND (TipProstor<>Sif_TP_NeDoplac_prm)) ) then begin
+
+    dmSQL.Query('select PREMESTITEV_ID from PREMESTITEV '+
+                'where VRSTA_STORITVE = '+IntToStr(Dodatne)+
+                 ' and STORITEV_ID = '+IntToStr(Sif_Doplacilo_prm)+
+                 ' and STATUS = '+#39+'A'+#39+
+                 ' and PRIJAVA_ID = '+IntToStr(TekocaPrijava), 'DBRECEPC');
+
+    if (dmSQL.Prazno) then begin
+        if TekocaValuta = VodilnaValuta_prm then begin
+          Valuta := VodilnaValuta_prm;
+          Cena := CenaStoritveNaDan(IND_CENIK,TekociObrat,Dodatne,Sif_Doplacilo_prm,Valuta,DatumCenika, Cenik_ai);
+        end
+        else begin
+          Valuta := TekocaValuta;
+          Cena := CenaStoritveNaDan(IND_CENIK,TekociObrat,Dodatne,Sif_Doplacilo_prm,Valuta,DatumCenika, Cenik_ai);
+          if Cena = 0 then begin
+            Valuta := VodilnaValuta_prm;
+            Cena := CenaStoritveNaDan(IND_CENIK,TekociObrat,Dodatne,Sif_Doplacilo_prm,Valuta,DatumCenika, Cenik_ai);
+          end;
+        end;
+
+
+        ObracStor := NacinObracunaStoritve(dmprijave.tblPrijaveTIP_GOST_ID.AsInteger);
+
+        TekocaPremestitev:=SteviloPremestitev(TekocaPrijava);
+        DmPremestitve.ZapisiVPremestitve(0,0,0,0,0,IND_CENIK,
+                                         Dodatne, Sif_Doplacilo_prm, Cenik_ai,Cena,
+                                         0,0,'A',
+                                         TekociPrihod,TekociOdhod,ObracStor,
+                                         1,0,0,0,0,Valuta,'','D', 0,TekociObrat);
+    end;
+  end;
+end;
+
+procedure PrenesiZdravstvoTipPrograma;
+var
+  SifraZ_paketa,SifraW_paketa, Cenik_ai, ObracStor, Valuta, SM : LongInt;
+  Cena : Double;
+
+  procedure ZapisiStoritev(Vrsta, Sifra : integer);
+  begin
+    dmSQL.Query('select PREMESTITEV_ID from PREMESTITEV '+
+                'where VRSTA_STORITVE = '+IntToStr(Vrsta)+
+                 ' and STORITEV_ID = '+IntToStr(Sifra)+
+                 ' and PRIJAVA_ID = '+IntToStr(TekocaPrijava), 'DBRECEPC');
+
+    if (dmSQL.Prazno) {OR (dmSQL.SQL.FieldByName('PREMESTITEV_ID').AsInteger <> 0)} then begin
+
+      if dlgPrijave.SifraPogodbe<>IND_CENIK then begin
+        if TekocaValuta = VodilnaValuta_prm then begin
+          Valuta := VodilnaValuta_prm;
+          Cena := CenaStoritveNaDan(dlgPrijave.SifraPogodbe,TekociObrat,Vrsta,Sifra,Valuta,DatumCenika, Cenik_ai);
+          if Cena = 0 then begin
+            Valuta := TekocaValuta;
+            Cena := CenaStoritveNaDan(dlgPrijave.SifraPogodbe,TekociObrat,Vrsta,Sifra,Valuta,DatumCenika, Cenik_ai);
+          end;
+        end
+        else begin
+          Valuta := TekocaValuta;
+          Cena := CenaStoritveNaDan(dlgPrijave.SifraPogodbe,TekociObrat,Vrsta,Sifra,Valuta,DatumCenika, Cenik_ai);
+          if Cena = 0 then begin
+            Valuta := VodilnaValuta_prm;
+            Cena := CenaStoritveNaDan(dlgPrijave.SifraPogodbe,TekociObrat,Vrsta,Sifra,Valuta,DatumCenika, Cenik_ai);
+          end;
+        end;
+      end;
+
+      if Cena=0 then begin
+        if TekocaValuta = VodilnaValuta_prm then begin
+          Valuta := VodilnaValuta_prm;
+          Cena := CenaStoritveNaDan(IND_CENIK,TekociObrat,Vrsta,Sifra,Valuta,DatumCenika, Cenik_ai);
+        end
+        else begin
+          Valuta := TekocaValuta;
+          Cena := CenaStoritveNaDan(IND_CENIK,TekociObrat,Vrsta,Sifra,Valuta,DatumCenika, Cenik_ai);
+          if Cena = 0 then begin
+            Valuta := VodilnaValuta_prm;
+            Cena := CenaStoritveNaDan(IND_CENIK,TekociObrat,Vrsta,Sifra,Valuta,DatumCenika, Cenik_ai);
+          end;
+        end;
+      end;
+
+
+      PostaviStrMestoStoritve(TekociObrat,Vrsta,Sifra, SM);
+      if SM=0 then
+        SM := TekociObrat;
+
+      {ObracStor := NacinObracunaStoritve(dmprijave.tblPrijaveTIP_GOST_ID.AsInteger);}
+      ObracStor := 0;
+
+      TekocaPremestitev:=SteviloPremestitev(TekocaPrijava);
+      DmPremestitve.ZapisiVPremestitve(3,0,0,0,0,IND_CENIK,
+                                       Vrsta,Sifra, Cenik_ai,
+                                       Cena, 1,0,'N',
+                                       TekociPrihod,TekociOdhod,ObracStor,
+                                       0,0,0,0,0,Valuta,'','D', 0, SM);
+    end;
+  end;
+
+begin
+  SifraZ_paketa := 0;
+  SifraW_paketa := 0;
+  Cena := 0;
+  Cenik_ai := 0;
+  Valuta := VodilnaValuta_prm;
+
+  dmSQL.Query('select STORITEV_ID_ZDR,STORITEV_ID_WEL from TIP_PROGRAM '+
+              ' where TIP_PROGRAM_ID = '+IntToStr(dmPrijave.tblPrijaveTIP_PROGRAM_ID.AsInteger), 'DBRECEPC');
+
+  if (not dmSQL.Prazno) AND
+     ((dmSQL.SQL.FieldByName('STORITEV_ID_ZDR').AsInteger <> 0) OR
+      (dmSQL.SQL.FieldByName('STORITEV_ID_WEL').AsInteger <> 0)) then begin
+    SifraZ_paketa := dmSQL.SQL.FieldByName('STORITEV_ID_ZDR').AsInteger;
+    SifraW_paketa := dmSQL.SQL.FieldByName('STORITEV_ID_WEL').AsInteger;
+  end;
+
+  if SifraZ_paketa <> 0 then
+    ZapisiStoritev(Zdr_stor, SifraZ_paketa);
+
+  if SifraW_paketa <> 0 then
+    ZapisiStoritev(Zdr_stor1, SifraW_paketa);
+
+end;
+
+procedure PrenesiChipKarticoGostu(Vpisi : boolean);
+var
+  Cenik_ai, ObracStor, Valuta : LongInt;
+  Cena : Double;
+  Tekst : string;
+begin
+  if (PisiVingCard_prm OR PisiMetra_prm OR PisiVCVision_prm OR PisiInhova_prm OR PisiDataPan_prm OR PisiProTrade_prm OR
+      PisiOnity_prm OR PisiGantner_prm OR PisiKonica_prm) AND (SifChipKart_prm<>0) then begin
+
+    if not Vpisi then begin
+      if Prevedi_prm then
+        Tekst := 'Potvrdi upis dodatne usluge "Chip kartica" gostu!'
+      else
+        Tekst := 'Potrdi vpis dodatno storitve "Chip kartica" gosu?';
+
+      Vpisi := MessageDlg(PrevedenTekst(Tekst),mtConfirmation,[mbYes,mbNo],0)=mrYes;
+    end;
+
+    if not Vpisi then Exit;
+
+    {if TekocaValuta = VodilnaValuta_prm then begin}
+      Valuta := VodilnaValuta_prm;
+      Cena := CenaStoritveNaDan(IND_CENIK,TekociObrat,Dodatne,SifChipKart_prm,Valuta,DatumCenika, Cenik_ai);
+    {end
+    else begin
+      Valuta := TekocaValuta;
+      Cena := CenaStoritveNaDan(IND_CENIK,TekociObrat,Zdr_stor,SifraZ_paketa,Valuta,DatumCenika, Cenik_ai);
+      if Cena = 0 then begin
+        Valuta := VodilnaValuta_prm;
+        Cena := CenaStoritveNaDan(IND_CENIK,TekociObrat,Zdr_stor,SifraZ_paketa,Valuta,DatumCenika, Cenik_ai);
+      end;
+    end;}
+
+
+    ObracStor := NacinObracunaStoritve(dmprijave.tblPrijaveTIP_GOST_ID.AsInteger);
+    {ObracStor := 0;}
+
+    TekocaPremestitev:=SteviloPremestitev(TekocaPrijava);
+    DmPremestitve.ZapisiVPremestitve(-1,0,0,0,0,IND_CENIK,
+                                     Dodatne, SifChipKart_prm, Cenik_ai,
+                                     Cena, 1,0,'N',
+                                     Now,Now,ObracStor,
+                                     0,0,0,0,0,Valuta,'','D', 0,TekociObrat);
+  end;
+end;
+
+procedure PrenesiPrijavnino(Popust : double);
+var
+  SifPrij, Cenik_ai, ObracStor, Valuta : LongInt;
+  Cena : Double;
+  Hour, Min, Sec, MSec: Word;
+begin
+  DecodeTime(Now, Hour, Min, Sec, MSec);
+
+  if (SifPrijavnina2_prm <> 0) AND (Hour > UraPrijavnina_prm) then
+    SifPrij := SifPrijavnina2_prm
+  else
+    SifPrij := SifPrijavnina_prm;
+
+  dmSQL.Query('select PREMESTITEV_ID from PREMESTITEV '+
+              'where VRSTA_STORITVE = '+IntToStr(Dodatne)+
+               ' and STORITEV_ID = '+IntToStr(SifPrij)+
+               ' and PRIJAVA_ID = '+IntToStr(TekocaPrijava), 'DBRECEPC');
+
+  if (dmSQL.Prazno) then begin
+
+    {if TekocaValuta = VodilnaValuta_prm then begin}
+
+      Valuta := TekocaValuta;
+      Cena := CenaStoritveNaDan(IND_CENIK,TekociObrat,Dodatne,SifPrij,Valuta,DatumCenika, Cenik_ai);
+      if Cena = 0 then begin
+        Valuta := VodilnaValuta_prm;
+        Cena := CenaStoritveNaDan(IND_CENIK,TekociObrat,Dodatne,SifPrij,Valuta,DatumCenika, Cenik_ai);
+      end;
+
+      if (SifPrijavnina2_prm <> 0) { moravci - kamp }  AND (Popust<>0) then
+        Cena := Cena - (Cena*Popust/100);
+
+
+    {end
+    else begin
+      Valuta := TekocaValuta;
+      Cena := CenaStoritveNaDan(IND_CENIK,TekociObrat,Zdr_stor,SifraZ_paketa,Valuta,DatumCenika, Cenik_ai);
+      if Cena = 0 then begin
+        Valuta := VodilnaValuta_prm;
+        Cena := CenaStoritveNaDan(IND_CENIK,TekociObrat,Zdr_stor,SifraZ_paketa,Valuta,DatumCenika, Cenik_ai);
+      end;
+    end;}
+
+
+    ObracStor := NacinObracunaStoritve(dmprijave.tblPrijaveTIP_GOST_ID.AsInteger);
+    {ObracStor := 0;}
+
+    TekocaPremestitev:=SteviloPremestitev(TekocaPrijava);
+    DmPremestitve.ZapisiVPremestitve(-1,0,0,0,0,IND_CENIK,
+                                     Dodatne, SifPrij, Cenik_ai,
+                                     Cena, 1,0,'N',
+                                     Now,Now,ObracStor,
+                                     0,0,0,0,0,Valuta,'','D', 0,TekociObrat);
+  end;
+end;
+
+procedure TdlgPrijave.PostaviPorociloZaKuhinjo;
+var
+  Z,K,V, Z1,K1,V1, ZZ,KK,VV,
+  SifraZ,SifraK,SifraV:Integer;
+  Prvi_Z,Prvi_K,Prvi_V:Integer;
+  PrviFlambe : integer;
+  PrihOK,OdhOK : boolean;
+  Rez_id, Dol_id : integer;
+begin
+  DolociObrokeStoritve(Storitev_ai,Z,K,V,SifraZ,SifraK,SifraV);
+
+  if (not FNovaPrijava) then begin
+    Z1 := StrToInt(copy(PrviObroki,1,1));
+    K1 := StrToInt(copy(PrviObroki,2,1));
+    V1 := StrToInt(copy(PrviObroki,3,1));
+    Rez_id := 0;
+    Dol_id := 0;
+  end
+  else begin
+    Z1 := 0; K1 := 0; V1 := 0;
+    Rez_id := dmprijave.tblPrijaveREZERVACIJA_ID.AsInteger;
+    Dol_id := dmprijave.tblPrijavePOSTAVKA_ID.AsInteger;
+  end;
+
+  ZZ := StrToInt(copy(dmPremestitve.ObrokiOdIndeksa(cbObroki.ItemIndex),1,1));
+  KK := StrToInt(copy(dmPremestitve.ObrokiOdIndeksa(cbObroki.ItemIndex),2,1));
+  VV := StrToInt(copy(dmPremestitve.ObrokiOdIndeksa(cbObroki.ItemIndex),3,1));
+
+  Z := ZZ; K := KK; V := VV;
+
+  PrihOK := false;
+  OdhOK  := false;
+
+  if not FNovaPrijava then begin
+    dmSql.query('SELECT DIETA,DIETA_ID,FLAMBE,STORITEV_ID_Z,STORITEV_ID_K,STORITEV_ID_V  FROM PRIJAVA_OBROKI '+
+                'WHERE OBRAT_ID='+inttostr(Tekociobrat)+
+                 ' AND DATUM='+FormatSQLDate(dmprijave.tblPrijaveDAT_PRI.value)+
+                 ' AND PRIJAVA_ID='+IntToStr(dmprijave.tblPrijavePRIJAVA_ID.asinteger), 'DBRECEPC');
+
+    if not dmSQL.Prazno then begin
+      dmPremestitve.Dieta := dmSQL.SQL.FieldByName('DIETA').AsInteger;
+      dmPremestitve.DietaID := dmSQL.SQL.FieldByName('DIETA_ID').AsInteger;
+      PrviFlambe := dmSQL.SQL.FieldByName('FLAMBE').AsInteger;
+      Prvi_Z := dmSQL.SQL.FieldByName('STORITEV_ID_Z').AsInteger;
+      Prvi_K := dmSQL.SQL.FieldByName('STORITEV_ID_K').AsInteger;
+      Prvi_V := dmSQL.SQL.FieldByName('STORITEV_ID_V').AsInteger;
+    end;
+  end;
+
+  dmSQL.Query('select MAX(STS_AKT) as STS_AKT from STORITEV where VRSTA_STORITVE=2 '+
+                ' and STORITEV_ID in ('+IntToStr(SifraZ)+','+IntToStr(SifraK)+','+IntToStr(SifraV)+')','dbRecepc');
+  if not dmSQL.Prazno then
+    dmPremestitve.Flambe := dmSQL.SQL.FieldByName('STS_AKT').AsInteger;
+
+
+
+  if (not FNovaPrijava) AND (PrviObroki = dmPremestitve.ObrokiOdIndeksa(cbObroki.ItemIndex)) then begin
+
+    if PrviOdhod > Int(dmprijave.tblPrijaveDAT_ODH.value) then begin
+      PobrisiPorociloKuhinji(Tekociobrat,dmprijave.tblPrijaveDAT_ODH.value+1,dmprijave.tblPrijavePRIJAVA_ID.asinteger);
+      PrirediDanOdhoda(DmPrijave.TblPrijaveTIP_OBROK_O.asstring,Z,K,V);
+      dmsql.Exec('UPDATE PRIJAVA_OBROKI SET KOLICINA_Z='+IntToStr(Z)+
+                                         ', KOLICINA_K='+IntToStr(K)+
+                                         ', KOLICINA_V='+IntToStr(V)+
+                 ' WHERE OBRAT_ID='+IntToStr(Tekociobrat)+
+                   ' AND DATUM='+FormatSQLDate(dmprijave.tblPrijaveDAT_ODH.value)+
+                   ' AND PRIJAVA_ID='+IntToStr(dmprijave.tblPrijavePRIJAVA_ID.asinteger),'dbRecepc');
+      OdhOK := true;
+    end
+    else if PrviOdhod < Int(dmprijave.tblPrijaveDAT_ODH.value) then begin
+      dmsql.Exec('UPDATE PRIJAVA_OBROKI SET KOLICINA_Z='+IntToStr(ZZ)+
+                                         ', KOLICINA_K='+IntToStr(KK)+
+                                         ', KOLICINA_V='+IntToStr(VV)+
+                 ' WHERE OBRAT_ID='+IntToStr(Tekociobrat)+
+                   ' AND DATUM='+FormatSQLDate(PrviOdhod)+
+                   ' AND PRIJAVA_ID='+IntToStr(dmprijave.tblPrijavePRIJAVA_ID.asinteger),'dbRecepc');
+
+      ZapisiPorociloKuhinji(Tekociobrat, PrviOdhod+1,
+                            Int(dmprijave.tblPrijaveDAT_ODH.value)-1,
+                            dmprijave.tblPrijavePRIJAVA_ID.asinteger,
+                            StrToInt(prostor_id.text),ZZ,KK,VV,SifraZ,SifraK,SifraV,
+                            dmPremestitve.Dieta,PrviFlambe{dmPremestitve.Flambe},dmPremestitve.DietaID, Rez_id,Dol_id);
+
+      PrirediDanOdhoda(DmPrijave.TblPrijaveTIP_OBROK_O.asstring,Z,K,V);
+      ZapisiPorociloKuhinji(Tekociobrat,
+                           Int(dmprijave.tblPrijaveDAT_ODH.value),
+                           Int(dmprijave.tblPrijaveDAT_ODH.value),
+                           dmprijave.tblPrijavePRIJAVA_ID.asinteger,
+                           StrToInt(prostor_id.text),Z,K,V,SifraZ,SifraK,SifraV,
+                           dmPremestitve.Dieta,PrviFlambe{dmPremestitve.Flambe},dmPremestitve.DietaID, Rez_id,Dol_id);
+      OdhOK := true;
+    end;
+
+    if (PrvaSoba <> StrToInt(prostor_id.text)) then
+      dmsql.Exec('UPDATE PRIJAVA_OBROKI SET PROSTOR_ID='+prostor_id.text+
+                 ' WHERE OBRAT_ID='+IntToStr(Tekociobrat)+
+                   ' AND DATUM>='+FormatSQLDate(dmprijave.tblPrijaveDAT_PRI.value)+
+                   ' AND PRIJAVA_ID='+IntToStr(dmprijave.tblPrijavePRIJAVA_ID.asinteger),'dbRecepc');
+
+    if (PrvoBivanje<>StrToInt(Storitev_id.text)) AND ((PrviFlambe <> dmPremestitve.Flambe) OR
+                                                      (Prvi_Z <> SifraZ) OR (Prvi_K <> SifraK) OR (Prvi_V <> SifraV)) then
+      dmsql.Exec('UPDATE PRIJAVA_OBROKI SET FLAMBE='+IntToStr(dmPremestitve.Flambe)+
+                                         ', STORITEV_ID_Z='+IntToStr(SifraZ)+
+                                         ', STORITEV_ID_K='+IntToStr(SifraK)+
+                                         ', STORITEV_ID_V='+IntToStr(SifraV)+
+                 ' WHERE OBRAT_ID='+IntToStr(Tekociobrat)+
+                   ' AND DATUM>='+FormatSQLDate(dmprijave.tblPrijaveDAT_PRI.value)+
+                   ' AND PRIJAVA_ID='+IntToStr(dmprijave.tblPrijavePRIJAVA_ID.asinteger),'dbRecepc');
+
+
+    if (not OdhOK) AND (PrviObrokO <> dmprijave.tblPrijaveTIP_OBROK_O.asstring) then begin
+      Z := ZZ; K := KK; V := VV;
+      PrirediDanOdhoda(DmPrijave.TblPrijaveTIP_OBROK_O.asstring,Z,K,V);
+      dmsql.Exec('UPDATE PRIJAVA_OBROKI SET KOLICINA_Z='+IntToStr(Z)+
+                                         ', KOLICINA_K='+IntToStr(K)+
+                                         ', KOLICINA_V='+IntToStr(V)+
+                 ' WHERE OBRAT_ID='+IntToStr(Tekociobrat)+
+                   ' AND DATUM='+FormatSQLDate(dmprijave.tblPrijaveDAT_ODH.value)+
+                   ' AND PRIJAVA_ID='+IntToStr(dmprijave.tblPrijavePRIJAVA_ID.asinteger),'dbRecepc');
+    end;
+
+    if (not PrihOK) AND (PrviObrokP <> dmprijave.tblPrijaveTIP_OBROK_P.asstring) AND
+                        (Int(PrviPrihod)=Int(dmPrijave.tblPrijaveDAT_PRI.value)) then begin
+      Z := ZZ; K := KK; V := VV;
+      PrirediDanPrihoda(DmPrijave.TblPrijaveTIP_OBROK_P.asstring,Z,K,V);
+      dmsql.Exec('UPDATE PRIJAVA_OBROKI SET KOLICINA_Z='+IntToStr(Z)+
+                                         ', KOLICINA_K='+IntToStr(K)+
+                                         ', KOLICINA_V='+IntToStr(V)+
+                 ' WHERE OBRAT_ID='+IntToStr(Tekociobrat)+
+                   ' AND DATUM='+FormatSQLDate(dmprijave.tblPrijaveDAT_PRI.value)+
+                   ' AND PRIJAVA_ID='+IntToStr(dmprijave.tblPrijavePRIJAVA_ID.asinteger),'dbRecepc');
+    end;
+  end
+
+
+  else begin   { FNovaPrijava = true  ali sprememba postržbe }
+
+    if FNovaPrijava OR (Int(PrviPrihod)=Int(dmPrijave.tblPrijaveDAT_PRI.value))
+                    OR (Int(dmprijave.tblPrijaveDAT_ODH.value) <= Int(dmprijave.tblPrijaveDAT_PRI.value)) then
+      PobrisiPorociloKuhinji(Tekociobrat,dmprijave.tblPrijaveDAT_PRI.value,dmprijave.tblPrijavePRIJAVA_ID.asinteger)
+    else
+      PobrisiPorociloKuhinji(Tekociobrat,dmprijave.tblPrijaveDAT_PRI.value+1,dmprijave.tblPrijavePRIJAVA_ID.asinteger);
+
+
+    if Int(dmprijave.tblPrijaveDAT_ODH.value) > Int(dmprijave.tblPrijaveDAT_PRI.value) then begin
+      if FNovaPrijava OR (Int(PrviPrihod)=Int(dmPrijave.tblPrijaveDAT_PRI.value)) then begin
+        PrirediDanPrihoda(DmPrijave.TblPrijaveTIP_OBROK_P.asstring,Z,K,V);
+        ZapisiPorociloKuhinji(Tekociobrat,
+                              Int(dmprijave.tblPrijaveDAT_PRI.value),
+                              Int(dmprijave.tblPrijaveDAT_PRI.value),
+                              dmprijave.tblPrijavePRIJAVA_ID.asinteger,
+                              StrToInt(prostor_id.text),Z,K,V,SifraZ,SifraK,SifraV,
+                              dmPremestitve.Dieta,dmPremestitve.Flambe,dmPremestitve.DietaID, Rez_id,Dol_id);
+      end
+      else begin
+        PrirediDanSelitve(DmPrijave.TblPrijaveTIP_OBROK_P.asstring,Z1,K1,V1);
+        Z := Z1 OR ZZ;  { if Z1=1 OR ZZ=1 then Z=1 ....}
+        K := K1 OR KK;
+        V := V1 OR VV;
+
+        dmsql.Exec('UPDATE PRIJAVA_OBROKI SET KOLICINA_Z='+IntToStr(Z)+
+                                           ', KOLICINA_K='+IntToStr(K)+
+                                           ', KOLICINA_V='+IntToStr(V)+
+                   ' WHERE OBRAT_ID='+IntToStr(Tekociobrat)+
+                     ' AND DATUM='+FormatSQLDate(dmprijave.tblPrijaveDAT_PRI.value)+
+                     ' AND PRIJAVA_ID='+IntToStr(dmprijave.tblPrijavePRIJAVA_ID.asinteger),'dbRecepc');
+      end;
+    end;
+
+
+    if (Int(dmprijave.tblPrijaveDAT_ODH.value) - Int(dmprijave.tblPrijaveDAT_PRI.value)) > 1 then
+      ZapisiPorociloKuhinji(Tekociobrat,
+                            Int(dmprijave.tblPrijaveDAT_PRI.value)+1,
+                            Int(dmprijave.tblPrijaveDAT_ODH.value)-1,
+                            dmprijave.tblPrijavePRIJAVA_ID.asinteger,
+                            StrToInt(prostor_id.text),ZZ,KK,VV,SifraZ,SifraK,SifraV,
+                            dmPremestitve.Dieta,dmPremestitve.Flambe,dmPremestitve.DietaID, Rez_id,Dol_id);
+
+
+    Z := ZZ; K := KK; V := VV;
+    PrirediDanOdhoda(DmPrijave.TblPrijaveTIP_OBROK_O.asstring,Z,K,V);
+    ZapisiPorociloKuhinji(Tekociobrat,
+                          Int(dmprijave.tblPrijaveDAT_ODH.value),
+                          Int(dmprijave.tblPrijaveDAT_ODH.value),
+                          dmprijave.tblPrijavePRIJAVA_ID.asinteger,
+                          StrToInt(prostor_id.text),Z,K,V,SifraZ,SifraK,SifraV,
+                          dmPremestitve.Dieta,dmPremestitve.Flambe,dmPremestitve.DietaID, Rez_id,Dol_id);
+  end;
+end;
+
+procedure TdlgPrijave.DolociSaldoZaPopravek;
+var
+  KoristiVred : Double;
+  Nocitev : Integer;
+
+  function Tolarska_Cena(Cena_SIT,Cena_VLT : Double; Valuta : LongInt; Datum : TDateTime) : Double;
+  begin
+    Result := Cena_SIT;
+
+    if (Cena_SIT = 0) AND (Cena_VLT <> 0) then begin
+      try
+        if EuroAktiven_prm then   { euro - teèajnica }
+          Result := Cena_VLT / dmTecaji.VrniTec(Datum,1, Valuta)
+        else
+          Result := Cena_VLT * dmTecaji.VrniTec(Datum,1, Valuta);
+      except
+      end;
+    end;
+  end;
+
+  procedure DolociKoriscenoVrednost(Prijava : LongInt);
+
+    function KolicinaStoritve : Double;
+    var
+      DatumPrijOd,DatumPrijDo,
+      DatStorOd,DatStorDo : TDateTime;
+    begin
+      DatumPrijOd := Int(sqlPrijava['DAT_ZAC']);
+      DatumPrijDo := Int(sqlPrijava['DAT_KON']);
+
+      if DatumPrijOd < Int(DatumObracuna) then
+        DatStorOd := DatumPrijOd
+      else
+        DatStorOd := Int(DatumObracuna);
+
+      if (sqlPrijava['STATUS'] = 'A') AND (sqlPrijava['PRIJAVLJEN'] = 'D') then
+        DatStorDo := Int(DatumObracuna)
+      else begin
+        if DatumPrijDo < Int(DatumObracuna) then
+          DatStorDo := DatumPrijDo
+        else
+          DatStorDo := Int(DatumObracuna);
+      end;
+
+      Result := DatStorDo - DatStorOd;
+    end;
+
+    procedure ObdelajHotelskeStoritve;
+    var
+      Koliko,Cena : Double;
+    begin
+      Koliko := KolicinaStoritve;
+
+      if sqlPrijava['VRSTA_STORITVE'] = Bivanje then
+        Nocitev := Nocitev + Trunc(Koliko);
+
+      Cena := Tolarska_Cena(sqlPrijavaCENA_SIT.AsFloat,
+                            sqlPrijavaCENA_VLT.AsFloat,
+                            sqlPrijavaVALUTA_ID.AsInteger,
+                            Date);
+
+      if Koliko<>0 then
+        KoristiVred := KoristiVred + (Koliko * Cena);
+
+    end;
+
+    procedure ObdelajDodatneStoritve;
+    var
+      Cena : Double;
+    begin
+      if (sqlPrijava['DAT_ZAC'] <= DatumObracuna) then begin
+
+        if (sqlPrijavaCENA_SIT.AsFloat = 0) AND (sqlPrijavaCENA_VLT.AsFloat <> 0) then
+          Cena := Tolarska_Cena(sqlPrijavaCENA_SIT.AsFloat,
+                                sqlPrijavaCENA_VLT.AsFloat,
+                                sqlPrijavaVALUTA_ID.AsInteger,
+                                Date)
+        else
+          Cena := sqlPrijavaCENA_SIT.AsFloat;
+
+        KoristiVred := KoristiVred + (sqlPrijavaKOLICINA.value * Cena);
+
+      end;
+    end;
+
+  begin
+    KoristiVred := 0;
+    Nocitev := 0;
+
+    sqlPrijava.Close;
+    sqlPrijava.paramByName('Prijava').AsInteger:=Prijava;
+    sqlPrijava.Open;
+
+    while not sqlPrijava.Eof do begin
+
+      if (sqlPrijava['VRSTA_STORITVE'] = Bivanje) OR
+         (sqlPrijava['VRSTA_STORITVE'] = Dajatve) then
+        ObdelajHotelskeStoritve
+      else begin
+        if sqlPrijavaOBLIKA_STORITVE.AsInteger = 1 then
+          ObdelajHotelskeStoritve
+        else
+          ObdelajDodatneStoritve;
+      end;
+
+      sqlPrijava.Next;
+    end;
+    sqlPrijava.Close;
+  end;
+
+  procedure VpisiStatistiko(Nocitev : integer);
+  begin
+  end;
+
+begin         { DolociSaldoZaPopravek }
+
+  DolociKoriscenoVrednost(TekocaPrijava);
+
+  sqlPrijava.Close;
+
+  if KoristiVred <> 0 then begin
+
+    VpisStoritveGostuOK(-TekocaPrijava, TekociObrat, 0, Dodatne, SifraPopravek_prm, 0,
+                        1, VodilnaValuta_prm, KoristiVred, IND_CENIK, TekociObrat,TekocaOseba);
+
+    VpisiStatistiko(Nocitev);
+
+  end;
+end;
+
+procedure TdlgPrijave.DolociSaldoZaPopravekCene;
+var
+  RazlikaVred, RazlikaVred_N ,Cena1,Cena2 : Double;
+
+  function Tolarska_Cena(Cena_SIT,Cena_VLT : Double; Valuta : LongInt; Datum : TDateTime) : Double;
+  begin
+    Result := Cena_SIT;
+
+    if (Cena_SIT = 0) AND (Cena_VLT <> 0) then begin
+      try
+        if EuroAktiven_prm then   { euro - teèajnica }
+          Result := Cena_VLT / dmTecaji.VrniTec(Datum,1, Valuta)
+        else
+          Result := Cena_VLT * dmTecaji.VrniTec(Datum,1, Valuta);
+      except
+      end;
+    end;
+  end;
+
+begin         { DolociSaldoZaPopravekCene }
+
+  {--- bivanje ---}
+  RazlikaVred := 0;
+  RazlikaVred_N := 0;
+
+  Cena1 := PrvaCenaBiv;
+  if PrvaValuta <> VodilnaValuta_prm then
+    Cena1 := Tolarska_Cena(0, Cena1, PrvaValuta, Date);
+
+  Cena2 := CenaBivAllPopusti(OsnovnaCenaBivanja(Storitev_ai,TekocaValuta));  {!napaka!  CenaBivSPopustom(...) }
+  if TekocaValuta <> VodilnaValuta_prm then
+    Cena2 := Tolarska_Cena(0, Cena2, TekocaValuta, Date);
+
+  if (PrvoBivanje_ai <> Storitev_ai) OR (Cena1 <> Cena2) then begin
+    RazlikaVred := (Cena2 - Cena1) * (Int(DatumObracuna) - Int(TekociPrihod));
+  end;
+
+  {--- prostor iz bivanje ---}
+  Cena1 := CenaSPopustom(OsnovnaCenaProstoraIzBivanja(PrvoBivanje_ai,PrvaValuta),PrviPopustOds,PrviAgPopust);
+  if PrvaValuta <> VodilnaValuta_prm then
+    Cena1 := Tolarska_Cena(0, Cena1, PrvaValuta, Date);
+
+  Cena2 := CenaSPopustom(OsnovnaCenaProstoraIzBivanja(Storitev_ai,TekocaValuta),dlgPrijave.PopustOds,dlgPrijave.AgPopust);
+  if TekocaValuta <> VodilnaValuta_prm then
+    Cena2 := Tolarska_Cena(0, Cena2, TekocaValuta, Date);
+
+  if (PrvoBivanje_ai <> Storitev_ai) OR (Cena1 <> Cena2) then begin
+    RazlikaVred_N := (Cena2 - Cena1) * (Int(DatumObracuna) - Int(TekociPrihod));
+  end;
+
+
+  if RazlikaVred_N <> 0 then
+    VpisStoritveGostuOK(-TekocaPrijava, TekociObrat, 0, Dodatne, SifraPopravek_prm, 0,         { delež na noèitev }
+                        1, VodilnaValuta_prm, RazlikaVred_N, IND_CENIK, TekociObrat,TekocaOseba);
+
+  if (RazlikaVred-RazlikaVred_N) <> 0 then
+    VpisStoritveGostuOK(-TekocaPrijava, TekociObrat, 0, Dodatne, SifraPopravekO_prm, 0,         { delež na obroke }
+                        1, VodilnaValuta_prm, RazlikaVred-RazlikaVred_N, IND_CENIK, TekociObrat,TekocaOseba);
+
+
+  {--- dajatev 1 ---}
+  RazlikaVred := 0;
+
+  Cena1 := PrvaCenaDaj1;
+  if PrvaValTT <> VodilnaValuta_prm then
+    Cena1 := Tolarska_Cena(0, Cena1, PrvaValTT, Date);
+
+  Cena2 := CenaStoritve(Dajatev1_ai,TekocaValutaTT);
+  if TekocaValutaTT <> VodilnaValuta_prm then
+    Cena2 := Tolarska_Cena(0, Cena2, TekocaValutaTT, Date);
+
+  if (PrvaTT1_ai <> Dajatev1_ai) OR (Cena1 <> Cena2) then begin
+    RazlikaVred := (Cena2 - Cena1) * (Int(DatumObracuna) - Int(TekociPrihod));
+  end;
+
+  if RazlikaVred <> 0 then
+    VpisStoritveGostuOK(-TekocaPrijava, TekociObrat, 0, Dodatne, SifraPopravekT1_prm, 0,
+                        1, VodilnaValuta_prm, RazlikaVred, IND_CENIK, TekociObrat,TekocaOseba);
+
+
+
+  {--- dajatev 2 ---}
+  RazlikaVred := 0;
+
+  Cena1 := PrvaCenaDaj2;
+  if PrvaValTT <> VodilnaValuta_prm then
+    Cena1 := Tolarska_Cena(0, Cena1, PrvaValTT, Date);
+
+  Cena2 := CenaStoritve(Dajatev2_ai,TekocaValutaTT);
+  if TekocaValutaTT <> VodilnaValuta_prm then
+    Cena2 := Tolarska_Cena(0, Cena2, TekocaValutaTT, Date);
+
+  if (PrvaTT2_ai <> Dajatev2_ai) OR (Cena1 <> Cena2) then begin
+    RazlikaVred := (Cena2 - Cena1) * (Int(DatumObracuna) - Int(TekociPrihod));
+  end;
+
+  if RazlikaVred <> 0 then
+    VpisStoritveGostuOK(-TekocaPrijava, TekociObrat, 0, Dodatne, SifraPopravekT2_prm, 0,
+                        1, VodilnaValuta_prm, RazlikaVred, IND_CENIK, TekociObrat,TekocaOseba);
+
+
+
+
+ { Cena1 := CenaCelegaBivanjaNaDan(PrvoBivanje_ai,PrvaValuta);
+  if PrvaValuta <> VodilnaValuta_prm then
+    Cena1 := Tolarska_Cena(0, Cena1, PrvaValuta, Date);
+
+  Cena2 := CenaCelegaBivanjaNaDan(Storitev_ai,TekocaValuta);
+  if PrvaValuta <> VodilnaValuta_prm then
+    Cena2 := Tolarska_Cena(0, Cena2, TekocaValuta, Date);
+
+  if (PrvoBivanje_ai <> Storitev_ai) OR (Cena1 <> Cena2) then begin
+    RazlikaVred := (Cena2 - Cena1) * (Int(DatumObracuna) - Int(TekociPrihod));
+  end;
+
+
+  Cena1 := CenaStoritve(PrvaTT1_ai,PrvaValTT);
+  if PrvaValTT <> VodilnaValuta_prm then
+    Cena1 := Tolarska_Cena(0, Cena1, PrvaValTT, Date);
+
+  Cena2 := CenaStoritve(Dajatev1_ai,TekocaValutaTT);
+  if TekocaValutaTT <> VodilnaValuta_prm then
+    Cena2 := Tolarska_Cena(0, Cena2, TekocaValutaTT, Date);
+
+  if (PrvaTT1_ai <> Dajatev1_ai) OR (Cena1 <> Cena2) then begin
+    RazlikaVred := RazlikaVred + ( (Cena2 - Cena1) * (Int(DatumObracuna) - Int(TekociPrihod)) );
+  end;
+
+
+  Cena1 := CenaStoritve(PrvaTT2_ai,PrvaValTT);
+  if PrvaValTT <> VodilnaValuta_prm then
+    Cena1 := Tolarska_Cena(0, Cena1, PrvaValTT, Date);
+
+  Cena2 := CenaStoritve(Dajatev2_ai,TekocaValutaTT);
+  if TekocaValutaTT <> VodilnaValuta_prm then
+    Cena2 := Tolarska_Cena(0, Cena2, TekocaValutaTT, Date);
+
+  if (PrvaTT2_ai <> Dajatev2_ai) OR (Cena1 <> Cena2) then begin
+    RazlikaVred := RazlikaVred + ( (Cena2 - Cena1) * (Int(DatumObracuna) - Int(TekociPrihod)) );
+  end;
+          }
+
+{  if PrvoBivanje_ai <> Storitev_ai then begin
+    Cena1 := CenaCelegaBivanjaNaDan(PrvoBivanje_ai,PrvaValuta);
+    if PrvaValuta <> VodilnaValuta_prm then
+      Cena1 := Tolarska_Cena(0, Cena1, PrvaValuta, Date);
+
+    Cena2 := CenaCelegaBivanjaNaDan(Storitev_ai,TekocaValuta);
+    if PrvaValuta <> VodilnaValuta_prm then
+      Cena2 := Tolarska_Cena(0, Cena2, TekocaValuta, Date);
+
+    RazlikaVred := (Cena2 - Cena1) * (Int(DatumObracuna) - Int(TekociPrihod));
+  end;
+
+  if PrvaTT1_ai <> Dajatev1_ai then begin
+    Cena1 := CenaStoritve(PrvaTT1_ai,PrvaValTT);
+    if PrvaValTT <> VodilnaValuta_prm then
+      Cena1 := Tolarska_Cena(0, Cena1, PrvaValTT, Date);
+
+    Cena2 := CenaStoritve(Dajatev1_ai,TekocaValutaTT);
+    if TekocaValutaTT <> VodilnaValuta_prm then
+      Cena2 := Tolarska_Cena(0, Cena2, TekocaValutaTT, Date);
+
+    RazlikaVred := RazlikaVred + ( (Cena2 - Cena1) * (Int(DatumObracuna) - Int(TekociPrihod)) );
+  end;
+
+  if PrvaTT2_ai <> Dajatev2_ai then begin
+    Cena1 := CenaStoritve(PrvaTT2_ai,PrvaValTT);
+    if PrvaValTT <> VodilnaValuta_prm then
+      Cena1 := Tolarska_Cena(0, Cena1, PrvaValTT, Date);
+
+    Cena2 := CenaStoritve(Dajatev2_ai,TekocaValutaTT);
+    if TekocaValutaTT <> VodilnaValuta_prm then
+      Cena2 := Tolarska_Cena(0, Cena2, TekocaValutaTT, Date);
+
+    RazlikaVred := RazlikaVred + ( (Cena2 - Cena1) * (Int(DatumObracuna) - Int(TekociPrihod)) );
+  end;  }
+
+
+end;
+
+
+
+function TdlgPrijave.PodatkiOK : boolean;
+var
+  TP_id,P_id : LongInt;
+begin
+  Result := true;
+
+  if dmPrijave.tblprijaveTIP_GOST_ID.asinteger=0 then begin
+    Result := false;
+    ActiveControl:=TIP_GOST_ID;
+  end
+  else if TipPrograma_prm AND (dmPrijave.tblprijaveTIP_PROGRAM_ID.asinteger=0) then begin
+    Result := false;
+    ActiveControl:=TIP_PROGRAM_ID;
+  end
+  else if TipProdKanal_prm AND (dmPrijave.tblprijaveTIP_PK_ID.asinteger=0) then begin
+    Result := false;
+    ActiveControl:=TIP_PK_ID;
+  end
+  else if ObvezenProdajnik_prm AND (dmPrijave.tblprijaveNOSILEC_ID.asinteger=0) then begin
+    Result := false;
+    ActiveControl:=edProdajnik;
+  end
+  else if trim(tip_prostor_id.text)='' then begin
+    Result := false;
+    ActiveControl:=TIP_PROSTOR_ID;
+  end
+  else if (trim(prostor_id.text)='') OR (trim(prostor_id.text)='0') then begin
+    Result := false;
+    ActiveControl:=PROSTOR_ID;
+  end
+  else if (trim(Storitev_Id.text)='') OR (trim(Storitev_Id.text)='0') then begin
+    Result := false;
+    ActiveControl:=STORITEV_ID;
+  end
+  else if ZahtevaDajatve_prm AND (trim(Dajatev1_id.text)='') then begin
+    Result := false;
+    ActiveControl:=Dajatev1_id;
+  end
+  else if ZahtevaDajatve2_prm AND (trim(Dajatev2_id.text)='') then begin
+    Result := false;
+    ActiveControl:=Dajatev2_id;
+  end;
+
+  if Result then begin
+    TP_id := strtoint(tip_prostor_id.text);
+    P_id :=  strtoint(prostor_id.text);
+
+    dmSQL.Query('select TIP_PROSTOR_ID '+
+                'from PROSTOR '+
+                ' where OBRAT_ID = '+inttostr(TekociObrat)+
+                  ' and PROSTOR_ID = '+IntToStr(P_id), 'DBRECEPC');
+
+    if (not dmSQL.Prazno) AND (TP_id <> dmSQL.SQL.FieldByName('TIP_PROSTOR_ID').AsInteger) then begin
+      Result := false;
+      ActiveControl:=TIP_PROSTOR_ID;
+    end;
+  end;
+
+  if Result AND Prij_Dokument_prm AND (dmPrijave.tblPrijave['PLACILO_ID'] = null) then begin
+    Result := false;
+    ActiveControl := DBLookupComboBox1;
+  end;
+end;
+
+procedure ZapisiV_LOG_PRIJ(Opis,koda : string);
+var
+  AsciiFile:TextFile;
+  FileName : string;
+begin
+  try
+    FileName := ExeFilePath + 'PRIJAVA_ERR_LOG.TXT';
+
+    if not FileExists(FileName) then begin
+      AssignFile(AsciiFile,FileName);
+      Rewrite(AsciiFile);
+      system.Reset(AsciiFile);
+      system.Append(AsciiFile);
+      Write(AsciiFile,'[PRI]');
+      Flush(AsciiFile);
+      CloseFile(AsciiFile);
+    end;
+
+    with TIniFile.Create(FileName) do begin
+      WriteString('PRI', Opis,koda);
+      Free;
+    end;
+
+  except
+  end;
+end;
+
+
+procedure TdlgPrijave.PotrditevPrijave;
+var Sql1:TFDQuery;
+    Pop_Id,PopustId,TipPr,Prostorid,Jezik:LongInt;
+    Procent:Double;
+    CenaDajatve,CenaDodStor:Double;
+    NaDan,M_Z,stevecKolicine:integer;
+    DomTuj,Opis,PriimekInIme,Priimek,Ime,Titula : string;
+    Nas_ulica,Nas_posta,Nas_kraj,TEL,FAX,EMAIL : string;
+    VpisOK ,ChipOK,EnDan, OK : boolean;
+    Status, Stat_id,Tekst : string;
+    NacinObracuna,Iti, SM, Na_Sobo : Integer;
+
+  function NovaZaporednaStevilka(D_T : string) : Integer;
+  begin
+    Result := dmprijave.tblPrijavePRIJAVA_ID.asinteger;
+
+    if Prevedi_prm {AND (OpisDrzava_str = 'Hrvatska')} then begin
+      try
+        if Recepcija_prm='PALACE' then begin
+          if D_T = 'T' then
+            dmSQL.Query('select max(PRIJAVA.ZAPORED_DT_ID) MAX_P_ID '+
+                        'from PRIJAVA '+
+                        'where PRIJAVA.ZAPORED_DT_ID<2000000', 'DBRECEPC')
+          else
+            dmSQL.Query('select max(PRIJAVA.ZAPORED_DT_ID) MAX_P_ID '+
+                        'from PRIJAVA '+
+                        'where PRIJAVA.ZAPORED_DT_ID>2000000', 'DBRECEPC');
+
+        end
+        else
+          dmSQL.Query('select max(PRIJAVA.ZAPORED_DT_ID) MAX_P_ID '+
+                      'from PRIJAVA,GOST '+
+                      'where PRIJAVA.GOST_ID=GOST.GOST_ID '+
+                       ' and GOST.TIP_GOST='''+D_T+'''', 'DBRECEPC');
+
+        if (not dmSQL.Prazno) then
+          Result := dmSQL.SQL.FieldByName('MAX_P_ID').AsInteger + 1;
+      except
+      end;
+    end
+    else if Racun_IT_prm then begin
+      try
+        dmSQL.Query('select max(PRIJAVA.ZAPORED_DT_ID) MAX_P_ID '+
+                    'from PRIJAVA', 'DBRECEPC');
+
+        if (not dmSQL.Prazno) then
+          Result := dmSQL.SQL.FieldByName('MAX_P_ID').AsInteger + 1;
+      except
+      end;
+    end;
+  end;
+
+  function GostoviPodatkiOK : boolean;
+  var  P_id : LongInt;
+  begin
+    P_id := dmSQL.SQL.FieldByName('PARTNER_ID').AsInteger;
+    Result := false;
+    try
+      dmSQL.Query('select KON_OSEBA,NAS_ULICA,NAZIVPOSTA from PARTNER '+
+                  'where PARTNER_ID='+IntToStr(P_id), 'dbRecepc');
+
+      if (not dmSQL.Prazno) AND
+         ((dmSQL.SQL.FieldByName('NAS_ULICA').AsString<>Nas_ulica) OR
+          (dmSQL.SQL.FieldByName('NAZIVPOSTA').AsString<>Nas_kraj)) then
+        Result := true;
+
+    except
+    end;
+  end;
+
+
+begin
+{  DmPremestitve.ZapisiVPremestitve
+  (Èez_koliko_dni,Tip_Prostora,ProstorId,Jezik,PogodbaId,VrstaStoritve,StoritevId,CenikAi,
+  CenaZaVnos,Kolicina,status,Datum_zacetka,Datum_konca,PopustId,Procent_popusta); }
+
+  pnlButtons.Enabled := false;
+  VpisOK := true;
+  Stop := false;
+  if not PodatkiOK then begin
+    Stop := true;
+    pnlButtons.Enabled := true;
+    Exit;
+  end;
+
+  try
+    if Oracle AND Transaction_prm then begin
+      dmSQL.Exec('COMMIT', 'dbRecepc');
+      dmBazeROS.dbRecepcija.Commit;
+
+      if dmBazeRos.DBRECEPCIJA.InTransaction then
+        dmBazeRos.DBRECEPCIJA.Commit;
+    end;
+  except
+  end;
+
+  if Oracle AND Transaction_prm then
+    dmBazeRos.DBRECEPCIJA.StartTransaction;
+TRY
+  PriimekInIme := Trim(Podatki1.text);
+  Priimek      := Trim(Edit1.Text);
+  Ime          := Trim(Edit2.Text);
+  M_Z:=SifraSpola;
+
+  TipPr:=strtoint(tip_prostor_id.text);
+  ProstorId:=strtoint(prostor_id.text);
+  Jezik:=strtoint(jezikovna_skupina.text);
+  if popust_id.text='' then PopustId:=0
+                       else PopustId:=StrToInt(Popust_id.text);
+
+  {if (ObracunTT_prm=1) then}
+  if (NacinObracunaStoritve(dmprijave.tblPrijaveTIP_GOST_ID.AsInteger) = 1) AND (ObracunTT_rez = 1) then
+    NacinObracuna := 1
+  else
+    NacinObracuna := 0;
+
+
+{  Zapis Gosta èe še ni! }
+  if (DrzavaId=DrzavaDomaci_prm) OR
+     ((not Prevedi_prm) AND (not PrevediAll_prm) AND (DrzavaId=705)) then
+    DomTuj := 'D'
+  else
+    DomTuj := 'T';
+
+  If dmPrijave.TblPrijaveGost_id.Value=0 then begin
+    TekociGost := dmAIOsnovaSeqRCP.NovaSifra('GOST_ID');
+
+    Titula := TilulaIzDrzave(DrzavaId,TekociSpol);
+
+    if (Date - Int(DatRojen)) < (Status_otrok_prm * 365) then begin
+      if VrniStatus_id('OTROK', stat_id) then
+        Status := stat_id
+      else
+        Status := '1';
+    end
+    else
+      Status := '1';
+
+    if ((Recepcija_prm = 'PALACE') OR RezStatusGosta_prm) AND (StatGost_rez<>'') then
+      Status := StatGost_rez;
+
+
+    VpisOK := false;
+
+    if (dmprijave.tblPrijaveREZERVACIJA_ID.AsInteger <> 0) AND (Recepcija_prm<>'DELFIN') then begin
+      try
+        if DolociloRez_Tel_prm then begin
+          dmSQL.Query(KonvertSQL.Prevedi_SQL(
+                      'select REZERVACIJA.PARTNER_ID, REZERVACIJA.NAS_ULICA, REZERVACIJA.POSTA_ID, REZERVACIJA.NAS_POSTA, '+
+                             'NVL(REZERV_DOLOCILA.TEL,REZERVACIJA.TEL) TEL, NVL(REZERV_DOLOCILA.FAX,REZERVACIJA.FAX) FAX, NVL(REZERV_DOLOCILA.EMAIL,REZERVACIJA.EMAIL) EMAIL '+
+                       ' from REZERVACIJA, REZERV_DOLOCILA '+
+                      ' where REZERVACIJA.REZERVACIJA_ID = REZERV_DOLOCILA.REZERVACIJA_ID '+
+                        ' and REZERV_DOLOCILA.DOLOCILO_ID='+IntToStr(dmprijave.tblPrijavePOSTAVKA_ID.AsInteger) +
+                        ' and REZERVACIJA.REZERVACIJA_ID='+IntToStr(dmprijave.tblPrijaveREZERVACIJA_ID.AsInteger)), 'DBRECEPC');
+          OK := not dmSQL.Prazno;
+        end
+        else
+          OK := false;
+
+        if not OK then
+          dmSQL.Query('select REZERVACIJA.PARTNER_ID, REZERVACIJA.NAS_ULICA, REZERVACIJA.POSTA_ID, REZERVACIJA.NAS_POSTA, '+
+                             'REZERVACIJA.TEL, REZERVACIJA.FAX, REZERVACIJA.EMAIL '+
+                       ' from REZERVACIJA '+
+                      ' where REZERVACIJA.REZERVACIJA_ID='+IntToStr(dmprijave.tblPrijaveREZERVACIJA_ID.AsInteger), 'DBRECEPC');
+
+        if (not dmSQL.Prazno) then begin
+
+          Nas_ulica  := dmSQL.SQL.FieldByName('NAS_ULICA').AsString;
+          Nas_posta  := dmSQL.SQL.FieldByName('POSTA_ID').AsString;
+          Nas_kraj   := dmSQL.SQL.FieldByName('NAS_POSTA').AsString;
+          TEL        := dmSQL.SQL.FieldByName('TEL').AsString;
+          FAX        := dmSQL.SQL.FieldByName('FAX').AsString;
+          EMAIL      := dmSQL.SQL.FieldByName('EMAIL').AsString;
+
+          if (dmSQL.SQL.FieldByName('PARTNER_ID').AsInteger=0) OR GostoviPodatkiOK then begin
+
+            DmSql.exec('INSERT INTO GOST (GOST_ID,TIP_GOST,STALNOST,'+
+                                         'NAZIV,PRIIMEK,IME,'+
+                                         'SPOL,DRZAVA_ID,DRZAVLJAN_ID,SPOROCILA,INTERES,DAT_ROJSTVA,KRAJ_ROJSTVA,TITULA,'+
+                                         'NAS_ULICA, NAS_POSTA, NAS_KRAJ, '+
+                                         'TEL, FAX, EMAIL, OSEBA_ID_STAT)'+
+                       ' VALUES ('+FloatToStr(TekociGost)+','+#39+DomTuj+#39+','+#39+Status+#39+','+
+                                 #39+DvaApostrofa(PriimekInIme)+#39+','+#39+DvaApostrofa(Priimek)+#39+','+#39+DvaApostrofa(Ime)+#39+','+
+                                 #39+TekociSpol+#39+','+IntToStr(DrzavaId)+','+IntToStr(DrzavaId)+','+
+                                 #39+'N'+#39+','+'0'+','+FormatSQLDate(DatRojen)+','+#39+KrajRojen+#39+','+#39+Titula+#39+','+
+                                 #39+Nas_ulica+#39+','+#39+Nas_posta+#39+','+#39+Nas_kraj+#39+','+
+                                 #39+TEL+#39+','+#39+FAX+#39+','+#39+EMAIL+#39+','+IntToStr(StatOdobril_rez)+')','DBRECEPC');
+            dmKronologija.VpisiKronologijo(TekociObrat,TekocaOseba,now,'HITRI VPIS GOSTA    -G:'+FloatToStr(TekociGost)+' -'+PriimekInIme);
+            VpisOK := true;
+          end
+          else
+            VpisOK := false;
+
+        end;
+      except
+        on e:exception do begin
+          ZapisiV_LOG_PRIJ(IntToStr(TekociObrat)+' '+ PFD(DateTimeToStr(Now),22)+'P:'+dmprijave.tblPrijavePRIJAVA_ID.asstring+' -'+PriimekInIme,'1 - ERR :'+e.message);
+          VpisOK := false;
+        end;
+      end;
+    end;
+
+    if not VpisOK then
+      try
+        DmSql.exec('INSERT INTO GOST (GOST_ID,TIP_GOST,STALNOST,NAZIV,PRIIMEK,IME,SPOL,DRZAVA_ID,DRZAVLJAN_ID,SPOROCILA,INTERES,DAT_ROJSTVA,KRAJ_ROJSTVA,TITULA)'+
+                   ' VALUES ('+FloatToStr(TekociGost)+','+#39+DomTuj+#39+','+#39+Status+#39+','+
+                             #39+DvaApostrofa(PriimekInIme)+#39+','+#39+DvaApostrofa(Priimek)+#39+','+#39+DvaApostrofa(Ime)+#39+','+#39+TekociSpol+#39+','+IntToStr(DrzavaId)+','+IntToStr(DrzavaId)+','+
+                             #39+'N'+#39+','+'0'+','+FormatSQLDate(DatRojen)+','+#39+KrajRojen+#39+','+#39+Titula+#39+')','DBRECEPC');
+        dmKronologija.VpisiKronologijo(TekociObrat,TekocaOseba,now,'HITRI VPIS GOSTA    -G:'+FloatToStr(TekociGost)+' -'+PriimekInIme);
+        VpisOK := true;
+      except
+        on e:exception do begin
+          ZapisiV_LOG_PRIJ(IntToStr(TekociObrat)+' '+ PFD(DateTimeToStr(Now),22)+'P:'+dmprijave.tblPrijavePRIJAVA_ID.asstring+' -'+PriimekInIme,'2 - ERR :'+e.message);
+          VpisOK := false;
+        end;
+      end;
+
+    DmPrijave.TblPrijaveGost_Id.Value:=TekociGost;
+  end;
+
+
+  if VpisOK then begin
+    try
+
+      if (Recepcija_prm='HIT') AND (dmPremestitve.ObrokiOdIndeksa(cbObroki.ItemIndex) = '000') then begin
+        dmPrijave.tblPrijaveTIP_OBROK_P.asstring := 'N';
+        dmPrijave.tblPrijaveTIP_OBROK_O.asstring := 'N';
+      end;
+
+      dmPrijave.tblPrijaveZAPORED_DT_ID.AsInteger := NovaZaporednaStevilka(DomTuj);
+      dmPrijave.tblPrijaveDATUM_ODHODA.Value := dmPrijave.tblprijaveDAT_ODH.value + StrToTime('11:00:00');
+
+      dmprijave.tblprijave.post;
+    except
+      on e:exception do begin
+        ZapisiV_LOG_PRIJ(IntToStr(TekociObrat)+' '+ PFD(DateTimeToStr(Now),22)+'P:'+dmprijave.tblPrijavePRIJAVA_ID.asstring+' -'+PriimekInIme,'3 - ERR :'+e.message);
+        VpisOK := false;
+      end;
+    end;
+  end;
+
+
+  if VpisOK then begin
+  {  Zapis Bivanja }
+    DmPremestitve.ZapisiVPremestitve(0,0,TipPr,ProstorId,Jezik,SifraPogodbe,3,StrToInt(Storitev_Id.text),Storitev_Ai,
+                                     CenaBivAllPopusti(OsnovaBivanja),0,0,'A',TekociPrihod,TekociOdhod,skupinskinacinobracuna,0,PopustId,PopustOds,0,AgPopust,TekocaValuta,
+                                     dmPremestitve.ObrokiOdIndeksa(cbObroki.ItemIndex),'D', 0,TekociObrat);
+  {  Zapis Dajatev 1 }
+    if not((Dajatev1_Id.text='')or(Dajatev1_Id.text='0'))then
+      DmPremestitve.ZapisiVPremestitve(0,0,TipPr,ProstorId,Jezik,IND_CENIK{SifraPogodbe},4,StrToInt(Dajatev1_Id.text),Dajatev1_Ai,Daj1Cena,0,0,'A',TekociPrihod,TekociOdhod,NacinObracuna,0,0,0,0,0,TekocaValutaTT,'','D', 0,TekociObrat);
+  {  Zapis Dajatev 2 }
+    if not((Dajatev2_Id.text='')or(Dajatev2_Id.text='0'))then
+      DmPremestitve.ZapisiVPremestitve(0,0,TipPr,ProstorId,Jezik,IND_CENIK{SifraPogodbe},4,StrToInt(Dajatev2_Id.text),Dajatev2_Ai,Daj2Cena,0,0,'A',TekociPrihod,TekociOdhod,NacinObracuna,0,0,0,0,0,TekocaValutaTT,'','D', 0,TekociObrat);
+
+  {  Zapis Dodatnih in zdravstvenih storitev }
+    Sql1:=TFDQuery.create(self);
+    Sql1.Sql.clear;
+    Sql1.sql.Add('SELECT VRSTA_STORITVE,STORITEV_ID,KOLICINA,IZPIS_DANE,SES_CENIK_AI,DOVOLJEN_POPUST FROM CENIK_SEST WHERE (CENIK_AI='+
+                  IntToStr(Storitev_Ai)+') AND (VRSTA_STORITVE>4)');
+    sql1.ConnectionName:='DBRECEPC';
+    sql1.Open;
+    while not(sql1.EOF) do begin
+      CenaDodStor:=CenaSestavine(sql1.fieldbyname('SES_CENIK_AI').AsInteger,TekocaValuta);
+      stevecKolicine:=0;
+
+  //    if (sql1.fieldbyname('DOVOLJEN_POPUST').AsInteger = 1) OR     {ni dovoljen popust}
+  //       (sql1.fieldbyname('IZPIS_DANE').AsInteger = 0) then begin  {izpis na racunu}
+      if (sql1.fieldbyname('DOVOLJEN_POPUST').AsInteger = 1) then begin     {ni dovoljen popust}
+        Pop_Id := 0;
+        Procent := 0;
+      end
+      else begin
+        Pop_Id := PopustId;
+        Procent := PopustOds;
+      end;
+
+      PostaviStrMestoStoritve(TekociObrat,sql1.fieldbyname('VRSTA_STORITVE').asinteger,sql1.fieldbyname('STORITEV_ID').asinteger, SM);
+      if SM=0 then
+        SM := TekociObrat;
+
+      EnDan := Odbitek_prm AND ((Trunc(TekociOdhod)-Trunc(TekociPrihod))=1) AND (OdbitekNaDan<>1);
+
+      while not(stevecKolicine=strtoint(kolicina.text))do begin
+        if (sql1.fieldbyname('KOLICINA').asinteger=1)and (Dni>1) and
+           ( (sql1.fieldbyname('VRSTA_STORITVE').asinteger in [6,11]) OR {èe je ena zdravstvena}
+             ((sql1.fieldbyname('VRSTA_STORITVE').asinteger=5)AND(CenaDodStor=0)) )
+            then begin
+              if sql1.fieldbyname('VRSTA_STORITVE').asinteger in [6,11] then
+                NaDan := DmPremestitve.NaTretjiDan(Fdolzinapaketa)
+              else
+                NaDan := Fdolzinapaketa;
+              DmPremestitve.ZapisiVPremestitve(NaDan,0,TipPr,ProstorId,Jezik,SifraPogodbe,
+                            sql1.fieldbyname('VRSTA_STORITVE').asinteger,
+                            sql1.fieldbyname('STORITEV_ID').asinteger,
+                            sql1.fieldbyname('SES_CENIK_AI').AsInteger,
+                            CenaSPopustom(CenaDodStor,Procent,AgPopust),
+                            (sql1.fieldbyname('KOLICINA').asinteger),
+                            sql1.fieldbyname('IZPIS_DANE').AsInteger,'N',
+                            {TekociPrihod+((steveckolicine)*FdolzinaPaketa),TekociOdhod,}
+                            TekociPrihod+((steveckolicine)*Fdolzinapaketa),
+                            TekociOdhod-((strtoint(kolicina.text)-steveckolicine-1)*Fdolzinapaketa),
+                            skupinskinacinobracuna,0,Pop_Id,Procent,0,AgPopust,TekocaValuta,'','D', Storitev_Ai,SM);
+            end
+            else begin
+              if not (Odbitek_prm AND (CenaDodStor=0) AND EnDan) then
+                DmPremestitve.ZapisiVPremestitve(0,0,TipPr,ProstorId,Jezik,SifraPogodbe,
+                              sql1.fieldbyname('VRSTA_STORITVE').asinteger,
+                              sql1.fieldbyname('STORITEV_ID').asinteger,
+                              sql1.fieldbyname('SES_CENIK_AI').AsInteger,
+                              CenaSPopustom(CenaDodStor,Procent,AgPopust),
+                              (sql1.fieldbyname('KOLICINA').asinteger),
+                              sql1.fieldbyname('IZPIS_DANE').AsInteger,'N',
+                              TekociPrihod+((steveckolicine)*Fdolzinapaketa),
+                              TekociOdhod-((strtoint(kolicina.text)-steveckolicine-1)*Fdolzinapaketa),
+                              skupinskinacinobracuna,0,Pop_Id,Procent,0,AgPopust,TekocaValuta,'','D', Storitev_Ai,SM);
+            end;
+        stevecKolicine:=StevecKolicine+1;
+      end;
+
+      if (OstaneDni>0) AND (sql1.fieldbyname('KOLICINA').asinteger=1) AND (Dni>1) AND (OblikaPaketa=1) AND
+         (sql1.fieldbyname('VRSTA_STORITVE').asinteger=5) AND (CenaDodStor=0) then begin
+
+        CenaDodStor := DolociPovpCenoPribitka(TekociObrat,Storitev_Ai,
+                                              sql1.fieldbyname('VRSTA_STORITVE').asinteger,
+                                              sql1.fieldbyname('STORITEV_ID').asinteger,
+                                              TekocaValuta,Fdolzinapaketa,TekociPrihod);
+        for Iti:=1 to OstaneDni do
+                DmPremestitve.ZapisiVPremestitve(0,0,TipPr,ProstorId,Jezik,SifraPogodbe,
+                              sql1.fieldbyname('VRSTA_STORITVE').asinteger,
+                              sql1.fieldbyname('STORITEV_ID').asinteger,
+                              sql1.fieldbyname('SES_CENIK_AI').AsInteger,
+                              CenaSPopustom(CenaDodStor,Procent,AgPopust),
+                              (sql1.fieldbyname('KOLICINA').asinteger),
+                              sql1.fieldbyname('IZPIS_DANE').AsInteger,'N',
+                              TekociPrihod+((steveckolicine)*Fdolzinapaketa) + (Iti-1),
+                              TekociOdhod-((strtoint(kolicina.text)-steveckolicine-1)*Fdolzinapaketa) + (Iti-1),
+                              skupinskinacinobracuna,0,Pop_Id,Procent,0,AgPopust,TekocaValuta,'','D', Storitev_Ai,SM);
+      end;
+
+
+      sql1.next;
+    end;
+    sql1.free;
+  end;
+
+  if VpisOK then begin
+  {  Sprememba statusa prostora! }
+    PostaviStatusSobe(TekociObrat,0,ProstorId,1);
+
+  {  Inverti }
+    IzprazniInverteRezervacije(StrToInt(Rezervacija_Id.text),StrToInt(Postavka_Id.text),TipPr,ProstorId,TekociPrihod,TekociOdhod,M_Z);
+    if (Recepcija_prm='PALACE') then
+      Invert_Zasedi_ST ( TekociObrat,0,TipPr,ProstorId,DatumObracuna,TekociOdhod,1,1,M_Z)
+    else
+      Invert_Zasedi_ST ( TekociObrat,0,TipPr,ProstorId,TekociPrihod,TekociOdhod,1,1,M_Z);
+  end;
+
+  if VpisOK then begin
+  {  Poroèilo kuhinji }
+    try
+      PostaviPorociloZaKuhinjo;
+    except
+      on e:exception do begin
+        ZapisiV_LOG_PRIJ(IntToStr(TekociObrat)+' '+ PFD(DateTimeToStr(Now),22)+'P:'+dmprijave.tblPrijavePRIJAVA_ID.asstring+' -'+PriimekInIme,'4 - ERR :'+e.message);
+      end;
+    end;
+
+  {  kronologija }
+    if KasnejsiPrihod AND (dmPrijave.TblPrijaveDat_Pri.value<DatumObracuna) then
+      opis:='VPIS PRIJAVE NAZAJ  -P:'+dmprijave.tblPrijavePRIJAVA_ID.asstring+' -'+PriimekInIme+' -S:'+STORITEV.text+' -Soba:'+PROSTOR_ID.text+' -Odhod:'+FormatDateTime('dd.mm.yyyy',Int(TekociOdhod))
+    else
+      opis:='VPIS PRIJAVE GOSTA  -P:'+dmprijave.tblPrijavePRIJAVA_ID.asstring+' -'+PriimekInIme+' -S:'+STORITEV.text+' -Soba:'+PROSTOR_ID.text+' -Odhod:'+FormatDateTime('dd.mm.yyyy',Int(TekociOdhod));
+    try
+      dmKronologija.VpisiKronologijo(TekociObrat,TekocaOseba,now,Opis);
+    except
+      on e:exception do begin
+        ZapisiV_LOG_PRIJ(IntToStr(TekociObrat)+' '+ PFD(DateTimeToStr(Now),22)+'P:'+dmprijave.tblPrijavePRIJAVA_ID.asstring+' -'+PriimekInIme,'5 - ERR :'+e.message);
+      end;
+    end;
+
+
+    try
+      PrenesiRezerviraneStorGostu(PopustId,PopustOds);
+    except
+      on e:exception do begin
+        ZapisiV_LOG_PRIJ(IntToStr(TekociObrat)+' '+ PFD(DateTimeToStr(Now),22)+'P:'+dmprijave.tblPrijavePRIJAVA_ID.asstring+' -'+PriimekInIme,'6 - ERR :'+e.message);
+      end;
+    end;
+
+
+    Na_Sobo := Storitve_NaSobo(3,StrToInt(Storitev_Id.text));
+    if Na_Sobo=0 then
+      try
+        Obdelaj_DoplaciloSoba(ProstorId,TipPr,dlgPrijave.PopustOds);
+      except
+        on e:exception do begin
+          ZapisiV_LOG_PRIJ(IntToStr(TekociObrat)+' '+ PFD(DateTimeToStr(Now),22)+'P:'+dmprijave.tblPrijavePRIJAVA_ID.asstring+' -'+PriimekInIme,'7 - ERR :'+e.message);
+        end;
+      end;
+
+    if (Recepcija_prm='CATEZ') AND (Na_Sobo=0) AND (PopustId=0) then
+      try
+        Obdelaj_SU(ProstorId,TipPr,SifraPogodbe,true);
+      except
+        on e:exception do begin
+          ZapisiV_LOG_PRIJ(IntToStr(TekociObrat)+' '+ PFD(DateTimeToStr(Now),22)+'P:'+dmprijave.tblPrijavePRIJAVA_ID.asstring+' -'+PriimekInIme,'8 - ERR :'+e.message);
+        end;
+      end;
+
+
+    if (Sif_Doplacilo_prm<>0) then
+      try
+        PrenesiDoplaciloNadstandard(StrToInt(Storitev_Id.text),TipPr);
+      except
+        on e:exception do begin
+          ZapisiV_LOG_PRIJ(IntToStr(TekociObrat)+' '+ PFD(DateTimeToStr(Now),22)+'P:'+dmprijave.tblPrijavePRIJAVA_ID.asstring+' -'+PriimekInIme,'9 - ERR :'+e.message);
+        end;
+      end;
+
+    try
+      if (Recepcija_prm='KRKA_ZDR') then
+        PrenesiZdravstvoTipPrograma;
+
+      if (SifPrijavnina_prm<>0) AND cbPrijavnina.Visible AND (cbPrijavnina.ItemIndex=1) then
+        PrenesiPrijavnino(dlgPrijave.PopustOds);
+
+      PrenesiTelefoneGostu(ProstorId);
+      PrenesiNeplacaneStorGosta;
+
+      if (Recepcija_prm='KRKA_ZDR') AND SpremembaP_TG then
+        frmPrijavaTipi.ZapisiPrijaviTipeGostov(FNovaPrijava);
+    except
+      on e:exception do begin
+        ZapisiV_LOG_PRIJ(IntToStr(TekociObrat)+' '+ PFD(DateTimeToStr(Now),22)+'P:'+dmprijave.tblPrijavePRIJAVA_ID.asstring+' -'+PriimekInIme,'10 - ERR :'+e.message);
+      end;
+    end;
+
+    if PrijavaDodatno_prm AND grdDodatne.Visible AND
+       (grdDodatne.Cells[1,grdDodatne.RowCount-1]<>'') then
+      PrenesiDodatneStoritveGostu;
+
+
+
+    dlggosti.OhraniGosta_id := 0;
+
+
+    {dmPrijave.tblPrijaveZAPORED_DT_ID.AsInteger := NovaZaporednaStevilka(DomTuj);
+    dmprijave.tblprijave.post;}
+
+
+    if (izbranasoba=-9999)or(izbranasoba=-99999) then begin
+      izbranasoba:=-9999;
+      IzbranKart_ai := 0;
+      Oskupina:=dmPrijave.tblPrijaveSKUPINA_ID.asinteger;
+      Otipgosta:=dmPrijave.tblPrijaveTIP_GOST_ID.asinteger;
+      Otipprogram:=dmPrijave.tblPrijaveTIP_PROGRAM_ID.asinteger;
+      OProdKanal:=dmPrijave.tblPrijaveTIP_PK_ID.asinteger;
+      ONosilec:=dmPrijave.tblPrijaveNOSILEC_ID.asinteger;
+      Orezervacija:=dmPrijave.tblPrijaveREZERVACIJA_ID.asinteger;
+      Opostavka:=dmPrijave.tblPrijavePOSTAVKA_ID.asinteger;
+      ODatPri:=dmPrijave.tblPrijaveDAT_PRI.value;
+      Odatodh:=dmPrijave.tblPrijaveDAT_ODH.value;
+      OobrokP:=dmPrijave.tblPrijaveTIP_OBROK_P.asstring;
+      OobrokO:=dmPrijave.tblPrijaveTIP_OBROK_O.asstring;
+      OPostrezba:=cbObroki.ItemIndex;
+      Oalizaseda:=dmPrijave.tblPrijaveALI_ZASEDA_LEZ.asstring;
+      OOpomba:=dmPrijave.tblPrijaveOpomba.asstring;
+
+      {ohrani gosta}
+      if OhraniGosta_prm OR (Recepcija_prm='KAMP') OR (Recepcija_prm='BLED_GHT') OR (Recepcija_prm='PALACE') OR
+                            (Recepcija_prm='KRKA_ZDR') OR (Recepcija_prm='OLIMJE') then begin
+        dlggosti.OhraniGosta_id := dmPrijave.TblPrijaveGost_Id.Value;
+      end;
+
+      {dmprijave.tblprijave.post;}
+
+    end
+    else begin
+      if izbranaSoba<0 then begin
+        izbranasoba:=-10000;
+        {dmprijave.tblprijave.post;}
+      end
+      else begin
+        {dmprijave.tblprijave.post;}
+      end;
+    end;
+
+    try
+      dmCheckPTT.SprostiTelefon(ProstorId,TekociObrat,dmprijave.tblPrijavePRIJAVA_ID.AsInteger);
+    except
+      on e:exception do begin
+        ZapisiV_LOG_PRIJ(IntToStr(TekociObrat)+' '+ PFD(DateTimeToStr(Now),22)+'P:'+dmprijave.tblPrijavePRIJAVA_ID.asstring+' -'+PriimekInIme,'11 - ERR :'+e.message);
+      end;
+    end;
+
+    try
+      dmGosti.PostaviSteviloBivanj(DmPrijave.TblPrijaveGost_Id.Value, 1);
+    except
+      on e:exception do begin
+        ZapisiV_LOG_PRIJ(IntToStr(TekociObrat)+' '+ PFD(DateTimeToStr(Now),22)+'P:'+dmprijave.tblPrijavePRIJAVA_ID.asstring+' -'+PriimekInIme,'12 - ERR :'+e.message);
+      end;
+    end;
+
+  {$IFDEF HIT_GOST}
+    if HIT_GOST_prm then
+      try
+        Sprejemna_Tabela(1,TekociObrat,
+                         AppGlob.UporabniskoIme,
+                         DmPrijave.TblPrijaveGost_Id.Value,
+                         dmPrijave.tblPrijaveDAT_PRI.value,
+                         dmPrijave.tblPrijaveDAT_ODH.value);
+
+      {  if (not PisiMetra_prm) AND TiskajNalepko_prm then
+          Tiskaj_Nalepko(DmPrijave.TblPrijaveGost_Id.Value,
+                         ProstorId,
+                         Priimek,Ime,
+                         storitev.text,
+                         dmPrijave.tblPrijaveDAT_PRI.value,
+                         dmPrijave.tblPrijaveDAT_ODH.value); }
+
+      except
+        MessageDlg(PrevedenTekst('Napaka pri povezavi z IR'),mtError,[mbOk],0);
+      end;
+  {$ENDIF}
+
+    if Oracle AND Transaction_prm then
+      dmBazeRos.DBRECEPCIJA.Commit;
+
+    {if KasnejsiPrihod AND (dmPrijave.TblPrijaveDat_Pri.value<DatumObracuna) then
+      DolociSaldoZaPopravek;}
+
+
+                       {Obrat,Prijava,Placnik,Soba,CenikAi : LongInt;
+                        ImeGosta,ImeStor : string;
+                        DatumOd,DatumDo : TDateTime;}
+    try
+      if FKart_ai = 0 then
+        ChipOK := VpisGostaKartPrijOK(TekociObrat,TekocaPrijava,
+                                      dmPrijave.TblPrijaveGost_Id.Value,
+                                      dmprijave.tblPrijaveSKUPINA_ID.asInteger,
+                                      ProstorId,Storitev_Ai,
+                                      PriimekInIme,Storitev.Text,
+                                      TekociPrihod,TekociOdhod,
+                                      dmPrijave.tblPrijaveTIP_GOST_ID.asInteger,
+                                      dmPrijave.tblPrijavePLACILO_ID.AsInteger)
+      else
+        ChipOK := VpisGostaIzPredpripraveKartPrijOK(FKart_ai,TekociObrat,TekocaPrijava,
+                                                    dmPrijave.TblPrijaveGost_Id.Value,
+                                                    dmprijave.tblPrijaveSKUPINA_ID.asInteger,
+                                                    ProstorId,Storitev_Ai,
+                                                    PriimekInIme,Storitev.Text,
+                                                    TekociPrihod,TekociOdhod,
+                                                    dmPrijave.tblPrijaveTIP_GOST_ID.asInteger,
+                                                    dmPrijave.tblPrijavePLACILO_ID.AsInteger);
+
+      if ChipOK then
+        PrenesiChipKarticoGostu(true);
+    except
+      on e:exception do begin
+        ZapisiV_LOG_PRIJ(IntToStr(TekociObrat)+' '+ PFD(DateTimeToStr(Now),22)+'P:'+dmprijave.tblPrijavePRIJAVA_ID.asstring+' -'+PriimekInIme,'13 - ERR :'+e.message);
+      end;
+    end;
+
+    {if (Recepcija_prm='PALACE') then
+      IzpisiObrazec(0);}
+
+    if (Recepcija_prm='CATEZ') AND (KampStopnica_prm<>0) AND (OsnovaBivanja=0) then
+      Obdelaj_KampStopnico(TipPr,ProstorId, true, TekociPrihod);
+
+
+  {$IFDEF HIT_GOST}
+    if HIT_GOST_prm then
+      try
+        if (not PisiMetra_prm) AND TiskajNalepko_prm then
+          Tiskaj_Nalepko(DmPrijave.TblPrijaveGost_Id.Value,
+                         ProstorId,
+                         Priimek,Ime,
+                         storitev.text,
+                         dmPrijave.tblPrijaveDAT_PRI.value,
+                         dmPrijave.tblPrijaveDAT_ODH.value);
+
+      except
+        MessageDlg(PrevedenTekst('Napaka pri izpisu nalepke'),mtError,[mbOk],0);
+      end;
+  {$ENDIF}
+
+
+
+    VpisOK := True;
+  end
+  else begin
+    VpisOK := False;
+    if Oracle AND Transaction_prm then
+      dmBazeRos.DBRECEPCIJA.RollBack
+  end;
+
+EXCEPT
+
+  on e:exception do begin
+
+    ZapisiV_LOG_PRIJ(IntToStr(TekociObrat)+' '+ PFD(DateTimeToStr(Now),22)+'P:'+dmprijave.tblPrijavePRIJAVA_ID.asstring+' -'+PriimekInIme,'14 - ERR :'+e.message);
+
+    VpisOK := False;
+    if Oracle AND Transaction_prm then
+      dmBazeRos.DBRECEPCIJA.RollBack
+    else begin
+      dmSQL.Exec('delete from PRIJAVA where PRIJAVA_ID='+IntToStr(TekocaPrijava), 'dbRecepc');
+      dmSQL.Exec('delete from PREMESTITEV where PRIJAVA_ID='+IntToStr(TekocaPrijava), 'dbRecepc');
+      dmSQL.Exec('delete from PRIJAVA_OBROKI where PRIJAVA_ID='+IntToStr(TekocaPrijava), 'dbRecepc');
+      dmSQL.Exec('delete from KARTPRIJ where PRIJAVA_ID='+IntToStr(TekocaPrijava), 'dbRecepc');
+      dmSQL.Exec('delete from TELPRIJ where PRIJAVA_ID='+IntToStr(TekocaPrijava), 'dbRecepc');
+    end;
+
+  end;
+ { if Prevedi_prm then
+    Tekst := 'Upis prijave gosta nije uspeo! Ponovi radnjo.'
+  else
+    Tekst := 'Zapis prijave ni uspel! Ponovi prijavo.';
+
+  MessageDlg(PrevedenTekst(Tekst),mtError,[mbOk],0);  }
+END;
+
+  if not VpisOK then begin
+    try
+      dmSQL.Exec('delete from PRIJAVA where PRIJAVA_ID='+IntToStr(TekocaPrijava), 'dbRecepc');
+      dmSQL.Exec('delete from PREMESTITEV where PRIJAVA_ID='+IntToStr(TekocaPrijava), 'dbRecepc');
+      dmSQL.Exec('delete from PRIJAVA_OBROKI where PRIJAVA_ID='+IntToStr(TekocaPrijava), 'dbRecepc');
+      dmSQL.Exec('delete from KARTPRIJ where PRIJAVA_ID='+IntToStr(TekocaPrijava), 'dbRecepc');
+      dmSQL.Exec('delete from TELPRIJ where PRIJAVA_ID='+IntToStr(TekocaPrijava), 'dbRecepc');
+    except
+    end;
+
+    if Prevedi_prm then
+      Tekst := '!!!  UPIS PRIJAVE GOSTA NIJE USPEO! PONOVI RADNJO.  !!!'
+    else
+      Tekst := '!!!  ZAPIS PRIJAVE GOSTA NI USPEL! PONOVI PRIJAVO.  !!!';
+    MessageDlg(PrevedenTekst(Tekst),mtError,[mbOk],0);
+    try
+      dmKronologija.VpisiKronologijo(TekociObrat,TekocaOseba,now,'NAPAKA PRIJAVE GOSTA -P:'+dmprijave.tblPrijavePRIJAVA_ID.asstring+' -'+PriimekInIme+' -Soba:'+PROSTOR_ID.text+' -Odhod:'+FormatDateTime('dd.mm.yyyy',Int(TekociOdhod)));
+    except
+    end;
+  end;
+
+  if VpisOK then begin
+    if (IzbranaSoba=-9999) {OR ((izbranaSoba<0) AND (IzbranaRez=0)) !!!!?????} then begin
+    {if (izbranaSoba<0) AND (IzbranaRez=0) then begin}
+      dmprijave.tblprijave.insert;
+      zacetek;
+    end;
+  end
+  else
+    close;
+
+  pnlButtons.Enabled := true;
+
+end;
+
+procedure TdlgPrijave.PotrditevPremestitve;
+var Sql1:TFDQuery;
+    Pop_Id,PopustId,TipPr,Prostorid,Jezik:LongInt;
+    Procent:Double;
+    CenaDajatve,CenaDodStor:Double;
+    NaDan,M_Z,PrviM_Z,StevecKolicine:integer;
+    Opis,PriimekInIme,Priimek,Ime:string;
+    Z,K,V,SifraZ,SifraK,SifraV:Integer;
+    ZakleniPTT, EnDan,ObdelajCelPaket : boolean;
+    Tekst : string;
+    NacinObracuna,Iti, SM : Integer;
+
+
+  procedure PreveriInObdelajPakete;
+  var
+    dmSQLtmp : TdmSql;
+    Cena,C1,C2, Popust : Double;
+    CenaSIT_str,CenaVLT_str : string;
+    Cen_AI,Oblika : integer;
+  begin
+    dmSQLtmp:=TdmSql.Create(nil);
+
+    dmSQLtmp.Query('select PRIJAVA_ID, PREMESTITEV_ID, VRSTA_STORITVE, STORITEV_ID, POGODBA_ID, '+
+                          'CENIK_AI, OBLIKA_STORITVE, VALUTA_ID, POPUST_ODS, AG_POPUST_ODS, OBRAT_ID, DAT_ZAC '+
+                   ' from PREMESTITEV '+
+                  ' where OBLIKA_STORITVE = 1 '+
+                    ' and VRSTA_STORITVE ='+IntToStr(Paketi)+
+                    ' and STATUS='+#39+'A'+#39+
+                    ' and PRIJAVA_ID = '+IntToStr(TekocaPrijava), 'dbRecepc');
+    if not dmSQLtmp.SQL.Eof then begin
+      while (not dmSQLtmp.SQL.Eof) do begin
+
+        Cena := CenaStoritveNaDan_Paket(dmSQLtmp.SQL.FieldByName('POGODBA_ID').AsInteger,
+                                        dmSQLtmp.SQL.FieldByName('OBRAT_ID').AsInteger,
+                                        dmSQLtmp.SQL.FieldByName('VRSTA_STORITVE').AsInteger,
+                                        dmSQLtmp.SQL.FieldByName('STORITEV_ID').AsInteger,
+                                        dmSQLtmp.SQL.FieldByName('VALUTA_ID').AsInteger,
+                                        dmSQLtmp.SQL.FieldByName('DAT_ZAC').AsDateTime, TekociOdhod,
+                                        Cen_AI, Oblika);
+
+        if dmSQLtmp.SQL.FieldByName('AG_POPUST_ODS').AsFloat <> 0 then
+          Cena := Cena * (100-dmSQLtmp.SQL.FieldByName('AG_POPUST_ODS').AsFloat) / 100;
+        if dmSQLtmp.SQL.FieldByName('POPUST_ODS').AsFloat <> 0 then
+          Cena := Cena * (100-dmSQLtmp.SQL.FieldByName('POPUST_ODS').AsFloat) / 100;
+
+        if dmSQLtmp.SQL.FieldByName('VALUTA_ID').AsInteger=VodilnaValuta_prm then begin
+          C1:=Cena;
+          C2:=0;
+        end
+        else begin
+          C1:=0;
+          C2:=Cena;
+        end;
+
+        str(C1:15:5,CenaSIT_str);
+        str(C2:15:5,CenaVLT_str);
+
+        dmsql.Exec('update PREMESTITEV set CENA_SIT = '+CenaSIT_str+
+                                        ', CENA_VLT = '+CenaVLT_str+
+                                        ', CENIK_AI = '+IntToStr(Cen_AI)+
+                                        ', DAT_KON = '+FormatSQLDate(TekociOdhod)+
+                    ' where OBLIKA_STORITVE = 1 '+
+                      ' and VRSTA_STORITVE = '+IntToStr(Paketi)+
+                      ' and STORITEV_ID = '+IntToStr(dmSQLtmp.SQL.FieldByName('STORITEV_ID').AsInteger)+
+                      ' and PREMESTITEV_ID = '+IntToStr(dmSQLtmp.SQL.FieldByName('PREMESTITEV_ID').AsInteger)+
+                      ' and PRIJAVA_ID = '+IntToStr(TekocaPrijava), 'dbRecepc');
+
+        dmSQLtmp.SQL.Next;
+      end;
+    end;
+
+    dmSQLtmp.Free;
+    dmSQLtmp:=Nil;
+  end;
+
+
+begin
+{  DmPremestitve.ZapisiVPremestitve
+  (Èez_koliko_dni,Tip_Prostora,ProstorId,Jezik,PogodbaId,VrstaStoritve,StoritevId,CenikAi,
+  CenaZaVnos,Kolicina,status,Datum_zacetka,Datum_konca,PopustId,Procent_popusta); }
+
+
+// ÈATEŽ - spremenba storitve PHOBS --> ROS ==> AgPopust=0
+  if (Recepcija_prm='CATEZ') AND (AgPopust<>0) AND (PrvoBivanje_ai <> Storitev_ai) then
+    AgPopust := 0;
+
+  pnlButtons.Enabled := false;
+  Stop := false;
+  if not PodatkiOK then begin
+    Stop := true;
+    pnlButtons.Enabled := true;
+    Exit;
+  end;
+
+  try
+    if Oracle AND Transaction_prm then begin
+      dmSQL.Exec('COMMIT', 'dbRecepc');
+      dmBazeROS.dbRecepcija.Commit;
+
+      if dmBazeRos.DBRECEPCIJA.InTransaction then
+        dmBazeRos.DBRECEPCIJA.Commit;
+    end;
+  except
+  end;
+
+  if Oracle AND Transaction_prm then
+    dmBazeRos.DBRECEPCIJA.StartTransaction;
+TRY
+  {dodloèimo tekoèo premestitev}
+  TekocaPremestitev:=SteviloPremestitev(TekocaPrijava);
+  PriimekInIme:=Trim(Podatki1.text);
+  Priimek      := Trim(Edit1.Text);
+  Ime          := Trim(Edit2.Text);
+
+  M_Z:=SifraSpola;
+  PrviM_Z:=PrvaSifraSpola;
+  TipPr:=strtoint(tip_prostor_id.text);
+  ProstorId:=strtoint(prostor_id.text);
+  Jezik:=strtoint(jezikovna_skupina.text);
+  if popust_id.text='' then PopustId:=0
+                       else PopustId:=StrToInt(Popust_id.text);
+
+
+  {Odstranimo premestitve planirane naprej}
+  BrisiStatusB(TekocaPrijava);
+
+  ObdelajCelPaket := false;
+  if Odbitek_prm AND (trunc(TekociPrihod)=DatumObracuna) then begin
+    try
+      dmSQL.Query('select PREMESTITEV.DAT_ZAC '+
+                  'from PREMESTITEV,CENIK_SEST '+
+                  'where PREMESTITEV.CENIK_AI = CENIK_SEST.CENIK_AI '+
+                   ' and CENIK_SEST.VRSTA_STORITVE > 4 '+
+                   ' and PREMESTITEV.VRSTA_STORITVE = 3 '+
+                   ' and PREMESTITEV.STATUS = '+#39+'A'+#39+
+                   ' and PREMESTITEV.RACUN_ID_PLACILO is null '+
+                   ' and PREMESTITEV.CENIK_AI = '+IntToStr(Storitev_Ai) +
+                   ' and PREMESTITEV.PRIJAVA_ID = '+IntToStr(TekocaPrijava), 'DBRECEPC');
+
+      if (not dmSQL.Prazno) then begin
+        TekociPrihod := dmSQL.SQL.FieldByName('DAT_ZAC').AsDateTime;
+        ObdelajCelPaket := true;
+        DolocisteviloPaketov;
+      end;
+    except
+    end;
+  end;
+
+  NacinObracuna := 0;
+  try
+    dmSQL.Query('select MAX(NAC_OBR_STORITEV) as NAC_OBR_STORITEV '+
+                'from PREMESTITEV '+
+                'where PREMESTITEV.VRSTA_STORITVE = 4 '+
+                 ' and PREMESTITEV.STATUS = '+#39+'A'+#39+
+                 ' and PREMESTITEV.PRIJAVA_ID = '+IntToStr(TekocaPrijava), 'DBRECEPC');
+
+    if (not dmSQL.Prazno) then begin
+      NacinObracuna := dmSQL.SQL.FieldByName('NAC_OBR_STORITEV').AsInteger;
+    end;
+  except
+  end;
+
+
+  {èe se je spremenilo bivanje ali valuta potem briši dodatne in zdr storitve}
+  {if not((PrvoBivanje_ai=Storitev_Ai)and(PrvaValuta=StrToInt(Valuta_id.text)))then}
+  if (PrvoBivanje_ai<>Storitev_Ai) OR (PrvaValuta<>StrToInt(Valuta_id.text)) OR (PrviPopust<>PopustId) OR ObdelajCelPaket then
+    BrisiDodatneStoritve(TekocaPrijava,PrvoBivanje_ai,trunc(TekociPrihod)+1);
+
+  {èe se je skrajšalo bivanje potem briši presežene dodatne in zdr storitve}
+  if (PrvoBivanje_ai=Storitev_Ai)and(PrvaValuta=StrToInt(Valuta_id.text))and(PrviPopust=PopustId)and
+     (trunc(TekociOdhod)<trunc(PrviOdhod))then
+    BrisiDodatneStoritve(TekocaPrijava,PrvoBivanje_ai,trunc(TekociOdhod)+1);
+
+  {Premestitve z statusom A priredimo Dat_kon in status èe je potrebno}
+  if trunc(TekociPrihod)<=DatumObracuna
+    then dmsql.exec('UPDATE PREMESTITEV SET DAT_KON='+FormatSQLDate(TekociPrihod)+
+                         ', STATUS='+#39+'N'+#39+
+                    ' WHERE PRIJAVA_ID='+IntToStr(TekocaPrijava)+
+                      ' AND VRSTA_STORITVE < 5 ' +
+                      ' AND STATUS='+#39+'A'+#39,'DBRECEPC')
+    else dmsql.exec('UPDATE PREMESTITEV SET DAT_KON='+FormatSQLDate(TekociPrihod)+
+                    ' WHERE PRIJAVA_ID='+IntToStr(TekocaPrijava)+
+                      ' AND VRSTA_STORITVE < 5 ' +
+                      ' AND STATUS='+#39+'A'+#39,'DBRECEPC');
+
+{  Zapis Bivanja }
+  if trunc(TekociPrihod)<=DatumObracuna
+    then DmPremestitve.ZapisiVPremestitve(0,0,TipPr,ProstorId,Jezik,SifraPogodbe,3,StrToInt(Storitev_Id.text),Storitev_Ai,
+                                          CenaBivAllPopusti(OsnovaBivanja),0,0,'A',TekociPrihod,TekociOdhod,skupinskinacinobracuna,0,PopustId,PopustOds,0,AgPopust,TekocaValuta,
+                                          dmPremestitve.ObrokiOdIndeksa(cbObroki.ItemIndex),'D', 0,TekociObrat)
+    else DmPremestitve.ZapisiVPremestitve(0,0,TipPr,ProstorId,Jezik,SifraPogodbe,3,StrToInt(Storitev_Id.text),Storitev_Ai,
+                                          CenaBivAllPopusti(OsnovaBivanja),0,0,'B',TekociPrihod,TekociOdhod,skupinskinacinobracuna,0,PopustId,PopustOds,0,AgPopust,TekocaValuta,
+                                          dmPremestitve.ObrokiOdIndeksa(cbObroki.ItemIndex),'D', 0,TekociObrat);
+{  Zapis Dajatev 1 }
+  if not((Dajatev1_Id.text='')or(Dajatev1_Id.text='0'))then
+   if trunc(TekociPrihod)<=DatumObracuna
+    then DmPremestitve.ZapisiVPremestitve(0,0,TipPr,ProstorId,Jezik,IND_CENIK{SifraPogodbe},4,StrToInt(Dajatev1_Id.text),Dajatev1_Ai,Daj1Cena,0,0,'A',TekociPrihod,TekociOdhod,NacinObracuna,0,0,0,0,0,TekocaValutaTT,'','D', 0,TekociObrat)
+    else DmPremestitve.ZapisiVPremestitve(0,0,TipPr,ProstorId,Jezik,IND_CENIK{SifraPogodbe},4,StrToInt(Dajatev1_Id.text),Dajatev1_Ai,Daj1Cena,0,0,'B',TekociPrihod,TekociOdhod,NacinObracuna,0,0,0,0,0,TekocaValutaTT,'','D', 0,TekociObrat);
+
+{  Zapis Dajatev 2 }
+  if not((Dajatev2_Id.text='')or(Dajatev2_Id.text='0'))then
+   if trunc(TekociPrihod)<=DatumObracuna
+    then DmPremestitve.ZapisiVPremestitve(0,0,TipPr,ProstorId,Jezik,IND_CENIK{SifraPogodbe},4,StrToInt(Dajatev2_Id.text),Dajatev2_Ai,Daj2Cena,0,0,'A',TekociPrihod,TekociOdhod,NacinObracuna,0,0,0,0,0,TekocaValutaTT,'','D', 0,TekociObrat)
+    else DmPremestitve.ZapisiVPremestitve(0,0,TipPr,ProstorId,Jezik,IND_CENIK{SifraPogodbe},4,StrToInt(Dajatev2_Id.text),Dajatev2_Ai,Daj2Cena,0,0,'B',TekociPrihod,TekociOdhod,NacinObracuna,0,0,0,0,0,TekocaValutaTT,'','D', 0,TekociObrat);
+
+{  Zapis Dodatnih in zdravstvenih storitev èe se je storitev ali valuta spremenila}
+  {if not((PrvoBivanje_ai=Storitev_Ai)and(PrvaValuta=StrToInt(Valuta_id.text)))then begin}
+  if (PrvoBivanje_ai<>Storitev_Ai) OR (PrvaValuta<>StrToInt(Valuta_id.text)) OR (PrviPopust<>PopustId) OR ObdelajCelPaket then begin
+    Sql1:=TFDQuery.create(self);
+    Sql1.Sql.clear;
+    Sql1.sql.Add('SELECT VRSTA_STORITVE,STORITEV_ID,KOLICINA,IZPIS_DANE,SES_CENIK_AI,DOVOLJEN_POPUST FROM CENIK_SEST WHERE (CENIK_AI='+
+                  IntToStr(Storitev_Ai)+') AND (VRSTA_STORITVE>4)');
+    sql1.ConnectionName:='DBRECEPC';
+    sql1.Open;
+    while not(sql1.EOF) do begin
+      CenaDodStor:=CenaSestavine(sql1.fieldbyname('SES_CENIK_AI').AsInteger,TekocaValuta);
+      stevecKolicine:=0;
+
+//      if (sql1.fieldbyname('DOVOLJEN_POPUST').AsInteger = 1) OR     {ni dovoljen popust}
+//         (sql1.fieldbyname('IZPIS_DANE').AsInteger = 0) then begin  {izpis na racunu}
+      if (sql1.fieldbyname('DOVOLJEN_POPUST').AsInteger = 1) then begin     {ni dovoljen popust}
+        Pop_Id := 0;
+        Procent := 0;
+      end
+      else begin
+        Pop_Id := PopustId;
+        Procent := PopustOds;
+      end;
+
+      PostaviStrMestoStoritve(TekociObrat,sql1.fieldbyname('VRSTA_STORITVE').asinteger,sql1.fieldbyname('STORITEV_ID').asinteger, SM);
+      if SM=0 then
+        SM := TekociObrat;
+
+      EnDan := Odbitek_prm AND ((Trunc(TekociOdhod)-Trunc(PrviPrihod{TekociPrihod}))=1) AND (OdbitekNaDan<>1);
+
+      while not(stevecKolicine=strtoint(kolicina.text))do begin
+        if (sql1.fieldbyname('KOLICINA').asinteger=1)and (Dni>1) and
+           ( (sql1.fieldbyname('VRSTA_STORITVE').asinteger in [6,11]) OR {èe je ena zdravstvena}
+             ((sql1.fieldbyname('VRSTA_STORITVE').asinteger=5)AND(CenaDodStor=0)) )
+            then begin
+              if sql1.fieldbyname('VRSTA_STORITVE').asinteger in [6,11] then
+                NaDan := DmPremestitve.NaTretjiDan(Fdolzinapaketa)
+              else
+                NaDan := Fdolzinapaketa;
+              DmPremestitve.ZapisiVPremestitve(NaDan,0,TipPr,ProstorId,Jezik,SifraPogodbe,
+                            sql1.fieldbyname('VRSTA_STORITVE').asinteger,
+                            sql1.fieldbyname('STORITEV_ID').asinteger,
+                            sql1.fieldbyname('SES_CENIK_AI').AsInteger,
+                            CenaSPopustom(CenaDodStor,Procent,AgPopust),
+                            (sql1.fieldbyname('KOLICINA').asinteger),
+                            sql1.fieldbyname('IZPIS_DANE').AsInteger,'N',
+                            {TekociPrihod+((steveckolicine)*FdolzinaPaketa),TekociOdhod,}
+                            TekociPrihod+((steveckolicine)*Fdolzinapaketa),
+                            TekociOdhod-((strtoint(kolicina.text)-steveckolicine-1)*Fdolzinapaketa),
+                            skupinskinacinobracuna,0,Pop_Id,Procent,0,AgPopust,TekocaValuta,'','D', Storitev_Ai,SM);
+            end
+            else begin
+              if not (Odbitek_prm AND (CenaDodStor=0) AND EnDan) then
+                DmPremestitve.ZapisiVPremestitve(0,0,TipPr,ProstorId,Jezik,SifraPogodbe,
+                              sql1.fieldbyname('VRSTA_STORITVE').asinteger,
+                              sql1.fieldbyname('STORITEV_ID').asinteger,
+                              sql1.fieldbyname('SES_CENIK_AI').AsInteger,
+                              CenaSPopustom(CenaDodStor,Procent,AgPopust),
+                              (sql1.fieldbyname('KOLICINA').asinteger),
+                              sql1.fieldbyname('IZPIS_DANE').AsInteger,'N',
+                              {TekociPrihod+((steveckolicine)*FdolzinaPaketa),TekociOdhod,}
+                              TekociPrihod+((steveckolicine)*Fdolzinapaketa),
+                              TekociOdhod-((strtoint(kolicina.text)-steveckolicine-1)*Fdolzinapaketa),
+                              skupinskinacinobracuna,0,Pop_Id,Procent,0,AgPopust,TekocaValuta,'','D', Storitev_Ai,SM);
+            end;
+        stevecKolicine:=StevecKolicine+1;
+      end;
+
+      if (OstaneDni>0) AND (sql1.fieldbyname('KOLICINA').asinteger=1) AND (Dni>1) AND (OblikaPaketa=1) AND
+         (sql1.fieldbyname('VRSTA_STORITVE').asinteger=5) AND (CenaDodStor=0) then begin
+
+        CenaDodStor := DolociPovpCenoPribitka(TekociObrat,Storitev_Ai,
+                                              sql1.fieldbyname('VRSTA_STORITVE').asinteger,
+                                              sql1.fieldbyname('STORITEV_ID').asinteger,
+                                              TekocaValuta,Fdolzinapaketa,TekociPrihod);
+        for Iti:=1 to OstaneDni do
+                DmPremestitve.ZapisiVPremestitve(0,0,TipPr,ProstorId,Jezik,SifraPogodbe,
+                              sql1.fieldbyname('VRSTA_STORITVE').asinteger,
+                              sql1.fieldbyname('STORITEV_ID').asinteger,
+                              sql1.fieldbyname('SES_CENIK_AI').AsInteger,
+                              CenaSPopustom(CenaDodStor,Procent,AgPopust),
+                              (sql1.fieldbyname('KOLICINA').asinteger),
+                              sql1.fieldbyname('IZPIS_DANE').AsInteger,'N',
+                              {TekociPrihod+((steveckolicine)*FdolzinaPaketa),TekociOdhod,}
+                              TekociPrihod+((steveckolicine)*Fdolzinapaketa) + (Iti-1),
+                              TekociOdhod-((strtoint(kolicina.text)-steveckolicine-1)*Fdolzinapaketa) + (Iti-1),
+                              skupinskinacinobracuna,0,Pop_Id,Procent,0,AgPopust,TekocaValuta,'','D', Storitev_Ai,SM);
+      end;
+
+      sql1.next;
+    end;
+    sql1.free;
+  end;
+
+{  Zapis Dodatnih in zdravstvenih storitev èe se je podaljšalo bivanje}
+  if (PrvoBivanje_ai=Storitev_Ai)and(PrvaValuta=StrToInt(Valuta_id.text))and(PrviPopust=PopustId)and(not ObdelajCelPaket) and
+     (trunc(PrviOdhod)<trunc(TekociOdhod))then begin
+     {ali je podaljšanje za paket}
+     DolocisteviloPaketovPodaljsanja;
+     Sql1:=TFDQuery.create(self);
+     Sql1.Sql.clear;
+     Sql1.sql.Add('SELECT VRSTA_STORITVE,STORITEV_ID,KOLICINA,IZPIS_DANE,SES_CENIK_AI,DOVOLJEN_POPUST FROM CENIK_SEST WHERE (CENIK_AI='+
+                   IntToStr(Storitev_Ai)+') AND (VRSTA_STORITVE>4)');
+     sql1.ConnectionName:='DBRECEPC';
+     sql1.Open;
+     while not(sql1.EOF) do begin
+       CenaDodStor:=CenaSestavine(sql1.fieldbyname('SES_CENIK_AI').AsInteger,TekocaValuta);
+       stevecKolicine:=0;
+
+//       if (sql1.fieldbyname('DOVOLJEN_POPUST').AsInteger = 1) OR     {ni dovoljen popust}
+//          (sql1.fieldbyname('IZPIS_DANE').AsInteger = 0) then begin  {izpis na racunu}
+       if (sql1.fieldbyname('DOVOLJEN_POPUST').AsInteger = 1) then begin     {ni dovoljen popust}
+         Pop_Id := 0;
+         Procent := 0;
+       end
+       else begin
+         Pop_Id := PopustId;
+         Procent := PopustOds;
+       end;
+
+       PostaviStrMestoStoritve(TekociObrat,sql1.fieldbyname('VRSTA_STORITVE').asinteger,sql1.fieldbyname('STORITEV_ID').asinteger, SM);
+       if SM=0 then
+         SM := TekociObrat;
+
+       while not(stevecKolicine=strtoint(kolicina.text))do begin
+         if (sql1.fieldbyname('KOLICINA').asinteger=1)and (Dni>1) and
+            ( (sql1.fieldbyname('VRSTA_STORITVE').asinteger in [6,11]) OR {èe je ena zdravstvena}
+              ((sql1.fieldbyname('VRSTA_STORITVE').asinteger=5)AND(CenaDodStor=0)) )
+             then begin
+               if sql1.fieldbyname('VRSTA_STORITVE').asinteger in [6,11] then
+                 NaDan := DmPremestitve.NaTretjiDan(Fdolzinapaketa)
+               else
+                 NaDan := Fdolzinapaketa;
+               DmPremestitve.ZapisiVPremestitve(NaDan,0,TipPr,ProstorId,Jezik,SifraPogodbe,
+                            sql1.fieldbyname('VRSTA_STORITVE').asinteger,
+                            sql1.fieldbyname('STORITEV_ID').asinteger,
+                            sql1.fieldbyname('SES_CENIK_AI').AsInteger,
+                            CenaSPopustom(CenaDodStor,Procent,AgPopust),
+                            (sql1.fieldbyname('KOLICINA').asinteger),
+                            sql1.fieldbyname('IZPIS_DANE').AsInteger,'N',
+                            {PrviOdhod+((steveckolicine)*FdolzinaPaketa),TekociOdhod,}
+                            PrviOdhod+((steveckolicine)*Fdolzinapaketa),
+                            TekociOdhod-((strtoint(kolicina.text)-steveckolicine-1)*Fdolzinapaketa),
+                            skupinskinacinobracuna,0,Pop_Id,Procent,0,AgPopust,TekocaValuta,'','D', Storitev_Ai,SM);
+             end
+             else DmPremestitve.ZapisiVPremestitve(0,0,TipPr,ProstorId,Jezik,SifraPogodbe,
+                            sql1.fieldbyname('VRSTA_STORITVE').asinteger,
+                            sql1.fieldbyname('STORITEV_ID').asinteger,
+                            sql1.fieldbyname('SES_CENIK_AI').AsInteger,
+                            CenaSPopustom(CenaDodStor,Procent,AgPopust),
+                            (sql1.fieldbyname('KOLICINA').asinteger),
+                            sql1.fieldbyname('IZPIS_DANE').AsInteger,'N',
+                            {PrviOdhod+((steveckolicine)*FdolzinaPaketa),TekociOdhod,}
+                            PrviOdhod+((steveckolicine)*Fdolzinapaketa),
+                            TekociOdhod-((strtoint(kolicina.text)-steveckolicine-1)*Fdolzinapaketa),
+                            skupinskinacinobracuna,0,Pop_Id,Procent,0,AgPopust,TekocaValuta,'','D', Storitev_Ai,SM);
+        stevecKolicine:=StevecKolicine+1;
+       end;
+
+       if (OstaneDni>0) AND (sql1.fieldbyname('KOLICINA').asinteger=1) AND (Dni>1) AND (OblikaPaketa=1) AND
+          (sql1.fieldbyname('VRSTA_STORITVE').asinteger=5) AND (CenaDodStor=0) then begin
+         for Iti:=1 to OstaneDni do
+                 DmPremestitve.ZapisiVPremestitve(0,0,TipPr,ProstorId,Jezik,SifraPogodbe,
+                               sql1.fieldbyname('VRSTA_STORITVE').asinteger,
+                               sql1.fieldbyname('STORITEV_ID').asinteger,
+                               sql1.fieldbyname('SES_CENIK_AI').AsInteger,
+                               CenaSPopustom(CenaDodStor,Procent,AgPopust),
+                               (sql1.fieldbyname('KOLICINA').asinteger),
+                               sql1.fieldbyname('IZPIS_DANE').AsInteger,'N',
+                               {TekociPrihod+((steveckolicine)*FdolzinaPaketa),TekociOdhod,}
+                               TekociPrihod+((steveckolicine)*Fdolzinapaketa) + (Iti-1),
+                               TekociOdhod-((strtoint(kolicina.text)-steveckolicine-1)*Fdolzinapaketa) + (Iti-1),
+                               skupinskinacinobracuna,0,Pop_Id,Procent,0,AgPopust,TekocaValuta,'','D', Storitev_Ai,SM);
+       end
+       else if (OstaneDni>0) AND (sql1.fieldbyname('KOLICINA').asinteger>=Dni) then begin
+         DmPremestitve.ZapisiVPremestitve(0,0,TipPr,ProstorId,Jezik,SifraPogodbe,
+                            sql1.fieldbyname('VRSTA_STORITVE').asinteger,
+                            sql1.fieldbyname('STORITEV_ID').asinteger,
+                            sql1.fieldbyname('SES_CENIK_AI').AsInteger,
+                            CenaSPopustom(CenaDodStor,Procent,AgPopust),
+                            OstaneDni,
+                            sql1.fieldbyname('IZPIS_DANE').AsInteger,'N',
+                            {PrviOdhod+((steveckolicine)*FdolzinaPaketa),TekociOdhod,}
+                            PrviOdhod+((steveckolicine)*Fdolzinapaketa),
+                            TekociOdhod-((strtoint(kolicina.text)-steveckolicine-1)*Fdolzinapaketa),
+                            skupinskinacinobracuna,0,Pop_Id,Procent,0,AgPopust,TekocaValuta,'','D', Storitev_Ai,SM);
+       end;
+
+       sql1.next;
+     end;
+     sql1.free;
+  end;
+
+{ Sprememba datumna trajajoèim dodatnim storitvam }
+  try
+    dmsql.exec(KonvertSQL.Prevedi_SQL(
+               'UPDATE PREMESTITEV SET DAT_KON='+FormatSQLDate(TekociOdhod)+
+               ' WHERE PRIJAVA_ID='+IntToStr(TekocaPrijava)+
+               ' AND (VRSTA_STORITVE = ' + IntToStr(Dodatne) +
+                 ' OR VRSTA_STORITVE = ' + IntToStr(Zdr_stor) +
+                 ' OR VRSTA_STORITVE = ' + IntToStr(Paketi) + ')' +
+               ' and NVL(OBLIKA_STORITVE,0) = 1 ' +
+               ' AND STATUS='+#39+'A'+#39),'DBRECEPC');
+  except
+  end;
+
+//  PreveriInObdelajPakete;
+
+{  Sprememba statusa prostora! èe se je prostor spremenil}
+  ZakleniPTT := false;
+  if (PrvaSoba<>ProstorId) AND   {soba je spremenjena}
+     (trunc(TekociPrihod)<=DatumObracuna) {ni sprememba v naprej}   then begin
+    if AliJeSobaPrazna(TekociObrat,PrvaSoba) then begin
+      PostaviStatusSobe(TekociObrat,0,Prvasoba,StatusSobeOdjava_prm);
+      ZakleniPTT := true;
+    end;
+    PostaviStatusSobe(TekociObrat,0,ProstorId,1);
+  end;
+
+{  Inverti èe se je prostor spremenil oz. datumska sprememba}
+  if (PrvaSoba<>ProstorId) OR (PrviM_Z<>M_Z) then begin
+    Invert_Zasedi_ST ( TekociObrat,0,PrviTipPr,PrvaSoba,TekociPrihod,PrviOdhod,0,1,PrviM_Z);
+    Invert_Zasedi_ST ( TekociObrat,0,TipPr,ProstorId,TekociPrihod,TekociOdhod,1,1,M_Z);
+  end else begin
+    if TekociOdhod<PrviOdhod then
+      Invert_Zasedi_ST ( TekociObrat,0,PrviTipPr,PrvaSoba,TekociOdhod,PrviOdhod,0,1,M_Z);
+    if TekociOdhod>PrviOdhod then
+      Invert_Zasedi_ST ( TekociObrat,0,PrviTipPr,PrvaSoba,PrviOdhod,TekociOdhod,1,1,M_Z);
+  end;
+{  Poroèilo kuhinji }
+  try
+    PostaviPorociloZaKuhinjo;
+  except
+  end;
+
+{  kronologija }
+  if KasnejsiPrihod AND (trunc(TekociPrihod)<DatumObracuna) then
+    opis:='VPIS PREMESTITVE NAZAJ  -P:'+dmprijave.tblPrijavePRIJAVA_ID.asstring+' -'+PriimekInIme+' -S:'+STORITEV.text+' -Soba:'+PROSTOR_ID.text
+  else if trunc(TekociPrihod)>DatumObracuna then
+    opis:='VPIS PREMESTITVE NAPREJ -P:'+dmprijave.tblPrijavePRIJAVA_ID.asstring+' -'+PriimekInIme+' -S:'+STORITEV.text+' -Soba:'+PROSTOR_ID.text
+  else
+    opis:='VPIS PREMESTITVE GOSTA  -P:'+dmprijave.tblPrijavePRIJAVA_ID.asstring+' -'+PriimekInIme+' -S:'+STORITEV.text+' -Soba:'+PROSTOR_ID.text;
+  if (PrviOdhod <> TekociOdhod) then
+    opis := opis + ' -Odhod:'+FormatDateTime('dd.mm.yyyy',Int(TekociOdhod));
+  try
+    dmKronologija.VpisiKronologijo(TekociObrat,TekocaOseba,now,Opis);
+  except
+  end;
+
+  try
+    if ZakleniPTT then
+      dmCheckPTT.ZakleniTelefon(PrvaSoba,TekociObrat,dmprijave.tblPrijavePRIJAVA_ID.AsInteger, true)
+    else if PyTV_ChOutVsiGosti_prm then
+      dmCheckPTT.ZakleniTelefon(PrvaSoba,TekociObrat,dmprijave.tblPrijavePRIJAVA_ID.AsInteger, false);
+
+    if PrvaSoba<>ProstorId then
+      dmCheckPTT.SprostiTelefon(ProstorId,TekociObrat,dmprijave.tblPrijavePRIJAVA_ID.AsInteger);
+  except
+  end;
+
+  if (Recepcija_prm='CATEZ') AND (PopustId=0) then
+    try
+      if PrvaSoba<>ProstorId then
+        Obdelaj_SU(PrvaSoba,PrviTipPr,SifraPogodbe,false);
+
+      Obdelaj_SU(ProstorId,TipPr,SifraPogodbe,true);
+    except
+    end;
+
+  dmPrijave.tblPrijaveDAT_PRI.value := PrviPrihod;
+  if TekociOdhod<>PrviOdhod then
+    dmPrijave.tblPrijaveDATUM_SPREMEMBE.Value := now;
+  dmPrijave.tblPrijaveDATUM_ODHODA.Value := dmPrijave.tblprijaveDAT_ODH.value + StrToTime('11:00:00');
+
+  dmPrijave.tblPrijave.post;
+
+  if (Recepcija_prm='KRKA_ZDR') AND SpremembaP_TG then
+    frmPrijavaTipi.ZapisiPrijaviTipeGostov(FNovaPrijava);
+
+
+{$IFDEF HIT_GOST}
+  if HIT_GOST_prm then
+    try
+      if dmPrijave.tblPrijaveDAT_ODH.value < PrviOdhod then
+        Sprejemna_Tabela(2,TekociObrat,
+                         AppGlob.UporabniskoIme,
+                         DmPrijave.TblPrijaveGost_Id.Value,
+                         dmPrijave.tblPrijaveDAT_PRI.value,
+                         dmPrijave.tblPrijaveDAT_ODH.value);
+
+      if dmPrijave.tblPrijaveDAT_ODH.value > PrviOdhod then
+        Sprejemna_Tabela(3,TekociObrat,
+                         AppGlob.UporabniskoIme,
+                         DmPrijave.TblPrijaveGost_Id.Value,
+                         dmPrijave.tblPrijaveDAT_PRI.value,
+                         dmPrijave.tblPrijaveDAT_ODH.value);
+
+      if (not PisiMetra_prm) AND TiskajNalepko_prm AND
+         ( (dmPrijave.tblPrijaveDAT_ODH.value <> PrviOdhod) OR
+           (ProstorId <> PrvaSoba) ) then
+        Tiskaj_Nalepko(DmPrijave.TblPrijaveGost_Id.Value,
+                       ProstorId,
+                       Priimek,Ime,
+                       storitev.text,
+                       dmPrijave.tblPrijaveDAT_PRI.value,
+                       dmPrijave.tblPrijaveDAT_ODH.value);
+    except
+      MessageDlg(PrevedenTekst('Napaka pri povezavi z IR'),mtError,[mbOk],0);
+    end;
+{$ENDIF}
+
+
+  if Oracle AND Transaction_prm then
+    dmBazeRos.DBRECEPCIJA.Commit;
+
+
+  if KasnejsiPrihod AND (trunc(TekociPrihod)<DatumObracuna) then
+    DolociSaldoZaPopravekCene;
+
+                     {Obrat,Prijava,Placnik,Soba_old,Soba_new,CenikAi : LongInt;
+                      ImeGosta,ImeStor : string;
+                      DatumOd,DatumDo : TDateTime;}
+  if (trunc(TekociPrihod)<=DatumObracuna) then
+    if SpremeniGostaKartPrijOK(TekociObrat,TekocaPrijava,
+                               dmPrijave.TblPrijaveGost_Id.Value,
+                               dmprijave.tblPrijaveSKUPINA_ID.asInteger,
+                               PrvaSoba, ProstorId,Storitev_Ai,
+                               PriimekInIme,Storitev.Text,
+                               PrviPrihod,TekociOdhod,
+                               dmPrijave.tblPrijaveTIP_GOST_ID.asInteger,
+                               dmPrijave.tblPrijavePLACILO_ID.AsInteger) then
+      PrenesiChipKarticoGostu(false);
+
+
+  if (Recepcija_prm='CATEZ') AND (KampStopnica_prm<>0) AND (OsnovaBivanja=0) then begin
+    if PrvaSoba<>ProstorId then
+      Obdelaj_KampStopnico(PrviTipPr,PrvaSoba, false, TekociPrihod);
+
+    Obdelaj_KampStopnico(TipPr,ProstorId, true, TekociPrihod);
+  end;
+
+
+
+EXCEPT
+
+  on e:exception do begin
+
+    ZapisiV_LOG_PRIJ(IntToStr(TekociObrat)+' '+ PFD(DateTimeToStr(Now),22)+'P:'+dmprijave.tblPrijavePRIJAVA_ID.asstring+' -'+PriimekInIme,'21 - ERR :'+e.message);
+
+
+    if Oracle AND Transaction_prm then
+      dmBazeRos.DBRECEPCIJA.RollBack;
+
+    if Prevedi_prm then
+      Tekst := '!!!  UPIS PREMEŠTANJA GOSTA NIJE USPELO! PONOVI RADNJO.  !!!'
+    else
+      Tekst := '!!!  ZAPIS PREMESTITVE GOSTA NI USPEL! PONOVI PREMESTITEV.  !!!';
+
+    MessageDlg(PrevedenTekst(Tekst),mtError,[mbOk],0);
+    try
+      dmKronologija.VpisiKronologijo(TekociObrat,TekocaOseba,now,'NAPAKA PREMESTITEVE GOSTA -P:'+dmprijave.tblPrijavePRIJAVA_ID.asstring+' -'+PriimekInIme+' -Soba:'+PROSTOR_ID.text);
+    except
+    end;
+  end;
+
+END;
+
+  pnlButtons.Enabled := true;
+  close;
+end;
+
+procedure TdlgPrijave.PotrditevStorno;
+var TipPr,Prostorid,VrstaPr,Jezik:LongInt;
+    M_Z:integer;
+    Opis,PriimekInIme:string;
+    Z,K,V,SifraZ,SifraK,SifraV:Integer;
+    ok:boolean;
+    ZakleniPTT : boolean;
+    Tekst : string;
+begin
+  try
+    if Oracle AND Transaction_prm then begin
+      dmSQL.Exec('COMMIT', 'dbRecepc');
+      dmBazeROS.dbRecepcija.Commit;
+
+      if dmBazeRos.DBRECEPCIJA.InTransaction then
+        dmBazeRos.DBRECEPCIJA.Commit;
+    end;
+  except
+  end;
+
+  if Oracle AND Transaction_prm then
+    dmBazeRos.DBRECEPCIJA.StartTransaction;
+TRY
+  ok:=false;
+//  if LahkoStorniramPrijavo(TekociObrat,TekocaPrijava) then begin
+  if dmPrijave.TblPrijaveDATUM_PRIHODA.value>DatumZadnjegaObracuna(Tekociobrat) then begin
+    if AliObstajaKaksenRacun(TekocaPrijava) then begin
+      if Prevedi_prm then
+        Tekst := 'Gost veè ima raèun!  Storno nije moguè!'
+      else
+        Tekst := 'Gost že ima raèun!  Storniranje ni možno!';
+      MessageDlg(PrevedenTekst(Tekst),mtError,[mbOk],0);
+    end
+    else begin
+      if AliObstajoNeplacaneDS(TekocaPrijava) then begin
+        if Prevedi_prm then
+          Tekst := 'Gost veè ima dodatne usluge!  Storno nije moguè!'
+        else
+          Tekst := 'Gost ima neporavnane dodatne stroške!  Storniranje ni možno!';
+        MessageDlg(PrevedenTekst(Tekst),mtError,[mbOk],0);
+      end
+      else begin
+        if AliObstajoOdjavePrijave(TekocaPrijava) then begin
+          if Prevedi_prm then
+            Tekst := 'Gost ima vezane odjavljene goste!  Storno nije moguè!'
+          else
+            Tekst := 'Gost ima povezane odjavljene goste!  Storniranje ni možno!';
+          MessageDlg(PrevedenTekst(Tekst),mtError,[mbOk],0);
+        end
+        else begin
+          if MessageDlg('Storniram prijavo?',mtconfirmation,[mbYes,mbNo],0)=mrYes then begin
+            dmsql.exec('UPDATE PRIJAVA SET PRIJAVLJEN=''S'' WHERE PRIJAVA_ID='+
+                        IntToStr(TekocaPrijava),'DBRECEPC');
+            dmsql.exec('UPDATE PREMESTITEV SET PRIJAVLJEN=''S'' WHERE RACUN_ID_PLACILO IS NULL AND PRIJAVA_ID='+
+                        IntToStr(TekocaPrijava),'DBRECEPC');
+            ok:=True;
+          end;
+        end;
+      end;
+    end;
+  end else begin
+    if Prevedi_prm then
+      Tekst := 'Napravljen je veè dnevni obracun!  Storno nije moguè!'
+    else
+      Tekst := 'Storitve gosta že zajema obraèun!  Storniranje ni možno!';
+
+    MessageDlg(PrevedenTekst(Tekst), mtError,[mbOk],0);
+  end;
+
+  if ok then begin
+    PriimekInIme:=Trim(Podatki1.text);
+    M_Z:=SifraSpola;
+    TipPr:=strtoint(tip_prostor_id.text);
+    ProstorId:=strtoint(prostor_id.text);
+    Jezik:=strtoint(jezikovna_skupina.text);
+  {  Sprememba statusa prostora! }
+      ZakleniPTT := false;
+      VrstaPr := VrstaProstora(TekociObrat,ProstorId);
+      if AliJeSobaPrazna(TekociObrat,ProstorId) then begin
+        PostaviStatusSobe(TekociObrat,VrstaPr,ProstorId,StatusSobeOdjava_prm);
+        ZakleniPTT := true;
+      end;
+
+  {  Inverti èe se je prostor spremenil oz. datumska sprememba}
+      if VrstaPr = 0 then
+        Invert_Zasedi_ST ( TekociObrat,0,TipPr,ProstorId,TekociPrihod,TekociOdhod,0,1,M_Z);
+  {  Poroèilo kuhinji }
+      PobrisiPorociloKuhinji(Tekociobrat,dmprijave.tblPrijaveDAT_PRI.value,dmprijave.tblPrijavePRIJAVA_ID.asinteger);
+  //  DolociObrokeStoritve(Storitev_ai,Z,K,V,SifraZ,SifraK,SifraV);
+  //  PrirediDanPrihoda(DmPrijave.TblPrijaveTIP_OBROK_P.asstring,Z,K,V);
+  //  ZapisiPorociloKuhinji(Tekociobrat,dmprijave.tblPrijaveDAT_PRI.value,dmprijave.tblPrijavePRIJAVA_ID.asinteger,ProstorId,Z,K,V,SifraZ,SifraK,SifraV);
+  {  kronologija }
+    opis:='STORNO PRIJAVE GOSTA  -P:'+dmprijave.tblPrijavePRIJAVA_ID.asstring+' -'+PriimekInIme+' -S:'+STORITEV.text+' -Soba:'+PROSTOR_ID.text;
+    dmKronologija.VpisiKronologijo(TekociObrat,TekocaOseba,now,Opis);
+
+                       {Obrat,Prijava,Placnik,Soba_old,Soba_new,CenikAi : LongInt;
+                        ImeGosta,ImeStor : string;
+                        DatumOd,DatumDo : TDateTime;}
+    SpremeniGostaTipKartPrijOK(TekocaPrijava,'X');
+
+    if ZakleniPTT then
+      dmCheckPTT.ZakleniTelefon(ProstorId,TekociObrat,dmprijave.tblPrijavePRIJAVA_ID.AsInteger, true)
+    else if PyTV_ChOutVsiGosti_prm then
+      dmCheckPTT.ZakleniTelefon(ProstorId,TekociObrat,dmprijave.tblPrijavePRIJAVA_ID.AsInteger, false);
+
+    dmGosti.PostaviSteviloBivanj(DmPrijave.TblPrijaveGost_Id.Value, -1);
+
+{$IFDEF HIT_GOST}
+    if HIT_GOST_prm then
+      try
+        Sprejemna_Tabela(2,TekociObrat,
+                         AppGlob.UporabniskoIme,
+                         DmPrijave.TblPrijaveGost_Id.Value,
+                         dmPrijave.tblPrijaveDAT_PRI.value,
+                         dmPrijave.tblPrijaveDAT_PRI.value);
+
+      except
+      end;
+{$ENDIF}
+
+  end;
+
+
+  if Oracle AND Transaction_prm then
+    dmBazeRos.DBRECEPCIJA.Commit;
+EXCEPT
+  if Oracle AND Transaction_prm then
+    dmBazeRos.DBRECEPCIJA.RollBack;
+
+  if Prevedi_prm then
+    Tekst := 'Storno prijave gosta nije uspelo! Ponovi radnjo.'
+  else
+    Tekst := 'Storno prijave ni uspelo! Ponovi prijavo.';
+
+  MessageDlg(PrevedenTekst(Tekst),mtError,[mbOk],0);
+END;
+
+  close;
+end;
+
+procedure TdlgPrijave.btnOkClick(Sender: TObject);
+begin
+  if scrollbox1.enabled
+    then if FNovaPrijava then PotrditevPrijave
+                         else PotrditevPremestitve
+    else PotrditevStorno;
+end;
+
+procedure TdlgPrijave.btnOK_ohraniClick(Sender: TObject);
+begin
+  IzbranaSoba:=-99999;
+  if scrollbox1.enabled
+    then if FNovaPrijava then PotrditevPrijave
+                         else PotrditevPremestitve
+    else PotrditevStorno;
+end;
+
+procedure TdlgPrijave.btnOK_vpisClick(Sender: TObject);
+begin
+try
+  if IzbranaSoba<0 then
+    IzbranaSoba:=-10000;
+  if scrollbox1.enabled
+    then if FNovaPrijava then PotrditevPrijave
+                         else PotrditevPremestitve
+    else PotrditevStorno;
+except
+end;
+end;
+
+procedure TdlgPrijave.PostaviDajatve(Vpis : boolean; SifBiv,AiBiv : Integer);
+var
+  Year,SifDaj2 : Integer;
+  OK,Oproscen : boolean;
+  SifraTT : LongInt;
+begin
+  if ZahtevaDajatve_prm AND ((Dajatev1_id.text='') OR Vpis) then begin
+    with dmPremestitve do begin
+
+      if Auto_TT_prm AND CheckVkljucenaTT_prm AND
+         (SifraTT_Vkljuc_prm <> 0) AND (TT_Vkljucena(AiBiv)) then begin
+
+        SifraTT := SifraTT_Vkljuc_prm;
+
+      end
+
+      else begin
+        SifraTT := SifraDajatve1_prm;
+
+        OK := false;
+        Year := Trunc((Date-DatRojen)/365);
+
+        Oproscen := PoisciOproscenOK;
+
+        sqlTaksa.Close;
+        sqlTaksa.paramByName('Valuta').AsInteger:=TekocaValutaTT;
+        sqlTaksa.paramByName('Obr').AsInteger:=TekociObrat;
+        sqlTaksa.paramByName('Pog').AsInteger:=IND_CENIK;
+        sqlTaksa.paramByName('Vrsta').AsInteger:=Dajatve;
+        sqlTaksa.paramByName('Danes').AsDateTime:=Date;
+        sqlTaksa.Open;
+
+        sqlTaksa.First;
+        while (not sqlTaksa.EOF) AND (not OK) do begin
+          if (Oproscen AND ((sqlTaksaOPROSCEN.AsInteger=1)OR(sqlTaksaLETO_OD.AsInteger=999))) OR
+             ((Year >= sqlTaksaLETO_OD.AsInteger) AND
+              (Year <  sqlTaksaLETO_DO.AsInteger)) then begin
+
+            SifraTT := sqlTaksaSTORITEV_ID.AsInteger;
+
+            if Oproscen then begin
+              if (sqlTaksaOPROSCEN.AsInteger=1) OR
+                 (sqlTaksaLETO_OD.AsInteger=999) then
+                OK := true;
+            end
+            else
+              OK := true;
+
+          end;
+
+          sqlTaksa.next;
+        end;
+        sqlTaksa.Close;
+      end;
+    end;
+
+    dajatev1_id.text:=IntToStr(SifraTT);
+    Dajatev1.text:=NazivStoritve(4,SifraTT);
+    Daj1Cena:=CenaStoritveNaDan(IND_CENIK{SifraPogodbe},TekociObrat,
+                                4,SifraTT,TekocaValutaTT,DatumCenika,Dajatev1_ai);
+    CenaDajatve1.text:=FormatFloat('##,###,##0.00',Daj1Cena);
+  end;
+
+
+  if ZahtevaDajatve2_prm AND ((Dajatev2_id.text='') OR Vpis) then begin
+    if (Recepcija_prm='CATEZ') then begin
+      if Oproscen OR (Daj1Cena=0) then Exit;
+      dmsql.query('select D.STORITEV_ID from STORITEV D, STORITEV B '+
+                  ' where D.KRITERIJ_ID_1 = B.KRITERIJ_ID_1 '+
+                    ' and D.VRSTA_STORITVE=4 '+
+                    ' and B.VRSTA_STORITVE=3 '+
+                    ' and B.STORITEV_ID='+IntToStr(SifBiv),'DBRECEPC');
+      if (not dmsql.Prazno) AND
+         (dmsql.sql.fieldbyname('STORITEV_ID').AsInteger <> 0) then
+        SifDaj2 := dmsql.sql.fieldbyname('STORITEV_ID').AsInteger
+      else
+        SifDaj2 := SifraDajatve2_prm;
+
+      dajatev2_id.text:=IntToStr(SifDaj2);
+      Dajatev2.text:=NazivStoritve(4,SifDaj2);
+      Daj2Cena:=CenaStoritveNaDan(IND_CENIK{SifraPogodbe},TekociObrat,
+                                  4,SifDaj2,TekocaValutaTT,DatumCenika,Dajatev2_ai);
+      CenaDajatve2.text:=FormatFloat('##,###,##0.00',Daj2Cena);
+    end
+    else begin
+      dajatev2_id.text:=IntToStr(SifraDajatve2_prm);
+      Dajatev2.text:=NazivStoritve(4,SifraDajatve2_prm);
+      Daj2Cena:=CenaStoritveNaDan(IND_CENIK{SifraPogodbe},TekociObrat,
+                                  4,SifraDajatve2_prm,TekocaValutaTT,DatumCenika,Dajatev2_ai);
+      CenaDajatve2.text:=FormatFloat('##,###,##0.00',Daj2Cena);
+    end;
+  end;
+
+  if (SifPrijavnina_prm<>0) AND cbPrijavnina.Visible AND (DefoltPrijavnina_prm=1) AND (PrijavninaStarost_prm<>0) then begin
+    Year := Trunc((Date-DatRojen)/365);
+    if Year >= PrijavninaStarost_prm then
+      cbPrijavnina.ItemIndex := 1
+    else
+      cbPrijavnina.ItemIndex := 0;
+  end;
+end;
+
+procedure TdlgPrijave.STORITEV_IDExit(Sender: TObject);
+var Vrednost,err:Integer;
+    OsnCena : Double;
+    Tekst : string;
+
+  function PlacanVnaprej : boolean;
+  begin
+    Result := false;
+    dmsql.query('select PREMESTITEV.STORITEV_ID,PREMESTITEV.CENIK_AI,RACUNI.DATUM_DO '+
+                'from PREMESTITEV, RACUNI '+
+                'where PREMESTITEV.RACUN_ID_PLACILO = RACUNI.RACUN_ID '+
+                 ' and PREMESTITEV.RACUN_ZAP_PLACILO = RACUNI.RACUN_ZAP '+
+                 ' and PREMESTITEV.VRSTA_STORITVE = 3 '+
+                 ' and PREMESTITEV.STATUS = ''A''' +
+                 ' and PREMESTITEV.RACUN_ID_PLACILO is not NULL ' +
+                 ' and PREMESTITEV.PRIJAVA_ID = '+IntToStr(TekocaPrijava),'DBRECEPC');
+
+    if (not dmsql.Prazno) AND
+       (dmsql.sql.fieldbyname('DATUM_DO').AsDateTime > TekociPrihod) then
+      Result := true;
+  end;
+
+  procedure KontrolaPlacaneStoritve;
+  begin
+    if not FNovaPrijava then begin
+      if (Vrednost <> PrvoBivanje) AND PlacanVnaprej then begin
+
+        if Prevedi_prm then
+          Tekst := 'Usluga je plaèane unapred! Dali održim prvo uslugu?'
+        else
+          Tekst := 'Storitev je plaèane vnaprej! V primeru spremembe bo '+#13+
+                   'prišlo do razhajanja na raèunu. Ali obdržim prvotno storitev?';
+
+        if MessageDlg(PrevedenTekst(Tekst),mtError,[mbYes,mbNo],0)=mrYes then begin
+          Vrednost := PrvoBivanje;
+          Storitev_id.text := IntToStr(PrvoBivanje);
+          Storitev.text:=NazivStoritve_Oblika(3,PrvoBivanje,OblikaPaketa,OdbitekNaDan);
+          Storitev_ai := PrvoBivanje_ai;
+        end;
+      end;
+    end;
+  end;
+
+  function CenaNicOK : boolean;
+  var
+    Tip,Soba : Integer;
+  begin
+    Result := false;
+    if (Recepcija_prm='CATEZ') then begin
+      if not PrivilegijOK then begin
+        Tip :=strtoint(tip_prostor_id.text);
+        Soba:=strtoint(prostor_id.text);
+
+        dmsql.Query('select BLOKADA_CENE_0 from TIP_PROSTOR '+
+                    'where TIP_PROSTOR_ID = '+IntToStr(Tip), 'DBRECEPC');
+        if (not dmsql.Prazno) AND (dmsql.sql.fieldbyname('BLOKADA_CENE_0').AsInteger = 1) then begin
+          dmsql.Query('select PRIJAVA_ID from PREMESTITEV '+
+                      'where PREMESTITEV.OBRAT_ID = '+IntToStr(TekociObrat) +
+                       ' and PREMESTITEV.VRSTA_STORITVE = 3 '+
+                       ' and PREMESTITEV.PRIJAVLJEN = '+#39+'D'+#39+
+                       ' and PREMESTITEV.STATUS = '+#39+'A'+#39+
+                       ' and PREMESTITEV.PROSTOR_ID = '+IntToStr(Soba) +
+                       ' and PRIJAVA_ID <> '+IntToStr(TekocaPrijava), 'DBRECEPC');
+
+          if dmSQL.Prazno then begin
+            if Prevedi_prm then
+              Tekst := 'Usluga s cijeno 0,00 nije dozvoljena!'
+            else
+              Tekst := 'Storitev s ceno 0,00 ni dovoljena!';
+
+            MessageDlg(PrevedenTekst(Tekst),mtError,[mbOk],0);
+            Result := false;
+          end
+          else begin
+            if Prevedi_prm then
+              Tekst := 'Cijena usluge je 0,00! Dali nastavim?'
+            else
+              Tekst := 'Osnovna cena bivanja je 0,00! Nadajujem?';
+
+            Result := MessageDlg(PrevedenTekst(Tekst),mtConfirmation,[mbYes,mbNo],0)=mrYes;
+          end;
+        end
+        else begin
+          if Prevedi_prm then
+            Tekst := 'Cijena usluge je 0,00! Dali nastavim?'
+          else
+            Tekst := 'Osnovna cena bivanja je 0,00! Nadajujem?';
+
+          Result := MessageDlg(PrevedenTekst(Tekst),mtConfirmation,[mbYes,mbNo],0)=mrYes;
+        end;
+      end
+      else begin
+        if Prevedi_prm then
+          Tekst := 'Cijena usluge je 0,00! Dali nastavim?'
+        else
+          Tekst := 'Osnovna cena bivanja je 0,00! Nadajujem?';
+
+        Result := MessageDlg(PrevedenTekst(Tekst),mtConfirmation,[mbYes,mbNo],0)=mrYes;
+      end;
+    end
+
+    else if (Recepcija_prm='BLED_GHT') then begin
+      if not Glob_PrijavaCenaNic then begin
+
+        Tip :=strtoint(tip_prostor_id.text);
+        Soba:=strtoint(prostor_id.text);
+
+        dmSQL.Query('SELECT BIVANJE FROM PROSTOR WHERE OBRAT_ID='+inttostr(TekociObrat)+' AND PROSTOR_ID='+inttostr(Soba),'DBRECEPC');
+        if (not dmSQL.Prazno) AND
+           (dmSQL.SQL.FieldByName('BIVANJE').AsInteger=Vrednost) then begin
+          Tekst := 'Osnovna cena bivanja je 0,00! Nadajujem?';
+          Result := MessageDlg(PrevedenTekst(Tekst),mtConfirmation,[mbYes,mbNo],0)=mrYes;
+        end
+
+        else begin
+
+          dmsql.Query('select PRIJAVA_ID from PREMESTITEV '+
+                      'where PREMESTITEV.OBRAT_ID = '+IntToStr(TekociObrat) +
+                       ' and PREMESTITEV.VRSTA_STORITVE = 3 '+
+                       ' and PREMESTITEV.PRIJAVLJEN = '+#39+'D'+#39+
+                       ' and PREMESTITEV.STATUS = '+#39+'A'+#39+
+                       ' and PREMESTITEV.PROSTOR_ID = '+IntToStr(Soba) +
+                       ' and PRIJAVA_ID <> '+IntToStr(TekocaPrijava), 'DBRECEPC');
+
+          if not dmSQL.Prazno then begin
+            Tekst := 'Osnovna cena bivanja je 0,00! Nadajujem?';
+            Result := MessageDlg(PrevedenTekst(Tekst),mtConfirmation,[mbYes,mbNo],0)=mrYes;
+          end
+
+          else begin
+            Tekst := 'Storitev s ceno 0,00 ni dovoljena!';
+            MessageDlg(PrevedenTekst(Tekst),mtError,[mbOk],0);
+            Result := false;
+          end;
+        end;
+
+      end
+      else begin
+        if Prevedi_prm then
+          Tekst := 'Cijena usluge je 0,00! Dali nastavim?'
+        else
+          Tekst := 'Osnovna cena bivanja je 0,00! Nadajujem?';
+
+        Result := MessageDlg(PrevedenTekst(Tekst),mtConfirmation,[mbYes,mbNo],0)=mrYes;
+      end;
+    end
+
+    else begin
+      if Prevedi_prm then
+        Tekst := 'Cijena usluge je 0,00! Dali nastavim?'
+      else
+        Tekst := 'Osnovna cena bivanja je 0,00! Nadajujem?';
+
+      Result := MessageDlg(PrevedenTekst(Tekst),mtConfirmation,[mbYes,mbNo],0)=mrYes;
+    end;
+  end;
+
+begin
+  if not FTestiraj then Exit;
+
+  Val(Storitev_id.text,Vrednost,err);
+  if ((ActiveControl=VALUTA_ID) OR (ActiveControl=cbPogodbaID)) AND ((err<>0) OR (Vrednost=0)) then Exit;
+
+  if (not Storitev_Ni_popust) AND (Recepcija_prm='CATEZ') AND (Popust_id.text='') then
+    PostaviOtroskiPopust(true, 0);
+
+  if err=0 then begin
+    Storitev.text:=NazivStoritve_Oblika(3,Vrednost,OblikaPaketa,OdbitekNaDan);
+    if(Storitev.text='')then begin
+      if Prevedi_prm then
+        Tekst := 'Usluga ne postoji!'
+      else
+        Tekst := 'Vnešena številka bivanja ne obstaja!';
+
+      MessageDlg(PrevedenTekst(Tekst),mtError,[mbOk],0);
+      ActiveControl:=Storitev_Id;
+      Storitev_Id.SelectAll;
+    end else begin
+      KontrolaPlacaneStoritve;
+
+      if EksaktnaCenaIzRez_prm AND (dmPrijave.tblPrijaveREZERVACIJA_ID.AsInteger <> 0) then begin
+        PreveriCenoIzRez(sifrapogodbe,Vrednost);
+      end;
+
+      if Storitev_ai <> 0 then
+        OsnCena := CenaStoritve(Storitev_ai,TekocaValuta)
+      else
+        OsnCena := CenaStoritveNaDan(sifrapogodbe,TekociObrat,3,Vrednost,TekocaValuta,DatumCenika,Storitev_ai);
+
+      if AgPopust<>0 then
+        OsnCena := OsnCena * (100-AgPopust) / 100;
+      CenaStoritve_B.text:=FormatFloat('##,###,##0.00',OsnCena);
+      ZnizanaCena_B.text:=FormatFloat('##,###,##0.00',CenaBivSPopustom(OsnCena));
+      if SkrijPogodbeneCene(SifraPogodbe) then begin
+        CenaStoritve_B.Visible := false;
+        ov1.Visible := false;
+        ZnizanaCena_B.Visible := false;
+        ov4.Visible := false;
+      end
+      else begin
+        CenaStoritve_B.Visible := true;
+        ov1.Visible := true;
+        PostaviVidnostZnizaneCene;
+      end;
+
+      if Storitev_ai=0 then begin
+        if Prevedi_prm then
+          Tekst := 'Usluga ne postoji u cijenovniku!'
+        else
+          Tekst := 'Izbrano bivanja ne obstaja v ceniku!';
+
+        MessageDlg(PrevedenTekst(Tekst),mtError,[mbOk],0);
+        ActiveControl:=Storitev_Id;
+        Storitev_Id.SelectAll;
+      end
+      else begin
+        OsnovaBivanja:=OsnovnaCenaBivanja(Storitev_ai,TekocaValuta);
+        DolocisteviloPaketov;
+
+        if OsnovaBivanja=0 then begin
+          if CenaNicOK then
+            PostaviDajatve(false,Vrednost,Storitev_ai)
+          else begin
+            ActiveControl:=Storitev_Id; Storitev_Id.SelectAll;
+          end;
+
+        end
+        else
+          PostaviDajatve(false,Vrednost,Storitev_ai);
+
+        if Storitev_id.Modified then
+          DolociPostrezbo;
+      end;
+    end;
+  end else begin
+      if Prevedi_prm then
+        Tekst := 'Birani znaki nisu brojke!'
+      else
+        Tekst := 'Vnešeni znaki niso številke!';
+      MessageDlg(PrevedenTekst(Tekst),mtError,[mbOk],0);
+    ActiveControl:=Storitev_Id;
+    Storitev_Id.SelectAll;
+  end;
+end;
+
+procedure TdlgPrijave.DAT_ODHExit(Sender: TObject);
+var
+  Tekst : string;
+begin
+  if not FTestiraj then Exit;
+
+  PrikaziStDni;
+
+ { DatumObracuna:=Trunc(DatumZadnjegaObracuna(Tekociobrat));
+  if dmPrijave.TblPrijaveDat_Pri.value<DatumObracuna then begin
+    MessageDlg('Datum prihoda ni ustrezen!',mtError,[mbOk],0);
+    ActiveControl:=DAT_ODH;
+    DAT_ODH.SelectAll;
+  end
+  else}
+  if (dmPrijave.TblPrijaveDat_Pri.value > dmPrijave.TblPrijaveDat_Odh.value)or
+     (dmPrijave.TblPrijaveDat_Odh.value<date) then begin
+    if Prevedi_prm then
+      Tekst := 'Birani datum ne odgovara!'
+    else
+      Tekst := 'Vnešen datum ni ustrezen!';
+
+    MessageDlg(PrevedenTekst(Tekst),mtError,[mbOk],0);
+    ActiveControl:=DAT_ODH;
+    DAT_ODH.SelectAll;
+  end else begin
+    TekociPrihod:=dmPrijave.TblPrijaveDat_Pri.value;
+    TekociOdhod :=dmPrijave.TblPrijaveDat_Odh.value;
+    if not(storitev_id.Text='')then DolocisteviloPaketov;
+  end;
+end;
+
+procedure TdlgPrijave.DAJATEV1_IDExit(Sender: TObject);
+var Vrednost,err,cen_ai:Integer;
+    Tekst : string;
+
+  procedure KontrolaVeljavnosti;
+  var
+    TT_vklj : boolean;
+  begin
+    if Auto_TT_prm AND CheckVkljucenaTT_prm AND (SifraTT_Vkljuc_prm <> 0) then begin
+
+      TT_vklj := TT_Vkljucena(Storitev_ai);
+
+      if TT_vklj AND (Vrednost <> SifraTT_Vkljuc_prm) then begin
+        if MessageDlg(PrevedenTekst('Izbrana tur. taksa ni ustrezna, ker je tur. taksa vkljuèena v ceno osnovne storitve. Postavi ustrezno?'),mtWarning,[mbYes,mbNo],0)=mrYes then begin
+          Vrednost := SifraTT_Vkljuc_prm;
+          Dajatev1_id.text := IntToStr(SifraTT_Vkljuc_prm);
+          ActiveControl:=Dajatev1_Id;
+          Dajatev1_Id.SelectAll;
+        end;
+      end
+      else if (not TT_vklj) AND (Vrednost = SifraTT_Vkljuc_prm) then begin
+        if MessageDlg(PrevedenTekst('Izbrana tur. taksa ni ustrezna, ker tur. taksa NI vkljuèena v ceno osnovne storitve. Postavi ustrezno?'),mtWarning,[mbYes,mbNo],0)=mrYes then begin
+          PostaviDajatve(true,StrToInt(Storitev_Id.text),Storitev_ai);
+          ActiveControl:=Dajatev1_Id;
+          Dajatev1_Id.SelectAll;
+        end;
+      end;
+    end;
+  end;
+
+begin
+  if not FTestiraj then Exit;
+
+  if Dajatev1_id.text='' then begin
+{    if MessageDlg('Ali je dajatev (taksa,zavarovanje) potrebna?',mtWarning,[mbYes,mbNo],0)=mrYes then begin}
+    if ZahtevaDajatve_prm then begin
+      ActiveControl:=Dajatev1_Id;
+      Dajatev1_Id.SelectAll;
+    end
+    else begin
+      Dajatev1.text:='';cenaDajatve1.text:='';
+    end;
+    exit;
+  end;
+
+  Val(Dajatev1_id.text,Vrednost,err);
+  if err=0 then begin
+    Dajatev1.text:=NazivStoritve(4,vrednost);
+    if(Dajatev1.text='')then begin
+      if Prevedi_prm then
+        Tekst := 'Dažbina ne postoji!'
+      else
+        Tekst := 'Vnešena številka dajatve ne obstaja!';
+
+      MessageDlg(PrevedenTekst(Tekst),mtError,[mbOk],0);
+      ActiveControl:=Dajatev1_Id;
+      Dajatev1_Id.SelectAll;
+    end else begin
+      Daj1Cena:=CenaStoritveNaDan(IND_CENIK{SifraPogodbe},TekociObrat,4,vrednost,TekocaValutaTT,DatumCenika,cen_ai);
+      if Cen_ai=0 then begin
+        if Prevedi_prm then
+          Tekst := 'Dažbina ne postoji u cijenovniku!'
+        else
+          Tekst := 'Izbrana dajatev ne obstaja v ceniku!';
+
+        MessageDlg(PrevedenTekst(Tekst),mtError,[mbOk],0);
+        ActiveControl:=Dajatev1_Id;
+        Dajatev1_Id.SelectAll;
+      end
+      else begin
+        Dajatev1_ai:=cen_ai;
+        CenaDajatve1.text:=FormatFloat('##,###,##0.00',Daj1Cena);
+
+        KontrolaVeljavnosti;
+      end;
+    end;
+  end else begin
+      if Prevedi_prm then
+        Tekst := 'Birani znaki nisu brojke!'
+      else
+        Tekst := 'Vnešeni znaki niso številke!';
+      MessageDlg(PrevedenTekst(Tekst),mtError,[mbOk],0);
+    ActiveControl:=Dajatev1_Id;
+    Dajatev1_Id.SelectAll;
+  end;
+end;
+
+procedure TdlgPrijave.DAJATEV2_IDExit(Sender: TObject);
+var Vrednost,err,cen_ai:Integer;
+    Tekst : string;
+begin
+  if not FTestiraj then Exit;
+  if Dajatev2_id.text='' then begin
+{    if MessageDlg('Ali je dajatev (taksa,zavarovanje) potrebna?',mtWarning,[mbYes,mbNo],0)=mrYes then begin}
+    if ZahtevaDajatve2_prm then begin
+      if (Recepcija_prm='CATEZ') AND (PoisciOproscenOK OR (Daj1Cena=0)) then Exit;
+
+      ActiveControl:=Dajatev2_Id;
+      Dajatev2_Id.SelectAll;
+    end
+    else begin
+      Dajatev2.text:='';cenaDajatve2.text:='';
+    end;
+    exit;
+  end;
+
+  Val(Dajatev2_id.text,Vrednost,err);
+  if err=0 then begin
+    Dajatev2.text:=NazivStoritve(4,vrednost);
+    if(Dajatev2.text='')then begin
+      if Prevedi_prm then
+        Tekst := 'Dažbina ne postoji!'
+      else
+        Tekst := 'Vnešena številka dajatve ne obstaja!';
+
+      MessageDlg(PrevedenTekst(Tekst),mtError,[mbOk],0);
+      ActiveControl:=Dajatev2_Id;
+      Dajatev2_Id.SelectAll;
+    end else begin
+      if Dajatev1_id.text=Dajatev2_id.text then begin
+        MessageDlg(PrevedenTekst('Vnešena številka dajatve se ponavlja!'),mtError,[mbOk],0);
+        ActiveControl:=Dajatev2_Id;
+        Dajatev2_Id.SelectAll;
+      end else begin
+        Daj2Cena:=CenaStoritveNaDan(IND_CENIK{SifraPogodbe},TekociObrat,4,vrednost,TekocaValutaTT,DatumCenika,cen_ai);
+        if Cen_ai=0 then begin
+          if Prevedi_prm then
+            Tekst := 'Dažbina ne postoji u cijenovniku!'
+          else
+            Tekst := 'Izbrana dajatev ne obstaja v ceniku!';
+
+          MessageDlg(PrevedenTekst(Tekst),mtError,[mbOk],0);
+          ActiveControl:=Dajatev2_Id;
+          Dajatev2_Id.SelectAll;
+        end
+        else begin
+          Dajatev2_ai:=cen_ai;
+          CenaDajatve2.text:=FormatFloat('##,###,##0.00',Daj2Cena);
+        end;
+      end;
+    end;
+  end else begin
+      if Prevedi_prm then
+        Tekst := 'Birani znaki nisu brojke!'
+      else
+        Tekst := 'Vnešeni znaki niso številke!';
+      MessageDlg(PrevedenTekst(Tekst),mtError,[mbOk],0);
+    ActiveControl:=Dajatev2_Id;
+    Dajatev2_Id.SelectAll;
+  end;
+end;
+
+procedure TdlgPrijave.DAJATEV2_IDChange(Sender: TObject);
+begin
+  dajatev2.text:='';
+  cenadajatve2.text:='0,00';
+end;
+
+procedure TdlgPrijave.POPUST_IDKeyDown(Sender: TObject; var Key: Word;
+  Shift: TShiftState);
+var sifra:integer;
+    naziv:string;
+    odstotek:double;
+begin
+  case key of
+    VK_F2 : if not POPUST_ID.ReadOnly then begin
+              Key:=0;
+              if ListaPopustov(TekociObrat,'P',sifra,naziv,odstotek) then begin
+                Popust_id.text:=inttostr(sifra);
+                Popust.text:=naziv;
+                PopustOds:=odstotek;
+                Popust_ods.text:=FormatFloatPopust(odstotek);
+              end;
+            end;
+    VK_Delete : begin
+                  Popust_id.text:='';
+                  {Popust.text:='';
+                  PopustOds:=0;
+                  Popust_ods.text:='0.00';
+                  POPUST_ODS.Enabled := false;}
+                end;
+  end;
+end;
+
+procedure TdlgPrijave.POPUST_IDExit(Sender: TObject);
+var stevilo,err:integer;
+    procent,OsnCena:double;
+    Tekst : string;
+begin
+  if not FTestiraj then Exit;
+  if (Popust_id.text='')or(Popust_id.text='0')then begin
+    PopustOds:=0;
+    {Popust_ods.Enabled := false;}
+    exit;
+  end;
+
+  Val(Popust_id.text,stevilo,err);
+  if err=0 then begin
+    Popust.text:=NazivPopusta(TekociObrat,stevilo, procent);
+    if(Popust.text='')then begin
+      if Prevedi_prm then
+        Tekst := 'Popust ne postoji!'
+      else
+        Tekst := 'Vnešena številka popusta ne obstaja!';
+      MessageDlg(PrevedenTekst(Tekst),mtError,[mbOk],0);
+      ActiveControl:=Popust_id;
+      Popust_id.SelectAll;
+      {Popust_ods.Enabled := false;}
+    end else begin
+      if not ((procent=0) AND (PopustOds<>0)) then begin
+        PopustOds:=procent;
+        Popust_ods.text:=FormatFloatPopust(procent);
+      end;
+      {Popust_ods.Enabled := true;}
+
+      OsnCena := CenaStoritve(Storitev_ai,TekocaValuta);
+      if AgPopust<>0 then
+        OsnCena := OsnCena * (100-AgPopust) / 100;
+      ZnizanaCena_B.text:=FormatFloat('##,###,##0.00',CenaBivSPopustom(OsnCena));
+      PostaviVidnostZnizaneCene;
+
+    end;
+  end else begin
+      if Prevedi_prm then
+        Tekst := 'Birani znaki nisu brojke!'
+      else
+        Tekst := 'Vnešeni znaki niso številke!';
+      MessageDlg(PrevedenTekst(Tekst),mtError,[mbOk],0);
+      ActiveControl:=Popust_id;
+      Popust_id.SelectAll;
+      {Popust_ods.Enabled := false;}
+  end;
+end;
+
+procedure TdlgPrijave.POPUST_IDChange(Sender: TObject);
+var stevilo,err:integer;
+    procent:double;
+begin
+  Val(Popust_id.text,stevilo,err);
+  if (err=0) AND (stevilo<>0) then begin
+    Popust.text:=NazivPopusta(TekociObrat,stevilo, procent);
+    PopustOds:=procent;
+    Popust_ods.text:=FormatFloatPopust(procent);
+    POPUST_ODS.Enabled := PopustOds = 0;
+    if (Recepcija_prm='PALACE') AND (PopustOds=100) AND ( (Date - Int(DatRojen)) < (Status_otrok_prm * 365) ) then
+      cbObroki.ItemIndex := 0;
+  end else begin
+    Popust.text:='';
+    PopustOds:=0;
+    Popust_ods.text:='0.00';
+    POPUST_ODS.Enabled := false;
+  end;
+  PostaviVidnostZnizaneCene;
+end;
+
+Function TdlgPrijave.PrepisRezervacije(RezervacijaId,DolociloId:LongInt):boolean;
+var Sql2:TFDQuery;
+    Soba,SobaTmp,SteviloSob,Obrat_id_stor,SifBivanja:Integer;
+    OsnCena : Double;
+    Biv_OK,TT1_OK,TT2_OK : boolean;
+    Naziv,Obroki, OP:string;
+
+
+  procedure PreveriGostaIzPredpriprave;
+  var
+    Soba,Tip,status,nadstropje:integer;
+    Lega : string;
+    st_gosta : double;
+    Skupina_id,Prostorid, RezId,DolId,drz_id : LongInt;
+    Datpri,Datodh : TDateTime;
+    Naziv,Priimek,Ime,naslov,kraj,rojen,opomba,spo,Dokum:string;
+  begin
+    if izbranasoba>0 then
+      dmsql.query('select count(1) as CNT from KARTPRIJ '+
+                  'where REZERVACIJA_ID = '+IntToStr(dmPrijave.tblPrijaveREZERVACIJA_ID.asinteger)+
+                   ' and DOLOCILO_ID = '+IntToStr(dmPrijave.tblPrijavePOSTAVKA_ID.asinteger)+
+                   ' and PROSTOR_ID = '+IntToStr(izbranasoba)+
+                   ' and OBRAT_ID = '+IntToStr(TekociObrat)+
+                   ' and TIP_KART=''P''','DBRECEPC')
+    else
+      dmsql.query('select count(1) as CNT from KARTPRIJ '+
+                  'where REZERVACIJA_ID = '+IntToStr(dmPrijave.tblPrijaveREZERVACIJA_ID.asinteger)+
+                   ' and DOLOCILO_ID = '+IntToStr(dmPrijave.tblPrijavePOSTAVKA_ID.asinteger)+
+                   ' and OBRAT_ID = '+IntToStr(TekociObrat)+
+                   ' and TIP_KART=''P''','DBRECEPC');
+    if (not dmsql.Prazno) AND (dmsql.sql.fieldbyname('CNT').AsInteger = 1) then begin
+      if izbranasoba>0 then
+        dmsql.query('select KART_AI,PROSTOR_ID,IMEGOSTA,DAT_PRI,DAT_ODH,PRIJAVA_ID,PLACNIK_ID,REZERVACIJA_ID,DOLOCILO_ID from KARTPRIJ '+
+                    'where REZERVACIJA_ID = '+IntToStr(dmPrijave.tblPrijaveREZERVACIJA_ID.asinteger)+
+                     ' and DOLOCILO_ID = '+IntToStr(dmPrijave.tblPrijavePOSTAVKA_ID.asinteger)+
+                     ' and PROSTOR_ID = '+IntToStr(izbranasoba)+
+                     ' and OBRAT_ID = '+IntToStr(TekociObrat)+
+                     ' and TIP_KART=''P''','DBRECEPC')
+      else
+        dmsql.query('select KART_AI,PROSTOR_ID,IMEGOSTA,DAT_PRI,DAT_ODH,PRIJAVA_ID,PLACNIK_ID,REZERVACIJA_ID,DOLOCILO_ID from KARTPRIJ '+
+                    'where REZERVACIJA_ID = '+IntToStr(dmPrijave.tblPrijaveREZERVACIJA_ID.asinteger)+
+                     ' and DOLOCILO_ID = '+IntToStr(dmPrijave.tblPrijavePOSTAVKA_ID.asinteger)+
+                     ' and OBRAT_ID = '+IntToStr(TekociObrat)+
+                     ' and TIP_KART=''P''','DBRECEPC');
+      if (not dmsql.Prazno) then begin
+        FKart_ai  := dmsql.sql.fieldbyname('KART_AI').AsInteger;
+        Datodh    := dmsql.sql.fieldbyname('DAT_ODH').AsDateTime;
+        Prostorid := dmsql.sql.fieldbyname('PROSTOR_ID').AsInteger;
+        st_gosta  := dmsql.sql.fieldbyname('PRIJAVA_ID').AsFloat;
+        Naziv     := dmsql.sql.fieldbyname('IMEGOSTA').AsString;
+      end;
+    end
+    else if (not dmsql.Prazno) AND (dmsql.sql.fieldbyname('CNT').AsInteger > 1) then begin
+      { izbira iz liste }
+      IzbiraPredPripravePrekoGosta(TekociObrat,
+                                   dmPrijave.tblPrijaveREZERVACIJA_ID.asinteger,
+                                   dmPrijave.tblPrijavePOSTAVKA_ID.asinteger,
+                                   izbranasoba,
+                                   FKart_ai,st_gosta,Naziv,Skupina_id,Prostorid,Datpri,Datodh,RezId,DolId);
+    end;
+
+
+    if FKart_ai <> 0 then begin
+      IzbranKart_ai := FKart_ai;
+      dmPrijave.tblPrijaveDAT_ODH.AsDateTime:=DatOdh;
+      TekociOdhod  := dmPrijave.tblPrijaveDAT_ODH.value;
+
+      if (PROSTOR_ID.text = '') OR (izbranasoba<>ProstorId) then begin
+        Soba := ProstorId;
+        if SobaObstaja(TekociObrat,0,Soba, tip,status,nadstropje,Lega) then begin
+          Tip_prostor_id.text:=inttostr(tip);
+          Tipprostora.text:=NazivTipaSobe(tip);
+        end;
+        PROSTOR_ID.text:=inttostr(Soba);
+        izbranasoba := Soba;
+      end;
+
+      if (st_gosta = 0) OR (not ObvezenGost_prm) then begin
+        podatki1.text:=Naziv;
+        dmGosti.RazbijPiimekImeGosta(Naziv, Priimek,Ime);
+        Edit1.text:=Priimek;
+        Edit2.text:=Ime;
+      end
+      else begin
+        dmPrijave.tblPrijaveGOST_ID.Value:=st_gosta;
+        if PodatkiGosta(st_gosta,Naziv,Priimek,Ime,naslov,kraj,rojen,opomba,drz_id,spo,Dokum) then begin
+          IzbranGost_id  := st_gosta;
+          Podatki1.text:=Naziv;
+          Edit1.text:=Priimek;
+          Edit2.text:=Ime;
+          if Recepcija_prm='HIT' then begin
+            Podatki2.text:=Naslov + ' - ' +Kraj;
+            Podatki3.text:=Dokum;
+            Podatki4.text:=Rojen;
+          end
+          else begin
+            Podatki2.text:=Naslov;
+            Podatki3.text:=Kraj;
+            Podatki4.text:=Rojen;
+          end;
+          Podatki5.text:=Opomba;
+          PrikazCRM(dmPrijave.tblPrijaveGost_id.Value);
+          DrzavaId:=drz_id;
+          TekociSpol:=spo;
+        end else begin
+          Podatki1.text:='';
+          Podatki2.text:='';
+          Podatki3.text:='';
+          Podatki4.text:='';
+          Podatki5.text:='';
+          PrikazCRM(0);
+          Edit1.text:='';
+          Edit2.text:='';
+        end;
+      end;
+    end;
+  end;
+
+
+begin
+  Biv_OK := false;
+  TT1_OK := false;
+  TT2_OK := false;
+
+  Sql2:=TFDQuery.create(self);
+  Sql2.Sql.clear;
+  sql2.sql.add('SELECT Partner_id,NAC_OBR_TT,Tip_gost_id,Tip_program_id,Tip_pk_id,datum_kon,Tip_obrok_p,Tip_obrok_o,Obroki,Dieta,Flambe,pogodba_id,Tip_prostora,ali_zaseda_lez,STATUS,DRZAVA_ID,STATUS_GOSTA,OSEBA_ID_STAT,OPOMBA '+
+               'FROM REZERV_DOLOCILA WHERE REZERVACIJA_ID='+IntToStr(RezervacijaId)+
+               ' AND DOLOCILO_ID='+IntToStr(DolociloId));
+  sql2.ConnectionName:='DBRECEPC';
+  sql2.Open;
+  if sql2.FieldByName('STATUS').asstring='S' then begin
+    MessageDlg(PrevedenTekst('Rezervacija je STORNIRANA!'),mtError,[mbOk],0);
+    Result:=False;
+    sql2.free;
+    exit;
+  end;
+
+  if (IzbranaSoba=-9) AND (Recepcija_prm<>'UNIOR') then begin
+    if sql2.FieldByName('datum_kon').value>TekociOdhod then
+      dmPrijave.TblPrijavedat_odh.value:=sql2.FieldByName('datum_kon').value;
+    TekociOdhod := dmPrijave.TblPrijavedat_odh.value;
+    exit;
+  end;
+
+  dmPrijave.TblPrijaveSkupina_id.asinteger:=sql2.FieldByName('Partner_id').asinteger;
+  ObracunTT_rez := sql2.FieldByName('NAC_OBR_TT').asinteger;
+  dmPrijave.TblPrijaveTip_gost_id.asinteger:=sql2.FieldByName('Tip_gost_id').asinteger;
+  dmPrijave.TblPrijaveTip_program_id.asinteger:=sql2.FieldByName('Tip_program_id').asinteger;
+  dmPrijave.TblPrijaveTip_pk_id.asinteger:=sql2.FieldByName('Tip_pk_id').asinteger;
+  if (sql2.FieldByName('datum_kon').value>TekociOdhod) OR (Recepcija_prm='UNIOR') then
+    dmPrijave.TblPrijavedat_odh.value:=sql2.FieldByName('datum_kon').value;
+  TekociOdhod := dmPrijave.TblPrijavedat_odh.value;
+  dmPrijave.TblPrijavetip_obrok_p.asstring:=sql2.FieldByName('Tip_obrok_p').asstring;
+  dmPrijave.TblPrijavetip_obrok_o.asstring:=sql2.FieldByName('Tip_obrok_o').asstring;
+  cbObroki.ItemIndex := dmPremestitve.IndeksOdObrokov(sql2.FieldByName('Obroki').asstring);
+  Obroki := sql2.FieldByName('Obroki').asstring;
+  dmPremestitve.Dieta := sql2.FieldByName('DIETA').asinteger;
+  dmPremestitve.Flambe := sql2.FieldByName('FLAMBE').asinteger;
+  StatGost_rez := sql2.FieldByName('STATUS_GOSTA').asString;
+  StatOdobril_rez := sql2.FieldByName('OSEBA_ID_STAT').asInteger;
+
+  dmPrijave.tblprijaveALI_ZASEDA_LEZ.asstring:=sql2.FieldByName('ali_zaseda_lez').asstring;
+  if PrenosOpombeRez_prm then begin
+//    OP := sql2.FieldByName('OPOMBA').asstring;
+//    dmPrijave.tblprijaveOPOMBA.AsString := Replace(OP, #$0D#$0A,' ',false);
+    dmPrijave.tblprijaveOPOMBA.AsString := sql2.FieldByName('OPOMBA').asstring;
+  end;
+
+  Drz_id_rez:=sql2.FieldByName('DRZAVA_ID').asinteger;
+  Pogodba_id := sql2.FieldByName('Pogodba_id').asinteger;
+  if (sql2.FieldByName('Pogodba_id').asinteger>0) AND (PrikazCenikov_prm OR (Recepcija_prm='PALACE')OR(Recepcija_prm='BLED_GHT'))
+     then begin
+       SifraPogodbe:=CenikIzPogodbe(sql2.FieldByName('Pogodba_id').asinteger);
+       if (SifraPogodbe=0) OR (SifraPogodbe=MAX_POG_CENIK) then
+         SifraPogodbe:=sql2.FieldByName('Pogodba_id').asinteger;
+       Postavi_cbPogodbaID;
+       PogodbaRezervacije:=True;
+     end else begin
+       SifraPogodbe:=IND_CENIK;
+       Postavi_cbPogodbaID;
+       PogodbaRezervacije:=False;
+     end;
+
+  if dlgPrijave.FNovaPrijava then begin
+    Tip_Prostor_id.text:=sql2.FieldByName('Tip_prostora').asstring;
+    RezervacijaTipa := sql2.FieldByName('Tip_prostora').asInteger;
+
+    if izbranasoba>0 then begin
+      PROSTOR_ID.text:=inttostr(izbranasoba);
+      RezervacijaSobe := izbranasoba;
+    end;
+
+    if (PisiMetra_prm OR PisiVCVision_prm OR PisiInhova_prm OR PisiDataPan_prm OR PisiProTrade_prm OR
+        PisiOnity_prm OR PisiGantner_prm OR PisiKonica_prm) AND (IzbranKart_ai=0) then
+      PreveriGostaIzPredpriprave;
+
+
+    SobaTmp := izbranasoba;
+    SteviloSob:=SteviloRezerviranihSob(RezervacijaId,DolociloId);
+
+    if SteviloSob=1 then begin
+      Soba:=KateraSobaRezervirana(RezervacijaId,DolociloId,RezSobeOK,Naziv);
+      RezervacijaSobe:=Soba;
+      {Prostor_id.text:=IntToStr(KateraSobaRezervirana(RezervacijaId,DolociloId,RezervacijaSobe,IzbraniNazivGosta))}
+      if (izbranasoba<=0) AND (Soba>0) then
+        Prostor_id.text:=IntToStr(Soba);
+    end
+    else if (SteviloSob>1) AND (izbranasoba<=0) then begin  {POTREBNO JE IZBRAT REZERVIRANO SOBO ÈE JE !!!}
+      repeat
+        Soba:=IzbiraRezerviraneSobe(RezervacijaId,DolociloId,RezSobeOK,IzbraniNazivGosta);
+        if Soba>-999999 then begin
+          RezervacijaSobe:=Soba;
+          Prostor_id.text:=IntToStr(Soba);
+          izbranasoba := Soba;
+        end;
+      until Soba>-999999;
+    end
+    else if (SteviloSob>1) AND (izbranasoba>0) then begin
+      {RezSobeOK := SobaRezervacijeKoriscena(RezervacijaId,DolociloId,RezervacijaSobe);}
+      {Soba:=KateraNekoriscenaSobaRezervirana(RezervacijaId,DolociloId,RezervacijaSobe,Naziv);}
+      Soba := SobaRezervacijeKoriscena(RezervacijaId,DolociloId,RezervacijaSobe, RezSobeOK);
+      if Soba>-999999 then
+        RezervacijaSobe:=Soba;
+    end
+    else if (SteviloSob<1) then
+      RezervacijaSobe:=-999999;
+
+    if RezervacijaSobe>-999999 then
+      Kontrola_DodLezezisce_PostaviPopust(RezervacijaTipa,RezervacijaSobe);
+  end; {samo FNovaPrijava}
+
+  {prepisemo nosilca iz rezervacije}
+  if dlgPrijave.FNovaPrijava then begin
+    sql2.Close;
+    Sql2.Sql.clear;
+    sql2.SQL.add('select NOSILEC_ID from REZERVACIJA '+
+                 ' where REZERVACIJA_ID='+IntToStr(dmprijave.tblPrijaveREZERVACIJA_ID.AsInteger));
+    sql2.Open;
+    if (not sql2.EOF) AND (sql2.fieldbyname('NOSILEC_ID').asInteger <> 0) then
+      dmPrijave.tblPrijaveNOSILEC_ID.asinteger := sql2.fieldbyname('NOSILEC_ID').asInteger;
+  end;
+
+  {prepisemo se rezervirane storitve}
+  sql2.Close;
+  Sql2.Sql.clear;
+  sql2.SQL.add('SELECT VRSTA_STORITVE,STORITEV_ID,POGODBA_ID,VALUTA_ID,AG_POPUST_ODS,CENA,CENIK_AI,OBRAT_ID FROM REZERV_STORITVE '+
+               'WHERE VRSTA_STORITVE <= 4 AND REZERVACIJA_ID='+
+               IntToStr(RezervacijaId)+' AND DOLOCILO_ID='+IntToStr(DolociloId));
+  sql2.Open;
+  Dajatev1_id.text:='';Dajatev2_id.text:='';
+  While not sql2.EOF do begin
+    if sql2.fieldbyname('VRSTA_STORITVE').asinteger=3 then begin
+      if sql2.fieldbyname('VALUTA_ID').asInteger<>0 then begin
+        TekocaValuta  := sql2.fieldbyname('VALUTA_ID').asInteger;
+        if ValutaDajatveSIT_prm then
+          TekocaValutaTT := VodilnaValuta_prm
+        else
+          TekocaValutaTT := TekocaValuta;
+        Valuta_id.text:=inttostr(TekocaValuta);
+      end;
+
+      SifBivanja := sql2.fieldbyname('STORITEV_ID').asInteger;
+      storitev_id.text:=sql2.fieldbyname('STORITEV_ID').asstring;
+      Storitev.text:=NazivStoritve_Oblika(3,sql2.fieldbyname('STORITEV_ID').asInteger,OblikaPaketa,OdbitekNaDan);
+
+      AgPopust := sql2.fieldbyname('AG_POPUST_ODS').asFloat;
+
+      if sql2.fieldbyname('POGODBA_ID').asInteger<>0 then begin
+        SifraPogodbe := sql2.fieldbyname('POGODBA_ID').asInteger;
+        Postavi_cbPogodbaID;
+        PogodbaRezervacije:=True;
+      end;
+
+      if (sql2.fieldbyname('CENIK_AI').AsInteger <> 0) AND EksaktnaCenaIzRez_prm then begin
+        Obrat_id_stor := sql2.fieldbyname('OBRAT_ID').AsInteger;
+        OsnCena := CenaStoritveNaDan(SifraPogodbe,Obrat_id_stor,
+                                     3,sql2.fieldbyname('STORITEV_ID').asInteger,TekocaValuta,DatumCenika,Storitev_ai);
+
+        if (OsnCena <> sql2.fieldbyname('CENA').AsFloat) AND (OsnCena <> 0) then
+          AgPopust := 100 - (sql2.fieldbyname('CENA').AsFloat * 100 / OsnCena);
+
+      end
+      else if sql2.fieldbyname('CENIK_AI').AsInteger <> 0 then begin
+        Obrat_id_stor := sql2.fieldbyname('OBRAT_ID').AsInteger;
+        OsnCena := CenaStoritveNaDan(SifraPogodbe,Obrat_id_stor,
+                                     3,sql2.fieldbyname('STORITEV_ID').asInteger,TekocaValuta,DatumCenika,Storitev_ai);
+        {Storitev_ai := sql2.fieldbyname('CENIK_AI').AsInteger;
+        OsnCena := CenaStoritve(Storitev_ai,TekocaValuta);}
+      end
+      else begin
+        OsnCena := CenaStoritveNaDan(SifraPogodbe,TekociObrat,
+                                     3,sql2.fieldbyname('STORITEV_ID').asInteger,TekocaValuta,DatumCenika,Storitev_ai);
+      end;
+
+      if AgPopust<>0 then
+        OsnCena := OsnCena * (100-AgPopust) / 100;
+      CenaStoritve_B.text:=FormatFloat('##,###,##0.00',OsnCena);
+      ZnizanaCena_B.text:=FormatFloat('##,###,##0.00',CenaBivSPopustom(OsnCena));
+      if SkrijPogodbeneCene(SifraPogodbe) then begin
+        CenaStoritve_B.Visible := false;
+        ov1.Visible := false;
+        ZnizanaCena_B.Visible := false;
+        ov4.Visible := false;
+      end
+      else begin
+        CenaStoritve_B.Visible := true;
+        ov1.Visible := true;
+        PostaviVidnostZnizaneCene;
+      end;
+
+      OsnovaBivanja:=OsnovnaCenaBivanja(Storitev_ai,TekocaValuta);
+      DolocisteviloPaketov;
+
+      if Obroki = '' then
+        DolociPostrezbo;  { iz doloèila rezervacije je prazno }
+      Biv_OK := true;
+    end
+    else if (dajatev1_id.text='') AND (Recepcija_prm<>'PALACE') then begin
+      if sql2.fieldbyname('VALUTA_ID').asInteger<>0 then begin
+        TekocaValutaTT  := sql2.fieldbyname('VALUTA_ID').asInteger;
+        ov2.caption:=OznakaValute(TekocaValutaTT);
+        ov3.caption:=ov2.caption;
+      end;
+      dajatev1_id.text:=sql2.fieldbyname('STORITEV_ID').asstring;
+      Dajatev1.text:=NazivStoritve(4,sql2.fieldbyname('STORITEV_ID').asInteger);
+      Daj1Cena:=CenaStoritveNaDan(IND_CENIK{SifraPogodbe},TekociObrat,
+                                  4,sql2.fieldbyname('STORITEV_ID').asInteger,TekocaValutaTT,DatumCenika,Dajatev1_ai);
+      CenaDajatve1.text:=FormatFloat('##,###,##0.00',Daj1Cena);
+      TT1_OK := true;
+    end
+    else if ZahtevaDajatve2_prm then begin
+      dajatev2_id.text:=sql2.fieldbyname('STORITEV_ID').asstring;
+      Dajatev2.text:=NazivStoritve(4,sql2.fieldbyname('STORITEV_ID').asInteger);
+      Daj2Cena:=CenaStoritveNaDan(IND_CENIK{SifraPogodbe},TekociObrat,
+                                  4,sql2.fieldbyname('STORITEV_ID').asInteger,TekocaValutaTT,DatumCenika,Dajatev2_ai);
+      CenaDajatve2.text:=FormatFloat('##,###,##0.00',Daj2Cena);
+      TT2_OK := true;
+    end;
+
+    sql2.next;
+  end;
+  sql2.free;
+
+  if Biv_OK then
+    PostaviDajatve(false,SifBivanja,Storitev_ai);
+
+  if (izbranasoba = -9999) OR (SobaTmp = -9999) then   { preko ohranitve }
+    cbObroki.ItemIndex:=OPostrezba;
+
+ (* if Biv_OK AND ZahtevaDajatve_prm AND (not TT1_OK) then begin
+    dajatev1_id.text:=IntToStr(1);
+    Dajatev1.text:=NazivStoritve(4,1);
+    Daj1Cena:=CenaStoritveNaDan(IND_CENIK{SifraPogodbe},TekociObrat,
+                                4,1,TekocaValutaTT,DatumCenika,Dajatev1_ai);
+    CenaDajatve1.text:=FormatFloat('##,###,##0.00',Daj1Cena);
+    TT1_OK := true;
+  end;
+
+  if Biv_OK AND TT1_OK AND ZahtevaDajatve2_prm AND (not TT2_OK) then begin
+    dajatev2_id.text:=IntToStr(2);
+    Dajatev2.text:=NazivStoritve(4,2);
+    Daj2Cena:=CenaStoritveNaDan(IND_CENIK{SifraPogodbe},TekociObrat,
+                                4,2,TekocaValutaTT,DatumCenika,Dajatev2_ai);
+    CenaDajatve2.text:=FormatFloat('##,###,##0.00',Daj2Cena);
+    TT2_OK := true;
+  end; *)
+end;
+
+procedure TdlgPrijave.REZERVACIJA_IDKeyDown(Sender: TObject; var Key: Word;
+  Shift: TShiftState);
+var rezervacija,dolocilo:integer;
+    status:string;
+begin
+  case key of
+    VK_F2 : begin
+              Key:=0;
+              if ListaVsehDolocil(Tekociobrat,rezervacija,dolocilo,status) then begin
+                if status='S' then begin
+                  MessageDlg(PrevedenTekst('Rezervacija je STORNIRANA!'),mtError,[mbOk],0);
+                  ActiveControl:=Rezervacija_id;
+                  Rezervacija_id.SelectAll;
+                end else begin
+                  dmPrijave.tblPrijaveRezervacija_id.asinteger:=rezervacija;
+                  dmPrijave.tblPrijavePostavka_id.asinteger:=dolocilo;
+                end;
+              end;
+            end;
+  end;
+end;
+
+procedure TdlgPrijave.REZERVACIJA_IDExit(Sender: TObject);
+var dolociloId,stevdolocil,RezervacijaId:integer;
+    Tekst,status:string;
+begin
+  if (ActiveControl=podatki1) OR (ActiveControl=Edit1) OR (ActiveControl=Edit2) then Exit;
+
+  if dmPrijave.tblPrijave['REZERVACIJA_ID'] = Null then
+    dmPrijave.tblPrijave['REZERVACIJA_ID'] := 0;
+  RezervacijaId:=dmPrijave.tblPrijaveRezervacija_id.asinteger;
+  if (not FTestiraj)or(RezervacijaId=0) then begin
+    if FNovaPrijava then begin
+      RezervacijaSobe:=0;
+      sifrapogodbe:=IND_CENIK;
+      Postavi_cbPogodbaID;
+      PogodbaRezervacije:=False;
+    end;
+    Exit;
+  end;
+
+  if (RezervacijaId>0)and(dmPrijave.tblPrijavePostavka_id.asinteger=0) then begin
+    stevdolocil:=SteviloDolocilRezervacije(RezervacijaId,TekociObrat);
+    if stevdolocil>0 then begin
+      if stevdolocil>1 then begin
+        if ListaDolocilRezervacije(TekociObrat,RezervacijaId,dolociloId,status) then begin
+          if status='S' then begin
+            MessageDlg(PrevedenTekst('Rezervacija je STORNIRANA!'),mtError,[mbOk],0);
+            ActiveControl:=Rezervacija_id;
+            Rezervacija_id.SelectAll;
+          end else begin
+            dmPrijave.tblPrijavePostavka_id.asinteger:=dolociloId;
+            PrepisRezervacije(RezervacijaId,DolociloId);
+            PodajPrenosRezerviraneStorGostu;
+          end;
+        end else begin
+          activecontrol:=rezervacija_id;
+          rezervacija_id.selectall;
+        end;
+      end else begin
+        DolociloId:=NajvecjeDolociloRezervacije(RezervacijaId,TekociObrat);
+        dmPrijave.tblPrijavePostavka_id.asinteger:=DolociloId;
+        PrepisRezervacije(RezervacijaId,DolociloId);
+        PodajPrenosRezerviraneStorGostu;
+      end;
+    end else begin
+      if Prevedi_prm then
+        Tekst := 'Rezervacije ne postoji!'
+      else
+        Tekst := 'Vnešena številka rezervacije ne obstaja!';
+
+      MessageDlg(PrevedenTekst(Tekst),mtError,[mbOk],0);
+      ActiveControl:=Rezervacija_id;
+      Rezervacija_id.SelectAll;
+    end;
+  end else begin
+    PrepisRezervacije(dmPrijave.tblPrijaveRezervacija_id.asinteger,dmPrijave.tblPrijavePostavka_id.asinteger);
+    PodajPrenosRezerviraneStorGostu;
+  end;
+end;
+
+procedure TdlgPrijave.REZERVACIJA_IDChange(Sender: TObject);
+begin
+  If (Dmprijave.tblPrijave.state in [dsEdit, dsInsert]) then
+     Dmprijave.tblPrijavePostavka_id.AsInteger:=0;
+end;
+
+procedure TdlgPrijave.FormKeyDown(Sender: TObject; var Key: Word;
+  Shift: TShiftState);
+begin
+{ contol + enter ne dela !!}
+end;
+
+procedure TdlgPrijave.STORITEV_IDChange(Sender: TObject);
+begin
+  storitev.text:='';
+  Storitev_ai:=0;
+  cenastoritve_b.text:='0,00';
+  ZnizanaCena_B.text:='0,00';
+end;
+
+procedure TdlgPrijave.DAJATEV1_IDChange(Sender: TObject);
+begin
+  dajatev1.text:='';
+  cenadajatve1.text:='0,00';
+end;
+
+procedure TdlgPrijave.FormCloseQuery(Sender: TObject;
+  var CanClose: Boolean);
+var
+  Tekst : string;
+begin
+  if (ModalResult=mrCancel) AND (dmPrijave.tblPrijave.State <> dsBrowse) then begin
+    if IdiVen then
+      CanClose := true
+    else begin
+      if Prevedi_prm then
+        Tekst := 'POTVRDI PREKID UPISA GOSTA?'
+      else
+        Tekst := 'POTRDI PREKINITEV VPISA GOSTA?';
+
+      CanClose := MessageDlg(PrevedenTekst(Tekst),mtConfirmation,[mbYes,mbNo],0)=mrYes;
+    end;
+
+    if CanClose then
+      dmPrijave.tblPrijave.Cancel;
+  end
+
+  else if {FNovaPrijava AND} Stop then
+    CanClose := false
+
+  else begin
+    if (IzbranaSoba=-9999) OR (dmPrijave.tblPrijave.State=dsInsert) {OR ((izbranaSoba<0) AND (IzbranaRez=0)) !!!???} then begin
+      CanClose := True;
+      if ModalResult=mrOk then
+        CanClose := False
+      else
+        if dmPrijave.tblPrijave.State <> dsBrowse then
+          dmPrijave.tblPrijave.Cancel;
+    end
+    else begin
+
+///
+      CanClose := True;
+      if ModalResult=mrOk then
+        begin
+          if dmPrijave.tblPrijave.State <> dsBrowse then
+            try
+              dmPrijave.tblPrijave.Post;
+            except  { prestrezemo morebitno napako }
+              CanClose := False;
+              raise;
+            end;
+        end
+      else
+        if dmPrijave.tblPrijave.State <> dsBrowse then
+          dmPrijave.tblPrijave.Cancel;
+////
+
+
+    end;
+  end;
+
+  if CanClose then
+    KasnejsiPrihod:=false;
+end;
+
+procedure TdlgPrijave.PrikaziStDni;
+begin
+  edDni.Text := IntToStr(Trunc(dmPrijave.TblPrijaveDAT_ODH.value)-Trunc(dmPrijave.TblPrijaveDAT_PRI.value));
+//  StDni.Caption := 'Št. dni: '+IntToStr(Trunc(dmPrijave.TblPrijaveDAT_ODH.value)-Trunc(dmPrijave.TblPrijaveDAT_PRI.value));
+end;
+
+procedure TdlgPrijave.DAT_PRIChange(Sender: TObject);
+begin
+  {CAS_PRI.text:=timeToStr(dmPrijave.tblPrijaveDAT_PRI.Value);}
+end;
+
+procedure TdlgPrijave.DAT_PRIEnter(Sender: TObject);
+begin
+  if dmPrijave.tblPrijave['DAT_PRI'] <> null then begin
+    CAS_PRI.text:=timeToStr(dmPrijave.tblPrijaveDAT_PRI.Value);
+    dmPrijave.tblPrijaveDAT_PRI.Value := Int(dmPrijave.tblPrijaveDAT_PRI.Value);
+  end
+  else
+    CAS_PRI.text:=timeToStr(Now);
+end;
+
+procedure TdlgPrijave.DAT_PRIExit(Sender: TObject);
+var
+  Tekst : string;
+  OK : boolean;
+begin
+  if not FTestiraj then Exit;
+  DatumObracuna:=Trunc(DatumZadnjegaObracuna(Tekociobrat));
+
+  PrikaziStDni;
+
+  if FNovaPrijava then begin
+    if (dmPrijave.TblPrijaveDat_Pri.value<DatumObracuna) AND (dmPrijave.TblPrijaveDat_Pri.AsString<>'') AND
+                                                             (dmPrijave.TblPrijaveDat_Pri.AsString<>'30.12.1899') then begin
+      if Prevedi_prm then
+        Tekst := 'POTVRDI KASNIJI DOLAZAK GOSTA!'
+      else
+        Tekst := 'POTRDI KASNEJŠI PRIHOD GOSTA!';
+
+      if KasnejsiPrihod AND (MessageDlg(PrevedenTekst(Tekst),mtConfirmation,[mbYes,mbNo],0)=mrYes) then begin
+
+        OK := true;
+        if (DatumObracuna-dmPrijave.TblPrijaveDat_Pri.value) > 20 then begin
+          if Prevedi_prm then
+            Tekst := PrevedenTekst('Upisan je dolazak gosta za ')+IntToStr(Trunc(DatumObracuna)-Trunc(dmPrijave.TblPrijaveDat_Pri.value))+PrevedenTekst(' dana natrag.  Promjena datuma? ')
+          else
+            Tekst := PrevedenTekst('Podan je prihod gosta za ')+IntToStr(Trunc(DatumObracuna)-Trunc(dmPrijave.TblPrijaveDat_Pri.value))+PrevedenTekst(' dni nazaj.  Spremeni datum? ');
+          OK := MessageDlg(Tekst,mtConfirmation,[mbYes,mbNo],0)=mrNo;
+        end;
+
+        if OK then begin
+          dmPrijave.tblPrijaveDAT_PRI.Value := dmPrijave.tblPrijaveDAT_PRI.Value + StrToTime('23:59:59'{CAS_PRI.text});
+          TekociPrihod:=dmPrijave.tblPrijaveDAT_PRI.value;
+          DatumCenika :=dmPrijave.tblPrijaveDAT_PRI.value;
+        end
+        else begin
+          ActiveControl:=DAT_PRI;
+          DAT_PRI.SelectAll;
+        end;
+      end
+      else begin
+        if Prevedi_prm then
+          Tekst := 'Birani datum ne odgovara!'
+        else
+          Tekst := 'Vnešen datum ni ustrezen!';
+        MessageDlg(PrevedenTekst(Tekst),mtError,[mbOk],0);
+        ActiveControl:=DAT_PRI;
+        DAT_PRI.SelectAll;
+      end;
+    end
+    else if (dmPrijave.TblPrijaveDat_Pri.value>DatumObracuna) OR (dmPrijave.TblPrijaveDat_Pri.AsString='') OR
+                                                                 (dmPrijave.TblPrijaveDat_Pri.AsString='30.12.1899') then begin
+      if Prevedi_prm then
+        Tekst := 'Birani datum ne odgovara!'
+      else
+        Tekst := 'Vnešen datum ni ustrezen!';
+      MessageDlg(PrevedenTekst(Tekst),mtError,[mbOk],0);
+      ActiveControl:=DAT_PRI;
+      DAT_PRI.SelectAll;
+    end
+    else begin
+
+      OK := true;
+      if KasnejsiPrihod then begin
+        if Prevedi_prm then
+          Tekst := 'Datum dolazka nije promjenjen. Promjena datuma? '
+        else
+          Tekst := 'Datum prihoda kljub kasnejšemu prihodu ni spremenjen.  Spremeni datum? ';
+        OK := MessageDlg(PrevedenTekst(Tekst),mtConfirmation,[mbYes,mbNo],0)=mrNo;
+      end;
+
+      if OK then begin
+        dmPrijave.tblPrijaveDAT_PRI.Value := dmPrijave.tblPrijaveDAT_PRI.Value + StrToTime(CAS_PRI.text);
+        TekociPrihod:=dmPrijave.tblPrijaveDAT_PRI.value;
+        DatumCenika :=dmPrijave.tblPrijaveDAT_PRI.value;
+      end
+      else begin
+        ActiveControl:=DAT_PRI;
+        DAT_PRI.SelectAll;
+      end;
+    end;
+  end
+
+  else begin
+    if dmPrijave.TblPrijaveDat_Pri.value<DatumObracuna then begin
+      if Prevedi_prm then
+        Tekst := PrevedenTekst('Potvrdi promenu od  ')+FormatDateTime('dd.mm.yyyy',Int(dmPrijave.TblPrijaveDat_Pri.value))+PrevedenTekst('  UNAPRED!')
+      else
+        Tekst := PrevedenTekst('Potrdi spremembo od  ')+FormatDateTime('dd.mm.yyyy',Int(dmPrijave.TblPrijaveDat_Pri.value))+PrevedenTekst('  NAPREJ!');
+
+      if KasnejsiPrihod AND (Int(dmPrijave.TblPrijaveDat_Pri.value)>=Int(PrviPrihod)) AND
+        (MessageDlg(Tekst,mtConfirmation,[mbYes,mbNo],0)=mrYes) then begin
+        {dmPrijave.tblPrijaveDAT_PRI.Value := dmPrijave.tblPrijaveDAT_PRI.Value + StrToTime(CAS_PRI.text);}
+        TekociPrihod:=dmPrijave.tblPrijaveDAT_PRI.value;
+        DatumCenika :=dmPrijave.tblPrijaveDAT_PRI.value;
+      end
+      else begin
+        if Prevedi_prm then
+          Tekst := 'Birani datum ne odgovara!'
+        else
+          Tekst := 'Vnešen datum ni ustrezen!';
+        MessageDlg(PrevedenTekst(Tekst),mtError,[mbOk],0);
+        ActiveControl:=DAT_PRI;
+        DAT_PRI.SelectAll;
+      end;
+    end
+    else begin
+      OK := true;
+      if KasnejsiPrihod AND (Recepcija_prm<>'DELFIN') then begin
+        if Prevedi_prm then
+          Tekst := 'Datum nije promjenjen. Promjena datuma? '
+        else
+          Tekst := 'Datum ni spremenjen.  Spremeni datum? ';
+        OK := MessageDlg(PrevedenTekst(Tekst),mtConfirmation,[mbYes,mbNo],0)=mrNo;
+      end;
+
+      if OK then begin
+        TekociPrihod:=dmPrijave.tblPrijaveDAT_PRI.value;
+        DatumCenika :=dmPrijave.tblPrijaveDAT_PRI.value;
+      end
+      else begin
+        ActiveControl:=DAT_PRI;
+        DAT_PRI.SelectAll;
+      end;
+    end;
+  end;
+end;
+
+procedure TdlgPrijave.KeyDown(var Key: Word; Shift: TShiftState);
+begin
+   if (ssCtrl in Shift) and (Key=VK_RETURN) then
+     begin
+       Key := 0;
+     end
+   else
+     inherited;
+end;
+
+procedure TdlgPrijave.SpeedButton1Click(Sender: TObject);
+var Skupina_id,Prostorid, RezId,DolId : LongInt;
+    Datpri,Datodh : TDateTime;
+    st_gosta : double;
+    drz_id: integer;
+    Naziv,Priimek,Ime, naslov, kraj, opomba, rojen, spo,Dokum, Lega : string;
+    tip,status,nadstropje:integer;
+begin
+  if IzbiraPredPripravePrekoGosta(TekociObrat,0,0,0, FKart_ai,st_gosta,Naziv,Skupina_id,Prostorid,Datpri,Datodh,RezId,DolId) then begin
+    IzbranKart_ai := FKart_ai;
+    if st_gosta = 0 then begin
+      dmPrijave.tblPrijaveGOST_ID.Value:=st_gosta;
+      podatki1.text:=Naziv;
+      dmGosti.RazbijPiimekImeGosta(Naziv, Priimek,Ime);
+      Edit1.text:=Priimek;
+      Edit2.text:=Ime;
+
+      if dmGosti.PrikaziGosta(Naziv,Priimek,Ime,st_gosta,drz_id,naslov,kraj,rojen,opomba,spo,Dokum) then begin
+        dmPrijave.tblPrijaveGost_id.Value:=st_gosta;
+        Podatki1.text:=Naziv;
+        Edit1.Text:=Priimek;
+        Edit2.Text:=Ime;
+        if Recepcija_prm='HIT' then begin
+          Podatki2.text:=Naslov + ' - ' +Kraj;
+          Podatki3.text:=Dokum;
+          Podatki4.text:=Rojen;
+        end
+        else begin
+          Podatki2.text:=Naslov;
+          Podatki3.text:=Kraj;
+          Podatki4.text:=Rojen;
+        end;
+        Podatki5.text:=Opomba;
+        PrikazCRM(dmPrijave.tblPrijaveGost_id.Value);
+        DrzavaId:=drz_id;
+        TekociSpol:=spo;
+        if AliJeGostPrijavljen then begin
+          gost:='---'; exit;
+        end
+        else begin
+          gost:=Podatki1.text;
+          activecontrol:=REZERVACIJA_ID;
+        end;
+      end
+      else if (not HitraPrijava_prm) then begin
+        pomocInsertaGosta;
+        if gost='---' then exit;
+        if AliJeGostPrijavljen then begin
+          gost:='---'; exit;
+        end
+        else begin
+          gost:=Podatki1.text;
+          activecontrol:=REZERVACIJA_ID;
+        end;
+      end
+      else begin
+        DlgSpoli.Top := dlgPrijave.Top + Panel1.Height + podatki1.Top + podatki1.Height + 30;
+        DlgSpoli.Left := dlgPrijave.Left + Panel4.Width;
+        DlgSpoli.Oblika := 0;
+        if DlgSpoli.showmodal=mrOK then begin
+          gost:=Podatki1.text;
+          Podatki4.text:=DateToStr(DatRojen) + ' ' + KrajRojen;
+          activecontrol:=REZERVACIJA_ID;
+        end
+        else begin
+          gost := '---';
+          if Priimek__Ime_prm then begin
+            ActiveControl := Edit1;
+            Edit1.SelectAll;
+          end
+          else begin
+            ActiveControl:=Podatki1;
+            Podatki1.SelectAll;
+          end;
+          Exit;
+        end;
+      end;
+      {repeat until DlgSpoli.showmodal=mrOK;}
+
+    end else begin
+      dmPrijave.tblPrijaveGOST_ID.Value:=st_gosta;
+      if PodatkiGosta(st_gosta,Naziv,Priimek,Ime,naslov,kraj,rojen,opomba,drz_id,spo,Dokum) then begin
+        IzbranGost_id  := st_gosta;
+        Podatki1.text:=Naziv;
+        Edit1.text:=Priimek;
+        Edit2.text:=Ime;
+        if Recepcija_prm='HIT' then begin
+          Podatki2.text:=Naslov + ' - ' +Kraj;
+          Podatki3.text:=Dokum;
+          Podatki4.text:=Rojen;
+        end
+        else begin
+          Podatki2.text:=Naslov;
+          Podatki3.text:=Kraj;
+          Podatki4.text:=Rojen;
+        end;
+        Podatki5.text:=Opomba;
+        PrikazCRM(dmPrijave.tblPrijaveGost_id.Value);
+        DrzavaId:=drz_id;
+        TekociSpol:=spo;
+        if AliJeGostPrijavljen then begin
+          gost:='---';  Exit;
+        end
+        else begin
+          gost:=Podatki1.text;
+          activecontrol:=REZERVACIJA_ID;
+        end;
+      end else begin
+        Podatki1.text:='';
+        Podatki2.text:='';
+        Podatki3.text:='';
+        Podatki4.text:='';
+        Podatki5.text:='';
+        PrikazCRM(0);
+        Edit1.text:='';
+        Edit2.text:='';
+      end;
+    end;
+
+    dmPrijave.tblPrijaveSKUPINA_ID.Asinteger:=Skupina_id;
+    if SobaObstaja(TekociObrat,0,Prostorid,tip,status,nadstropje,Lega) then begin
+      Tip_prostor_id.text:=inttostr(tip);
+      Tipprostora.text:=NazivTipaSobe(tip);
+    end;
+    PROSTOR_ID.text:=inttostr(Prostorid);
+    izbranasoba := Prostorid;
+    {dmPrijave.tblPrijaveDAT_PRI.AsDateTime:=Datpri;}
+    dmPrijave.tblPrijaveDAT_ODH.AsDateTime:=Datodh;
+    TekociPrihod := dmPrijave.tblPrijaveDAT_PRI.value;
+    TekociOdhod  := dmPrijave.tblPrijaveDAT_ODH.value;
+    dmPrijave.tblPrijaveRezervacija_id.asinteger := RezId;
+    dmPrijave.tblPrijavePOSTAVKA_ID.asinteger := DolId;
+  end
+  else
+    FKart_ai := 0;
+end;
+
+procedure TdlgPrijave.FormCreate(Sender: TObject);
+begin
+//  inherited;
+
+  if not JezikovnaSkupina_prm then begin
+    Label29.Visible := false;
+    JEZIKOVNA_SKUPINA.Visible := false;
+    JEZIKOVNASKUPINA.Visible := false;
+  end;
+
+  if not TipPrograma_prm then begin
+    Label31.Visible := false;
+    TIP_PROGRAM_ID.Visible := false;
+    tip_program.Visible := false;
+  end;
+
+
+  if PrijavaDodatno_prm then begin
+    if not TipProdKanal_prm then begin
+      Panel6.Visible := false;
+      dlgPrijave.Height := 640;
+    end
+    else
+      dlgPrijave.Height := 666;
+
+    Panel8.Visible := false;
+
+    grdDodatne.Visible := false;
+    grdDodatne.ColWidths[0] := 10;
+    grdDodatne.ColWidths[1] := 60;
+    grdDodatne.ColWidths[2] := 224;
+    grdDodatne.ColWidths[3] := 60;
+    grdDodatne.ColWidths[4] := 100;
+    grdDodatne.ColWidths[5] := 100;
+    grdDodatne.ColWidths[6] := 45;
+    grdDodatne.ColWidths[7] := 80;
+    grdDodatne.ColWidths[8] := 100;
+
+    grdDodatne.Cells[1,0] := 'Šifra';
+    grdDodatne.Cells[2,0] := 'Storitev';
+    grdDodatne.Cells[3,0] := 'Kolièina';
+    grdDodatne.Cells[4,0] := 'Cena';
+    grdDodatne.Cells[5,0] := 'Znesek';
+    grdDodatne.Cells[6,0] := 'Valuta';
+    grdDodatne.Cells[7,0] := 'Oblika';
+    grdDodatne.Cells[8,0] := 'Naèin obraèuna';
+  end
+  else begin
+    if not TipProdKanal_prm then begin
+      Panel6.Visible := false;
+      dlgPrijave.Height := 622;
+    end
+    else
+      dlgPrijave.Height := 648;
+
+    Panel8.Visible := false;
+    grdDodatne.Visible := false;
+  end;
+
+  Label38.Visible := false;
+  edProdajnik.Visible := false;
+  edNazivProdajnik.Visible := false;
+
+  if Prij_Dokument_prm then begin
+    dlgPrijave.Height := dlgPrijave.Height + 28;
+    Panel7.Height := 334;
+    Label36.Visible := true;
+    DBLookupComboBox1.Visible := true;
+    Label37.Visible := true;
+    DBEdit2.Visible := true;
+  end
+  else if ObvezenProdajnik_prm then begin
+    dlgPrijave.Height := dlgPrijave.Height + 28;
+    Panel7.Height := 334;
+    Label36.Visible := false;
+    DBLookupComboBox1.Visible := false;
+    Label37.Visible := false;
+    DBEdit2.Visible := false;
+
+    Label38.Visible := true;
+    edProdajnik.Visible := true;
+    edNazivProdajnik.Visible := true;
+    Label38.Top := Label36.Top;
+    edProdajnik.Top := DBLookupComboBox1.Top;
+    edNazivProdajnik.Top := DBLookupComboBox1.Top;
+  end
+  else begin
+    Panel7.Height := 306;
+    Label36.Visible := false;
+    DBLookupComboBox1.Visible := false;
+    Label37.Visible := false;
+    DBEdit2.Visible := false;
+  end;
+
+  if DefaultZaseda_prm = '' then begin
+    Label20.Visible := false;
+    ALI_ZASEDA_LEZ.Visible := false;
+  end;
+
+  if not ZahtevaDajatve2_prm then begin
+    Label27.Visible := false;
+    DAJATEV2_ID.Visible := false;
+    DAJATEV2.Visible := false;
+    CenaDajatve2.Visible := false;
+    ov3.Visible := false;
+  end;
+
+  if Recepcija_prm='ZDR_DOM' then
+    cbObroki.Items.Add('BOD');
+
+  if PrikazCenikov_prm OR (Recepcija_prm='PALACE') OR (Recepcija_prm='OLIMJE') then begin
+    Label34.Visible := true;
+    Label34.Enabled := true;
+    cbPogodbaID.Visible := true;
+    cbPogodbaID.Enabled := true;
+    VALUTA.Width := 165;
+  end
+  else begin
+    Label34.Visible := false;
+    Label34.Enabled := false;
+    cbPogodbaID.Visible := false;
+    cbPogodbaID.Enabled := false;
+    VALUTA.Width := 363;
+  end;
+
+  if (Recepcija_prm='HIT') OR (Recepcija_prm='LARIX') then
+    Label24.Caption := 'Soba :'
+  else if (Recepcija_prm='BLED_GHT') then
+    Label24.Caption := 'Soba / prostor :';
+  {else
+    Label24.Caption := PrevedenTekst('Prostor :');}
+
+  if (Recepcija_prm='HIT') then
+    Label5.Caption := 'Dokument :';
+
+  if Priimek__Ime_prm then begin
+    Edit1.Enabled := true;
+    Edit1.Visible := true;
+    Edit2.Enabled := true;
+    Edit2.Visible := true;
+    podatki1.Enabled := false;
+    podatki1.Visible := false;
+  end
+  else begin
+    Edit1.Enabled := false;
+    Edit1.Visible := false;
+    Edit2.Enabled := false;
+    Edit2.Visible := false;
+    podatki1.Enabled := true;
+    podatki1.Visible := true;
+  end;
+
+  if Prevedi_prm then begin
+    TIP_OBROK_P.Items.Strings[0] := 'Noèenje'+#9+'N';
+    TIP_OBROK_P.Items.Strings[1] := 'Doruèak'+#9+'Z';
+    TIP_OBROK_P.Items.Strings[2] := 'Ruèak'+#9+'K';
+    TIP_OBROK_P.Items.Strings[3] := 'Veèera'+#9+'V';
+
+    TIP_OBROK_O.Items.Strings[0] := 'Noèenje'+#9+'N';
+    TIP_OBROK_O.Items.Strings[1] := 'Doruèak'+#9+'Z';
+    TIP_OBROK_O.Items.Strings[2] := 'Ruèak'+#9+'K';
+    TIP_OBROK_O.Items.Strings[3] := 'Veèera'+#9+'V';
+
+    cmbFiksnaCena.Items.Strings[0] := 'Promjena cijene'+#9+'N';
+    cmbFiksnaCena.Items.Strings[1] := 'Fiksna cijena'+#9+'D';
+
+    cbObroki.Items.Strings[2] := 'HB - R';
+
+  end;
+
+  if PisiMetra_prm OR PisiVCVision_prm OR PisiInhova_prm OR PisiDataPan_prm OR PisiProTrade_prm OR
+     PisiOnity_prm OR PisiGantner_prm OR PisiKonica_prm then
+    SpeedButton1.Visible := true
+  else
+    SpeedButton1.Visible := false;
+
+  if PrintObrazec_prm then
+    Button1.Caption := 'Prijavnica';
+
+  ov1.Caption := SIT_str;
+  ov2.Caption := SIT_str;
+  ov3.Caption := SIT_str;
+  ov4.Caption := SIT_str;
+end;
+
+procedure TdlgPrijave.POPUST_ODSExit(Sender: TObject);
+var err:integer;
+    procent,OsnCena:double;
+begin
+  Val(vvPiko(Popust_ODS.text),procent,err);
+  if err=0 then begin
+    Popust_ods.text:=FormatFloatPopust(procent);
+    PopustOds:=procent;
+  end else begin
+    Popust_ods.text:='0.00';
+    PopustOds:=0;
+  end;
+
+  OsnCena := CenaStoritve(Storitev_ai,TekocaValuta);
+  if AgPopust<>0 then
+    OsnCena := OsnCena * (100-AgPopust) / 100;
+  ZnizanaCena_B.text:=FormatFloat('##,###,##0.00',CenaBivSPopustom(OsnCena));
+  PostaviVidnostZnizaneCene;
+
+  if PopustOds <> 0 then
+    POPUST_ODS.Font.Color := clRed
+  else
+    POPUST_ODS.Font.Color := clWindowText;
+end;
+
+procedure TdlgPrijave.ZnizanaCena_BExit(Sender: TObject);
+var
+  err:integer;
+  ZnizCena,OsnCena,CenaDajatev:double;
+begin
+  {Val(vvPiko(ZnizanaCena_B.text),ZnizCena,err);}
+  try
+    ZnizCena := StrFunc.Str2Float(ZnizanaCena_B.text);
+
+    OsnCena := CenaStoritve(Storitev_ai,TekocaValuta);
+    if AgPopust<>0 then
+      OsnCena := OsnCena * (100-AgPopust) / 100;
+    CenaDajatev:=OsnovnaCenaDajatevIzBivanja(Storitev_ai,TekocaValuta);
+
+    if (OsnCena-CenaDajatev)<>0 then
+      PopustOds := (OsnCena-ZnizCena) * 100 / (OsnCena-CenaDajatev)
+    else
+      PopustOds := 0;
+
+    Popust_ods.text:=FormatFloatPopust(PopustOds);
+    POPUST_ODSExit(Sender);
+    {ZnizanaCena_B.text:=FormatFloat('##,###,##0.00',ZnizCena);}
+  except
+    Popust_ods.text:='0.00';
+    PopustOds:=0;
+  end;
+end;
+
+function TdlgPrijave.FormatFloatPopust(Pop : Double) : string;
+begin
+  if Frac(Pop*100) <> 0 then
+    Result := FormatFloat('##,###,##0.00000',Pop)
+  else
+    Result := FormatFloat('##,###,##0.00',Pop);
+end;
+
+procedure TdlgPrijave.pnlButtonsEnter(Sender: TObject);
+begin
+  if FNovaPrijava then begin
+   { if (ActiveControl=btnOK_ohrani) OR (ActiveControl=btnOK_vpis) OR (ActiveControl=btnCancel) then
+      Exit;  }
+
+    if (izbranasoba=-9999)or(izbranasoba=-99999) then
+      ActiveControl:=btnOK_ohrani;
+    {else
+      ActiveControl:=btnOK_vpis;}
+  end;
+end;
+
+procedure TdlgPrijave.cbPogodbaIDChange(Sender: TObject);
+var
+  S : string;
+begin
+
+{  cbPogodbaID.ItemIndex := cbPogodbaID.Items.IndexOf('SKUPINSKI'+#9+'999998');}
+{  cbPogodbaID.ItemIndex := cbPogodbaID.Items.IndexOf(cbPogodbaID.GetComboDisplay(IntToStr(sifrapogodbe))+#9+IntToStr(sifrapogodbe));}
+
+  {cbPogodbaID. Field. Items.}
+
+  {S := Copy(cbPogodbaID.Items[cbPogodbaID.ItemIndex],1, Pos(#9,cbPogodbaID.Items[cbPogodbaID.ItemIndex])-1 );}
+  if PrikazCenikov_prm OR (Recepcija_prm='PALACE') OR (Recepcija_prm='OLIMJE') then
+    {sifrapogodbe:= StrToInt(cbPogodbaID.GetComboValue(S));}
+    SifPog_Curr := sqlCenikiCENIK_ID.AsInteger;
+//    SifraPogodbe := sqlCenikiCENIK_ID.AsInteger;
+end;
+
+procedure TdlgPrijave.cbPogodbaIDEnter(Sender: TObject);
+begin
+  SifPog_Curr := SifraPogodbe;
+end;
+
+procedure TdlgPrijave.cbPogodbaIDExit(Sender: TObject);
+begin
+  if cbPogodbaID.Modified then begin
+    Storitev_id.text:='';
+    SifraPogodbe := SifPog_Curr;
+  end;
+
+  if SifraPogodbe<=MAX_POG_CENIK then
+    cbPogodbaID.LookupValue :=  'Pogodbeni'
+  else begin
+    sqlCeniki.Locate('CENIK_ID',SifraPogodbe,[]);
+    cbPogodbaID.LookupValue :=  sqlCenikiNAZIV.AsString;
+  end;
+  PreveriCenik_kategorija;
+end;
+
+procedure TdlgPrijave.Postavi_cbPogodbaID;
+
+  function CenikJeIndividualni(sif : LongInt) : boolean;
+  begin
+    Result := false;
+    if (sif<=MAX_POG_CENIK) then
+      Result := false
+    else begin
+      dmsql.query('SELECT * FROM VRSTA_CENIKA WHERE CENIK_ID='+IntToStr(sif),'DBRECEPC');
+      if (not dmsql.Prazno) AND
+         (dmsql.sql.fieldbyname('CENIK_ID').AsInteger = sif) then
+        Result := dmsql.sql.fieldbyname('VRSTA').AsInteger = 0;
+    end;
+  end;
+
+begin
+  cbPogodbaID.TabStop := true;
+  if PrikazCenikov_prm OR (Recepcija_prm='PALACE') OR (Recepcija_prm='OLIMJE') then begin
+    if (Recepcija_prm='BLED_GHT') AND (SifraPogodbe<=MAX_POG_CENIK) then begin
+      Label34.Visible := true;
+      cbPogodbaID.Visible := true;
+      cbPogodbaID.TabStop := false;
+
+      cbPogodbaID.LookupValue :=  'Pogodbeni';//sqlCenikiNAZIV.AsString;
+    end
+    else if not CenikJeIndividualni(sifrapogodbe) then begin
+    {if (sifrapogodbe<>999995) AND (sifrapogodbe<>999994) AND (sifrapogodbe<=SKU_CENIK) then begin}
+      Label34.Visible := false;
+      cbPogodbaID.Visible := false;
+    end
+    else begin
+      Label34.Visible := true;
+      cbPogodbaID.Visible := true;
+
+      sqlCeniki.Locate('CENIK_ID',SifraPogodbe,[]);
+      cbPogodbaID.LookupValue :=  sqlCenikiNAZIV.AsString;
+      {cbPogodbaID.ItemIndex := cbPogodbaID.Items.IndexOf(cbPogodbaID.GetComboDisplay(IntToStr(sifrapogodbe))+#9+IntToStr(sifrapogodbe));}
+    end;
+  end;
+end;
+
+procedure TdlgPrijave.POPUST_ODSChange(Sender: TObject);
+begin
+  if PopustOds <> 0 then
+    POPUST_ODS.Font.Color := clRed
+  else
+    POPUST_ODS.Font.Color := clWindowText;
+end;
+
+procedure TdlgPrijave.cbObrokiEnter(Sender: TObject);
+begin
+  ObrokiSave := cbObroki.ItemIndex;
+end;
+
+procedure TdlgPrijave.cbObrokiExit(Sender: TObject);
+begin
+  if not PrivilegijOK then begin
+    if not ((ObrokiSave in [2,3]) AND
+            (cbObroki.ItemIndex in [2,3])) then
+      cbObroki.ItemIndex := ObrokiSave;
+  end;
+end;
+
+procedure TdlgPrijave.Button1Click(Sender: TObject);
+begin
+  if PrintObrazec_prm then
+    IzpisiObrazec(1);
+
+{$IFDEF HIT_GOST}
+  if HIT_GOST_prm then
+    Tiskaj_Nalepko(DmPrijave.TblPrijaveGost_Id.Value,
+                   strtoint(prostor_id.text),
+                   Trim(Edit1.text),Trim(Edit2.text),
+                   storitev.text,
+                   dmPrijave.tblPrijaveDAT_PRI.value,
+                   dmPrijave.tblPrijaveDAT_ODH.value);
+
+{$ENDIF}
+end;
+
+procedure TdlgPrijave.lblF4Click(Sender: TObject);
+begin
+  if HIT_GOST_prm then begin
+    with Sender as TSpeedButton do
+      popGost.Popup(dlgPrijave.Left+Left+3,dlgPrijave.Top+Top+Height+30);
+  end
+  else
+    PopravljanjePodatkovGosta;
+end;
+
+procedure TdlgPrijave.miHotelskaClick(Sender: TObject);
+begin
+  if not(gost_id.text='0') then
+    PopravljanjePodatkovGosta;
+end;
+
+procedure TdlgPrijave.miIgralniskaClick(Sender: TObject);
+begin
+  if not(gost_id.text='0') then
+    PopravljanjePodatkovGostaHIT;
+end;
+
+procedure TdlgPrijave.lblF5Click(Sender: TObject);
+begin
+  PrikazVsebineGosta;
+end;
+
+procedure TdlgPrijave.lblF7Click(Sender: TObject);
+begin
+  if SAVA_Tocka_prm AND (dmPrijave.tblPrijaveGost_id.Value<>0) then
+    try
+      if frmOpombeCRMGost = nil then begin
+         frmOpombeCRMGost:=TfrmOpombeCRMGost.create(self);
+         Prevedi_formo(11, frmOpombeCRMGost);
+      end;
+
+      frmOpombeCRMGost.PrikaziOpombeCRMGosta(dmPrijave.tblPrijaveGost_id.Value, 2);
+    finally
+      frmOpombeCRMGost.Free;
+      frmOpombeCRMGost:=Nil;
+    end;
+
+
+//  if (Recepcija_prm='HIT') AND (dmPrijave.tblPrijaveGost_id.Value<>0) then
+//    ListaCRM_HOTEL(0, dmPrijave.tblPrijaveGost_id.Value);
+end;
+
+procedure TdlgPrijave.IzpisiObrazec(ID : integer);
+begin
+  if PrintObrazec_prm then begin
+    if (ID=0) AND (MessageDlg('Potrdi izpis obrazca - anketa gosta',mtConfirmation,[mbYes,mbNo],0)<>mrYes) then
+      Exit;
+
+    if Recepcija_prm = 'BLED_GHT' then begin
+      try
+        if QR_Obrazec_Sava = nil then begin
+          QR_Obrazec_Sava:=TQR_Obrazec_Sava.create(self);
+          KonvertSQL.Zapisi_SQL_Stavke_v_objekte('QR_Obrazec_Sava');
+          Prevedi_formo(18, QR_Obrazec_Sava);
+        end;
+
+        if ID=0 then
+          TiskajObrazec_Sava(dmPrijave.TblPrijaveGost_Id.Value,0,TekociObrat,StrToInt(prostor_id.text),
+                              DateToStr(dmPrijave.tblPrijaveDAT_PRI.value),
+                              DateToStr(dmPrijave.tblPrijaveDAT_ODH.value),
+                              '','','','','','','','',prostor_id.text)
+        else
+          TiskajObrazec_Sava(dmPrijave.TblPrijaveGost_Id.Value,0,TekociObrat,StrToInt(prostor_id.text),
+                              DateToStr(PrviPrihod),DateToStr(TekociOdhod),
+                              '','','','','','','','',prostor_id.text);
+
+
+      finally
+        QR_Obrazec_Sava.Free;
+        QR_Obrazec_Sava:=Nil;
+      end;
+    end
+    else begin
+      try
+        if QR_Obrazec_Morje = nil then begin
+          QR_Obrazec_Morje:=TQR_Obrazec_Morje.create(self);
+          KonvertSQL.Zapisi_SQL_Stavke_v_objekte('QR_Obrazec_Morje');
+          Prevedi_formo(18, QR_Obrazec_Morje);
+        end;
+
+        if ID=0 then
+          TiskajObrazec_Morje(dmPrijave.TblPrijaveGost_Id.Value,
+                              DateToStr(dmPrijave.tblPrijaveDAT_PRI.value),
+                              DateToStr(dmPrijave.tblPrijaveDAT_ODH.value),
+                              '','','','','','','','',prostor_id.text)
+        else
+          TiskajObrazec_Morje(dmPrijave.TblPrijaveGost_Id.Value,
+                              DateToStr(PrviPrihod),DateToStr(TekociOdhod),
+                              '','','','','','','','',prostor_id.text);
+
+
+      finally
+        QR_Obrazec_Morje.Free;
+        QR_Obrazec_Morje:=Nil;
+      end;
+    end;
+  end;
+end;
+
+procedure TdlgPrijave.FormPaint(Sender: TObject);
+begin
+  if IdiVen then
+    Close;
+end;
+
+procedure TdlgPrijave.TIP_PK_IDChange(Sender: TObject);
+var stevilo,err:integer;
+begin
+  Val(tip_pk_id.text,stevilo,err);
+  if err=0 then tip_prodkanal.text:=NazivProdKanalAktiv(DmPrijave.TblPrijaveTip_gost_id.AsInteger, stevilo)
+           else tip_prodkanal.text:='';
+end;
+
+procedure TdlgPrijave.TIP_PK_IDExit(Sender: TObject);
+var
+  Tekst : string;
+  VrstaCenika,NObr : integer;
+begin
+  if not FTestiraj then Exit;
+  tip_prodkanal.text:=NazivProdKanalAktiv(DmPrijave.TblPrijaveTip_gost_id.AsInteger, DmPrijave.TblPrijaveTIP_PK_ID.AsInteger);
+  if(tip_prodkanal.text='')then begin
+    if Prevedi_prm then
+      Tekst := 'Prodajni kanal ne postoji!'
+    else
+      Tekst := 'Vnešena številka prodajnega kanala ne obstaja!';
+
+    MessageDlg(PrevedenTekst(Tekst),mtError,[mbOk],0);
+    ActiveControl:=Tip_pk_id;
+    Tip_pk_id.SelectAll;
+  end;
+end;
+
+procedure TdlgPrijave.TIP_PK_IDKeyDown(Sender: TObject; var Key: Word;
+  Shift: TShiftState);
+var sifra:integer;
+    naziv:string;
+begin
+  case key of
+    VK_F2 : begin
+              Key:=0;
+              if ListaProdKanalov(DmPrijave.TblPrijaveTip_gost_id.AsInteger, sifra,naziv) then begin
+                DmPrijave.TblPrijaveTIP_PK_ID.AsInteger:=sifra;
+                tip_prodkanal.text:=naziv;
+              end;
+            end;
+  end;
+end;
+
+procedure TdlgPrijave.edProdajnikChange(Sender: TObject);
+var stevilo,err:integer;
+begin
+  Val(edProdajnik.text,stevilo,err);
+  if err=0 then edNazivProdajnik.text:=NazivOsebjaFunkcija(ID_Prodajnik_prm, stevilo)
+           else edNazivProdajnik.text:='';
+end;
+
+procedure TdlgPrijave.edProdajnikExit(Sender: TObject);
+var
+  Tekst : string;
+  VrstaCenika,NObr : integer;
+begin
+  if (not FTestiraj) or(activecontrol=btnCancel) then Exit;
+
+  edNazivProdajnik.text:=NazivOsebjaFunkcija(ID_Prodajnik_prm, DmPrijave.TblPrijaveNOSILEC_ID.AsInteger);
+  if(edNazivProdajnik.text='')then begin
+    if Prevedi_prm then
+      Tekst := 'Šifra prodajnika ne postoji!'
+    else
+      Tekst := 'Vnešena številka prodajnika ne obstaja!';
+
+    MessageDlg(PrevedenTekst(Tekst),mtError,[mbOk],0);
+    ActiveControl:=edProdajnik;
+    edProdajnik.SelectAll;
+  end;
+end;
+
+procedure TdlgPrijave.edProdajnikKeyDown(Sender: TObject; var Key: Word;
+  Shift: TShiftState);
+var sifra:integer;
+    naziv:string;
+begin
+  case key of
+    VK_F2 : begin
+              Key:=0;
+              if ListaOsebja(ID_Prodajnik_prm, sifra,naziv) then begin
+                DmPrijave.TblPrijaveNOSILEC_ID.AsInteger:=sifra;
+                edNazivProdajnik.text:=naziv;
+              end;
+            end;
+  end;
+end;
+
+procedure TdlgPrijave.btnDSClick(Sender: TObject);
+var
+  I : Integer;
+begin
+  if not grdDodatne.Visible then begin
+    grdDodatne.Visible := true;
+    dlgPrijave.Height := 740;
+    if Prij_Dokument_prm then
+      dlgPrijave.Height := dlgPrijave.Height + 28;
+    dlgPrijave.Top := dlgPrijave.Top - 50;
+    if dlgPrijave.Top < 1 then
+      dlgPrijave.Top := 1;
+    grdDodatne.RowCount := 2;
+    for I:=1 to grdDodatne.ColCount-1 do
+      grdDodatne.Cells[I,grdDodatne.RowCount-1] := '';
+  end;
+
+  ActiveControl := grdDodatne;
+end;
+
+procedure TdlgPrijave.FormClose(Sender: TObject; var Action: TCloseAction);
+begin
+  if PrijavaDodatno_prm then begin
+    if grdDodatne.Visible then
+      dlgPrijave.Top := dlgPrijave.Top + 50;
+  end;
+end;
+
+procedure TdlgPrijave.grdDodatneKeyDown(Sender: TObject; var Key: Word;
+  Shift: TShiftState);
+
+  procedure NovaStoritev;
+  var VrstaStor,Stor,Ceni_ai,Valuta:integer;
+      Cena:double;
+      Obracun,Oblika,SM, Koliko : Integer;
+  begin
+    try
+      if DlgDodatneStoritve = nil then begin
+         DlgDodatneStoritve:=TDlgDodatneStoritve.create(self);
+         Prevedi_formo(11, DlgDodatneStoritve);
+      end;
+      if DlgDodajStoritev = nil then begin
+         DlgDodajStoritev:=TDlgDodajStoritev.create(self);
+         Prevedi_formo(11, DlgDodajStoritev);
+      end;
+
+      if IzberiStoritevCenika(Dodatne,IND_CENIK,TekociObrat,VodilnaValuta_prm,0,DatumCenika,false,
+                              VrstaStor,Stor,Valuta,Ceni_ai,Cena) then begin
+        if TekocaValuta<>Valuta then begin
+          TekocaValuta:=Valuta;
+        end;
+        DlgDodatneStoritve.DatBiva_do:=TekociOdhod;
+        DlgDodatneStoritve.podatki1.Text:='';
+        DlgDodatneStoritve.stsobe.Text:='';
+        dlgDodajStoritev.VrstaStoritve:=VrstaStor;
+        dlgDodajStoritev.StoritevId:=Stor;
+        dlgDodajStoritev.CenikAi:=Ceni_ai;
+        dlgDodajStoritev.cenaZaVnos:=Cena;
+        dlgDodajStoritev.NazivGost:='';
+        dlgDodajStoritev.StrMesto := TekociObrat;
+        dlgDodajStoritev.Zapisi := false;
+        dlgDodajStoritev.NoviVpis := true;
+        dlgDodajStoritev.Prijavljen := 'D';
+        dlgDodajStoritev.JeFiktivna := false; //VrstaProstora(ObratId,SobaId) <> 0;
+        dlgDodajStoritev.JeAuto := false; //VrstaProstora(ObratId,SobaId) <> 0;
+
+        if dlgDodajStoritev.PodajDodStor(Obracun,Oblika,SM, Koliko, Cena) then begin
+
+          if (grdDodatne.RowCount > 2) OR
+             (grdDodatne.Cells[1,grdDodatne.RowCount-1]<>'') then
+            grdDodatne.RowCount := grdDodatne.RowCount + 1;
+
+          grdDodatne.Cells[1,grdDodatne.RowCount-1] := IntToStr(Stor);
+          grdDodatne.Cells[2,grdDodatne.RowCount-1] := NazivStoritve(VrstaStor,Stor);
+
+          if Oblika = 1 then begin
+            Koliko := Trunc(TekociOdhod) - Trunc(TekociPrihod);
+            grdDodatne.Cells[7,grdDodatne.RowCount-1] := Stor_traja_str;
+          end
+          else
+            grdDodatne.Cells[7,grdDodatne.RowCount-1] := Stor_kolic_str;
+
+          grdDodatne.Cells[3,grdDodatne.RowCount-1] := IntToStr(Koliko);
+          grdDodatne.Cells[4,grdDodatne.RowCount-1] := LeftPad(FormatFloat('##,###,##0.00',Cena),8);
+          grdDodatne.Cells[5,grdDodatne.RowCount-1] := LeftPad(FormatFloat('##,###,##0.00',Koliko*Cena),8);
+          grdDodatne.Cells[6,grdDodatne.RowCount-1] := OznakaValute(TekocaValuta);
+
+
+          if Obracun = 1 then
+            grdDodatne.Cells[8,grdDodatne.RowCount-1] := Prosti_rac_str
+          else
+            grdDodatne.Cells[8,grdDodatne.RowCount-1] := Hotelski_rac_str;
+
+          grdDodatne.Cells[9,grdDodatne.RowCount-1] := IntToStr(IND_CENIK);
+          grdDodatne.Cells[10,grdDodatne.RowCount-1] := IntToStr(VrstaStor);
+          grdDodatne.Cells[11,grdDodatne.RowCount-1] := IntToStr(Ceni_ai);
+          grdDodatne.Cells[12,grdDodatne.RowCount-1] := IntToStr(TekocaValuta);
+          grdDodatne.Cells[13,grdDodatne.RowCount-1] := IntToStr(Obracun);
+          grdDodatne.Cells[14,grdDodatne.RowCount-1] := IntToStr(Oblika);
+          grdDodatne.Cells[15,grdDodatne.RowCount-1] := IntToStr(SM);
+        end;
+
+        dlgDodajStoritev.Zapisi := true;
+
+      end;
+    finally
+      DlgDodatneStoritve.Free;
+      DlgDodatneStoritve:=Nil;
+      DlgDodajStoritev.Free;
+      DlgDodajStoritev:=Nil;
+    end;
+  end;
+
+  procedure BrisiStoritev;
+  var
+    I,J : Integer;
+  begin
+      if grdDodatne.Row < grdDodatne.RowCount - 1 then begin
+
+        for J:=grdDodatne.Row to grdDodatne.RowCount-1 do
+          for I:=1 to grdDodatne.ColCount-1 do
+            grdDodatne.Cells[I,J] := grdDodatne.Cells[I,J+1];
+
+      end;
+
+
+      for I:=1 to grdDodatne.ColCount-1 do
+        grdDodatne.Cells[I,grdDodatne.RowCount - 1] := '';
+
+      if grdDodatne.RowCount > 2 then
+        grdDodatne.RowCount := grdDodatne.RowCount - 1;
+  end;
+
+begin
+  case key of
+    VK_INSERT : begin
+                  key:=0;
+                  NovaStoritev;
+                end;
+    VK_DELETE : begin
+                  key:=0;
+                  BrisiStoritev;
+                end;
+  end;
+end;
+
+procedure TdlgPrijave.PrenesiDodatneStoritveGostu;
+
+  procedure VpisStoritveGostu(Iti : integer);
+  var
+    Cena : double;
+    Code : Integer;
+    ValStr : string;
+  begin
+    ValStr := Unformat(grdDodatne.Cells[4,Iti]);
+    Val(ValStr, Cena, Code);
+    if Code <> 0 then begin
+      Cena := 0;
+    end;
+
+    with dmPremestitve do begin
+
+      if grdDodatne.Cells[14,Iti]='1' then begin
+        TekocaPremestitev:=SteviloPremestitev(TekocaPrijava);
+        DmPremestitve.ZapisiVPremestitve(0,0,0,0,0,StrToInt(grdDodatne.Cells[9,Iti]),
+                                         StrToInt(grdDodatne.Cells[10,Iti]),
+                                         StrToInt(grdDodatne.Cells[1,Iti]),
+                                         StrToInt(grdDodatne.Cells[11,Iti]),
+                                         Cena,
+                                         0,0,
+                                         'A',TekociPrihod,TekociOdhod,StrToInt(grdDodatne.Cells[13,Iti]),
+                                         1,0,0,0,0,StrToInt(grdDodatne.Cells[12,Iti]),'','D', 0,
+                                         StrToInt(grdDodatne.Cells[15,Iti]));
+      end
+      else begin
+        TekocaPremestitev:=SteviloPremestitev(TekocaPrijava);
+        DmPremestitve.ZapisiVPremestitve(-1,0,0,0,0,StrToInt(grdDodatne.Cells[9,Iti]),
+                                         StrToInt(grdDodatne.Cells[10,Iti]),
+                                         StrToInt(grdDodatne.Cells[1,Iti]),
+                                         StrToInt(grdDodatne.Cells[11,Iti]),
+                                         Cena,
+                                         StrToInt(grdDodatne.Cells[3,Iti]),0,
+                                         'N',Now,Now,StrToInt(grdDodatne.Cells[13,Iti]),
+                                         0,0,0,0,0,StrToInt(grdDodatne.Cells[12,Iti]),'','D', 0,
+                                         StrToInt(grdDodatne.Cells[15,Iti]));
+      end;
+    end;
+  end;
+
+var
+  J : integer;
+begin
+  for J:=1 to grdDodatne.RowCount-1 do
+    VpisStoritveGostu(J);
+end;
+
+procedure TdlgPrijave.DBLookupComboBox1Exit(Sender: TObject);
+begin
+  if (not FTestiraj)or(activecontrol=btnCancel)or(activecontrol=DBEdit1) then Exit;
+
+  if dmPrijave.tblPrijave['PLACILO_ID'] = null then
+    ActiveControl := DBLookupComboBox1;
+end;
+
+end.

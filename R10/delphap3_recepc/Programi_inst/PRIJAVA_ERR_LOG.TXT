@@ -1,0 +1,7 @@
+[PRI]
+111001 16.01.2013 13:17:30   P:372720 -ŠTANDEKER ALOJZ=3 - ERR :General SQL error.
+111001 03.01.2014 11:23:57   P:372902 -ŠTANDEKER IGOR=3 - ERR :General SQL error.
+111001 25.01.2016 11:22:55   P:373639 -ŠTANDEKER ANA=3 - ERR :General SQL error.
+ORA-14400: inserted partition key does not map to any partition
+ORA-14400: inserted partition key does not map to any partition
+ORA-14400: inserted partition key does not map to any partition

@@ -1,0 +1,232 @@
+OPIS POLJ POTRDITEV REZERVACIJ
+
+
+#01	--	NAZIV_OSEBA (iz glave rezervacije)
+#02	--	NAS_ULICA
+#03	--	POSTA_ID + NAS_POSTA
+#04	--	Nagovor (Spoštovani gospod/ -a)
+#05	--	Datum
+#06	--	št rez. - dol
+#07	--	št.sob ' ' naziv tipa prostora,....
+#08	--	naziv obrata
+#09	--	DATUM_ZAC
+#10	--	DATUM_KON
+#11	--	naziv bivanja
+#12	--	cena bivanja
+#13	--	cena takse
+#14	--	glava rezervacije OPOMBA
+#15	--	naziv države
+#16	--	šifra SM iz kategorije
+#17	--	št.rez
+#18	--	glava rezervacije DAT_OPCIJA
+#19	--	telefon
+#20	--	telefax
+#21	--	E-mail
+#22	--	Gospod/Gospa
+#23	--	naziv partnerja
+#24	--	število dni
+#25	--	naèin zdravljenja
+#26	--	participacija
+#27	--	št.sob ' ' tuji naziv bivanja,....
+#28	--	št.sob ' ' naziv bivanja,....
+#29	--	št.oseb
+#30	--	zaèetni obrok
+#31	--	konèni obrok
+#32	--	% provizija,popust
+#33	--	akontacija - plaèilo, valuta
+#34	--      ime receptorja
+#35	--	naš znak
+#36     --      naziv tipa programa
+#37     --      šifra receptorja iz glave rezervacije
+#38	--	datum rezervacije DDMMYYYY
+#39	--	Tel, e-mail obrata
+#40	-- 	Vrednost rezervacije
+#41	--	procent akontacije
+#42	--	vrednost akontacije
+#43	--	datum pregleda pri zdravniku
+#44	--	ura pregleda pri zdravniku
+#45	--	NAZIV_OSEBA, .... (iz vseh doloèil rezervacije)
+#46	-- 	Znižana vrednost rezervacije pa popust/provizijo
+#47     --	oddelek receptorja
+#48	--	telefon receptorja
+#49	--	fax receptorja
+#50	--	e_mail receptorja
+#51	--	ura prihoda
+#52	--	ura odhoda
+#53	-- 	Vrednost rezervacije - EUR
+#54	-- 	Znižana vrednost rezervacije pa popust/provizijo - EUR
+#55	--	vrednost akontacije - EUR
+#56	--	cena takse - EUR
+#57	--	vrednost avansa: vrednost ali '500' * št.oseb * št.dni   (500 --> parameter)
+#58	--	opomba doloèila
+#59	--	postrežba
+#60     --      vplaèilo - akontacija plus - plaèilo, valuta
+#61     --      izplaèilo - akontacija minus - plaèilo, valuta
+#62	--	cena bivanja - EUR
+#63	--	vrednost avansa EUR: vrednost ali '500' * št.oseb * št.dni   (500 --> parameter)
+#64	--	zaèetni obrok - opis
+#65	--	konèni obrok - opis
+
+#66	--	Popust 1 - naziv
+#67	--	Popust 1 - odstotek
+#68	--	Popust 1 - znesek
+#69	--	Popust 2 - naziv
+#70	--	Popust 2 - odstotek
+#71	--	Popust 2 - znesek
+#72	--	Popust 3 - naziv
+#73	--	Popust 3 - odstotek
+#74	--	Popust 3 - znesek
+#75	--	Popust 4 - naziv
+#76	--	Popust 4 - odstotek
+#77	--	Popust 4 - znesek
+
+#78	--	storitev 1 - naziv
+#79	--	storitev 1 - kolicina
+#80	--	storitev 1 - cena
+#81	--	storitev 1 - znesek
+#82	--	storitev 2 - naziv
+#83	--	storitev 2 - kolicina
+#84	--	storitev 2 - cena
+#85	--	storitev 2 - znesek
+#86	--	storitev 3 - naziv
+#87	--	storitev 3 - kolicina
+#88	--	storitev 3 - cena
+#89	--	storitev 3 - znesek
+#90	--	storitev 4 - naziv
+#91	--	storitev 4 - kolicina
+#92	--	storitev 4 - cena
+#93	--	storitev 4 - znesek
+
+#94	-- 	Vrednost rezervacije z dadano takso
+#95	-- 	Znižana vrednost rezervacije pa popust/provizijo  z dadano takso
+#96	--	vrednost akontacije z dadano takso
+#97	--	valuta
+
+#98	--	storitev 5 - naziv
+#99	--	storitev 5 - kolicina
+$100	--	storitev 5 - cena
+$101	--	storitev 5 - znesek
+$102	--	storitev 6 - naziv
+$103	--	storitev 6 - kolicina
+$104	--	storitev 6 - cena
+$105	--	storitev 6 - znesek
+$106	--	storitev 7 - naziv
+$107	--	storitev 7 - kolicina
+$108	--	storitev 7 - cena
+$109	--	storitev 7 - znesek
+$110	--	storitev 8 - naziv
+$111	--	storitev 8 - kolicina
+$112	--	storitev 8 - cena
+$113	--	storitev 8 - znesek
+$114	--	opomba wellness
+$115	--	Ambulanta
+
+$116	--	storitev 9 - naziv
+$117	--	storitev 9 - kolicina
+$118	--	storitev 9 - cena
+$119	--	storitev 9 - znesek
+$120	--	storitev 10 - naziv
+$121	--	storitev 10 - kolicina
+$122	--	storitev 10 - cena
+$123	--	storitev 10 - znesek
+$124	--	storitev 11 - naziv
+$125	--	storitev 11 - kolicina
+$126	--	storitev 11 - cena
+$127	--	storitev 11 - znesek
+$128	--	storitev 12 - naziv
+$129	--	storitev 12 - kolicina
+$130	--	storitev 12 - cena
+$131	--	storitev 12 - znesek
+$132	--	storitev 13 - naziv
+$133	--	storitev 13 - kolicina
+$134	--	storitev 13 - cena
+$135	--	storitev 13 - znesek
+$136	--	storitev 14 - naziv
+$137	--	storitev 14 - kolicina
+$138	--	storitev 14 - cena
+$139	--	storitev 14 - znesek
+$140	--	storitev 15 - naziv
+$141	--	storitev 15 - kolicina
+$142	--	storitev 15 - cena
+$143	--	storitev 15 - znesek
+$144	--	opomba gospodinjstvo
+$145	--	številka pogodbe
+$146	--	nosilec pogodbe
+$147	--	opomba iz pogodbe
+$148	--	Opis Obrati
+$149	--	Opis Osebe po obatih,
+$150	--	Opis storitve in cene po obratih
+
+$151	--	storitev 1 - st. dni
+$152	--	storitev 2 - st. dni
+$153	--	storitev 3 - st. dni
+$154	--	storitev 4 - st. dni
+$155	--	storitev 5 - st. dni
+$156	--	storitev 6 - st. dni
+$157	--	storitev 7 - st. dni
+$158	--	storitev 8 - st. dni
+$159	--	storitev 9 - st. dni
+$160	--	storitev 10 - st. dni
+$161	--	storitev 11 - st. dni
+$162	--	storitev 12 - st. dni
+$163	--	storitev 13 - st. dni
+$164	--	storitev 14 - st. dni
+$165	--	storitev 15 - st. dni
+$166	-- 	Destinacija
+$167	-- 	CRM_Gost_id
+$168	-- 	CRM_Nivo
+$169	-- 	CRM_Stanje
+$170	-- 	CRM tekst
+$171	-- 	Cenik tekst
+$172	-- 	Destinacija tekst
+$173	-- 	Kontakti Obrata
+$174	-- 	Obrata tekst
+$175	--	št. odraslih
+$176	--	št. otrok
+$177  --  naziv cenika
+$178	--	Opombe, obvestila
+$179	--	str_mesto.knjig_sifra - sklic
+
+$180  -- akontacija - bruto
+$181  -- akontacija - neto
+$182  -- akontacija - DDV
+$183  -- vplaèilo - akontacija - bruto
+$184  -- vplaèilo - akontacija - neto
+$185  -- vplaèilo - akontacija - DDV
+$186  -- izplaèilo - akontacija - bruto
+$187  -- izplaèilo - akontacija - neto
+$188  -- izplaèilo - akontacija - DDV
+$189  -- Naziv davène tarife (znižana)
+$190  -- Procent davène tarife (znižana)
+$191  -- Naziv kategorije
+$192	-- Ponudbe (vrsta_storitve = 82)
+$193  -- Referenca
+$194  -- št.sob
+$195	-- naèin ZZZS zdravljenja
+
+$196	--	storitev 16 - naziv
+$197	--	storitev 16 - kolicina
+$198	--	storitev 16 - cena
+$199	--	storitev 16 - znesek
+$200	--	storitev 16 - st. dni
+$201	--	storitev 17 - naziv
+$202	--	storitev 17 - kolicina
+$203	--	storitev 17 - cena
+$204	--	storitev 17 - znesek
+$205	--	storitev 17 - st. dni
+$206	--	storitev 18 - naziv
+$207	--	storitev 18 - kolicina
+$208	--	storitev 18 - cena
+$209	--	storitev 18 - znesek
+$210	--	storitev 18 - st. dni
+$211	--	storitev 19 - naziv
+$212	--	storitev 19 - kolicina
+$213	--	storitev 19 - cena
+$214	--	storitev 19 - znesek
+$215	--	storitev 19 - st. dni
+$216	--	storitev 20 - naziv
+$217	--	storitev 20 - kolicina
+$218	--	storitev 20 - cena
+$219	--	storitev 20 - znesek
+$220	--	storitev 20 - st. dni
+

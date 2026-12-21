@@ -1,0 +1,14 @@
+INSERT INTO POPUST ( POPUST_ID, NAZIV, ODSTOTEK, ZNESEK, STATUS ) VALUES ( 
+1, 'Otroški popust - svoje ležišèe', 40, 0, 3); 
+INSERT INTO POPUST ( POPUST_ID, NAZIV, ODSTOTEK, ZNESEK, STATUS ) VALUES ( 
+2, 'Otroški popust - s starši', 60, 0, 3); 
+INSERT INTO POPUST ( POPUST_ID, NAZIV, ODSTOTEK, ZNESEK, STATUS ) VALUES ( 
+3, 'Agencijska provizija', 10, 0, 3); 
+INSERT INTO POPUST ( POPUST_ID, NAZIV, ODSTOTEK, ZNESEK, STATUS ) VALUES ( 
+4, 'Agencijska provizija', 5, 0, 3); 
+INSERT INTO POPUST ( POPUST_ID, NAZIV, ODSTOTEK, ZNESEK, STATUS ) VALUES ( 
+5, 'Hotelski popust', 0, 0, 3); 
+INSERT INTO POPUST ( POPUST_ID, NAZIV, ODSTOTEK, ZNESEK, STATUS ) VALUES ( 
+6, 'Popust restavracija', 0, 0, 5); 
+commit;
+ 

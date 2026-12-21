@@ -1,0 +1,202 @@
+function TfrmOpis.IdSt_OK(IdSt: string): Boolean;
+
+  function IsItNum(sText: string): Boolean;
+  var
+    i: Integer;
+  begin
+        Result := True;
+    for i := 1 to length(sText) do
+    begin
+      if not(sText[i] in ['0'..'9']) then
+      begin
+        result := False;
+        Break;
+      end;
+     
+    end;
+  end;
+
+   function IsItA(sText: string): Boolean;
+  var
+    i: Integer;
+  begin
+        Result := True;
+    for i := 1 to length(sText) do
+    begin
+      if not(sText[i] in ['A'..'Z','0'..'9']) then
+      begin
+        result := False;
+        Break;
+      end;
+     
+    end;
+  end;
+
+var
+  Drzava, Stevilka: string;
+  I: Integer;
+  Ct: Integer;
+begin
+  Result := True;
+//  if IdSt = 'NEZNANA' then
+//    Exit; //vse OK
+  Replace(IdSt, ' ', '', False);
+  Drzava := LeftStr(IdST, 2);
+  Stevilka := RightStr(IdST, Length(IdSt) - 2);
+  if UpperCase(Drzava) ='SI' then
+  begin
+    Result := False;
+    DelNonNumeric(Stevilka);
+    if Length(Stevilka) <> 8 then
+      Exit; //ni prava
+    Ct := 0;
+    for I := 1 to 7 do
+      Ct := Ct + StrToInt(Stevilka[I]) * (9 - I);
+    Ct := Ct mod 11;
+    Ct := 11 - Ct;
+    if Ct = 10 then
+      Ct := 0;
+    if Ct = 11 then
+      Exit; //ni prava
+    if StrToInt(Stevilka[8]) <> Ct then
+      Exit; //ni prava
+    Result := True;
+  end
+  else  if   IsItA(Drzava) then
+  begin
+    if IsItNum(Stevilka) then
+     Result:=True
+    else
+    Result:=False;
+   
+  end else
+   Result:=FAlse;
+//   else
+//  begin
+//    if Trim(IdSt) <> '' then
+//    begin
+//      if not (NiSlovenija) then
+//        VRedu(IdSt + ' NI SLOVENSKA IDŠT!');
+//    end;
+//  end;
+end;
+
+-----
+
+select * from "CACHE" 
+where dbms_lob.instr (a,utl_raw.cast_to_raw (''), 1, 1) > 0
+
+
+
+
+Poštovani Igor/ Aleš,
+kako smo se Aleš i ja juèer telefonom dogovorili, stornirala sam F39576 DJEÈJI ZBOR MOZARTINE i ona se sada nalazi u mirovanju.
+
+Molim vas da mi sa toga raèuna izdvojite:
+162 noæenja x 180,00 kn = 29.160,00 kn
+    3 noæenja x 257,00 kn =       771,00 kn
+  10 bor. pri. x     7,00 kn =         70,00 kn
+UKUPNO:                           = 30.001,00 kn
+
+Ovaj iznos moram fakturirati na drugog partnera (GLAZBENI CENTAR PAPANDOPULINE)
+
+Na ovom raèunu bi trebalo ostati 23.561,50 kn.
+
+
+
+--------------------------
+<TouristCheckIn 
+Facility="{Facility}" 
+StayFrom="{StayFrom}" 
+TimeStayFrom="{TimeStayFrom}" 
+ForeseenStayUntil="{}ForeseenStayUntil" 
+TimeEstimatedStayUntil="{TimeEstimatedStayUntil}" 
+
+DocumentType="{DocumentType}" 
+DocumentNumber="{DocumentNumber}" 
+
+TouristName="{TouristName}" 
+TouristMiddleName="" 
+TouristSurname="{TouristSurname}" 
+Gender="{Gender}" 
+
+CountryOfBirth="{CountryOfBirth}" 
+CityOfBirth="{CityOfBirth}" 
+Citizenship="{Citizenship}" 
+
+VisaValidityDate="{VisaValidityDate}" 
+VisaType="{VisaType}" 
+VisaNumber="{VisaNumber}" 
+CountryOfResidence="{CountryOfResidence}" 
+CityOfResidence="{CityOfResidence}" 
+ResidenceAddress="{ResidenceAddress}" 
+PassageDate="{PassageDate}" 
+BorderCrossing="{BorderCrossing}" 
+TTPaymentCategory="{TTPaymentCategory}" 
+ArrivalOrganisation="{ArrivalOrganisation}" 
+OfferedServiceType="{OfferedServiceType}" 
+DateOfBirth="{DateOfBirth}" />
+ 
+
+
+
+select '0060' as "Facility",
+       to_char(PRIJAVA.DATUM_PRIHODA,'YYYYMMDD') as "StayFrom",
+       to_char(PRIJAVA.DATUM_PRIHODA,'HH:MI') as "TimeStayFrom",
+       to_char(PRIJAVA.DAT_ODH,'YYYYMMDD') as "ForeseenStayUntil",
+       '12:00' as "TimeEstimatedStayUntil",
+       GOST.TIP_OS_DOK as "DocumentType",
+       GOST.ID_OS_DOK as "DocumentNumber",
+       GOST.IME as "TouristName",
+       '' as "TouristMiddleName",
+       GOST.PRIIMEK as "TouristSurname",
+       GOST.SPOL as "Gender",
+       DA.NARODNOST as "CountryOfBirth",
+       GOST.KRAJ_ROJSTVA as "CityOfBirth",
+       to_char(GOST.DAT_ROJSTVA,'YYYYMMDD') as "DateOfBirth",
+       DB.NARODNOST as "Citizenship",
+	   to_char(case when GOST.DAT_VELJ_OS_DOK=to_date('30.12.1899','dd.mm.yyyy') then null else GOST.DAT_VELJ_OS_DOK end,'YYYYMMDD') "VisaValidityDate",
+       '' as "VisaType",
+       gost.podjetje as "VisaNumber",
+       DA.NARODNOST as "CountryOfResidence", 
+       substr(Trim(GOST.NAS_POSTA || ' ' || GOST.NAS_KRAJ),1,40) as "CityOfResidence", 
+       GOST.NAS_ULICA as "ResidenceAddress",
+       '' as "PassageDate", 
+       GOST.DEJAVNOST_ID as "BorderCrossing", 
+	   case when (trunc(SysDate) - GOST.DAT_ROJSTVA) / 365 < 12 then 'J' 
+	        when (trunc(SysDate) - GOST.DAT_ROJSTVA) / 365 < 18 then 'A' 
+			else 'N' end as "TTPaymentCategory",
+       case when PRIJAVA.TIP_GOST_ID = 20 then 'I' else 'A' end as "ArrivalOrganisation",
+       'noæenje' as "OfferedServiceType"
+from PRIJAVA,PREMESTITEV,GOST,DRZAVA DA,DRZAVA DB 
+where PRIJAVA.GOST_ID=GOST.GOST_ID(+) and 
+     GOST.DRZAVA_ID=DA.DRZAVA_ID(+) and 
+     GOST.DRZAVLJAN_ID=DB.DRZAVA_ID(+) and 
+     PRIJAVA.PRIJAVA_ID=PREMESTITEV.PRIJAVA_ID and 
+     PREMESTITEV.VRSTA_PROSTORA=0 and 
+     PREMESTITEV.VRSTA_STORITVE=3 and 
+     PREMESTITEV.STATUS='A' and 
+     PRIJAVA.PRIJAVLJEN<>'S' and 
+     PRIJAVA.OBRAT_ID=:Obrat and 
+     PRIJAVA.DAT_PRI>=:DatumOd and 
+     PRIJAVA.DAT_PRI< :DatumDo+1
+     
+     
+     
+     
+ALTER TABLE GOST add PARTNER_ID NUMBER;
+ALTER TABLE GOST ADD SPOROCILA_PREK varchar2(5);
+ALTER TABLE GOST ADD TIP_OBRAZEC varchar2(1);
+ALTER TABLE GOST ADD WRM VARCHAR2(1) DEFAULT 'N';
+ALTER TABLE GOST ADD TEL_GSM VARCHAR2(50);
+
+ALTER TABLE GOST ADD (TIP_STALNOSTI_ID  NUMBER(4),
+                      TIP_SPECIFIK_ID   NUMBER(4),
+                      TIP_SLH_ID        NUMBER(4)
+                     );
+     
+
+
+Pot gosti MUP = 'E:\rec\MUP\'
+POT GOSTI TZ = 'E:\rec\TZ\'
+POT GOSTI EVISITOR = 'E:\rec\EVISITOR\'

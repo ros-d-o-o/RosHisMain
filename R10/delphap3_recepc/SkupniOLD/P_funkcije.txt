@@ -1,0 +1,27 @@
+
+function PartnerObstaja(Partner:Integer):Boolean;
+function NazivPartnerja(Partner:Integer):string;
+
+function GostObstaja(Gost:Integer):Boolean;
+function NazivGosta(Gost:Integer):string;
+
+function PopustObstaja(popust:Integer):Boolean;
+function Nazivpopusta(popust:Integer;var Odstotek:Double):string;
+
+function jezikovnaskupinaObstaja(jezikovnaskupina:Integer):Boolean;
+function Nazivjezikovneskupine(jezikovnaskupina:Integer):string;
+
+function DrzavaObstaja(Drzava:Integer):Boolean;
+function NazivDrzave(Drzava:Integer):string;
+
+function PostaObstaja(Posta:Integer):Boolean;
+function NazivPoste(Posta:Integer):string;
+
+function TipGostaObstaja(TipGosta:Integer):Boolean;
+function NazivTipaGosta(TipGosta:Integer):string;
+
+function TipProstoraObstaja(VrstaProstora,TipProstora:Integer):Boolean;
+function NazivTipaProstora(VrstaProstora,TipProstora:Integer):string;
+
+function ValutaObstaja(Valuta:Integer):Boolean;
+function NazivValute(Valuta:Integer):string;

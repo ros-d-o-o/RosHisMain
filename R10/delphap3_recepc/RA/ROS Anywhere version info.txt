@@ -1,0 +1,438 @@
+1.0.0.x (29.5.2003) (poslan v CG)
+  -tu bi naj delalo (CNS(vse), PayTV(stroski, sporocila, roombill),
+   Caracas(stroski,minibar,wakeup)
+  
+1.0.1.x (29.5.2003)
+  -spremenjena funkcija WordWrap
+
+
+
+1.0.2.x (24.3.2004)
+  +dodana podpora za POSE
+  +dodana podpora za MENPayTV 
+
+  -spremenjene/dodane funkcije:
+    -DateTimeToDDMMYY
+    -DateTimeToHHMM
+    +DateTimeToDDMMYYs
+    +DateTimeToHHMMSSs
+    +DelAllExNum
+  
+
+1.0.2.19 (26.3.2004)
+  -beta verzija
+
+
+
+1.0.2.26 (1.4.2004)
+  -POSE popravek
+  -MENPayTV popravek
+
+1.0.2.27 (8.4.2004)
+  -POSE poravek ( da v vsakem primeru naredi file VSOBI.XX tudi èe sobe ni ali je napaka )
+
+
+1.0.2.29 (15.4.2004)
+  +POSE dodan filter po Obratih
+
+1.0.2.31 (22.4.2004)
+  +MEN dadana kontrola za VIC, VCO, EnableVideo, pisanje v bazo 
+
+1.0.2.37 
+  -final version 
+
+1.0.2.42
+  -dodana default barva za sporoèilo (rumeno)
+
+1.0.2.47 (30.4.2004)
+  -usklajeno zaporedje za POSE
+  +dodana kontrola za doloèi obrat iz sobe (PayTV)
+
+1.0.2.48
+  -popravek za POSE
+  +MEN PayTV veè sistemov
+
+1.0.2.50
+  -dodatno logiranje za POSE
+
+1.0.2.51
+  -Bill na PyTV
+  -Blokada vseh kanalov pri mlajših gostih
+
+1.0.2.52
+  -Zamenjava sumnike(MEN)
+  -Popravek za vec gostov eno pozdravno sporoèilo(MEN)
+  
+1.0.2.56 (14.7.2004)
+  -Zamenjan vrstni red pri zapisu datoteke VSOBI.XX
+  -Sam najde ali je IME ali SIFRA gosta (POSE)
+  
+1.0.2.57 (16.7.2004)
+  -Igor spremnil SQL-e za POSE
+
+1.0.2.60 (10.8.2004)
+  -Dodatna stabilnost pri blokadi PayTV (MEN)
+ 
+1.0.2.67 (19.1.2005)  (instalirano v Palace) 
+  -popravek v funkciji ReplaceSumnike (critical!! prejšnje verzije, ki to uporabljajo ne znajo poslati sporoèila na PayTV pošljejo vse prazno) 
+  -poravek v funkciji WordWrap 
+  
+  -napaka še vedno v funkciji RefreshPayTV (zaèasno izklopjena)
+  
+  
+1.0.2.86 (18.7.2005)
+
+  -Dodana opcija prklopa na novi format CheckIn/Out za caracas
+  
+  
+25.10.2005 - strFunc skopiran zraven
+
+
+1.0.2.90 (28.11.2005)
+
+  -POSE deluje tudi èe so v ZAHTEVKI.XX na koncu še newline-i
+  
+  * Ne uporabljat problem dvojnega knjiženja pri POSE
+  
+1.0.2.91 (29.11.2005)
+
+  -POSE popravek dvojnega knjiženja ki se je pojavil v verziji 1.0.2.91 
+  
+1.0.3.101 (12.2.2006)
+
+  - Implementiran TCP/IP server (fidelio protokol) v1.0 Beta
+    state machine-a ni
+    timout-ov ni
+    RoomBill samo testno za sobo 9999
+    
+1.0.3.105 (27.2.2006)
+
+  -  z enim TCP/IP fidelio interface (beta)
+  
+1.0.3.106 (27.2.2006)
+
+  -  2x fidelio (beta) eona in bbsm
+  
+1.0.3.107 (27.2.2006)
+
+  -  testna verzija, ki pobriše 6000 za hotel sotelia
+  NEUPORABNA VERZIJA!!!
+  
+1.0.3.128 (26.3.2006)
+  
+  - eona 
+  - BBSM (manjakjo jeziki)
+  
+  
+1.0.4.140  (Startna za Delphi 7)
+
+  - VDA piçe 2 file-a (CNS support)
+  - com interface za PCTC TLEDVIGRAD (telefonija Adriatic - Opatija)
+
+1.0.4.142
+
+  - Popravek za BBSM Interface. Poveèan izhodni Buffer
+
+1.0.4.143 (26.8.2006)
+
+  - dodano mapiranje sob za VDAPayTV (VDAPayTVRoomMap.txt) in v ini bolean nastavitev (0 ali 1) MAPIRAJ VDA
+
+  Buildano z starim AsyncPro. Zato ni priporoèljivo uporabljat PCTC in BBSM interfaceov!!!
+
+1.0.4.144 (5.9.2006)
+
+  - fix POSE default na 0
+  - fix Branje VDAMap file-a 
+
+  Buildano z starim AsyncPro. Zato ni priporoèljivo uporabljat PCTC in BBSM interfaceov!!!
+  
+
+1.04.150 (22.9.2006)
+
+  - fix Ne piše porabe PayTV v Bazo
+  - Podpora za EclipsePayTV (beta)
+
+  Buildano z starim AsyncPro. Zato ni priporoèljivo uporabljat PCTC in BBSM interfaceov!!!
+
+1.04.151 (23.9.2006)
+
+  - Podpora za EclipsePayTV RS232 (vse razen Message)
+
+1.04.152 (30.9.2006)
+
+  - Popravek pri jezikih
+  - Zneski se prenašajo na 8 mestih 
+
+1.04.153 (3.10.2006)
+  
+  - VDA piše SETROOM.TXT namesto SETROOM1.TXT
+
+1.04.155 (15.11.2006)
+  - VDA podira zdaj PAYTV, INTERNET in PAYBAR (sifre v ini)
+  - Nastavljiva valuta za VDA (ini)
+  - SRB v CRO za VDA (ini)
+  - VDA piše priimek v obe polji (ini)
+
+1.04.156 (11.12.2006)
+  -VDA MEN skupna kontrola vpisa porabe
+  (še vedno stari AsyncPro)
+      
+1.04.157 (12.12.2006)
+  -zdaj kontrola mapiranja za VDADela
+  -nastavljiv map file za VDA
+  
+1.04.158 (12.12.2006)
+  -Boljše logiranje   
+  
+1.04.159 (12.12.2006)
+  -VDA zdaj bere float vrednosti. Regional settings kontrolira ali je "." ali ","
+  -Za VDA je dodan DIVIDER èe je veèji od niè se vredmost deli z njim. Za stare sisteme 100!  
+  
+1.04.160(12.12.2006)
+  - dodana kontrola kam piše log za VDA
+      VDA LOG FILE = '' - èe je prazno je default. Èe ne je trba vpisat pot in filename npr. \\VDASHARE\VDALog.txt
+  
+1.0.4.161 (20.12.2006)
+  -MEN PAyTV 30 in 53 dela isto. Vpsi v bazo
+  
+1.0.4.162 (20.12.2006)  
+   -53 locena ker ni isti format. Nekaj paè sklepal iz zapisa.  
+   
+1.0.4.165 (28.12.2006)
+   - Avtomatski preklop vodilne valute  
+   - TP AsyncPro 406 
+    
+1.0.4.166 (29.12.2006)
+   - Avtomatski preklop vodilne valute  tudi za caracas
+   
+1.0.4.167 (4.1.2007)
+   - Dodatno logiranje za POSE
+
+1.0.4.168 (5.1.2007)
+   - Dodatno logiranje za POSE
+   - Možnost da briše napaène obrate  
+   
+1.0.4.169 (15.1.2007)
+   - Odpravljena tezava da si pri veèih instancah RA med sabo odžirajo podatke iz telprij (problem ko teèe CARACAS in PayTV za isti obrat na razliènem RA)
+   
+1.0.4.170 (31.1.2007)
+   - Podpora za AHL (v 1.0.0 beta)
+   
+1.0.4.171 (5.2.2007)
+   - AHL kontrola zaraèunavanja preko ini
+   
+   
+1.0.4.172 (21.2.2007)
+   - Popravljeni SQL za CNS
+   
+1.0.4.173 (31.3.2007)
+   - CNS Igorjeve spremembe
+   
+1.0.4.174 (1.4.2007)
+   - CNS Popravil napako v SQL-u 
+   
+1.0.4.175 (10.4.2007)
+
+  - Eclipse dodan log level
+  
+1.0.4.176 (13.6.2007)
+  - PayTV kontrola èe naj briše za sabo
+  
+1.0.4.177 (18.6.2007)
+  - POSE dodatno logiranje
+  - ne pusti vpisat 2x isti raèun
+  
+1.0.4.178 (20.6.2007)
+  - POSE dodatno logiranje
+  - kontrola št raèuna odstranjena 
+  
+  
+1.0.4.179 (11.7.2007)
+  -Igor nekaj dodal pri CNS
+  
+1.0.4.180 (11.7.2007)
+  -fix dolzine za INFO record pri Eclipse
+  
+1.0.4.181 (19.7.2007)
+  -Drugaèno fiksiranje dolzine pri IFO recordu za Eclipse
+  
+1.0.4.182 (30.7.2007)
+  -VDA ne pošilja blokade ce je Prijavljen = Z
+  
+1.0.4.183 (1.8.2007)
+  -Telprij select vse razen PRIJAVLJEN = 'Z'
+  -MsgRead postavi na Z'
+  
+1.0.4.184 (8.8.2007)
+  -Igor porihtal SQL za PayTV in Telefonijo da vpisuje samo èe je bla stritev znotraj datuma ko je gost prijavljen.
+  -PayTV VDA zdaj pošilja zraven datum storitve. Ostale ne.
+
+
+1.0.4.185 (9.8.2007)
+  -Spremenjen Select iz TELPRIJ 
+  
+1.0.4.186 (13.8.2007)
+  -PayTV VDA blokada N bi zaj mogolo delat 
+  
+1.0.4.187 (15.10.2007)
+  -ECLIPSE kontrola dolzine za ITEM in BALANCE preko Ini
+  
+1.0.4.188 (18.11.2007)
+  -ECLIPSE Minibar
+
+1.0.4.189 (22.11.2007)
+  -CARACAS dodatno logiranje
+  
+1.0.4.190 (24.11.2007)
+  -CARACAS dodatno logiranje(se veè)
+  
+1.0.4.191 (26.11.2007)
+  -CARACAS dodatno logiranje(se veè)
+  -busy flag za prenos
+  -AHL Minibar
+  -AHL RoomStatus
+  
+1.0.4.192 (17.12.2007)
+  -ECLIPSE bere samo 3 znake in pobriše vse razen številk iz polja charge desc. pri POST
+
+1.0.4.193 (17.12.2007)
+  -ECLIPSE veè logiranja
+
+1.0.4.194 (10.11.2008)
+  -ECLIPSE MiniBar popravek
+  
+1.0.4.200 (17.02.2008) (NE UPORABLJAT KER ZAŠTEKA)
+  -POSE èe blagajna ne pošlje obrat.soba vzame za obrat prvega izmed naštetih obratov za pose
+  
+1.0.4.201 (17.02.2008) (NE UPORABLJAT KER ZAŠTEKA)
+  -popravljena funkcija DelAlExNum  ECLIPSE bi zdaj moral delat
+  
+1.0.4.202 (18.02.2008)
+  -Popravljeno da èe POSE ne pošlje obrat.soba aplikacija zablokira
+
+1.0.4.203 (21.02.2008) (NE UPORABLJAT KER ZAŠTEKA)
+  -Popravljeno da èe POSE ne pošlje obrat.soba aplikacija zablokira
+
+1.0.4.204 
+  -POSE fix
+  -Eclipse fix
+
+1.0.4.205
+  -ECLIPSE fix
+  
+1.0.4.206 (18.03.2008)
+  -Spremenjen admin GUI 
+  -ECLIPSE Housekeeping (beta)
+  -AHL send raw pod admin
+  
+1.0.4.207 (30.03.2008)
+  -Eclipse dodan loging 
+  
+  
+1.0.4.210 (16.04.2008)
+  -ECLIPSE vseskup èisto spremenjeno
+  
+1.0.4.211 (21.04.2008)
+  -Eclipse v1.1
+  -AHL MiniBar
+  -DellAllExNum spremenjen (dela OK in hitreje)
+ 
+ 
+1.0.4.213 (22.04.2008)
+  -ECLIPSE OK
+
+1.0.4.214 (8.5.2008)
+  -AHL OK
+  
+  
+1.0.4.215 (14.9.2008)
+  -Eclipse dodano bujenje
+  -Eclipse možnost kontrole ali grejo storitve na isto šifro ali pošlje PayTV šifro. 
+  -Eclipse dodan status sobe 3 (neuporabno)
+  
+1.0.4.216
+  -dev verzja  
+  
+
+1.0.4.217 (9.11.2008)
+  -POSE vpiše tudi negativni znesek
+  
+
+1.0.4.218
+  -dev verzija
+  
+1.0.4.219 (14.11.2008)
+  - Podprora za MSSql (dodal Igor)
+  - Možnost kontrole dolžine kode za Manibiar in Video servise preko ini. Èe ne veš kolko je dolzina vpisi 12 in èe bo sreèa bom sam razvozlal
+    novi ini kljuèi:
+      VIDEO SERVICE POST CODE LENGTH = 4
+      ROOM SERVICE POST CODE LENGTH = 8
+       
+1.0.4.220 (14.11.2008)
+  - V ini dodani kljuèi za šifre za storitve  
+     ;PayTV skupno
+     SIFRA GAME = 21
+     SIFRA VOD = 21
+     
+  - V ini odstranjeni kljuèi:
+    VIDEO SERVICE POST CODE LENGTH
+    ENA ŠIFRA ZA VSE STORITVE 
+
+1.0.4.222 (7.12.2008)
+  -ECLIPSE fix titula, jezik, Message
+  -POSE blokada dvojnega vpisa (kljuè v ini)
+  
+1.0.4.224 (ECLIPSE ne deluje vredu)
+  -ECLIPSE sporoèila (ne briši, AI), rušèina, vpisovanje bujenja
+  
+1.0.4.225 (22.12.2008)
+  - popravljen SQL za eclipse
+  
+1.0.4.226 (07.01.2009)
+  - POSE popravljena blokada dvojnega vpisa
+  
+1.0.4.227 (12.01.2009)
+  - Eclipse podpora za vnos okvar v sobi
+  
+1.0.4.228 (15.01.2009)
+  - Popravljen SQL za vpsi okvar v sobi v bazo
+  
+1.0.4.229 (19.01.2009)
+  - Eclipse HSKP pošilja VER ali ERR
+  - registrirana komanda VER
+  
+1.0.4.230 (20.01.2009)
+  - Dodan veèji delay pri vpisu okvare 
+  
+1.0.4.230 (20.01.2009)
+  - ECLIPSE Dodan še veèji delay (1001ms) pri vpisu okvare 1.0.4.230. 
+  - ECLIPSE Poveèn interval branja podatkov iz bufferja na 1200ms
+  
+1.0.4.232 (23.02.2009)
+  - ECLIPSE Popravljen vpis potrditev bujenja
+  
+1.0.4.233 (26.02.2009)
+  - EONA dodan SF pri synhronizaciji baze
+   
+   
+1.0.4.234 (9.03.2009)
+  - ECLIPSE blokada veèkratnega procesiranaj zapisa v inBuff
+  
+1.0.4.235 (9.04.2009)
+  - ECLIPSE dodana podpora za PayTV pavšalna storitev
+    v ini nov parameter SIFRA PyTV FLATRATE
+  - dodani unit ms za pošiljanje sporoèil v recepcijo (še ne deluje)
+  
+1.0.4.236 (23.04.2009)
+  -Spremenjena kombinacija tipk za debug mode v Shift+D in +
+  -TCP Recepcija novo v ini:
+     [TCP RECEPCIJA]
+     LOG LEVEL= 1
+     ADDRESS='127.0.0.1'
+     PORT= 4411
+     ID= 10
+     MESSAGE INTERVAL=5000
+     CONNECTION TIMEOUT=1000
+  
+  
+  

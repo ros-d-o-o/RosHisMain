@@ -1,0 +1,62 @@
+if exists (select * from sysobjects where id = object_id(N'[dbo].[POGODBA]') and OBJECTPROPERTY(id, N'IsUserTable') = 1)
+drop table [dbo].[POGODBA]
+GO
+
+CREATE TABLE [dbo].[POGODBA] (
+	[POGODBA_ID] [float] NOT NULL ,
+	[Pog_partner_id] [float] NULL ,
+	[Nar_partner_id] [float] NULL ,
+	[Dat_pogodba] [datetime] NULL ,
+	[Dat_velj_od] [datetime] NULL ,
+	[Dat_velj_do] [datetime] NULL ,
+	[Nac_obrac_pro] [varchar] (3) NULL,
+	[Zne_provizija1] [float] NULL ,
+	[Zne_provizija2] [float] NULL ,
+	[Kon_oseba] [varchar] (30) NULL,
+	[Status] [varchar] (1) NULL,
+	[Opombe] [varchar] (240) NULL
+) ON [PRIMARY]
+GO
+
+ALTER TABLE [dbo].[POGODBA] WITH NOCHECK ADD 
+	CONSTRAINT [PK_POGODBA] PRIMARY KEY  NONCLUSTERED 
+	(
+		[POGODBA_ID]
+	)  ON [PRIMARY] 
+GO
+
+ CREATE  UNIQUE  INDEX [IN00_POGODBA] ON [dbo].[POGODBA]([POGODBA_ID]) ON [PRIMARY]
+GO
+
+-------------------------------
+
+if exists (select * from sysobjects where id = object_id(N'[dbo].[AUTOINCPOG]') and OBJECTPROPERTY(id, N'IsUserTable') = 1)
+drop table [dbo].[AUTOINCPOG]
+GO
+
+CREATE TABLE [dbo].[AUTOINCPOG] (
+	[ZAPOREDNA_STEVILKA] [float] NOT NULL ,
+	[CENIK_AI] [float] NOT NULL ,
+	[GOST_ID] [float] NOT NULL ,
+	[PRIJAVA_ID] [float] NOT NULL ,
+	[RACUN_ID] [float] NOT NULL ,
+	[SES_CENIK_AI] [float] NOT NULL ,
+	[MENJLIST_ID] [float] NOT NULL ,
+	[BLAGDNEVNIK_ID] [float] NOT NULL ,
+	[TECAJNICA_ID] [float] NOT NULL ,
+	[OSEBA_ID] [float] NOT NULL ,
+	[PARTNER_ID] [float] NOT NULL ,
+	[TEMELJNICA_ID] [float] NOT NULL ,
+	[OBRAVNAVA_ID] [float] NOT NULL ,
+	[REZERVACIJA_ID] [float] NULL ,
+	[DOLOCILO_ID] [float] NULL ,
+	[MENJALNICA_ID] [float] NULL ,
+	[FAKTURA_ID] [float] NULL ,
+	[FAKTVR_AI] [float] NULL ,
+	[FAKTVRS_AI] [varchar] (1) NULL ,
+	[POGODBA_ID] [float] NULL 
+) ON [PRIMARY]
+GO
+
+ CREATE  UNIQUE  INDEX [IN00_AUTOINCPOG] ON [dbo].[AUTOINCPOG]([ZAPOREDNA_STEVILKA]) ON [PRIMARY]
+GO

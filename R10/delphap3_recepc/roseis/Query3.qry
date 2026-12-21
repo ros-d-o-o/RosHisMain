@@ -1,0 +1,30 @@
+Ver 2.0,QBE - Integra Visual Database Builder,0, 10, 1600, 1106,,,,,
+ , , - Distinct & Quote,,,,,
+    1, - Number of Tables,-1, -1, 808, 600, 800, 231,,,,
+R_PREGLED.DB,R_PREGLED,20, 10, 137, 151,,,,,
+    5, - Number of Columns,,,,,,
+DATUM,R_PREGLED,                   1,     , ,,,
+    2, - Number of Criteria,,,,,,
+< ('20.06.1997'),    6,,,,,,
+> ('11.06.1997'),    7,,,,,,
+TIP_PROSTOR,R_PREGLED,                   1,     , ,,,
+     , - Number of Criteria,,,,,,
+PROSTOR_ID,R_PREGLED,                   1,     , ,,,
+     , - Number of Criteria,,,,,,
+PROSTO,R_PREGLED,                   1,     , ,,,
+     , - Number of Criteria,,,,,,
+ZASEDENO,R_PREGLED,                   1,     , ,,,
+     , - Number of Criteria,,,,,,
+     , - Number of Joins,,,,,,
+
+"SELECT Statement"
+,,,,,,,
+SELECT	R_PREGLED."DATUM" , 
+	R_PREGLED."TIP_PROSTOR" , 
+	R_PREGLED."PROSTOR_ID" , 
+	R_PREGLED."PROSTO" , 
+	R_PREGLED."ZASEDENO"
+FROM	"R_PREGLED.DB" R_PREGLED
+WHERE	( R_PREGLED."DATUM" < ('20.06.1997') )
+		OR
+	( R_PREGLED."DATUM" > ('11.06.1997') ),,,,,,,

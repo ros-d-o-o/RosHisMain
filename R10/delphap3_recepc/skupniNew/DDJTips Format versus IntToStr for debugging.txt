@@ -1,0 +1,94 @@
+From: ZDJournals <zdtips@zdjournals.com>
+To: ddjtips@zdtips.com <ddjtips@zdtips.com>
+Subject: DDJTips Format versus IntToStr for debugging
+Date: 17. avgust 1998 20:54
+
+
+ZDTips brings you another Delphi Tip
+
+http://www.zdtips.com -- Your #1 source for software tips and techniques
+*******************************************************************
+
+Today's sponsor:
+ZD University
+
+Take computing classes online, at your convenience from, the
+comfort of your desktop computer. Enroll today: http://www.zdu.com
+*******************************************************************
+
+This week's Delphi Tip
+
+Format versus IntToStr for debugging
+
+If you're an ex-Visual Basic user like me, you probably used Format$ in a
+MsgBox to show variables when hunting down a bug. But in Delphi, the Format
+function acts so differently that most users resort to code like the
+following:
+
+     ShowMessage('Undocumented feature in ' + Application.EXEName + 
+          ' Variable now equal to ' + IntToStr(i_var));
+
+To use Format, you need to know which Format string to use. The Format
+strings look complicated, but you need only three of them for most
+purposes. (They act as placeholders for the variables in the square
+brackets that form the second parameter of the Format function.) The three
+strings are:
+
+     %d  --  a integer-type number
+     %n  --  a floating-point number
+     %s  --  for a string
+
+So, our example now looks like this:
+
+     ShowMessage(Format(
+          'Undocumented feature in %s. Variable is now equal to %d',
+          [Application.EXEName,i_var]))
+
+The results are the same as in the IntToStr example earlier--but the code
+is a lot cleaner, and easier to alter.
+
+Format's real power shows when you have a number of variables to display:
+
+     ShowMessage(Format('V1=%d and F2=%n in routine %s',[V1,F2,'UNIT2.PAS']));
+
+And, here's an EXE size tip that uses Format. To save using the large
+dialogs unit, use MessageBox rather than MessageDlg or ShowMessage:
+
+     Var sz:Array[0..255] of Char;
+     MessageBox(0,StrPCopy(sz,Format('V1=%d and F2=%n in routine %s',
+          [V1,F2,'UNIT2.PAS'])),'DEBUG',64);
+
+Once you start using Delphi's Format function, you'll rarely resort to
+IntToStr!
+
+From--Gordon Bamber, [gbamber@mistral.co.uk] - Maxim Training,
+[http://www.mistral.co.uk/gbamber/]
+
+For a free issue of the Delphi Developer's Journal, simply fill out the
+form at
+http://www.cobb.com/ddj/freevw79.htm
+*******************************************************************
+
+Got a great Delphi tip? If so, send E-mail to
+
+delphi_dev@cobb.com
+
+We'll print your name and your e-mail or Web address, along with the tip.
+*******************************************************************
+
+This weekly tip is delivered to you as a free service from ZDTips.  
+You can unsubscribe from this list, by sending E-mail to
+
+ listproc@zdtips.com 
+
+with the following line in the body of the message:
+
+ unsubscribe ddjtips
+*******************************************************************
+
+ZDTips (TM) is a trademark of Ziff-Davis Inc. Copyright © 1997 The Cobb
+Group, a division of Ziff-Davis Inc. The Cobb Group and The Cobb Group logo
+are trademarks of Ziff-Davis Inc. All rights reserved. Reproduction in
+whole or in part in any form or medium without express written permission
+of Ziff-Davis is prohibited.
+

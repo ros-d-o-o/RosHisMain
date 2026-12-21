@@ -1,0 +1,21 @@
+[PRI]
+111001 27.11.2012 13:20:18   P:372710 -GAZVODA ALOJZ=6 - ERR :Access violation at address 00B98F46 in module 'RecpMain.exe'. Read of address 00000030
+111001 01.06.2015 12:42:07   P:373519 -DNEVNI GOST=2 - ERR :General SQL error.
+686501 13.08.2015 12:19:30   P:121238 -GROSMAN MARTIN=2 - ERR :General SQL error.
+686501 13.08.2015 12:31:24   P:121238 -GROSMAN MARTIN=2 - ERR :General SQL error.
+686501 04.05.2016 9:18:00    P:121241 -ŠTENDLER DANICA=10 - ERR :Table does not exist.
+686501 23.11.2016 13:43:40   P:117552 -GRIŽON ARMANDO=21 - ERR :The message with Action 'http://ros.si/mh/FacilitySiReservation' cannot be processed at the receiver, due to a ContractFilter mismatch at the EndpointDispatcher. This may be because of either a contract mismatch (mismatched Actions between sender and receiver) or a binding/security mismatch between the sender and the receiver.  Check that sender and receiver have the same contract and the same binding (including security requirements, e.g. Message, Transport, None).
+[Microsoft][ODBC SQL Server Driver][SQL Server]Invalid object name 'CENIK_ODBITEK'.
+[Microsoft][ODBC SQL Server Driver][SQL Server]The conversion of a varchar data type to a datetime data type resulted in an
+out-of-range value.
+[Microsoft][ODBC SQL Server Driver][SQL Server]The statement has been terminated.
+[Microsoft][ODBC SQL Server Driver][SQL Server]The conversion of a varchar data type to a datetime data type resulted in an
+out-of-range value.
+[Microsoft][ODBC SQL Server Driver][SQL Server]The statement has been terminated.
+[Microsoft][ODBC SQL Server Driver][SQL Server]The conversion of a varchar data type to a datetime data type resulted in an
+out-of-range value.
+[Microsoft][ODBC SQL Server Driver][SQL Server]The statement has been terminated.
+[Microsoft][ODBC SQL Server Driver][SQL Server]The conversion of a varchar data type to a datetime data type resulted in an
+out-of-range value.
+[Microsoft][ODBC SQL Server Driver][SQL Server]The statement has been terminated.
+ORA-01502: index 'RCPS.IN00_GOST' or partition of such index is in unusable state

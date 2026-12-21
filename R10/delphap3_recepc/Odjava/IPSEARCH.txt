@@ -1,0 +1,9 @@
+  Dialog.wwKeyCombo1.PrimaryKeyName:='PLU';
+  Dialog.wwIncrementalSearch1.SearchField:='PLU';
+  Dialog.wwIncrementalSearch1.SetFocus;
+
+  with (Sender as TwwLookupDlg) do Begin
+    wwKeyCombo1.PrimaryKeyName:='PLU';
+    wwIncrementalSearch1.SearchField:='PLU';
+    wwIncrementalSearch1.SetFocus;
+  END;

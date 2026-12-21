@@ -1,0 +1,28 @@
+update cena prostora:
+---------------------
+
+update CENIK_SESTAV_VR set CENA = CENA + 127
+where ses_cenik_ai in 		
+(select SES_CENIK_AI from CENIK_SEST
+where CENIK_SEST.CENIK_AI in (select cenik_ai from cenik where vrsta_storitve=3 and obrat_id=1004044 and pogodba_id=999999)
+  and CENIK_SEST.VRSTA_STORITVE = 1)
+and VALUTA_ID = 705	
+
+
+
+
+update cene bivanj:
+-------------------
+
+update cenik_vr C set 
+  cena = (SELECT SUM(KOLICINA*CENA) Cena 
+          FROM CENIK_SEST,CENIK_SESTAV_VR
+          WHERE CENIK_SEST.SES_CENIK_AI=CENIK_SESTAV_VR.SES_CENIK_AI
+           AND CENIK_SEST.CENIK_AI = C.SES_CENIK_AI
+		   AND CENIK_SESTAV_VR.VALUTA_ID = C.VALUTA_ID)
+where ses_cenik_ai in 		
+(select cenik_ai from cenik where vrsta_storitve=3 and obrat_id=1004044 and pogodba_id=999999)	
+
+
+
+

@@ -1,0 +1,2 @@
+ALTER TABLE PLACILO ADD POPUST_ID number(7) null;
+

@@ -1,0 +1,69 @@
+Obrati :
+
+Tip=99 je obrat !
+
+1. Str_mesto_id = Unique !
+2. oce_str_mesto_id=obrat
+
+Kako doloèiti v okviru obrata, da bomo izbirali samo njegova
+stroškovna mesta ?
+oce_str_mesto_id=nekaj
+
+Kako izbirati med vsemi Strm - kako se odloèiti ?
+fizièna metoda : v obratih ne obstajajo strm od drugih obratov 
+ali
+parameter !!???? oce 
+
+na centrali uporabljamo vsa STRM v 
+
+Dilema : ali je 70 % ali vec SW vezanih na neki ini file ?
+==> ce je ni problema ! glede na mssql ,...
+
+Nova globalna spremenljivka : (Obrat, TekociObrat se ze uporablja)
+Property dmStrm.TempObrat : Integer; ce je 0 ==> prikazemo vsa strm
+ce ne pa odvisno od vrednosti (ki je oce_str_mesto_id)
+
+
+domen :
+
+- kombiniran kljuè ==> kako postopek iskanja v frmosnova ??
+- LIB autoinc : ki kreira sql tabelo namesto sekvence 
+- LIB FormaSQLDate, FormatSQLDateTime
+
+
+client.ChangeCount 
+client.CanModify
+
+function UndoLastChange(FollowChange: Boolean): Boolean;
+
+type TIndexOptions = set of (ixPrimary, ixUnique, ixDescending, ixCaseInsensitive, ixExpression);
+
+procedure AddIndex(const Name, Fields: string; Options: TIndexOptions);
+
+
+30.08.1998
+
+potni nalogi :
+	- kilometrina dodajanje ? dialog ???
+	- datum izpisa ?
+
+stanje blagajne :
+- obracun = napacno / preracun = pravilno ???
+
+Opozorilo :
+fakturiranje : nadaljna prodaja : se ne spremeni default nacin obracuna v vrsticah !
+
+Marjan :
+
+Preveri ApplyUpdates(0)  ce je kaj naredil ==> refresh,...
+
+Suzana :
+
+Dokumentacija za blagajno(zakonska podlaga) - Zdenka, Terme Maribor
+
+
+
+
+
+
+

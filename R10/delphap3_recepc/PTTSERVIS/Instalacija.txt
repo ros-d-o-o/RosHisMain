@@ -1,0 +1,9 @@
+1. mapo Pttservis skopiraj na C:
+2. spremeni datoteko pttservis.ini 
+ - datoteka: datoteka, ki jo naj servis zažene; 
+ - ime: ime datoteke z konènico (primer ptt.exe)
+ - ime_servisa: željeno ime servisa brez presledkov 
+3. zaženi install.bat
+4. zaženi servis iz services.msc ali pa iz cmd (net start željeno ime servisa)
+
+

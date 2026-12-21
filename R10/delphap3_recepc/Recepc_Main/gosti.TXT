@@ -1,0 +1,48 @@
+                                                                                                               Stran: 1
+                                               STATISTIKA GOSTOV
+     Ime gosta                     Naslov                        Pošta Naziv pošte              Država Spol Datum rojstva
+     BARAGA BARBARA                MAROLTOVA ULICA 9             1000  LJUBLJANA                SI     Z    30.04.1958
+     BARAGA BOGOMIR                ULICA EMILIA  DRIOLIA 011     6310  IZOLA - ISOLA            SI     M    01.11.1935
+     BARAGA GORDANA                                                    UL. EMILIA DRIOLIA 011   SI     Z    29.09.1938
+     BENIGAR BOGOMIL               SMLEDNIŠKA CESTA 018                KRANJ                    SI     M    10.03.1946
+     BENIGAR ZDENKA                SMLEDNIŠKA CESTA 018                KRANJ                    SI     Z    27.10.1953
+     BUTINAR BORIS                 LIMINJANSKA 012                     LUCIJA                   SI     M    28.12.1952
+     DAKIÆ MILOŠ                   KOVAÈIÈEVA 020                6000  KOPER - CAPODISTRIA      SI     M    02.10.1937
+     HABJAN VITO                   SLAMNIKARSKA 018              1230  DOMŽALE                  SI     M    02.03.1947
+     HABJAN-SICHERL JELKA          SLAMNIKARSKA 018              1230  DOMŽALE                  SI     Z    22.01.1950
+     HUNJET FRANÈIŠKA              AVÈINOVA 006                  1000  LJUBLJANA                SI     Z    07.04.1947
+     JERKO STANISLAV               KMEÈKA 26                     1000  LJUBLJANA                SI     M    28.04.1937
+     JEROVŠEK DRAGO                LACKOVA 041 A                 2000  MARIBOR                  SI     M    14.07.1958
+     JEROVŠEK SONJA                LACKOVA 041 A                 2000  MARIBOR                  SI     Z    01.10.1960
+     JOVANOVIÆ DAJANA              POLJE CESTA XII 004           1000  LJUBLJANA                SI     Z    30.03.1970
+     KAŠNAR TOMISLAV               POKLUKARJEVA 022              1000  LJUBLJANA                SI     M    16.12.1956
+     KORBAR LADINA MARIJA          UMEKOVA 22                    1230  DOMŽALE                  SI     Z    24.04.1946
+     KOS BOGDAN                    RODINE 056                    4274  ŽIROVNICA                SI     M    11.04.1958
+     MILOSTNIK SANJA               GLINŠKOVA PLOŠÈAD 016         1000  LJUBLJANA                SI     Z    04.02.1959
+     OSRAJNIK BOJAN                ADAMIÈEVA 003                 6333  PIRAN                    SI     M    20.04.1959
+     PLIMEN ANDREJA                REGENTOVA 001                       ANKARAN                  SI     Z    15.07.1968
+     POROBIÆ FARUK                 ŽAUCERJEVA 016                1000  LJUBLJANA                SI     M    12.11.1948
+     PRIMOŽIÈ ROMAN                KOVAÈIÈEVA 026                6000  KOPER - CAPODISTRIA      SI     M    01.10.1940
+     RAPE ANDREJ                   HACQUETOVA 008                1000  LJUBLJANA                SI     M    09.12.1947
+     RJAZANCEV BORIS               CESTA MARŠALA TITA 084                                       SI     M    26.05.1951
+     ROŠKARIÈ DANIJELA             SPODNJI GASTERAJ 28           2230  LENART V SLOV. GORICAH   SI     Z    19.12.1980
+     ROŠKARIÈ MILAN                SPODNJI GASTERAJ 28           2230  LENART V SLOV. GORICAH   SI     M    11.07.1956
+     SALOBIR DALIBOR               ZUPANOVA 007                        MENGEŠ                   SI     M    02.07.1948
+     SALOBIR JANINA                ZUPANOVA 007                        MENGEŠ                   SI     Z    25.12.1949
+     SITAR IVO                     VRHPOLJE PRI KAMNIKU 224            KAMNIK                   SI     M    17.11.1967
+     SMOLNIKAR  ANTON              VEGOVA 004                    1240  KAMNIK                   SI     M    22.09.1949
+     SONC  MATJAŽ                  KOLIÈEVO 31                   1230  DOMŽALE                  SI     M    05.02.1955
+     SONC MONIKA                   KOLIÈEVO 31                   1230  DOMŽALE                  SI     Z    30.05.1957
+     SPLICHAL URŠKA                UL. SLAVKA GRUMA 082          8000  NOVO MESTO               SI     Z    10.02.1973
+     VALENTIN BOGDAN               PODVOZNA CESTA 018                  LUCIJA                   SI     M    15.03.1951
+     ŠENK ANTON                    DOLENJI LAZI 007              1310  RIBNICA                  SI     M    01.12.1952
+     ŠENK VERICA                   DOLENJSKI LAZI 007            1310  RIBNICA                  SI     Z    20.11.1954
+     ŠPAREMBLEK SILVANA            SPODNJE ŠKOFIJE 052           6000  KOPER - CAPODISTRIA      SI     Z    27.02.1964
+                                                                                             Tiskano 07.12.2000 9:05:43
+                                                                                                               Stran: 2
+                                               STATISTIKA GOSTOV
+     Ime gosta                     Naslov                        Pošta Naziv pošte              Država Spol Datum rojstva
+     ŠULER ALENÈICA                POD JEŽAMI 008                1000  LJUBLJANA                SI     Z    10.12.1934
+     ŠULER ROMAN KASI              DALMATINOVA 010               1000  LJUBLJANA                SI     M    11.11.1941
+     ŽLOGAR KARMEN                 VRTNA 008                           IZOLA                    SI     Z    15.01.1972
+                                                                                             Tiskano 07.12.2000 9:05:43

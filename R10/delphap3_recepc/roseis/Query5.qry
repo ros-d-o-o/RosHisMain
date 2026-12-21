@@ -1,0 +1,22 @@
+Ver 2.0,QBE - Integra Visual Database Builder,0, 10, 1600, 1106,,,,,
+ , , - Distinct & Quote,,,,,
+    1, - Number of Tables,-1, -1, 585, 445, 577, 194,,,,
+SINT_PLACILA.db,SINT_PLACILA,20, 10, 137, 182,,,,,
+    4, - Number of Columns,,,,,,
+DATUM,SINT_PLACILA,                   1,     , ,,,
+     , - Number of Criteria,,,,,,
+TIP_PLACILO_ID,SINT_PLACILA,                   1,     , ,,,
+     , - Number of Criteria,,,,,,
+ZNESEK,SINT_PLACILA,                   1,     , ,,,
+     , - Number of Criteria,,,,,,
+NETO_ZNESEK,SINT_PLACILA,                   1,     , ,,,
+     , - Number of Criteria,,,,,,
+     , - Number of Joins,,,,,,
+
+"SELECT Statement"
+,,,,,,,
+SELECT	SINT_PLACILA."DATUM" , 
+	SINT_PLACILA."TIP_PLACILO_ID" , 
+	SINT_PLACILA."ZNESEK" , 
+	SINT_PLACILA."NETO_ZNESEK"
+FROM	"SINT_PLACILA.db" SINT_PLACILA,,,,,,,
