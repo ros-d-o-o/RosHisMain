@@ -93,11 +93,11 @@
     <PropertyGroup Condition="'$(Cfg_1_Win32)'!=''">
         <DCC_UnitSearchPath>C:\r10\delphap3_recepc\Soap;C:\r10\QR6\src;C:\DelphiComponents\HTMLComponent50\Source;C:\DelphiComponents\HTMLComponent50\Source\editor;C:\DelphiComponents\HTMLComponent50\Source\reports;C:\Prenos\Devexpress_VCL_v20.2.6_Full_Source_D11_Alexandria_dxAutoInstaller_2.3.4\Devexpress VCL v20.2.6 Full Source+D11 Alexandria+dxAutoInstaller 2.3.4\Library\RS28;C:\Prenos\Devexpress_VCL_v20.2.6_Full_Source_D11_Alexandria_dxAutoInstaller_2.3.4\Devexpress VCL v20.2.6 Full Source+D11 Alexandria+dxAutoInstaller 2.3.4\Library\Sources;c:\unicode_utils_3_0_d2007\Utilities\sources;c:\R10\delphap3_recepc\recp_skupni;c:\R10\delphap3_recepc\KartPrij;c:\R10\delphap3_recepc\Obracun;c:\R10\delphap3_recepc\Telefon;c:\R10\delphap3_recepc\lib;c:\R10\delphap3_recepc\skupni;c:\R10\delphap3_recepc\Opombe;c:\R10\delphap3_recepc\recepcija;c:\R10\delphap3_recepc\prijava;c:\R10\delphap3_recepc\IskanjeGostov;c:\R10\delphap3_recepc\roseis;c:\R10\delphap3_recepc\Odjava;c:\R10\delphap3_recepc\Recepc_Main;c:\R10\delphap3_recepc\rec_liste;C:\r10\delphap3_recepc\SixPay;c:\FWINDOW;c:\barcodestudio_standard\Source;C:\DelphiComponents\HtmlViewer11.10\source;C:\DelphiComponents\Htm2Pdf;C:\DelphiComponents\SynPDF</DCC_UnitSearchPath>
         <VerInfo_Locale>1033</VerInfo_Locale>
-        <VerInfo_Keys>CompanyName=;FileVersion=1.0.0.51;InternalName=;LegalCopyright=;LegalTrademarks=;OriginalFilename=;ProductVersion=1.0.0.0;Comments=;ProgramID=com.embarcadero.$(MSBuildProjectName);FileDescription=$(MSBuildProjectName);ProductName=$(MSBuildProjectName)</VerInfo_Keys>
+        <VerInfo_Keys>CompanyName=;FileVersion=1.0.0.52;InternalName=;LegalCopyright=;LegalTrademarks=;OriginalFilename=;ProductVersion=1.0.0.0;Comments=;ProgramID=com.embarcadero.$(MSBuildProjectName);FileDescription=$(MSBuildProjectName);ProductName=$(MSBuildProjectName)</VerInfo_Keys>
         <DCC_ExeOutput>c:\R10\BUILD\x86\release\</DCC_ExeOutput>
         <Debugger_RunParams>IniRCPS.ini</Debugger_RunParams>
         <AppDPIAwarenessMode>PerMonitor</AppDPIAwarenessMode>
-        <VerInfo_Build>51</VerInfo_Build>
+        <VerInfo_Build>52</VerInfo_Build>
         <VerInfo_AutoIncVersion>true</VerInfo_AutoIncVersion>
     </PropertyGroup>
     <PropertyGroup Condition="'$(Cfg_2)'!=''">

@@ -648,7 +648,9 @@ type
   private
     FCellData: array of array of TPodatkiCelice;
     FEmptyCelica: TPodatkiCelice;
+    FRowPosebni: array of Boolean;
     procedure EnsureCellDataSize;
+    function IsRowPosebni(Row: Integer): Boolean; inline;
     function GetPodatkiCelice(Col, Row: Integer): TPodatkiCelice; inline;
     procedure SetPodatkiCelice(Col, Row: Integer; const Naz: string; Stat, B, P, R, D: Integer; const S, Z: string; X1, X2, Y1, Y2: Integer);
 
@@ -1144,7 +1146,7 @@ procedure TdlgPlahta.cbObratChange(Sender: TObject);
 begin
   try
     Globals.TekociObrat := SifraObrataIzPozicije(cbObrat.ItemIndex);
-    if btnNovi.Visible then
+    if btnNovi.Visible and (dmOdjava <> nil) then
       dmOdjava.TekociObrat := SifraObrataIzPozicije(cbObrat.ItemIndex);
     dmListe.TekociObrat := SifraObrataIzPozicije(cbObrat.ItemIndex);
     RecpGlob.TekociObrat := SifraObrataIzPozicije(cbObrat.ItemIndex);
@@ -1180,6 +1182,8 @@ begin
 
     PostaviPlahto(true);
   except
+    on E: Exception do
+      MessageDlg(E.Message, mtError, [mbOk], 0);
   end;
 end;
 
@@ -1289,6 +1293,11 @@ begin
   end;
 end;
 
+function TdlgPlahta.IsRowPosebni(Row: Integer): Boolean;
+begin
+  Result := (Row >= 0) and (Row < Length(FRowPosebni)) and FRowPosebni[Row];
+end;
+
 function TdlgPlahta.GetPodatkiCelice(Col, Row: Integer): TPodatkiCelice;
 begin
   if (Col >= 0) and (Col < Length(FCellData)) and
@@ -1304,6 +1313,7 @@ begin
   if (Col < 0) or (Row < 0) then Exit;
   if (Col >= Length(FCellData)) or (Row >= Length(FCellData[Col])) then
     EnsureCellDataSize;
+  if (Col >= Length(FCellData)) or (Row >= Length(FCellData[Col])) then Exit;
 
   if (Stat = 0) and (Naz = '') and (B = 0) and (P = 0) and (R = 0) and (D = 0) then
   begin
@@ -1327,19 +1337,8 @@ begin
   else
     mreza.DefaultRowHeight := 17;  }
 
-  if PlahtaMreza_prm OR (Oblika_kred=2) then begin
-    Mreza.RowHeights[0]:=38;
-//     Mreza.RowHeights[0]:=29;
-    Mreza.RowHeights[1]:=17;
-    Mreza.RowHeights[2]:=17;
-
-    Mreza.DefaultColWidth := Mreza.DefaultColWidth;
-    Mreza.ColWidths[0] := Col_0_Width;
-    {if PlahtaOznakaTip_prm > 0 then
-      Mreza.ColWidths[0] := 95
-    else
-      Mreza.ColWidths[0] := 64;}
-  end;
+  DragPodatki := nil;
+  Dragging := False;
 
   for x := 0 to High(FCellData) do
     for y := 0 to High(FCellData[x]) do
@@ -1349,6 +1348,7 @@ begin
         FCellData[x, y] := nil;
       end;
   SetLength(FCellData, 0);
+  SetLength(FRowPosebni, 0);
 
   OldRows := mreza.RowCount;
   OldCols := mreza.ColCount;
@@ -1366,6 +1366,32 @@ begin
     mreza.FixedRows := OldFixedRows;
   if (OldFixedCols > 0) and (OldFixedCols < mreza.ColCount) then
     mreza.FixedCols := OldFixedCols;
+
+  for y := 0 to mreza.RowCount - 1 do begin
+    if mreza.Cells[0, y] <> '' then
+      mreza.Cells[0, y] := '';
+    if mreza.Objects[0, y] <> nil then
+      mreza.Objects[0, y] := nil;
+  end;
+  for x := 1 to mreza.ColCount - 1 do
+    for y := 0 to mreza.RowCount - 1 do begin
+      if mreza.Cells[x, y] <> '' then
+        mreza.Cells[x, y] := '';
+      if (y < FixRow) and (mreza.Objects[x, y] <> nil) then
+        mreza.Objects[x, y] := nil;
+    end;
+
+  if PlahtaMreza_prm OR (Oblika_kred=2) then begin
+    if mreza.RowCount > 0 then
+      Mreza.RowHeights[0]:=38;
+    if mreza.RowCount > 1 then
+      Mreza.RowHeights[1]:=17;
+    if mreza.RowCount > 2 then
+      Mreza.RowHeights[2]:=17;
+
+    Mreza.DefaultColWidth := Mreza.DefaultColWidth;
+    Mreza.ColWidths[0] := Col_0_Width;
+  end;
 end;
 
 procedure TdlgPlahta.PostaviStProsto;
@@ -1765,7 +1791,7 @@ begin
     for y := FixRow to mreza.rowcount - 1 do begin
       RowValid[y] := (mreza.objects[0, y] <> TObject(0)) and
                      ((not cbPosebni.Checked) or
-                      (cbPosebni.Checked and (Pos('/', mreza.cells[0, y]) <= Cifre_TP + 1)));
+                      (cbPosebni.Checked and (not IsRowPosebni(y))));
       RowCountKapac[y] := RowValid[y] and
                           (not ((mreza.cells[0, y] = '') and (Integer(mreza.Objects[0, y]) mod 100000 = 999)));
     end;
@@ -1836,7 +1862,7 @@ procedure TdlgPlahta.PostaviMrezo;
   procedure PostaviY_koordinato;
   var
     Y,TekocaKat,TekociTip,TekoceNadstropje: Integer;
-    Stavek,Tip,Soba : string;
+    Stavek,Tip,Soba,TekociRajon,lRajon : string;
   begin
     sqlSobe.Close;
 
@@ -1901,7 +1927,7 @@ select PROSTOR.TIP_PROSTOR_ID,
 order by coalesce(TIP_PROSTOR_SORT.SORT_ID,TIP_PROSTOR.SORT_ID)--,PROSTOR.RAJON,PROSTOR.PROSTOR_ID                    }
 
       Stavek := 'select PROSTOR.TIP_PROSTOR_ID,PROSTOR.PROSTOR_ID,PROSTOR.STATUS_PROSTOR,'+
-                       'PROSTOR.NADSTROPJE,PROSTOR.OZNAKA,PROSTOR.OZNAKA_PLAHTA,PROSTOR.OPIS_LEGE,PROSTOR.OPREMA, TIP_PROSTOR.KATEGORIJA_ID, TIP_PROSTOR.NAZIV, '+
+                       'PROSTOR.NADSTROPJE,PROSTOR.OZNAKA,PROSTOR.OZNAKA_PLAHTA,PROSTOR.OPIS_LEGE,PROSTOR.OPREMA,PROSTOR.RAJON, TIP_PROSTOR.KATEGORIJA_ID, TIP_PROSTOR.NAZIV, '+
                        'coalesce(TIP_PROSTOR_SORT.SORT_ID,TIP_PROSTOR.SORT_ID) as SORT_ID, TIP_PROSTOR.VRSTA_PROSTORA '+
                   'from PROSTOR '+
                        'inner join TIP_PROSTOR on TIP_PROSTOR.VRSTA_PROSTORA = PROSTOR.VRSTA_PROSTORA '+
@@ -1921,9 +1947,9 @@ order by coalesce(TIP_PROSTOR_SORT.SORT_ID,TIP_PROSTOR.SORT_ID)--,PROSTOR.RAJON,
           Stavek := Stavek + 'order by PROSTOR.PROSTOR_ID'
         else if rgSort.ItemIndex = 2 then begin
           if Tip_prostor_sort_prm then
-            Stavek := Stavek + 'order by by TIP_PROSTOR.KATEGORIJA_ID,coalesce(TIP_PROSTOR_SORT.SORT_ID,TIP_PROSTOR.SORT_ID),PROSTOR.RAJON,PROSTOR.PROSTOR_ID'
+            Stavek := Stavek + 'order by TIP_PROSTOR.KATEGORIJA_ID,coalesce(TIP_PROSTOR_SORT.SORT_ID,TIP_PROSTOR.SORT_ID),PROSTOR.RAJON,PROSTOR.PROSTOR_ID'
           else
-            Stavek := Stavek + 'order by by TIP_PROSTOR.KATEGORIJA_ID,PROSTOR.TIP_PROSTOR_ID,PROSTOR.RAJON,PROSTOR.PROSTOR_ID';
+            Stavek := Stavek + 'order by TIP_PROSTOR.KATEGORIJA_ID,PROSTOR.TIP_PROSTOR_ID,PROSTOR.RAJON,PROSTOR.PROSTOR_ID';
         end
         else begin
           if Tip_prostor_sort_prm then
@@ -1966,6 +1992,9 @@ order by coalesce(TIP_PROSTOR_SORT.SORT_ID,TIP_PROSTOR.SORT_ID)--,PROSTOR.RAJON,
     TekocaKat := sqlSobeKATEGORIJA_ID.AsInteger;
     TekociTip := sqlSobeTIP_PROSTOR_ID.AsInteger;
     TekoceNadstropje := sqlSobeNADSTROPJE.AsInteger;
+    TekociRajon := '';
+    if sqlSobe.FindField('RAJON') <> nil then
+      TekociRajon := sqlSobe.FieldByName('RAJON').AsString;
 
     while not(sqlSobe.EOF) do begin
 
@@ -1975,11 +2004,21 @@ order by coalesce(TIP_PROSTOR_SORT.SORT_ID,TIP_PROSTOR.SORT_ID)--,PROSTOR.RAJON,
           TekocaKat := sqlSobeKATEGORIJA_ID.AsInteger;
         end;
       end
-      else if PoKategorijah=0 then begin
+      else if PoKategorijah in [0, 1] then begin
         if rgSort.ItemIndex = 0 then begin
           if TekoceNadstropje <> sqlSobeNADSTROPJE.AsInteger then begin
             Y := Y + 1;
             TekoceNadstropje := sqlSobeNADSTROPJE.AsInteger;
+          end;
+        end
+        else if rgSort.ItemIndex = 2 then begin
+          lRajon := '';
+          if sqlSobe.FindField('RAJON') <> nil then
+            lRajon := sqlSobe.FieldByName('RAJON').AsString;
+          if (TekociTip <> sqlSobeTIP_PROSTOR_ID.AsInteger) or (TekociRajon <> lRajon) then begin
+            Y := Y + 1;
+            TekociTip := sqlSobeTIP_PROSTOR_ID.AsInteger;
+            TekociRajon := lRajon;
           end;
         end
         else if rgSort.ItemIndex <> 3 then begin
@@ -2024,11 +2063,18 @@ order by coalesce(TIP_PROSTOR_SORT.SORT_ID,TIP_PROSTOR.SORT_ID)--,PROSTOR.RAJON,
       mreza.objects[0,Y]:=TObject(Integer(sqlSobe['TIP_PROSTOR_ID'] * 100000 + sqlSobe['PROSTOR_ID']));
 //      mreza.objects[0,Y]:=TObject(Integer(sqlSobe['PROSTOR_ID']));
 
+      if Y >= Length(FRowPosebni) then
+        SetLength(FRowPosebni, Y + 64);
+      FRowPosebni[Y] := sqlSobeVRSTA_PROSTORA.AsInteger <> 0;
+
       Y := Y + 1;
 
       sqlSobe.next;
     end;
 
+    if Y <= FixRow then
+      Y := FixRow + 1;
+    SetLength(FRowPosebni, Y);
     mreza.rowcount:=Y;
 
     sqlsobe.Close;
@@ -2045,8 +2091,8 @@ order by coalesce(TIP_PROSTOR_SORT.SORT_ID,TIP_PROSTOR.SORT_ID)--,PROSTOR.RAJON,
 
   procedure PostaviY_koordinato_Lezi;
   var
-    I,Y,TekociTip,TekoceNadstropje: Integer;
-    Stavek,Tip,Soba : string;
+    I,Y,TekocaKat,TekociTip,TekoceNadstropje: Integer;
+    Stavek,Tip,Soba,TekociRajon,lRajon : string;
   begin
     sqlSobe.Close;
 
@@ -2055,7 +2101,7 @@ order by coalesce(TIP_PROSTOR_SORT.SORT_ID,TIP_PROSTOR.SORT_ID)--,PROSTOR.RAJON,
                 'from ( '+
                 'select PROSTOR.TIP_PROSTOR_ID,PROSTOR.PROSTOR_ID,'+
                        Stevilo_Lezisc_str+' as STATUS_PROSTOR,PROSTOR.OPIS_LEGE,PROSTOR.OPREMA,'+
-                       'PROSTOR.NADSTROPJE,PROSTOR.OZNAKA,PROSTOR.OZNAKA_PLAHTA, TIP_PROSTOR.KATEGORIJA_ID, TIP_PROSTOR.NAZIV, TIP_PROSTOR.SORT_ID, TIP_PROSTOR.VRSTA_PROSTORA '+
+                       'PROSTOR.NADSTROPJE,PROSTOR.OZNAKA,PROSTOR.OZNAKA_PLAHTA,PROSTOR.RAJON, TIP_PROSTOR.KATEGORIJA_ID, TIP_PROSTOR.NAZIV, TIP_PROSTOR.SORT_ID, TIP_PROSTOR.VRSTA_PROSTORA '+
                   'from PROSTOR,TIP_PROSTOR '+
                  'where (TIP_PROSTOR.KATEGORIJA_ID = :Kat OR 0 = :Kat) '+
                   ' and PROSTOR.TIP_PROSTOR_ID=TIP_PROSTOR.TIP_PROSTOR_ID '+
@@ -2087,7 +2133,7 @@ order by coalesce(TIP_PROSTOR_SORT.SORT_ID,TIP_PROSTOR.SORT_ID)--,PROSTOR.RAJON,
     else begin
       Stavek := 'select PROSTOR.TIP_PROSTOR_ID,PROSTOR.PROSTOR_ID,'+
                        Stevilo_Lezisc_str+' as STATUS_PROSTOR,PROSTOR.OPIS_LEGE,PROSTOR.OPREMA,'+
-                       'PROSTOR.NADSTROPJE,PROSTOR.OZNAKA,PROSTOR.OZNAKA_PLAHTA, TIP_PROSTOR.KATEGORIJA_ID, TIP_PROSTOR.NAZIV,'+
+                       'PROSTOR.NADSTROPJE,PROSTOR.OZNAKA,PROSTOR.OZNAKA_PLAHTA,PROSTOR.RAJON, TIP_PROSTOR.KATEGORIJA_ID, TIP_PROSTOR.NAZIV,'+
                        'coalesce(TIP_PROSTOR_SORT.SORT_ID,TIP_PROSTOR.SORT_ID) as SORT_ID, TIP_PROSTOR.VRSTA_PROSTORA '+
                   'from PROSTOR '+
                        'inner join TIP_PROSTOR on TIP_PROSTOR.VRSTA_PROSTORA = PROSTOR.VRSTA_PROSTORA '+
@@ -2123,21 +2169,43 @@ order by coalesce(TIP_PROSTOR_SORT.SORT_ID,TIP_PROSTOR.SORT_ID)--,PROSTOR.RAJON,
 
     Y := FixRow;
 
+    TekocaKat := sqlSobeKATEGORIJA_ID.AsInteger;
     TekociTip := sqlSobeTIP_PROSTOR_ID.AsInteger;
     TekoceNadstropje := sqlSobeNADSTROPJE.AsInteger;
+    TekociRajon := '';
+    if sqlSobe.FindField('RAJON') <> nil then
+      TekociRajon := sqlSobe.FieldByName('RAJON').AsString;
 
     while not(sqlSobe.EOF) do begin
 
-      if rgSort.ItemIndex = 0 then begin
-        if TekoceNadstropje <> sqlSobeNADSTROPJE.AsInteger then begin
+      if PoKategorijah=2 then begin
+        if TekocaKat <> sqlSobeKATEGORIJA_ID.AsInteger then begin
           Y := Y + 1;
-          TekoceNadstropje := sqlSobeNADSTROPJE.AsInteger;
+          TekocaKat := sqlSobeKATEGORIJA_ID.AsInteger;
         end;
       end
-      else begin
-        if TekociTip <> sqlSobeTIP_PROSTOR_ID.AsInteger then begin
-          Y := Y + 1;
-          TekociTip := sqlSobeTIP_PROSTOR_ID.AsInteger;
+      else if PoKategorijah in [0, 1] then begin
+        if rgSort.ItemIndex = 0 then begin
+          if TekoceNadstropje <> sqlSobeNADSTROPJE.AsInteger then begin
+            Y := Y + 1;
+            TekoceNadstropje := sqlSobeNADSTROPJE.AsInteger;
+          end;
+        end
+        else if rgSort.ItemIndex = 2 then begin
+          lRajon := '';
+          if sqlSobe.FindField('RAJON') <> nil then
+            lRajon := sqlSobe.FieldByName('RAJON').AsString;
+          if (TekociTip <> sqlSobeTIP_PROSTOR_ID.AsInteger) or (TekociRajon <> lRajon) then begin
+            Y := Y + 1;
+            TekociTip := sqlSobeTIP_PROSTOR_ID.AsInteger;
+            TekociRajon := lRajon;
+          end;
+        end
+        else if rgSort.ItemIndex <> 3 then begin
+          if TekociTip <> sqlSobeTIP_PROSTOR_ID.AsInteger then begin
+            Y := Y + 1;
+            TekociTip := sqlSobeTIP_PROSTOR_ID.AsInteger;
+          end;
         end;
       end;
 
@@ -2202,6 +2270,8 @@ order by coalesce(TIP_PROSTOR_SORT.SORT_ID,TIP_PROSTOR.SORT_ID)--,PROSTOR.RAJON,
       sqlSobe.next;
     end;
 
+    if Y <= FixRow then
+      Y := FixRow + 1;
     mreza.rowcount:=Y;
 
     sqlsobe.Close;
@@ -2376,6 +2446,10 @@ begin { PostaviPlahto }
       StatusBar.Update;
     end;
 
+    if not btnSortRez.Enabled then begin
+      btnSortRez.Down := false;
+      GorDol := true;
+    end;
     btnSortRez.Enabled := true;
     if (Oblika_kred <> 2) AND (rgSort.ItemIndex = 3) AND (not cbLezisca.Checked) then begin
       btnSortRez.Down := true;
@@ -2925,16 +2999,17 @@ var
       Dni := Trunc(D_do) - Trunc(D_od);
 
       PoisciKoordinate(D_od,Cur_prostor, X,Y);
+      if (X <= 0) or (Y <= 0) then Exit;
 
       OK := false;
       PrviVpis := true;
       Vpis := false;
 
-      while LizisceNiProsto AND
+      while (Y < mreza.rowcount) AND LizisceNiProsto AND
             (Integer(mreza.Objects[0,Y]) mod 100000 = Cur_prostor) do
         Inc(Y);
 
-      if (Integer(mreza.Objects[0,Y]) mod 100000 <> Cur_prostor) then
+      if (Y >= mreza.rowcount) OR (Integer(mreza.Objects[0,Y]) mod 100000 <> Cur_prostor) then
         Dec(Y);
 
       OK := false;
@@ -2943,6 +3018,7 @@ var
 
       Yy := Y;  Iy := 0;
       while (Cur_zaseda<>'D') AND
+            (Y+Iy+1 < mreza.rowcount) AND
             (Integer(mreza.Objects[0,Y+Iy+1]) = Integer(mreza.Objects[0,Y])) do
         Inc(Iy);
 
@@ -3084,16 +3160,17 @@ var
       Dni := Trunc(D_do) - Trunc(D_od);
 
       PoisciKoordinate(D_od,sqlPrijavePROSTOR_ID.AsInteger, X,Y);
+      if (X <= 0) or (Y <= 0) then Exit;
 
       OK := false;
       PrviVpis := true;
       Vpis := false;
 
-      while LizisceNiProsto AND
+      while (Y < mreza.rowcount) AND LizisceNiProsto AND
             (Integer(mreza.Objects[0,Y]) mod 100000 = sqlPrijavePROSTOR_ID.AsInteger) do
         Inc(Y);
 
-      if (Integer(mreza.Objects[0,Y]) mod 100000 <> sqlPrijavePROSTOR_ID.AsInteger) then
+      if (Y >= mreza.rowcount) OR (Integer(mreza.Objects[0,Y]) mod 100000 <> sqlPrijavePROSTOR_ID.AsInteger) then
         Dec(Y);
 
       OK := false;
@@ -3102,6 +3179,7 @@ var
 
       Yy := Y;  Iy := 0;
       while (sqlPrijaveALI_ZASEDA_LEZ.AsString<>'D') AND
+            (Y+Iy+1 < mreza.rowcount) AND
             (Integer(mreza.Objects[0,Y+Iy+1]) = Integer(mreza.Objects[0,Y])) do
         Inc(Iy);
 
@@ -5941,6 +6019,7 @@ order by A.OBRAT_ID,
 var
   x,y : integer;
   OldCursor : TCursor;
+  lStepName : string;
 
 begin  { OsveziPlahto }
   OldCursor := Screen.Cursor;
@@ -5954,11 +6033,15 @@ begin  { OsveziPlahto }
   if Mreza.HandleAllocated then
     SendMessage(Mreza.Handle, WM_SETREDRAW, 0, 0);
   try
-    PobrisiPodatke;
+    try
+      lStepName := 'PobrisiPodatke';
+      PobrisiPodatke;
     for x := FixRow to mreza.rowcount - 1 do begin
-      y := Integer(mreza.Objects[0, x]) mod 100000;
-      if not SobaToRow.ContainsKey(y) then
-        SobaToRow.Add(y, x);
+      if mreza.Objects[0, x] <> nil then begin
+        y := Integer(mreza.Objects[0, x]) mod 100000;
+        if (y <> 0) and (not SobaToRow.ContainsKey(y)) then
+          SobaToRow.Add(y, x);
+      end;
     end;
 
   if Plahta_ObracunskiDanes_prm then
@@ -5968,27 +6051,20 @@ begin  { OsveziPlahto }
 
 
   if Oblika_kred <> 2 then begin
-    if ShowPrijave then
-      PostaviPrijave;
-    if ShowRezervF then
-      PostaviFizicRezerv;
-    if ShowBlok then
-      PostaviBlokirane;
-    if ShowNeupor then
-      PostaviNeuporabne;
-    if ShowZakup then
-      PostaviZakupeSob;
-    if ShowRezerv then
-      PostaviRezervacije;
-    if ShowZakup then
-      PostaviZakupe;
-
-    if PlahtaShowNeociscena_prm then
-      PostaviNeociscene;
+    if ShowPrijave then begin lStepName := 'PostaviPrijave'; PostaviPrijave; end;
+    if ShowRezervF then begin lStepName := 'PostaviFizicRezerv'; PostaviFizicRezerv; end;
+    if ShowBlok then begin lStepName := 'PostaviBlokirane'; PostaviBlokirane; end;
+    if ShowNeupor then begin lStepName := 'PostaviNeuporabne'; PostaviNeuporabne; end;
+    if ShowZakup then begin lStepName := 'PostaviZakupeSob'; PostaviZakupeSob; end;
+    if ShowRezerv then begin lStepName := 'PostaviRezervacije'; PostaviRezervacije; end;
+    if ShowZakup then begin lStepName := 'PostaviZakupe'; PostaviZakupe; end;
+    if PlahtaShowNeociscena_prm then begin lStepName := 'PostaviNeociscene'; PostaviNeociscene; end;
   end
   else begin
+    lStepName := 'PostaviRezervacije_kred';
     PostaviRezervacije_kred;
   end;
+  lStepName := 'PovdariOznaceneKoordinate';
 
   edSearch.Text := ''; //{$IFNDEF PROGRAM_PRODAJA}
   {$IFNDEF PROGRAM_PRODAJA}
@@ -5998,14 +6074,21 @@ begin  { OsveziPlahto }
   PovdariOznaceneKoordinate(mreza.Col, mreza.Row);
 
   try
-    if frmZasedenostSobe.Visible then begin
+    if Assigned(frmZasedenostSobe) and frmZasedenostSobe.Visible then begin
       frmZasedenostSobe.PostaviPregled;
       frmZasedenostSobe.Refresh;
     end;
   except
   end;
 
-  PostaviStProsto;
+      lStepName := 'PostaviStProsto';
+      PostaviStProsto;
+    except
+      on E: Exception do begin
+        E.Message := '[' + lStepName + '] ' + E.Message;
+        raise;
+      end;
+    end;
 
   if PlahtaMreza_prm AND (Oblika_kred<>2) then begin
     for x:=mreza.FixedCols to mreza.colcount-1 do
@@ -6455,7 +6538,10 @@ try
       lPodatki:=GetPodatkiCelice(Mreza.col,Mreza.row);
       with  (Sender as TStringGrid).Canvas do
       begin
-        Brush.Color := Mreza.FixedColor;
+        if cbPosebni.Checked and IsRowPosebni(row) then
+          Brush.Color := $00E6E6E6
+        else
+          Brush.Color := Mreza.FixedColor;
         Brush.Style := bsSolid;
         FillRect(RectT);
         ltmpFont:=Font;
@@ -6810,16 +6896,23 @@ exit;
              try
 
                if (mreza.cells[0,row]='') AND (mreza.objects[0,row]=TObject(0))
-               then
-                 Brush.color:=Mreza.FixedColor
+               then begin
+                 Brush.color:=Mreza.FixedColor;
+                 Brush.Style := bsSolid;
+               end
 // ZIP
                else if (mreza.cells[0,row]='') AND (Integer(mreza.Objects[0,row]) mod 100000 = 999)
                then    // obarvanje prebukiranja
                  Brush.color:=$00768EC9 //   $0043BCB6
 // ZIP
-               else if (mreza.cells[0,row]<>'') AND (cbPosebni.Checked AND (Pos('/',mreza.cells[0,row])>Cifre_TP+1))
-               then    // obarvanje posebnih prostorov
-                 Brush.color:=$00768EC9 //   $0043BCB6
+               else if cbPosebni.Checked and IsRowPosebni(row)
+               then begin   // obarvanje posebnih prostorov (en odtenek svetlejše od navadnih celic)
+                 if CrnaPlahta_prm AND (Oblika_kred<>2) then
+                   Brush.Color := $00424242
+                 else
+                   Brush.Color := $009A9A9A;
+                 Brush.Style := bsSolid;
+               end
 
                else begin
                  Brush.Color := Mreza.Color;
@@ -9794,7 +9887,7 @@ begin
   NastaviFDQuery(sqlZakupSobe, True);
   NastaviFDQuery(sqlNeuporab, True);
   NastaviFDQuery(sqlNeociscen, True);
-  NastaviFDQuery(sqlRezervacije_kred, True);
+  NastaviFDQuery(sqlRezervacije_kred, False);
   NastaviFDQuery(sqlZakup, False);
   NastaviFDQuery(sqlKapaciteta, False);
 
@@ -10049,7 +10142,7 @@ var
   I : integer;
 begin
   try
-    if frmZasedenostSobe.Visible then
+    if Assigned(frmZasedenostSobe) and frmZasedenostSobe.Visible then
       frmZasedenostSobe.Close;
   except
   end;
@@ -11530,111 +11623,120 @@ begin
 end;
 
 procedure TdlgPlahta.BubbleSort;
+type
+  TSortRow = record
+    Key: Integer;
+    OrigRow: Integer;
+  end;
 var
-  Vi,Vj : integer;
-  flag : boolean;
+  N, I, X, Y : integer;
+  SortArr : array of TSortRow;
+  OldCells0 : array of string;
+  OldObj0 : array of TObject;
+  OldPosebni : array of Boolean;
+  OldColData : array of TPodatkiCelice;
 
   function Element(V : integer) : integer;
   var
-    I, X, Prvi,Iti : integer;
+    ColI, RunLen, Prvi, Iti : integer;
   begin
-    X:=1;
-    if GetPodatkiCelice(1,V).status = 0 then
+    RunLen := 1;
+    if GetPodatkiCelice(1, V).status = 0 then
       Prvi := 0
     else
       Prvi := 1;
 
-    for I:=2 to mreza.colcount-1 do begin
-      if GetPodatkiCelice(I,V).status = 0 then
+    for ColI := 2 to mreza.colcount - 1 do begin
+      if GetPodatkiCelice(ColI, V).status = 0 then
         Iti := 0
       else
         Iti := 1;
 
       if Prvi = Iti then
-        Inc(X)
+        Inc(RunLen)
       else
         Break;
     end;
 
-    if Prvi=0 then
-      Result := -X
+    if Prvi = 0 then
+      Result := -RunLen
     else
-      Result := X;
+      Result := RunLen;
   end;
 
-  procedure Swap(Y1, Y2 : integer);
+  procedure QuickSortRows(L, R: Integer);
   var
-    Cel_tmp : string;
-    lPodTmp : TPodatkiCelice;
-    Obj_tmp : integer;
-
-    N_tmp : string[50];
-    S_tmp : LongInt;
-    B_tmp : LongInt;
-    P_tmp : LongInt;
-    R_tmp : LongInt;
-    D_tmp : LongInt;
-    Sp_tmp : string[1];
-    Z_tpm  : string[1];
-
-    x1_tmp, x2_tmp, y1_tmp, y2_tpm : LongInt;
-    X : integer;
+    Lo, Hi: Integer;
+    Pivot, Tmp: TSortRow;
   begin
-
-      for X:=0 to mreza.colcount-1 do begin
-
-        Cel_tmp := mreza.cells[X,Y1];
-        mreza.cells[X,Y1] := mreza.cells[X,Y2];
-        mreza.cells[X,Y2] := Cel_tmp;
-
-        if X=0 then begin
-          Obj_tmp := Integer(mreza.Objects[0,Y1]);
-
-          if assigned(mreza.objects[0,Y2]) then
-            mreza.objects[0,Y1]:= mreza.Objects[0,Y2]
-          else
-            mreza.objects[0,Y1]:=NIL;
-
-          if assigned(mreza.objects[0,Y2]) then
-            mreza.objects[0,Y2]:= TObject(Integer(Obj_tmp))
-          else
-            mreza.objects[0,Y2]:=NIL;
-
-
-        end
-        else begin
-          EnsureCellDataSize;
-          lPodTmp := FCellData[X, Y1];
-          FCellData[X, Y1] := FCellData[X, Y2];
-          FCellData[X, Y2] := lPodTmp;
-        end;
+    Lo := L;
+    Hi := R;
+    Pivot := SortArr[(L + R) div 2];
+    repeat
+      while (SortArr[Lo].Key < Pivot.Key) or
+            ((SortArr[Lo].Key = Pivot.Key) and (SortArr[Lo].OrigRow < Pivot.OrigRow)) do
+        Inc(Lo);
+      while (SortArr[Hi].Key > Pivot.Key) or
+            ((SortArr[Hi].Key = Pivot.Key) and (SortArr[Hi].OrigRow > Pivot.OrigRow)) do
+        Dec(Hi);
+      if Lo <= Hi then begin
+        Tmp := SortArr[Lo];
+        SortArr[Lo] := SortArr[Hi];
+        SortArr[Hi] := Tmp;
+        Inc(Lo);
+        Dec(Hi);
       end;
-
-
-    flag := true;
+    until Lo > Hi;
+    if L < Hi then QuickSortRows(L, Hi);
+    if Lo < R then QuickSortRows(Lo, R);
   end;
-
 
 begin
-  InitFrm := true;
-  frmDelamPozor.PrikazOpozorilo('  Razvršèanje prostih sob ','Delam...');
+  N := mreza.rowcount - FixRow;
+  if N <= 1 then Exit;
+  SetLength(SortArr, N);
+  SetLength(OldCells0, N);
+  SetLength(OldObj0, N);
+  SetLength(OldPosebni, N);
 
-
-  for Vi:=FixRow to mreza.rowcount-2 do begin
-
-    flag := false;
-    for Vj:=FixRow to mreza.rowcount-2-(Vi-FixRow) do begin
-
-      if Element(Vj) > Element(Vj+1) then
-        Swap(Vj, Vj+1);
-
-    end;
-
-    if not flag then
-      Break;
+  for I := 0 to N - 1 do begin
+    Y := FixRow + I;
+    SortArr[I].Key := Element(Y);
+    SortArr[I].OrigRow := Y;
+    OldCells0[I] := mreza.cells[0, Y];
+    OldObj0[I] := mreza.objects[0, Y];
+    OldPosebni[I] := IsRowPosebni(Y);
   end;
 
-  frmDelamPozor.Close;
+  QuickSortRows(0, N - 1);
+
+  if Mreza.HandleAllocated then
+    SendMessage(Mreza.Handle, WM_SETREDRAW, 0, 0);
+  try
+    for I := 0 to N - 1 do begin
+      Y := FixRow + I;
+      if SortArr[I].OrigRow <> Y then begin
+        mreza.cells[0, Y] := OldCells0[SortArr[I].OrigRow - FixRow];
+        mreza.objects[0, Y] := OldObj0[SortArr[I].OrigRow - FixRow];
+        if Y < Length(FRowPosebni) then
+          FRowPosebni[Y] := OldPosebni[SortArr[I].OrigRow - FixRow];
+      end;
+    end;
+
+    EnsureCellDataSize;
+    SetLength(OldColData, N);
+    for X := 1 to mreza.colcount - 1 do begin
+      for I := 0 to N - 1 do
+        OldColData[I] := FCellData[X, FixRow + I];
+      for I := 0 to N - 1 do
+        FCellData[X, FixRow + I] := OldColData[SortArr[I].OrigRow - FixRow];
+    end;
+  finally
+    if Mreza.HandleAllocated then begin
+      SendMessage(Mreza.Handle, WM_SETREDRAW, 1, 0);
+      RedrawWindow(Mreza.Handle, nil, 0, RDW_ERASE or RDW_FRAME or RDW_INVALIDATE or RDW_ALLCHILDREN);
+    end;
+  end;
 end;
 
 

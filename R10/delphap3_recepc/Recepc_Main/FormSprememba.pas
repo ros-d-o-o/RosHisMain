@@ -4212,7 +4212,8 @@ begin
   Result := true;
 
   if ObveznaOpombaDS_prm AND
-     (CenaBivAllPopusti(CenaStor) <> CenaStor) and (AgPopustOds <> 100) AND (edtOpomba.Text = '') then begin
+     ((CenaBivAllPopusti(CenaStor) <> CenaStor)  OR (ABS(AgPopustOds_1-AgPopustOds)>0.0001)) AND
+     (AgPopustOds <> 100) AND (edtOpomba.Text = '') then begin
     Result := false;
     edtOpomba.SetFocus;
   end;
