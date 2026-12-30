@@ -1016,6 +1016,7 @@ object dlgMiceVr: TdlgMiceVr
     ShowHint = True
     ParentColor = False
     ParentShowHint = False
+    ExplicitWidth = 8
   end
   object cxGridViewRepository1: TcxGridViewRepository
     Left = 488

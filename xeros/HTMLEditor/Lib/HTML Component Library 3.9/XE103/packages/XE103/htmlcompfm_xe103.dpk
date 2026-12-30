@@ -1,0 +1,47 @@
+package htmlcompfm_xe103;
+
+{$R *.res}
+{$IFDEF IMPLICITBUILDING This IFDEF should not be used by users}
+{$ALIGN 8}
+{$ASSERTIONS ON}
+{$BOOLEVAL OFF}
+{$DEBUGINFO OFF}
+{$EXTENDEDSYNTAX ON}
+{$IMPORTEDDATA ON}
+{$IOCHECKS ON}
+{$LOCALSYMBOLS OFF}
+{$LONGSTRINGS ON}
+{$OPENSTRINGS ON}
+{$OPTIMIZATION ON}
+{$OVERFLOWCHECKS OFF}
+{$RANGECHECKS OFF}
+{$REFERENCEINFO OFF}
+{$SAFEDIVIDE OFF}
+{$STACKFRAMES OFF}
+{$TYPEDADDRESS OFF}
+{$VARSTRINGCHECKS ON}
+{$WRITEABLECONST OFF}
+{$MINENUMSIZE 1}
+{$IMAGEBASE $400000}
+{$DEFINE RELEASE}
+{$ENDIF IMPLICITBUILDING}
+{$DESCRIPTION 'HTML Component Library - FMX package'}
+{$IMPLICITBUILD ON}
+
+requires
+  rtl,
+  dbrtl,
+  fmx,
+  hclcore_xe103;
+
+contains
+  fmx.fhtmlgraph in '..\..\source\fmx.fhtmlgraph.pas',
+  fmx.fhtmldraw in '..\..\source\fmx.fhtmldraw.pas',
+  fmx.fhtclasses in '..\..\source\fmx.fhtclasses.pas',
+  fmx.fhttables in '..\..\source\fmx.fhttables.pas',
+  fmx.fhtsvg in '..\..\source\fmx.fhtsvg.pas',
+  fmx.htcanvasfmx in '..\..\source\fmx.htcanvasfmx.pas',
+  fmx.fhtmlcomp in '..\..\source\fmx.fhtmlcomp.pas';
+
+end.
+

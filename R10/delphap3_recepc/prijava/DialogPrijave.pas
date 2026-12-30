@@ -5983,19 +5983,51 @@ begin
                                    0,0,0,0,0,Valuta,'','D', 0,Globals.TekociObrat,0,0,0, 0,0,0);
 end;
 
-procedure PrenesiPrijavnino(Popust : double);
+procedure PrenesiPrijavnino(Popust : double; Starost : integer);
 var
   SifPrij, Cenik_ai, ObracStor, Valuta : LongInt;
   Cena : Double;
   Hour, Min, Sec, MSec: Word;
   Cena_str : string;
+  Params4 : array[0..3] of Variant;
+  CenaOk : boolean;
 begin
+  CenaOk := false;
   DecodeTime(Now, Hour, Min, Sec, MSec);
 
   if (SifPrijavnina2_prm <> 0) AND (Hour > UraPrijavnina_prm) then
     SifPrij := SifPrijavnina2_prm
-  else
+  else begin
     SifPrij := SifPrijavnina_prm;
+
+
+    Params4[0] := Date;
+    Params4[1] := IND_CENIK;
+    Params4[2] := Globals.TekociObrat;
+    Params4[3] := Starost;
+
+    dmSQL.QueryPrm(
+          'select S.STORITEV_ID, CVR.CENA, C.CENIK_AI '+
+           ' from CENIK C '+
+                ' inner join STORITEV S on S.STORITEV_ID = C.STORITEV_ID '+
+                                     ' and S.VRSTA_STORITVE = C.VRSTA_STORITVE '+
+                                     ' and S.PRIJAVNINA is not null '+
+                                     ' and S.MAX_POPUST = 0 '+
+               ' inner join CENIK_VR CVR on CVR.SES_CENIK_AI = C.CENIK_AI '+
+           ' where C.VRSTA_STORITVE=5 '+
+             ' and :Datum between C.DAT_VELJ_OD AND C.DAT_VELJ_DO '+
+             ' and C.POGODBA_ID = :Pogodba_id '+
+             ' and C.OBRAT_ID = :Obrat_id '+
+             ' and :Star between S.PLANSKA_CENA and S.MINIMALNACENA ', 'DBRECEPC', Params4);
+
+    if (not dmSQL.Prazno) AND (dmsql.sql.fieldbyname('STORITEV_ID').AsInteger<>0) then begin
+      SifPrij := dmsql.sql.fieldbyname('STORITEV_ID').AsInteger;
+      Cena := dmsql.sql.fieldbyname('CENA').AsFloat;
+      Cenik_ai := dmsql.sql.fieldbyname('CENIK_AI').AsInteger;
+      Valuta := TekocaValuta;
+      CenaOk := true;
+    end;
+  end;
 
   dmSQL.Query('select PREMESTITEV_ID from PREMESTITEV '+
               'where VRSTA_STORITVE = '+IntToStr(Dodatne)+
@@ -6004,13 +6036,13 @@ begin
 
   if (dmSQL.Prazno) then begin
 
-    {if TekocaValuta = VodilnaValuta_prm then begin}
-
-      Valuta := TekocaValuta;
-      Cena := CenaStoritveNaDan(IND_CENIK,Globals.TekociObrat,Dodatne,SifPrij,Valuta,DatumCenika, Cenik_ai);
-      if Cena = 0 then begin
-        Valuta := VodilnaValuta_prm;
+      if not CenaOk then begin
+        Valuta := TekocaValuta;
         Cena := CenaStoritveNaDan(IND_CENIK,Globals.TekociObrat,Dodatne,SifPrij,Valuta,DatumCenika, Cenik_ai);
+        if Cena = 0 then begin
+          Valuta := VodilnaValuta_prm;
+          Cena := CenaStoritveNaDan(IND_CENIK,Globals.TekociObrat,Dodatne,SifPrij,Valuta,DatumCenika, Cenik_ai);
+        end;
       end;
 
       if (dmPrijave.tblPrijaveRezervacija_id.asinteger<>0) AND (CenaPrijavnina_old_prm<>0) AND (DatumPrijavnina_old_prm<>0) AND (DatumPrijavnina_old_prm<=Date) then begin
@@ -6027,23 +6059,10 @@ begin
         Cena := Cena - (Cena*Popust/100);
 
 
-    {end
-    else begin
-      Valuta := TekocaValuta;
-      Cena := CenaStoritveNaDan(IND_CENIK,Globals.TekociObrat,Zdr_stor,SifraZ_paketa,Valuta,DatumCenika, Cenik_ai);
-      if Cena = 0 then begin
-        Valuta := VodilnaValuta_prm;
-        Cena := CenaStoritveNaDan(IND_CENIK,Globals.TekociObrat,Zdr_stor,SifraZ_paketa,Valuta,DatumCenika, Cenik_ai);
-      end;
-    end;}
-
-
-// Igor 25.06.2013 >> ok
     if (NacinObracunaStoritve(dmprijave.tblPrijaveTIP_GOST_ID.AsInteger) = 1) AND (dlgPrijave.ObracunPrij_rez = 1) then
       ObracStor := 1
     else
       ObracStor := 0;
-// Igor 25.06.2013 <<
 
     TekocaPremestitev:=SteviloPremestitev(TekocaPrijava);
     DmPremestitve.ZapisiVPremestitve(-1,0,0,0,0,IND_CENIK,
@@ -6797,7 +6816,7 @@ var Sql1:TFDQuery;
     Nas_ulica,Nas_posta,Nas_kraj,TEL,TEL_GSM,FAX,EMAIL,Sporocila,Sporocila_prek : string;
     VpisOK ,ChipOK,EnDan, OK : boolean;
     Status, Stat_id,Tekst : string;
-    NacinObracuna,Iti, SM, Na_Sobo : Integer;
+    NacinObracuna,Iti, SM, Na_Sobo, StarostGosta : Integer;
 
   procedure PripaziLista_Akcija_kuponi;
   var
@@ -7013,6 +7032,8 @@ TRY
     DomTuj := 'D'
   else
     DomTuj := 'T';
+
+  StarostGosta :=  Trunc((Date-DatRojen)/365);
 
   If dmPrijave.TblPrijaveGost_id.Value=0 then begin
     TekociGost := dmAIOsnovaSeqRCP.NovaSifra('GOST_ID');
@@ -7428,7 +7449,7 @@ TRY
         PrenesiZdravstvoTipPrograma;
 
       if (SifPrijavnina_prm<>0) AND cbPrijavnina.Visible AND (cbPrijavnina.ItemIndex=1) then
-        PrenesiPrijavnino(dlgPrijave.PopustOds);
+        PrenesiPrijavnino(dlgPrijave.PopustOds, StarostGosta);
 
       PrenesiTelefoneGostu(ProstorId);
       PrenesiNeplacaneStorGosta;

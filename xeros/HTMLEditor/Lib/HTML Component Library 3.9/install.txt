@@ -1,0 +1,38 @@
+Automatic installation:
+
+1. Extract archive to library directory.
+2. Run setup.exe
+
+Manual installation
+
+1. Extract files from the archive
+
+2. Add \source  directory to delphi library paths.
+  (Editor: add \source\editor to delphi library paths.)
+  (Reports: add \source\reports to delphi library paths.)
+
+3. To use Addict library (if installed)  open \source\htmlinc.ini and uncomment {$DEFINE ADDICT}
+   To use SynPDF library (if installed)  open \source\htmlinc.ini and uncomment {$DEFINE SYNPDF}
+   To enable unicode for Delphi 6-2007 open \source\htmlinc.ini and uncomment {$DEFINE WIDESTRINGS} 
+   (Tnt Unicode library should be installed first)
+
+4. Delphi 5-XE2: 
+  Open, Build and Install packages htmlcomp_<delphi_version>.dpk 
+  Editor: Build and Install packages  htmledit_<delphi_version>.dpk in /packages/<delphi_version> directory.
+
+5. Delphi XE3 - 10.3.1 Rio, CBuilder XE5 - 10.3.1 Rio: 
+ Open, Build and Install all packages from project group \packages\<delphi_version>\HCL_<delphi_version>.groupproj 
+ Editor: Open, Build and Install all packages from project group \packages\<delphi_version>\HEL_<delphi_version>.groupproj 
+ Reposts: Open, Build and Install package \packages\<delphi_version>\htmlreports_<delphi_version>.dpk
+
+Please note that Delphi has no "Install all" command and every package in a group should be installed separately.
+
+HTML Component Library class reference:
+
+http://delphihtmlcomponents.com/hcldocs/
+
+HTML Editor Library class reference: 
+
+http://delphihtmlcomponents.com/hedocs/
+
+WWW.DOWNLOADLY.IR

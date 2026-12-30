@@ -1,0 +1,53 @@
+package htmlcomp_xe103;
+
+{$R *.res}
+{$IFDEF IMPLICITBUILDING This IFDEF should not be used by users}
+{$ALIGN 8}
+{$ASSERTIONS ON}
+{$BOOLEVAL OFF}
+{$DEBUGINFO OFF}
+{$EXTENDEDSYNTAX ON}
+{$IMPORTEDDATA ON}
+{$IOCHECKS ON}
+{$LOCALSYMBOLS OFF}
+{$LONGSTRINGS ON}
+{$OPENSTRINGS ON}
+{$OPTIMIZATION ON}
+{$OVERFLOWCHECKS OFF}
+{$RANGECHECKS OFF}
+{$REFERENCEINFO OFF}
+{$SAFEDIVIDE OFF}
+{$STACKFRAMES OFF}
+{$TYPEDADDRESS OFF}
+{$VARSTRINGCHECKS ON}
+{$WRITEABLECONST OFF}
+{$MINENUMSIZE 1}
+{$IMAGEBASE $400000}
+{$DEFINE RELEASE}
+{$ENDIF IMPLICITBUILDING}
+{$DESCRIPTION 'HTML Component Library - VCL package'}
+{$IMPLICITBUILD ON}
+
+requires
+  rtl,
+  vcl,
+  vclimg,
+  dbrtl,
+  vcldb,
+  hclcore_xe103;
+
+contains
+  htmlcatbuttons in '..\..\source\htmlcatbuttons.pas',
+  htmlcomp in '..\..\source\htmlcomp.pas',
+  htmldbcomp in '..\..\source\htmldbcomp.pas',
+  htsvg in '..\..\source\htsvg.pas',
+  htmlgraph in '..\..\source\htmlgraph.pas',
+  htmldraw in '..\..\source\htmldraw.pas',
+  htclasses in '..\..\source\htclasses.pas',
+  htcanvasgdi in '..\..\source\htcanvasgdi.pas',
+  htcanvasgdip in '..\..\Source\htcanvasgdip.pas',
+  htdirect2d in '..\..\Source\htdirect2d.pas',
+  htcanvasdx in '..\..\Source\htcanvasdx.pas',
+  httables in '..\..\source\httables.pas';
+
+end.

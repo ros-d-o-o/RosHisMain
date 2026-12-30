@@ -1,0 +1,35 @@
+<!--New portion is loaded when page is scrolled to bottom.-->
+<style>
+ body {font-family: Verdana; font-size: 12px; padding: 10px 10px}
+ .fa {color: orange}
+ .item {padding: 5px 5px}
+</style>
+
+<script type="passcript">
+
+procedure showcustomers();
+begin
+ { Report code }
+ s := '<report-objects><object name="cust" sql="select * from customer"/></report-objects>'+
+  '{{#cust.ROWDATA}}'+
+  '<div class="item"><i class="fa fa-user"/> {{COMPANY}}</div>'+
+  '{{/cust.ROWDATA}}<div id="cust"></div>';
+  s1 := RunHtReport(s, '<CONTEXT/>');
+  $('#cust').html := s1;
+  $('#cust').first.Attr['id'] := '';
+  $('#1').html := 'Scroll to bottom';
+  document.repaint();
+end;
+
+procedure OnScroll();
+begin
+  if document.innerheight - document.scrolltop - 50 < window.innerheight then
+    showcustomers();
+end;
+
+document.AddEventListener('scroll', @onscroll);
+
+</script>
+
+<a id="1" href="#" onclick="showcustomers()">Show Customers</a>
+<div id="cust"></div>

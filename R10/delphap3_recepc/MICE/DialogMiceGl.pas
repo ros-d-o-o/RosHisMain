@@ -1164,6 +1164,7 @@ begin
     htmlEditorOpomba1Local.btNewTag.Visible := False;
     htmlEditorOpomba1Local.HideAllTabs;
     htmlEditorOpomba1Local.Show;
+    htmlEditorOpomba1Local.UseEdgeBrowser_prm := False;  // Deaktivirano zaradi optimizacije, ker se ne uporablja
     htmlEditorOpomba1Local.editorHTML.SetCaret(0,0);
   end;
 
@@ -1190,6 +1191,7 @@ begin
     htmlEditorOpomba2Local.btNewTag.Visible := False;
     htmlEditorOpomba2Local.HideAllTabs;
     htmlEditorOpomba2Local.Show;
+    htmlEditorOpomba2Local.UseEdgeBrowser_prm := False;  // Deaktivirano zaradi optimizacije, ker se ne uporablja
     htmlEditorOpomba2Local.editorHTML.SetCaret(0,0);
   end;
   btRazsiriSkrci.BringToFront;

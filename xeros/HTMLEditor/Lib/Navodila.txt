@@ -1,0 +1,2 @@
+1. Naredi install C:\xeros\HTMLEditor\Lib\HTML Component Library 3.9\setup_DownLoadLy.iR.exe (Verjetno bo downloadal .NET). Če slučajno ne gre vzami svežo kopijo mape \\nas\BACKUP\Zeljko\HTML_Component_Library_3.9\HTML Component Library 3.9\XE103 iz zipa komponente (najdeš jo v \\nas\BACKUP\Zeljko\HTML_Component_Library_3.9)
+2. Zaženeš C:\xeros\HTMLEditor\Lib\HtmlViewer11.9\package\dclFrameViewerXE9.dproj, ga zbildaš na narediš install

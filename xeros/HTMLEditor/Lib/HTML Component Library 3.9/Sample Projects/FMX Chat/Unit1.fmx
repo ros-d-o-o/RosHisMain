@@ -1,0 +1,171 @@
+object ChatForm: TChatForm
+  Left = 0
+  Top = 0
+  Caption = 'FMX Chat Demo'
+  ClientHeight = 732
+  ClientWidth = 901
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  OnActivate = FormActivate
+  OnCreate = FormCreate
+  DesignerMasterStyle = 0
+  object Panel1: TPanel
+    Align = Top
+    Size.Width = 901.000000000000000000
+    Size.Height = 190.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 0
+    object Editor: THtmlEditor
+      Align = Client
+      Cursor = crIBeam
+      Size.Width = 781.000000000000000000
+      Size.Height = 190.000000000000000000
+      Size.PlatformDefault = False
+      StyleLookup = 'ScrollBoxstyle'
+      TabOrder = 0
+      AutoHide = False
+      Styles.Strings = (
+        'body {margin: 8 8} td, th {resize: horizontal}')
+      HTML.Strings = (
+        '<p>&nbsp;</p>')
+      AutoHeight = False
+      BackgroundColor = -1
+      Active = True
+      TouchScroll = False
+      ContentScale = 1.000000000000000000
+      AdaptiveZoom = False
+      EnableSelection = False
+      SelectHandleStyle = shPlatform
+      WebLoading = False
+      BackgroundImageLoading = False
+      BlockHighlightColor = 1356914784
+      Encoding = heDefault
+      Options = [eoCaretVisible, eoAnimateCaret]
+      DefaultParaTag = 'p'
+    end
+    object Panel2: TPanel
+      Align = Right
+      Position.X = 781.000000000000000000
+      Size.Width = 120.000000000000000000
+      Size.Height = 190.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      object SendBtn: TButton
+        Position.X = 24.000000000000000000
+        Position.Y = 80.000000000000000000
+        TabOrder = 0
+        Text = 'Send'
+        OnClick = SendBtnClick
+      end
+    end
+  end
+  object HtPanel1: THtPanel
+    Touch.InteractiveGestures = [Zoom, Pan]
+    Align = Client
+    Size.Width = 901.000000000000000000
+    Size.Height = 542.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 1
+    Styles.Strings = (
+      ''
+      'img {max-width: 50vw}'
+      
+        '.operson { float:right; padding-left:0px; color:#5586e5; font-we' +
+        'ight:600;}'
+      '.alter { float:right;}'
+      '.altertext { float:right; position: relative;  }'
+      ''
+      ''
+      
+        '.round { background-color:#5ba6e7; -webkit-border-radius: 4px; -' +
+        'moz-border-radius: 4px; border-radius: 4px; }'
+      
+        '.time { display: block; float: right;  color:#888; font-size: 12' +
+        'px; margin-top: 10px;}'
+      ''
+      
+        '.personName {  padding-left:0px; color:#5586e5; font-weight:600;' +
+        '}'
+      '.personSay {   padding-left:0px; color:#000; font-weight:600;}'
+      ''
+      
+        '.personName2 { float: right;  padding-left:0px; color:#5586e5; f' +
+        'ont-weight:600;}'
+      '.personSay2 {  padding-left:0px; color:#000; font-weight:600;}'
+      ''
+      'ul { list-style-type:none; padding:0px; margin:0px;  }'
+      'ul li {   padding-left: 0px; }'
+      ''
+      '.bubble{'
+      '    background-color: #F2F2F2;'
+      '    border-radius: 5px;'
+      '    box-shadow: 0 0 6px #B2B2B2;'
+      '    display: inline-block;'
+      '    padding: 10px 18px;'
+      '    position: relative;'
+      '    vertical-align: top;'
+      '    float: left;   '
+      '    margin: 10px 10px;'
+      '   border-color: #cdecb0;'
+      '   word-wrap: break-word;'#9' '
+      '   width: 60%;'
+      '}'
+      ''
+      '.bubble::before {'
+      '    background-color: #F2F2F2;'
+      '    content: "\a0";'
+      '    display: block;'
+      '    height: 16px;'
+      '    position: absolute;'
+      '    top: 11px;'
+      '    transform:             rotate( 29deg ) skew( -35deg );'
+      '    width:  20px;'
+      '    box-shadow: -2px 2px 2px 0 rgba( 178, 178, 178, .4 );'
+      '    left: -7px; '
+      #9
+      #9'}'
+      ''
+      ''
+      '.bubble2::before {'
+      ''
+      '    position: absolute;'
+      '    background-color: #dfeecf;'
+      '    content: "\00a0";'
+      '    display: block;'
+      '    height: 19px;'
+      '    right: -5px;'
+      '    top: 11px;'
+      '    transform: rotate( 0deg) skew( -45deg );'
+      '    width:  20px;'
+      '    box-shadow: -2px 2px 2px 0 rgba( 178, 178, 178, .4 );'
+      '     '
+      #9'}'
+      ''
+      '.bubble2{'
+      #9#9'float: right;'
+      #9#9'width: 60%;'
+      #9#9'background-color: #dfeecf;'
+      #9#9'border-radius: 5px;'
+      #9#9'box-shadow: 0 0 6px #B2B2B2;'
+      #9#9'display: inline-block;'
+      #9#9'padding: 10px 18px;'
+      #9#9'position: relative;'
+      #9#9'vertical-align: top;'
+      #9#9'margin: 10px 10px;'
+      #9#9'border-color: #cdecb0;'
+      #9#9
+      #9'}'
+      '')
+    AutoHeight = False
+    BackgroundColor = -1
+    Active = False
+    TouchScroll = False
+    ContentScale = 1.000000000000000000
+    AdaptiveZoom = False
+    EnableSelection = False
+    SelectHandleStyle = shPlatform
+    WebLoading = True
+    BackgroundImageLoading = False
+  end
+end

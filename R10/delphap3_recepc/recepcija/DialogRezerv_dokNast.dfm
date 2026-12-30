@@ -75,7 +75,7 @@ object dlgRezerv_dokNast: TdlgRezerv_dokNast
       Top = 0
       Width = 1520
       Height = 858
-      ActivePage = tsPR
+      ActivePage = tsPE
       Align = alClient
       TabOrder = 0
       OnChange = PageControl1Change
@@ -271,7 +271,7 @@ object dlgRezerv_dokNast: TdlgRezerv_dokNast
           Top = 0
           Width = 783
           Height = 827
-          ActivePage = tsPDDest
+          ActivePage = tsPDPredogled
           Align = alRight
           Anchors = [akLeft, akTop, akRight, akBottom]
           TabOrder = 1
@@ -794,7 +794,7 @@ object dlgRezerv_dokNast: TdlgRezerv_dokNast
           Top = 0
           Width = 604
           Height = 827
-          ActivePage = tsPEEmailNaslovi
+          ActivePage = tsPEPredogled
           Align = alRight
           TabOrder = 1
           object tsPEHtml: TTabSheet

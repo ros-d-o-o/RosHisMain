@@ -1,0 +1,56 @@
+package QRHTMLServerComp;
+
+{$R *.res}
+{$R 'fmQR5Comps.dcr'}
+{$IFDEF IMPLICITBUILDING This IFDEF should not be used by users}
+{$ALIGN 8}
+{$ASSERTIONS ON}
+{$BOOLEVAL OFF}
+{$DEBUGINFO OFF}
+{$EXTENDEDSYNTAX ON}
+{$IMPORTEDDATA ON}
+{$IOCHECKS ON}
+{$LOCALSYMBOLS ON}
+{$LONGSTRINGS ON}
+{$OPENSTRINGS ON}
+{$OPTIMIZATION ON}
+{$OVERFLOWCHECKS OFF}
+{$RANGECHECKS OFF}
+{$REFERENCEINFO ON}
+{$SAFEDIVIDE OFF}
+{$STACKFRAMES OFF}
+{$TYPEDADDRESS OFF}
+{$VARSTRINGCHECKS ON}
+{$WRITEABLECONST OFF}
+{$MINENUMSIZE 1}
+{$IMAGEBASE $400000}
+{$DEFINE RELEASE}
+{$ENDIF IMPLICITBUILDING}
+{$RUNONLY}
+{$IMPLICITBUILD OFF}
+
+requires
+  rtl,
+  vcl,
+  dbrtl;
+
+contains
+  fmgrimgctrl in 'fmgrimgctrl.pas',
+  fmQR5const in 'fmQR5const.pas',
+  fmQRAbsdatas in 'fmQRAbsdatas.pas',
+  fmQRCtrls in 'fmQRCtrls.pas',
+  fmQRExpr in 'fmQRExpr.pas',
+  fmQRFramelines in 'fmQRFramelines.pas',
+  fmQuickRpt in 'fmQuickRpt.pas',
+  QRClasses in 'QRClasses.pas',
+  QRexportbase in 'QRexportbase.pas',
+  QRRTMComp in 'QRRTMComp.pas',
+  fmQRWebFilt in 'fmQRWebFilt.pas',
+  fmQRPCtrls in 'fmQRPCtrls.pas',
+  fmQRPBaseCtrls in 'fmQRPBaseCtrls.pas',
+  fmQRPExpr in 'fmQRPExpr.pas',
+  csProp in 'csProp.pas',
+  DelphiZXIngQRCode_q in 'DelphiZXIngQRCode_q.pas',
+  fmQRQRBarcode in 'fmQRQRBarcode.pas';
+
+end.

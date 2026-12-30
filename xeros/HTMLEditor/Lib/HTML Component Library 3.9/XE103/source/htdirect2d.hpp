@@ -1,0 +1,9359 @@
+﻿// CodeGear C++Builder
+// Copyright (c) 1995, 2017 by Embarcadero Technologies, Inc.
+// All rights reserved
+
+// (DO NOT EDIT: machine generated header) 'htdirect2d.pas' rev: 33.00 (Windows)
+
+#ifndef Htdirect2dHPP
+#define Htdirect2dHPP
+
+#pragma delphiheader begin
+#pragma option push
+#pragma option -w-      // All warnings off
+#pragma option -Vx      // Zero-length empty class member 
+#pragma pack(push,8)
+#include <System.hpp>
+#include <SysInit.hpp>
+#include <Winapi.Windows.hpp>
+#include <Winapi.ActiveX.hpp>
+#include <System.Types.hpp>
+
+//-- user supplied -----------------------------------------------------------
+
+namespace Htdirect2d
+{
+//-- forward type declarations -----------------------------------------------
+struct DWRITE_FONT_METRICS;
+struct TDWRITE_GLYPH_METRICS;
+struct TDWRITE_GLYPH_OFFSET;
+struct TDWRITE_MATRIX;
+struct DWRITE_TEXT_RANGE;
+struct DWRITE_FONT_FEATURE;
+struct TDWRITE_TYPOGRAPHIC_FEATURES;
+struct TDWRITE_TRIMMING;
+struct TDWRITE_SCRIPT_ANALYSIS;
+struct TDWRITE_CARET_METRICS;
+struct TDWRITE_UNICODE_RANGE;
+struct TDWRITE_SCRIPT_PROPERTIES;
+struct TDWRITE_JUSTIFICATION_OPPORTUNITY;
+struct TDWRITE_FONT_METRICS1;
+struct DECLSPEC_DRECORD TDWRITE_PANOSE
+{
+};
+
+
+struct DWRITE_TEXT_METRICS1;
+struct TD3DCOLORVALUE;
+__interface DELPHIINTERFACE IDWriteFontFileStream;
+typedef System::DelphiInterface<IDWriteFontFileStream> _di_IDWriteFontFileStream;
+__interface DELPHIINTERFACE IDWriteFontFileLoader;
+typedef System::DelphiInterface<IDWriteFontFileLoader> _di_IDWriteFontFileLoader;
+__interface DELPHIINTERFACE IDWriteLocalFontFileLoader;
+typedef System::DelphiInterface<IDWriteLocalFontFileLoader> _di_IDWriteLocalFontFileLoader;
+__interface DELPHIINTERFACE IDWriteFontFile;
+typedef System::DelphiInterface<IDWriteFontFile> _di_IDWriteFontFile;
+__interface DELPHIINTERFACE IDWriteRenderingParams;
+typedef System::DelphiInterface<IDWriteRenderingParams> _di_IDWriteRenderingParams;
+__interface DELPHIINTERFACE IDWriteFontFace;
+typedef System::DelphiInterface<IDWriteFontFace> _di_IDWriteFontFace;
+struct TDWRITE_GLYPH_RUN;
+struct TDWRITE_GLYPH_RUN_DESCRIPTION;
+struct TDWRITE_UNDERLINE;
+struct TDWRITE_STRIKETHROUGH;
+struct DWRITE_LINE_METRICS;
+struct TDWRITE_FONT_PROPERTY;
+__interface DELPHIINTERFACE IDWriteFontFileEnumerator;
+typedef System::DelphiInterface<IDWriteFontFileEnumerator> _di_IDWriteFontFileEnumerator;
+__interface DELPHIINTERFACE IDWriteFontCollectionLoader;
+typedef System::DelphiInterface<IDWriteFontCollectionLoader> _di_IDWriteFontCollectionLoader;
+__interface DELPHIINTERFACE IDWriteLocalizedStrings;
+typedef System::DelphiInterface<IDWriteLocalizedStrings> _di_IDWriteLocalizedStrings;
+__interface DELPHIINTERFACE IDWriteFontCollection;
+typedef System::DelphiInterface<IDWriteFontCollection> _di_IDWriteFontCollection;
+__interface DELPHIINTERFACE IDWriteFontFaceReference;
+typedef System::DelphiInterface<IDWriteFontFaceReference> _di_IDWriteFontFaceReference;
+__interface DELPHIINTERFACE IDWriteStringList;
+typedef System::DelphiInterface<IDWriteStringList> _di_IDWriteStringList;
+__interface DELPHIINTERFACE IDWriteFontSet;
+typedef System::DelphiInterface<IDWriteFontSet> _di_IDWriteFontSet;
+__interface DELPHIINTERFACE IDWriteFontList;
+typedef System::DelphiInterface<IDWriteFontList> _di_IDWriteFontList;
+__interface DELPHIINTERFACE IDWriteFontFamily;
+typedef System::DelphiInterface<IDWriteFontFamily> _di_IDWriteFontFamily;
+__interface DELPHIINTERFACE IDWriteFontFamily1;
+typedef System::DelphiInterface<IDWriteFontFamily1> _di_IDWriteFontFamily1;
+__interface DELPHIINTERFACE IDWriteFontCollection1;
+typedef System::DelphiInterface<IDWriteFontCollection1> _di_IDWriteFontCollection1;
+__interface DELPHIINTERFACE IDWriteFont;
+typedef System::DelphiInterface<IDWriteFont> _di_IDWriteFont;
+__interface DELPHIINTERFACE IDWriteTextFormat;
+typedef System::DelphiInterface<IDWriteTextFormat> _di_IDWriteTextFormat;
+__interface DELPHIINTERFACE IDWriteTypography;
+typedef System::DelphiInterface<IDWriteTypography> _di_IDWriteTypography;
+struct TDWRITE_LINE_BREAKPOINT;
+struct TDWRITE_SHAPING_TEXT_PROPERTIES;
+struct TDWRITE_SHAPING_GLYPH_PROPERTIES;
+__interface DELPHIINTERFACE IDWriteNumberSubstitution;
+typedef System::DelphiInterface<IDWriteNumberSubstitution> _di_IDWriteNumberSubstitution;
+__interface DELPHIINTERFACE IDWriteTextAnalysisSource;
+typedef System::DelphiInterface<IDWriteTextAnalysisSource> _di_IDWriteTextAnalysisSource;
+__interface DELPHIINTERFACE IDWriteTextAnalysisSink;
+typedef System::DelphiInterface<IDWriteTextAnalysisSink> _di_IDWriteTextAnalysisSink;
+__interface DELPHIINTERFACE IDWriteTextAnalyzer;
+typedef System::DelphiInterface<IDWriteTextAnalyzer> _di_IDWriteTextAnalyzer;
+struct TDWRITE_CLUSTER_METRICS;
+struct DWRITE_TEXT_METRICS;
+struct TDWRITE_INLINE_OBJECT_METRICS;
+struct TDWRITE_OVERHANG_METRICS;
+struct DWRITE_HIT_TEST_METRICS;
+__interface DELPHIINTERFACE IDWriteInlineObject;
+typedef System::DelphiInterface<IDWriteInlineObject> _di_IDWriteInlineObject;
+__interface DELPHIINTERFACE IDWritePixelSnapping;
+typedef System::DelphiInterface<IDWritePixelSnapping> _di_IDWritePixelSnapping;
+__interface DELPHIINTERFACE IDWriteTextRenderer;
+typedef System::DelphiInterface<IDWriteTextRenderer> _di_IDWriteTextRenderer;
+__interface DELPHIINTERFACE IDWriteTextLayout;
+typedef System::DelphiInterface<IDWriteTextLayout> _di_IDWriteTextLayout;
+__interface DELPHIINTERFACE IDWriteBitmapRenderTarget;
+typedef System::DelphiInterface<IDWriteBitmapRenderTarget> _di_IDWriteBitmapRenderTarget;
+__interface DELPHIINTERFACE IDWriteGdiInterop;
+typedef System::DelphiInterface<IDWriteGdiInterop> _di_IDWriteGdiInterop;
+__interface DELPHIINTERFACE IDWriteGlyphRunAnalysis;
+typedef System::DelphiInterface<IDWriteGlyphRunAnalysis> _di_IDWriteGlyphRunAnalysis;
+__interface DELPHIINTERFACE IDWriteFactory;
+typedef System::DelphiInterface<IDWriteFactory> _di_IDWriteFactory;
+__interface DELPHIINTERFACE IDWriteFactory1;
+typedef System::DelphiInterface<IDWriteFactory1> _di_IDWriteFactory1;
+__interface DELPHIINTERFACE IDWriteFontFace1;
+typedef System::DelphiInterface<IDWriteFontFace1> _di_IDWriteFontFace1;
+__interface DELPHIINTERFACE IDWriteFont1;
+typedef System::DelphiInterface<IDWriteFont1> _di_IDWriteFont1;
+__interface DELPHIINTERFACE IDWriteRenderingParams1;
+typedef System::DelphiInterface<IDWriteRenderingParams1> _di_IDWriteRenderingParams1;
+__interface DELPHIINTERFACE IDWriteTextAnalyzer1;
+typedef System::DelphiInterface<IDWriteTextAnalyzer1> _di_IDWriteTextAnalyzer1;
+__interface DELPHIINTERFACE IDWriteTextAnalysisSource1;
+typedef System::DelphiInterface<IDWriteTextAnalysisSource1> _di_IDWriteTextAnalysisSource1;
+__interface DELPHIINTERFACE IDWriteTextAnalysisSink1;
+typedef System::DelphiInterface<IDWriteTextAnalysisSink1> _di_IDWriteTextAnalysisSink1;
+__interface DELPHIINTERFACE IDWriteTextLayout1;
+typedef System::DelphiInterface<IDWriteTextLayout1> _di_IDWriteTextLayout1;
+__interface DELPHIINTERFACE IDWriteBitmapRenderTarget1;
+typedef System::DelphiInterface<IDWriteBitmapRenderTarget1> _di_IDWriteBitmapRenderTarget1;
+__interface DELPHIINTERFACE IDWriteTextRenderer1;
+typedef System::DelphiInterface<IDWriteTextRenderer1> _di_IDWriteTextRenderer1;
+__interface DELPHIINTERFACE IDWriteTextFormat1;
+typedef System::DelphiInterface<IDWriteTextFormat1> _di_IDWriteTextFormat1;
+__interface DELPHIINTERFACE IDWriteTextLayout2;
+typedef System::DelphiInterface<IDWriteTextLayout2> _di_IDWriteTextLayout2;
+__interface DELPHIINTERFACE IDWriteTextAnalyzer2;
+typedef System::DelphiInterface<IDWriteTextAnalyzer2> _di_IDWriteTextAnalyzer2;
+__interface DELPHIINTERFACE IDWriteFontFallback;
+typedef System::DelphiInterface<IDWriteFontFallback> _di_IDWriteFontFallback;
+__interface DELPHIINTERFACE IDWriteFontFallbackBuilder;
+typedef System::DelphiInterface<IDWriteFontFallbackBuilder> _di_IDWriteFontFallbackBuilder;
+__interface DELPHIINTERFACE IDWriteFont2;
+typedef System::DelphiInterface<IDWriteFont2> _di_IDWriteFont2;
+__interface DELPHIINTERFACE IDWriteFont3;
+typedef System::DelphiInterface<IDWriteFont3> _di_IDWriteFont3;
+__interface DELPHIINTERFACE IDWriteFontFace2;
+typedef System::DelphiInterface<IDWriteFontFace2> _di_IDWriteFontFace2;
+__interface DELPHIINTERFACE IDWriteFontFace3;
+typedef System::DelphiInterface<IDWriteFontFace3> _di_IDWriteFontFace3;
+struct TDWRITE_COLOR_GLYPH_RUN;
+__interface DELPHIINTERFACE IDWriteColorGlyphRunEnumerator;
+typedef System::DelphiInterface<IDWriteColorGlyphRunEnumerator> _di_IDWriteColorGlyphRunEnumerator;
+__interface DELPHIINTERFACE IDWriteRenderingParams2;
+typedef System::DelphiInterface<IDWriteRenderingParams2> _di_IDWriteRenderingParams2;
+__interface DELPHIINTERFACE IDWriteFactory2;
+typedef System::DelphiInterface<IDWriteFactory2> _di_IDWriteFactory2;
+struct TDXGI_RGB;
+struct TDXGI_GAMMA_CONTROL;
+struct TDXGI_GAMMA_CONTROL_CAPABILITIES;
+struct TDXGI_RATIONAL;
+struct TDXGI_MODE_DESC;
+struct TDXGI_SAMPLE_DESC;
+struct TDXGI_JPEG_DC_HUFFMAN_TABLE;
+struct TDXGI_JPEG_AC_HUFFMAN_TABLE;
+struct TDXGI_JPEG_QUANTIZATION_TABLE;
+struct TDXGI_FRAME_STATISTICS;
+struct TDXGI_MAPPED_RECT;
+struct TLUID;
+struct TDXGI_ADAPTER_DESC;
+struct TDXGI_OUTPUT_DESC;
+struct TDXGI_SHARED_RESOURCE;
+struct TDXGI_SURFACE_DESC;
+struct TDXGI_SWAP_CHAIN_DESC;
+__interface DELPHIINTERFACE IDXGIObject;
+typedef System::DelphiInterface<IDXGIObject> _di_IDXGIObject;
+__interface DELPHIINTERFACE IDXGIDeviceSubObject;
+typedef System::DelphiInterface<IDXGIDeviceSubObject> _di_IDXGIDeviceSubObject;
+__interface DELPHIINTERFACE IDXGIResource;
+typedef System::DelphiInterface<IDXGIResource> _di_IDXGIResource;
+__interface DELPHIINTERFACE IDXGIKeyedMutex;
+typedef System::DelphiInterface<IDXGIKeyedMutex> _di_IDXGIKeyedMutex;
+__interface DELPHIINTERFACE IDXGISurface;
+typedef System::DelphiInterface<IDXGISurface> _di_IDXGISurface;
+__interface DELPHIINTERFACE IDXGISurface1;
+typedef System::DelphiInterface<IDXGISurface1> _di_IDXGISurface1;
+__interface DELPHIINTERFACE IDXGIAdapter;
+typedef System::DelphiInterface<IDXGIAdapter> _di_IDXGIAdapter;
+__interface DELPHIINTERFACE IDXGIOutput;
+typedef System::DelphiInterface<IDXGIOutput> _di_IDXGIOutput;
+__interface DELPHIINTERFACE IDXGISwapChain;
+typedef System::DelphiInterface<IDXGISwapChain> _di_IDXGISwapChain;
+__interface DELPHIINTERFACE IDXGIFactory;
+typedef System::DelphiInterface<IDXGIFactory> _di_IDXGIFactory;
+__interface DELPHIINTERFACE IDXGIDevice;
+typedef System::DelphiInterface<IDXGIDevice> _di_IDXGIDevice;
+struct TDXGI_ADAPTER_DESC1;
+struct TDXGI_DISPLAY_COLOR_SPACE;
+__interface DELPHIINTERFACE IDXGIFactory1;
+typedef System::DelphiInterface<IDXGIFactory1> _di_IDXGIFactory1;
+__interface DELPHIINTERFACE IDXGIAdapter1;
+typedef System::DelphiInterface<IDXGIAdapter1> _di_IDXGIAdapter1;
+__interface DELPHIINTERFACE IDXGIDevice1;
+typedef System::DelphiInterface<IDXGIDevice1> _di_IDXGIDevice1;
+struct D2D1_PIXEL_FORMAT;
+struct TD2D_POINT_2U;
+struct TD2D_POINT_2F;
+struct TD2D_VECTOR_2F;
+struct TD2D_VECTOR_3F;
+struct TD2D_VECTOR_4F;
+struct TD2D_RECT_F;
+struct TD2D_RECT_U;
+struct TD2D_SIZE_F;
+struct D2D_SIZE_U;
+struct TD2D_MATRIX_3X2_F;
+struct TD2D_MATRIX_4X3_F;
+struct TD2D_MATRIX_4X4_F;
+struct TD2D_MATRIX_5X4_F;
+struct TD2D1_BITMAP_PROPERTIES;
+struct D2D1_GRADIENT_STOP;
+struct D2D1_BRUSH_PROPERTIES;
+struct D2D1_BITMAP_BRUSH_PROPERTIES;
+struct D2D1_LINEAR_GRADIENT_BRUSH_PROPERTIES;
+struct D2D1_RADIAL_GRADIENT_BRUSH_PROPERTIES;
+struct TD2D1_BEZIER_SEGMENT;
+struct TD2D1_TRIANGLE;
+struct TD2D1_ARC_SEGMENT;
+struct TD2D1_QUADRATIC_BEZIER_SEGMENT;
+struct D2D1_ELLIPSE;
+struct D2D1_ROUNDED_RECT;
+struct D2D1_STROKE_STYLE_PROPERTIES;
+struct TWICRect;
+struct TWICBitmapPattern;
+struct TWICImageParameters;
+struct TWICBitmapPlaneDescription;
+struct TWICBitmapPlane;
+struct TWICRawCapabilitiesInfo;
+struct TWICRawToneCurvePoint;
+struct TWICRawToneCurve;
+struct TWICDdsParameters;
+struct TWICDdsFormatInfo;
+__interface DELPHIINTERFACE IWICPalette;
+typedef System::DelphiInterface<IWICPalette> _di_IWICPalette;
+__interface DELPHIINTERFACE IWICBitmapSource;
+typedef System::DelphiInterface<IWICBitmapSource> _di_IWICBitmapSource;
+__interface DELPHIINTERFACE IWICFormatConverter;
+typedef System::DelphiInterface<IWICFormatConverter> _di_IWICFormatConverter;
+__interface DELPHIINTERFACE IWICPlanarFormatConverter;
+typedef System::DelphiInterface<IWICPlanarFormatConverter> _di_IWICPlanarFormatConverter;
+__interface DELPHIINTERFACE IWICBitmapScaler;
+typedef System::DelphiInterface<IWICBitmapScaler> _di_IWICBitmapScaler;
+__interface DELPHIINTERFACE IWICBitmapClipper;
+typedef System::DelphiInterface<IWICBitmapClipper> _di_IWICBitmapClipper;
+__interface DELPHIINTERFACE IWICBitmapFlipRotator;
+typedef System::DelphiInterface<IWICBitmapFlipRotator> _di_IWICBitmapFlipRotator;
+__interface DELPHIINTERFACE IWICBitmapLock;
+typedef System::DelphiInterface<IWICBitmapLock> _di_IWICBitmapLock;
+__interface DELPHIINTERFACE IWICBitmap;
+typedef System::DelphiInterface<IWICBitmap> _di_IWICBitmap;
+__interface DELPHIINTERFACE IWICColorContext;
+typedef System::DelphiInterface<IWICColorContext> _di_IWICColorContext;
+__interface DELPHIINTERFACE IWICColorTransform;
+typedef System::DelphiInterface<IWICColorTransform> _di_IWICColorTransform;
+__interface DELPHIINTERFACE IWICFastMetadataEncoder;
+typedef System::DelphiInterface<IWICFastMetadataEncoder> _di_IWICFastMetadataEncoder;
+__interface DELPHIINTERFACE IWICStream;
+typedef System::DelphiInterface<IWICStream> _di_IWICStream;
+__interface DELPHIINTERFACE IWICEnumMetadataItem;
+typedef System::DelphiInterface<IWICEnumMetadataItem> _di_IWICEnumMetadataItem;
+__interface DELPHIINTERFACE IWICMetadataQueryReader;
+typedef System::DelphiInterface<IWICMetadataQueryReader> _di_IWICMetadataQueryReader;
+__interface DELPHIINTERFACE IWICMetadataQueryWriter;
+typedef System::DelphiInterface<IWICMetadataQueryWriter> _di_IWICMetadataQueryWriter;
+__interface DELPHIINTERFACE IWICBitmapEncoder;
+typedef System::DelphiInterface<IWICBitmapEncoder> _di_IWICBitmapEncoder;
+__interface DELPHIINTERFACE IWICBitmapFrameEncode;
+typedef System::DelphiInterface<IWICBitmapFrameEncode> _di_IWICBitmapFrameEncode;
+__interface DELPHIINTERFACE IWICPlanarBitmapFrameEncode;
+typedef System::DelphiInterface<IWICPlanarBitmapFrameEncode> _di_IWICPlanarBitmapFrameEncode;
+__interface DELPHIINTERFACE IWICBitmapDecoder;
+typedef System::DelphiInterface<IWICBitmapDecoder> _di_IWICBitmapDecoder;
+__interface DELPHIINTERFACE IWICBitmapSourceTransform;
+typedef System::DelphiInterface<IWICBitmapSourceTransform> _di_IWICBitmapSourceTransform;
+__interface DELPHIINTERFACE IWICPlanarBitmapSourceTransform;
+typedef System::DelphiInterface<IWICPlanarBitmapSourceTransform> _di_IWICPlanarBitmapSourceTransform;
+__interface DELPHIINTERFACE IWICBitmapFrameDecode;
+typedef System::DelphiInterface<IWICBitmapFrameDecode> _di_IWICBitmapFrameDecode;
+__interface DELPHIINTERFACE IWICProgressiveLevelControl;
+typedef System::DelphiInterface<IWICProgressiveLevelControl> _di_IWICProgressiveLevelControl;
+__interface DELPHIINTERFACE IWICProgressCallback;
+typedef System::DelphiInterface<IWICProgressCallback> _di_IWICProgressCallback;
+__interface DELPHIINTERFACE IWICBitmapCodecProgressNotification;
+typedef System::DelphiInterface<IWICBitmapCodecProgressNotification> _di_IWICBitmapCodecProgressNotification;
+__interface DELPHIINTERFACE IWICComponentInfo;
+typedef System::DelphiInterface<IWICComponentInfo> _di_IWICComponentInfo;
+__interface DELPHIINTERFACE IWICFormatConverterInfo;
+typedef System::DelphiInterface<IWICFormatConverterInfo> _di_IWICFormatConverterInfo;
+__interface DELPHIINTERFACE IWICBitmapCodecInfo;
+typedef System::DelphiInterface<IWICBitmapCodecInfo> _di_IWICBitmapCodecInfo;
+__interface DELPHIINTERFACE IWICBitmapEncoderInfo;
+typedef System::DelphiInterface<IWICBitmapEncoderInfo> _di_IWICBitmapEncoderInfo;
+__interface DELPHIINTERFACE IWICBitmapDecoderInfo;
+typedef System::DelphiInterface<IWICBitmapDecoderInfo> _di_IWICBitmapDecoderInfo;
+__interface DELPHIINTERFACE IWICPixelFormatInfo;
+typedef System::DelphiInterface<IWICPixelFormatInfo> _di_IWICPixelFormatInfo;
+__interface DELPHIINTERFACE IWICPixelFormatInfo2;
+typedef System::DelphiInterface<IWICPixelFormatInfo2> _di_IWICPixelFormatInfo2;
+__interface DELPHIINTERFACE IWICImagingFactory;
+typedef System::DelphiInterface<IWICImagingFactory> _di_IWICImagingFactory;
+__interface DELPHIINTERFACE IWICDevelopRawNotificationCallback;
+typedef System::DelphiInterface<IWICDevelopRawNotificationCallback> _di_IWICDevelopRawNotificationCallback;
+__interface DELPHIINTERFACE IWICDevelopRaw;
+typedef System::DelphiInterface<IWICDevelopRaw> _di_IWICDevelopRaw;
+__interface DELPHIINTERFACE IWICDdsDecoder;
+typedef System::DelphiInterface<IWICDdsDecoder> _di_IWICDdsDecoder;
+__interface DELPHIINTERFACE IWICDdsEncoder;
+typedef System::DelphiInterface<IWICDdsEncoder> _di_IWICDdsEncoder;
+__interface DELPHIINTERFACE IWICDdsFrameDecode;
+typedef System::DelphiInterface<IWICDdsFrameDecode> _di_IWICDdsFrameDecode;
+struct TD2D1_BITMAP_PROPERTIES1;
+struct TD2D1_MAPPED_RECT;
+struct TD2D1_RENDERING_CONTROLS;
+struct TD2D1_EFFECT_INPUT_DESCRIPTION;
+struct TD2D1_POINT_DESCRIPTION;
+struct TD2D1_IMAGE_BRUSH_PROPERTIES;
+struct D2D1_STROKE_STYLE_PROPERTIES1;
+struct D2D1_LAYER_PARAMETERS1;
+struct TD2D1_DRAWING_STATE_DESCRIPTION1;
+struct TD2D1_PRINT_CONTROL_PROPERTIES;
+struct TD2D1_CREATION_PROPERTIES;
+struct TD2D1_PROPERTY_BINDING;
+struct TD2D1_RESOURCE_TEXTURE_PROPERTIES;
+struct TD2D1_INPUT_ELEMENT_DESC;
+struct TD2D1_VERTEX_BUFFER_PROPERTIES;
+struct TD2D1_CUSTOM_VERTEX_BUFFER_PROPERTIES;
+struct TD2D1_VERTEX_RANGE;
+struct TD2D1_BLEND_DESCRIPTION;
+struct TD2D1_INPUT_DESCRIPTION;
+struct TD2D1_FEATURE_DATA_DOUBLES;
+struct TD2D1_FEATURE_DATA_D3D10_X_HARDWARE_OPTIONS;
+struct D2D1_LAYER_PARAMETERS;
+struct TD2D1_RENDER_TARGET_PROPERTIES;
+struct TD2D1_HWND_RENDER_TARGET_PROPERTIES;
+struct TD2D1_DRAWING_STATE_DESCRIPTION;
+struct TD2D1_FACTORY_OPTIONS;
+__interface DELPHIINTERFACE ID2D1Resource;
+typedef System::DelphiInterface<ID2D1Resource> _di_ID2D1Resource;
+__interface DELPHIINTERFACE ID2D1ColorContext;
+typedef System::DelphiInterface<ID2D1ColorContext> _di_ID2D1ColorContext;
+__interface DELPHIINTERFACE ID2D1Image;
+typedef System::DelphiInterface<ID2D1Image> _di_ID2D1Image;
+__interface DELPHIINTERFACE ID2D1Bitmap;
+typedef System::DelphiInterface<ID2D1Bitmap> _di_ID2D1Bitmap;
+__interface DELPHIINTERFACE ID2D1GradientStopCollection;
+typedef System::DelphiInterface<ID2D1GradientStopCollection> _di_ID2D1GradientStopCollection;
+__interface DELPHIINTERFACE ID2D1Brush;
+typedef System::DelphiInterface<ID2D1Brush> _di_ID2D1Brush;
+__interface DELPHIINTERFACE ID2D1BitmapBrush;
+typedef System::DelphiInterface<ID2D1BitmapBrush> _di_ID2D1BitmapBrush;
+__interface DELPHIINTERFACE ID2D1SolidColorBrush;
+typedef System::DelphiInterface<ID2D1SolidColorBrush> _di_ID2D1SolidColorBrush;
+__interface DELPHIINTERFACE ID2D1LinearGradientBrush;
+typedef System::DelphiInterface<ID2D1LinearGradientBrush> _di_ID2D1LinearGradientBrush;
+__interface DELPHIINTERFACE ID2D1RadialGradientBrush;
+typedef System::DelphiInterface<ID2D1RadialGradientBrush> _di_ID2D1RadialGradientBrush;
+__interface DELPHIINTERFACE ID2D1StrokeStyle;
+typedef System::DelphiInterface<ID2D1StrokeStyle> _di_ID2D1StrokeStyle;
+__interface DELPHIINTERFACE ID2D1Geometry;
+typedef System::DelphiInterface<ID2D1Geometry> _di_ID2D1Geometry;
+__interface DELPHIINTERFACE ID2D1RectangleGeometry;
+typedef System::DelphiInterface<ID2D1RectangleGeometry> _di_ID2D1RectangleGeometry;
+__interface DELPHIINTERFACE ID2D1RoundedRectangleGeometry;
+typedef System::DelphiInterface<ID2D1RoundedRectangleGeometry> _di_ID2D1RoundedRectangleGeometry;
+__interface DELPHIINTERFACE ID2D1EllipseGeometry;
+typedef System::DelphiInterface<ID2D1EllipseGeometry> _di_ID2D1EllipseGeometry;
+__interface DELPHIINTERFACE ID2D1GeometryGroup;
+typedef System::DelphiInterface<ID2D1GeometryGroup> _di_ID2D1GeometryGroup;
+__interface DELPHIINTERFACE ID2D1TransformedGeometry;
+typedef System::DelphiInterface<ID2D1TransformedGeometry> _di_ID2D1TransformedGeometry;
+__interface DELPHIINTERFACE ID2D1SimplifiedGeometrySink;
+typedef System::DelphiInterface<ID2D1SimplifiedGeometrySink> _di_ID2D1SimplifiedGeometrySink;
+__interface DELPHIINTERFACE ID2D1GeometrySink;
+typedef System::DelphiInterface<ID2D1GeometrySink> _di_ID2D1GeometrySink;
+__interface DELPHIINTERFACE ID2D1TessellationSink;
+typedef System::DelphiInterface<ID2D1TessellationSink> _di_ID2D1TessellationSink;
+__interface DELPHIINTERFACE ID2D1PathGeometry;
+typedef System::DelphiInterface<ID2D1PathGeometry> _di_ID2D1PathGeometry;
+__interface DELPHIINTERFACE ID2D1Mesh;
+typedef System::DelphiInterface<ID2D1Mesh> _di_ID2D1Mesh;
+__interface DELPHIINTERFACE ID2D1Layer;
+typedef System::DelphiInterface<ID2D1Layer> _di_ID2D1Layer;
+__interface DELPHIINTERFACE ID2D1DrawingStateBlock;
+typedef System::DelphiInterface<ID2D1DrawingStateBlock> _di_ID2D1DrawingStateBlock;
+__interface DELPHIINTERFACE ID2D1RenderTarget;
+typedef System::DelphiInterface<ID2D1RenderTarget> _di_ID2D1RenderTarget;
+__interface DELPHIINTERFACE ID2D1BitmapRenderTarget;
+typedef System::DelphiInterface<ID2D1BitmapRenderTarget> _di_ID2D1BitmapRenderTarget;
+__interface DELPHIINTERFACE ID2D1HwndRenderTarget;
+typedef System::DelphiInterface<ID2D1HwndRenderTarget> _di_ID2D1HwndRenderTarget;
+__interface DELPHIINTERFACE ID2D1GdiInteropRenderTarget;
+typedef System::DelphiInterface<ID2D1GdiInteropRenderTarget> _di_ID2D1GdiInteropRenderTarget;
+__interface DELPHIINTERFACE ID2D1DCRenderTarget;
+typedef System::DelphiInterface<ID2D1DCRenderTarget> _di_ID2D1DCRenderTarget;
+__interface DELPHIINTERFACE ID2D1Factory;
+typedef System::DelphiInterface<ID2D1Factory> _di_ID2D1Factory;
+__interface DELPHIINTERFACE ID2D1GdiMetafileSink;
+typedef System::DelphiInterface<ID2D1GdiMetafileSink> _di_ID2D1GdiMetafileSink;
+__interface DELPHIINTERFACE ID2D1GdiMetafile;
+typedef System::DelphiInterface<ID2D1GdiMetafile> _di_ID2D1GdiMetafile;
+__interface DELPHIINTERFACE ID2D1CommandSink;
+typedef System::DelphiInterface<ID2D1CommandSink> _di_ID2D1CommandSink;
+__interface DELPHIINTERFACE ID2D1CommandList;
+typedef System::DelphiInterface<ID2D1CommandList> _di_ID2D1CommandList;
+__interface DELPHIINTERFACE ID2D1PrintControl;
+typedef System::DelphiInterface<ID2D1PrintControl> _di_ID2D1PrintControl;
+__interface DELPHIINTERFACE ID2D1ImageBrush;
+typedef System::DelphiInterface<ID2D1ImageBrush> _di_ID2D1ImageBrush;
+__interface DELPHIINTERFACE ID2D1BitmapBrush1;
+typedef System::DelphiInterface<ID2D1BitmapBrush1> _di_ID2D1BitmapBrush1;
+__interface DELPHIINTERFACE ID2D1StrokeStyle1;
+typedef System::DelphiInterface<ID2D1StrokeStyle1> _di_ID2D1StrokeStyle1;
+__interface DELPHIINTERFACE ID2D1PathGeometry1;
+typedef System::DelphiInterface<ID2D1PathGeometry1> _di_ID2D1PathGeometry1;
+__interface DELPHIINTERFACE ID2D1Properties;
+typedef System::DelphiInterface<ID2D1Properties> _di_ID2D1Properties;
+__interface DELPHIINTERFACE ID2D1Effect;
+typedef System::DelphiInterface<ID2D1Effect> _di_ID2D1Effect;
+__interface DELPHIINTERFACE ID2D1Bitmap1;
+typedef System::DelphiInterface<ID2D1Bitmap1> _di_ID2D1Bitmap1;
+__interface DELPHIINTERFACE ID2D1GradientStopCollection1;
+typedef System::DelphiInterface<ID2D1GradientStopCollection1> _di_ID2D1GradientStopCollection1;
+__interface DELPHIINTERFACE ID2D1DrawingStateBlock1;
+typedef System::DelphiInterface<ID2D1DrawingStateBlock1> _di_ID2D1DrawingStateBlock1;
+__interface DELPHIINTERFACE ID2D1DeviceContext;
+typedef System::DelphiInterface<ID2D1DeviceContext> _di_ID2D1DeviceContext;
+__interface DELPHIINTERFACE IPrintDocumentPackageTarget;
+typedef System::DelphiInterface<IPrintDocumentPackageTarget> _di_IPrintDocumentPackageTarget;
+struct TPrintDocumentPackageStatus;
+__interface DELPHIINTERFACE IPrintDocumentPackageStatusEvent;
+typedef System::DelphiInterface<IPrintDocumentPackageStatusEvent> _di_IPrintDocumentPackageStatusEvent;
+__interface DELPHIINTERFACE IPrintDocumentPackageTargetFactory;
+typedef System::DelphiInterface<IPrintDocumentPackageTargetFactory> _di_IPrintDocumentPackageTargetFactory;
+__interface DELPHIINTERFACE ID2D1Device;
+typedef System::DelphiInterface<ID2D1Device> _di_ID2D1Device;
+__interface DELPHIINTERFACE ID2D1Factory1;
+typedef System::DelphiInterface<ID2D1Factory1> _di_ID2D1Factory1;
+__interface DELPHIINTERFACE ID2D1Multithread;
+typedef System::DelphiInterface<ID2D1Multithread> _di_ID2D1Multithread;
+__interface DELPHIINTERFACE ID2D1VertexBuffer;
+typedef System::DelphiInterface<ID2D1VertexBuffer> _di_ID2D1VertexBuffer;
+__interface DELPHIINTERFACE ID2D1ResourceTexture;
+typedef System::DelphiInterface<ID2D1ResourceTexture> _di_ID2D1ResourceTexture;
+__interface DELPHIINTERFACE ID2D1RenderInfo;
+typedef System::DelphiInterface<ID2D1RenderInfo> _di_ID2D1RenderInfo;
+__interface DELPHIINTERFACE ID2D1DrawInfo;
+typedef System::DelphiInterface<ID2D1DrawInfo> _di_ID2D1DrawInfo;
+__interface DELPHIINTERFACE ID2D1ComputeInfo;
+typedef System::DelphiInterface<ID2D1ComputeInfo> _di_ID2D1ComputeInfo;
+__interface DELPHIINTERFACE ID2D1TransformNode;
+typedef System::DelphiInterface<ID2D1TransformNode> _di_ID2D1TransformNode;
+__interface DELPHIINTERFACE ID2D1TransformGraph;
+typedef System::DelphiInterface<ID2D1TransformGraph> _di_ID2D1TransformGraph;
+__interface DELPHIINTERFACE ID2D1Transform;
+typedef System::DelphiInterface<ID2D1Transform> _di_ID2D1Transform;
+__interface DELPHIINTERFACE ID2D1DrawTransform;
+typedef System::DelphiInterface<ID2D1DrawTransform> _di_ID2D1DrawTransform;
+__interface DELPHIINTERFACE ID2D1ComputeTransform;
+typedef System::DelphiInterface<ID2D1ComputeTransform> _di_ID2D1ComputeTransform;
+__interface DELPHIINTERFACE ID2D1AnalysisTransform;
+typedef System::DelphiInterface<ID2D1AnalysisTransform> _di_ID2D1AnalysisTransform;
+__interface DELPHIINTERFACE ID2D1SourceTransform;
+typedef System::DelphiInterface<ID2D1SourceTransform> _di_ID2D1SourceTransform;
+__interface DELPHIINTERFACE ID2D1ConcreteTransform;
+typedef System::DelphiInterface<ID2D1ConcreteTransform> _di_ID2D1ConcreteTransform;
+__interface DELPHIINTERFACE ID2D1BlendTransform;
+typedef System::DelphiInterface<ID2D1BlendTransform> _di_ID2D1BlendTransform;
+__interface DELPHIINTERFACE ID2D1BorderTransform;
+typedef System::DelphiInterface<ID2D1BorderTransform> _di_ID2D1BorderTransform;
+__interface DELPHIINTERFACE ID2D1OffsetTransform;
+typedef System::DelphiInterface<ID2D1OffsetTransform> _di_ID2D1OffsetTransform;
+__interface DELPHIINTERFACE ID2D1BoundsAdjustmentTransform;
+typedef System::DelphiInterface<ID2D1BoundsAdjustmentTransform> _di_ID2D1BoundsAdjustmentTransform;
+__interface DELPHIINTERFACE ID2D1EffectImpl;
+typedef System::DelphiInterface<ID2D1EffectImpl> _di_ID2D1EffectImpl;
+__interface DELPHIINTERFACE ID2D1EffectContext;
+typedef System::DelphiInterface<ID2D1EffectContext> _di_ID2D1EffectContext;
+__interface DELPHIINTERFACE ID2D1GeometryRealization;
+typedef System::DelphiInterface<ID2D1GeometryRealization> _di_ID2D1GeometryRealization;
+__interface DELPHIINTERFACE ID2D1DeviceContext1;
+typedef System::DelphiInterface<ID2D1DeviceContext1> _di_ID2D1DeviceContext1;
+__interface DELPHIINTERFACE ID2D1Device1;
+typedef System::DelphiInterface<ID2D1Device1> _di_ID2D1Device1;
+__interface DELPHIINTERFACE ID2D1Factory2;
+typedef System::DelphiInterface<ID2D1Factory2> _di_ID2D1Factory2;
+__interface DELPHIINTERFACE ID2D1CommandSink1;
+typedef System::DelphiInterface<ID2D1CommandSink1> _di_ID2D1CommandSink1;
+__interface DELPHIINTERFACE IWICImageEncoder;
+typedef System::DelphiInterface<IWICImageEncoder> _di_IWICImageEncoder;
+__interface DELPHIINTERFACE IWICImagingFactory2;
+typedef System::DelphiInterface<IWICImagingFactory2> _di_IWICImagingFactory2;
+struct TD3D11_INPUT_ELEMENT_DESC;
+struct TD3D11_SO_DECLARATION_ENTRY;
+struct TD3D11_VIEWPORT;
+struct TD3D_SHADER_MACRO;
+struct TD3D11_BOX;
+__interface DELPHIINTERFACE ID3D11DeviceChild;
+typedef System::DelphiInterface<ID3D11DeviceChild> _di_ID3D11DeviceChild;
+struct TD3D11_DEPTH_STENCILOP_DESC;
+struct TD3D11_DEPTH_STENCIL_DESC;
+struct TD3D11_RENDER_TARGET_BLEND_DESC;
+struct TD3D11_BLEND_DESC;
+struct TD3D11_RASTERIZER_DESC;
+__interface DELPHIINTERFACE ID3D11DepthStencilState;
+typedef System::DelphiInterface<ID3D11DepthStencilState> _di_ID3D11DepthStencilState;
+__interface DELPHIINTERFACE ID3D11BlendState;
+typedef System::DelphiInterface<ID3D11BlendState> _di_ID3D11BlendState;
+__interface DELPHIINTERFACE ID3D11RasterizerState;
+typedef System::DelphiInterface<ID3D11RasterizerState> _di_ID3D11RasterizerState;
+struct TD3D11_SUBRESOURCE_DATA;
+struct TD3D11_MAPPED_SUBRESOURCE;
+__interface DELPHIINTERFACE ID3D11Resource;
+typedef System::DelphiInterface<ID3D11Resource> _di_ID3D11Resource;
+struct TD3D11_BUFFER_DESC;
+__interface DELPHIINTERFACE ID3D11Buffer;
+typedef System::DelphiInterface<ID3D11Buffer> _di_ID3D11Buffer;
+struct TD3D11_TEXTURE1D_DESC;
+__interface DELPHIINTERFACE ID3D11Texture1D;
+typedef System::DelphiInterface<ID3D11Texture1D> _di_ID3D11Texture1D;
+struct TD3D11_TEXTURE2D_DESC;
+__interface DELPHIINTERFACE ID3D11Texture2D;
+typedef System::DelphiInterface<ID3D11Texture2D> _di_ID3D11Texture2D;
+struct TD3D11_TEXTURE3D_DESC;
+__interface DELPHIINTERFACE ID3D11Texture3D;
+typedef System::DelphiInterface<ID3D11Texture3D> _di_ID3D11Texture3D;
+__interface DELPHIINTERFACE ID3D11View;
+typedef System::DelphiInterface<ID3D11View> _di_ID3D11View;
+struct TD3D11_BUFFER_SRV;
+struct TD3D11_BUFFEREX_SRV;
+struct TD3D11_TEX1D_SRV;
+struct TD3D11_TEX1D_ARRAY_SRV;
+struct TD3D11_TEX2D_SRV;
+struct TD3D11_TEX2D_ARRAY_SRV;
+struct TD3D11_TEX3D_SRV;
+struct TD3D11_TEXCUBE_SRV;
+struct TD3D11_TEXCUBE_ARRAY_SRV;
+struct TD3D11_TEX2DMS_SRV;
+struct TD3D11_TEX2DMS_ARRAY_SRV;
+struct TD3D11_SHADER_RESOURCE_VIEW_DESC;
+__interface DELPHIINTERFACE ID3D11ShaderResourceView;
+typedef System::DelphiInterface<ID3D11ShaderResourceView> _di_ID3D11ShaderResourceView;
+struct TD3D11_BUFFER_RTV;
+struct TD3D11_TEX1D_RTV;
+struct TD3D11_TEX1D_ARRAY_RTV;
+struct TD3D11_TEX2D_RTV;
+struct TD3D11_TEX2DMS_RTV;
+struct TD3D11_TEX2D_ARRAY_RTV;
+struct TD3D11_TEX2DMS_ARRAY_RTV;
+struct TD3D11_TEX3D_RTV;
+struct TD3D11_RENDER_TARGET_VIEW_DESC;
+__interface DELPHIINTERFACE ID3D11RenderTargetView;
+typedef System::DelphiInterface<ID3D11RenderTargetView> _di_ID3D11RenderTargetView;
+struct TD3D11_TEX1D_DSV;
+struct TD3D11_TEX1D_ARRAY_DSV;
+struct TD3D11_TEX2D_DSV;
+struct TD3D11_TEX2D_ARRAY_DSV;
+struct TD3D11_TEX2DMS_DSV;
+struct TD3D11_TEX2DMS_ARRAY_DSV;
+struct TD3D11_DEPTH_STENCIL_VIEW_DESC;
+__interface DELPHIINTERFACE ID3D11DepthStencilView;
+typedef System::DelphiInterface<ID3D11DepthStencilView> _di_ID3D11DepthStencilView;
+struct TD3D11_BUFFER_UAV;
+struct TD3D11_TEX1D_UAV;
+struct TD3D11_TEX1D_ARRAY_UAV;
+struct TD3D11_TEX2D_UAV;
+struct TD3D11_TEX2D_ARRAY_UAV;
+struct TD3D11_TEX3D_UAV;
+struct TD3D11_UNORDERED_ACCESS_VIEW_DESC;
+__interface DELPHIINTERFACE ID3D11UnorderedAccessView;
+typedef System::DelphiInterface<ID3D11UnorderedAccessView> _di_ID3D11UnorderedAccessView;
+__interface DELPHIINTERFACE ID3D11VertexShader;
+typedef System::DelphiInterface<ID3D11VertexShader> _di_ID3D11VertexShader;
+__interface DELPHIINTERFACE ID3D11HullShader;
+typedef System::DelphiInterface<ID3D11HullShader> _di_ID3D11HullShader;
+__interface DELPHIINTERFACE ID3D11DomainShader;
+typedef System::DelphiInterface<ID3D11DomainShader> _di_ID3D11DomainShader;
+__interface DELPHIINTERFACE ID3D11GeometryShader;
+typedef System::DelphiInterface<ID3D11GeometryShader> _di_ID3D11GeometryShader;
+__interface DELPHIINTERFACE ID3D11PixelShader;
+typedef System::DelphiInterface<ID3D11PixelShader> _di_ID3D11PixelShader;
+__interface DELPHIINTERFACE ID3D11ComputeShader;
+typedef System::DelphiInterface<ID3D11ComputeShader> _di_ID3D11ComputeShader;
+__interface DELPHIINTERFACE ID3D11InputLayout;
+typedef System::DelphiInterface<ID3D11InputLayout> _di_ID3D11InputLayout;
+struct TD3D11_SAMPLER_DESC;
+__interface DELPHIINTERFACE ID3D11SamplerState;
+typedef System::DelphiInterface<ID3D11SamplerState> _di_ID3D11SamplerState;
+__interface DELPHIINTERFACE ID3D11Asynchronous;
+typedef System::DelphiInterface<ID3D11Asynchronous> _di_ID3D11Asynchronous;
+struct TD3D11_QUERY_DESC;
+__interface DELPHIINTERFACE ID3D11Query;
+typedef System::DelphiInterface<ID3D11Query> _di_ID3D11Query;
+__interface DELPHIINTERFACE ID3D11Predicate;
+typedef System::DelphiInterface<ID3D11Predicate> _di_ID3D11Predicate;
+struct TD3D11_QUERY_DATA_TIMESTAMP_DISJOINT;
+struct TD3D11_QUERY_DATA_PIPELINE_STATISTICS;
+struct TD3D11_QUERY_DATA_SO_STATISTICS;
+struct TD3D11_COUNTER_DESC;
+struct TD3D11_COUNTER_INFO;
+__interface DELPHIINTERFACE ID3D11Counter;
+typedef System::DelphiInterface<ID3D11Counter> _di_ID3D11Counter;
+struct TD3D11_CLASS_INSTANCE_DESC;
+__interface DELPHIINTERFACE ID3D11ClassInstance;
+typedef System::DelphiInterface<ID3D11ClassInstance> _di_ID3D11ClassInstance;
+__interface DELPHIINTERFACE ID3D11ClassLinkage;
+typedef System::DelphiInterface<ID3D11ClassLinkage> _di_ID3D11ClassLinkage;
+__interface DELPHIINTERFACE ID3D11CommandList;
+typedef System::DelphiInterface<ID3D11CommandList> _di_ID3D11CommandList;
+struct TD3D11_FEATURE_DATA_THREADING;
+struct TD3D11_FEATURE_DATA_DOUBLES;
+struct TD3D11_FEATURE_DATA_FORMAT_SUPPORT;
+struct TD3D11_FEATURE_DATA_FORMAT_SUPPORT2;
+struct TD3D11_FEATURE_DATA_D3D10_X_HARDWARE_OPTIONS;
+struct TD3D11_FEATURE_DATA_D3D11_OPTIONS;
+struct TD3D11_FEATURE_DATA_ARCHITECTURE_INFO;
+struct TD3D11_FEATURE_DATA_D3D9_OPTIONS;
+struct TD3D11_FEATURE_DATA_D3D9_SHADOW_SUPPORT;
+struct TD3D11_FEATURE_DATA_SHADER_MIN_PRECISION_SUPPORT;
+struct TD3D11_FEATURE_DATA_D3D11_OPTIONS1;
+struct TD3D11_FEATURE_DATA_D3D9_SIMPLE_INSTANCING_SUPPORT;
+struct TD3D11_FEATURE_DATA_MARKER_SUPPORT;
+struct TD3D11_FEATURE_DATA_D3D9_OPTIONS1;
+struct TD3D11_FEATURE_DATA_D3D11_OPTIONS2;
+struct TD3D11_FEATURE_DATA_D3D11_OPTIONS3;
+struct TD3D11_FEATURE_DATA_GPU_VIRTUAL_ADDRESS_SUPPORT;
+struct TD3D11_FEATURE_DATA_SHADER_CACHE;
+__interface DELPHIINTERFACE ID3D11DeviceContext;
+typedef System::DelphiInterface<ID3D11DeviceContext> _di_ID3D11DeviceContext;
+struct TD3D11_VIDEO_DECODER_DESC;
+struct TD3D11_VIDEO_DECODER_CONFIG;
+struct TD3D11_AES_CTR_IV;
+struct TD3D11_ENCRYPTED_BLOCK_INFO;
+struct TD3D11_VIDEO_DECODER_BUFFER_DESC;
+struct TD3D11_VIDEO_DECODER_EXTENSION;
+__interface DELPHIINTERFACE ID3D11VideoDecoder;
+typedef System::DelphiInterface<ID3D11VideoDecoder> _di_ID3D11VideoDecoder;
+struct TD3D11_VIDEO_PROCESSOR_CAPS;
+struct TD3D11_VIDEO_PROCESSOR_RATE_CONVERSION_CAPS;
+struct TD3D11_VIDEO_CONTENT_PROTECTION_CAPS;
+struct TD3D11_VIDEO_PROCESSOR_CUSTOM_RATE;
+struct TD3D11_VIDEO_PROCESSOR_FILTER_RANGE;
+struct TD3D11_VIDEO_PROCESSOR_CONTENT_DESC;
+__interface DELPHIINTERFACE ID3D11VideoProcessorEnumerator;
+typedef System::DelphiInterface<ID3D11VideoProcessorEnumerator> _di_ID3D11VideoProcessorEnumerator;
+struct TD3D11_VIDEO_COLOR_RGBA;
+struct TD3D11_VIDEO_COLOR_YCbCrA;
+struct TD3D11_VIDEO_COLOR;
+struct TD3D11_VIDEO_PROCESSOR_STREAM;
+__interface DELPHIINTERFACE ID3D11VideoProcessor;
+typedef System::DelphiInterface<ID3D11VideoProcessor> _di_ID3D11VideoProcessor;
+struct TD3D11_OMAC;
+__interface DELPHIINTERFACE ID3D11AuthenticatedChannel;
+typedef System::DelphiInterface<ID3D11AuthenticatedChannel> _di_ID3D11AuthenticatedChannel;
+struct TD3D11_AUTHENTICATED_QUERY_INPUT;
+struct TD3D11_AUTHENTICATED_QUERY_OUTPUT;
+struct TD3D11_AUTHENTICATED_PROTECTION_FLAGS;
+struct TD3D11_AUTHENTICATED_QUERY_PROTECTION_OUTPUT;
+struct TD3D11_AUTHENTICATED_QUERY_CHANNEL_TYPE_OUTPUT;
+struct TD3D11_AUTHENTICATED_QUERY_DEVICE_HANDLE_OUTPUT;
+struct TD3D11_AUTHENTICATED_QUERY_CRYPTO_SESSION_INPUT;
+struct TD3D11_AUTHENTICATED_QUERY_CRYPTO_SESSION_OUTPUT;
+struct TD3D11_AUTHENTICATED_QUERY_RESTRICTED_SHARED_RESOURCE_PROCESS_COUNT_OUTPUT;
+struct TD3D11_AUTHENTICATED_QUERY_RESTRICTED_SHARED_RESOURCE_PROCESS_INPUT;
+struct TD3D11_AUTHENTICATED_QUERY_RESTRICTED_SHARED_RESOURCE_PROCESS_OUTPUT;
+struct TD3D11_AUTHENTICATED_QUERY_UNRESTRICTED_PROTECTED_SHARED_RESOURCE_COUNT_OUTPUT;
+struct TD3D11_AUTHENTICATED_QUERY_OUTPUT_ID_COUNT_INPUT;
+struct TD3D11_AUTHENTICATED_QUERY_OUTPUT_ID_COUNT_OUTPUT;
+struct TD3D11_AUTHENTICATED_QUERY_OUTPUT_ID_INPUT;
+struct TD3D11_AUTHENTICATED_QUERY_OUTPUT_ID_OUTPUT;
+struct TD3D11_AUTHENTICATED_QUERY_ACESSIBILITY_OUTPUT;
+struct TD3D11_AUTHENTICATED_QUERY_ACCESSIBILITY_ENCRYPTION_GUID_COUNT_OUTPUT;
+struct TD3D11_AUTHENTICATED_QUERY_ACCESSIBILITY_ENCRYPTION_GUID_INPUT;
+struct TD3D11_AUTHENTICATED_QUERY_ACCESSIBILITY_ENCRYPTION_GUID_OUTPUT;
+struct TD3D11_AUTHENTICATED_QUERY_CURRENT_ACCESSIBILITY_ENCRYPTION_OUTPUT;
+struct TD3D11_AUTHENTICATED_CONFIGURE_INPUT;
+struct TD3D11_AUTHENTICATED_CONFIGURE_OUTPUT;
+struct TD3D11_AUTHENTICATED_CONFIGURE_INITIALIZE_INPUT;
+struct TD3D11_AUTHENTICATED_CONFIGURE_PROTECTION_INPUT;
+struct TD3D11_AUTHENTICATED_CONFIGURE_CRYPTO_SESSION_INPUT;
+struct TD3D11_AUTHENTICATED_CONFIGURE_SHARED_RESOURCE_INPUT;
+struct TD3D11_AUTHENTICATED_CONFIGURE_ACCESSIBLE_ENCRYPTION_INPUT;
+__interface DELPHIINTERFACE ID3D11CryptoSession;
+typedef System::DelphiInterface<ID3D11CryptoSession> _di_ID3D11CryptoSession;
+struct TD3D11_TEX2D_VDOV;
+struct TD3D11_VIDEO_DECODER_OUTPUT_VIEW_DESC;
+__interface DELPHIINTERFACE ID3D11VideoDecoderOutputView;
+typedef System::DelphiInterface<ID3D11VideoDecoderOutputView> _di_ID3D11VideoDecoderOutputView;
+struct TD3D11_TEX2D_VPIV;
+struct TD3D11_VIDEO_PROCESSOR_INPUT_VIEW_DESC;
+__interface DELPHIINTERFACE ID3D11VideoProcessorInputView;
+typedef System::DelphiInterface<ID3D11VideoProcessorInputView> _di_ID3D11VideoProcessorInputView;
+struct TD3D11_TEX2D_VPOV;
+struct TD3D11_TEX2D_ARRAY_VPOV;
+struct TD3D11_VIDEO_PROCESSOR_OUTPUT_VIEW_DESC;
+__interface DELPHIINTERFACE ID3D11VideoProcessorOutputView;
+typedef System::DelphiInterface<ID3D11VideoProcessorOutputView> _di_ID3D11VideoProcessorOutputView;
+__interface DELPHIINTERFACE ID3D11VideoContext;
+typedef System::DelphiInterface<ID3D11VideoContext> _di_ID3D11VideoContext;
+__interface DELPHIINTERFACE ID3D11VideoDevice;
+typedef System::DelphiInterface<ID3D11VideoDevice> _di_ID3D11VideoDevice;
+__interface DELPHIINTERFACE ID3D11Device;
+typedef System::DelphiInterface<ID3D11Device> _di_ID3D11Device;
+struct TD3D11_SIGNATURE_PARAMETER_DESC;
+struct TD3D11_SHADER_BUFFER_DESC;
+struct TD3D11_SHADER_VARIABLE_DESC;
+struct TD3D11_SHADER_TYPE_DESC;
+struct TD3D11_SHADER_DESC;
+struct TD3D11_SHADER_INPUT_BIND_DESC;
+struct TD3D11_LIBRARY_DESC;
+struct TD3D11_FUNCTION_DESC;
+struct TD3D11_PARAMETER_DESC;
+class DELPHICLASS ID3D11ShaderReflectionType;
+class DELPHICLASS ID3D11ShaderReflectionVariable;
+class DELPHICLASS ID3D11ShaderReflectionConstantBuffer;
+class DELPHICLASS ID3D11FunctionParameterReflection;
+class DELPHICLASS ID3D11FunctionReflection;
+__interface DELPHIINTERFACE ID3D11ShaderReflection;
+typedef System::DelphiInterface<ID3D11ShaderReflection> _di_ID3D11ShaderReflection;
+__interface DELPHIINTERFACE ID3D11LibraryReflection;
+typedef System::DelphiInterface<ID3D11LibraryReflection> _di_ID3D11LibraryReflection;
+__interface DELPHIINTERFACE ID3D11Module;
+typedef System::DelphiInterface<ID3D11Module> _di_ID3D11Module;
+__interface DELPHIINTERFACE ID3D11ModuleInstance;
+typedef System::DelphiInterface<ID3D11ModuleInstance> _di_ID3D11ModuleInstance;
+struct TD3D11_VERTEX_SHADER_TRACE_DESC;
+struct TD3D11_HULL_SHADER_TRACE_DESC;
+struct TD3D11_DOMAIN_SHADER_TRACE_DESC;
+struct TD3D11_GEOMETRY_SHADER_TRACE_DESC;
+struct TD3D11_PIXEL_SHADER_TRACE_DESC;
+struct TD3D11_COMPUTE_SHADER_TRACE_DESC;
+struct TD3D11_SHADER_TRACE_DESC;
+struct TD3D11_TRACE_STATS;
+struct TD3D11_TRACE_VALUE;
+struct TD3D11_TRACE_REGISTER;
+struct TD3D11_TRACE_STEP;
+__interface DELPHIINTERFACE ID3D11ShaderTrace;
+typedef System::DelphiInterface<ID3D11ShaderTrace> _di_ID3D11ShaderTrace;
+__interface DELPHIINTERFACE ID3D11ShaderTraceFactory;
+typedef System::DelphiInterface<ID3D11ShaderTraceFactory> _di_ID3D11ShaderTraceFactory;
+__interface DELPHIINTERFACE ID3D11Debug;
+typedef System::DelphiInterface<ID3D11Debug> _di_ID3D11Debug;
+__interface DELPHIINTERFACE ID3D11SwitchToRef;
+typedef System::DelphiInterface<ID3D11SwitchToRef> _di_ID3D11SwitchToRef;
+__interface DELPHIINTERFACE ID3D11TracingDevice;
+typedef System::DelphiInterface<ID3D11TracingDevice> _di_ID3D11TracingDevice;
+__interface DELPHIINTERFACE ID3D11RefTrackingOptions;
+typedef System::DelphiInterface<ID3D11RefTrackingOptions> _di_ID3D11RefTrackingOptions;
+__interface DELPHIINTERFACE ID3D11RefDefaultTrackingOptions;
+typedef System::DelphiInterface<ID3D11RefDefaultTrackingOptions> _di_ID3D11RefDefaultTrackingOptions;
+struct TD3D11_MESSAGE;
+struct TD3D11_INFO_QUEUE_FILTER_DESC;
+struct TD3D11_INFO_QUEUE_FILTER;
+class DELPHICLASS THtD2DHelper;
+class DELPHICLASS THtRenderingTarget;
+//-- type declarations -------------------------------------------------------
+typedef unsigned UINT32;
+
+typedef unsigned *PUINT32;
+
+typedef System::Word UINT16;
+
+typedef System::Word *PUINT16;
+
+typedef short INT16;
+
+typedef int INT32;
+
+typedef int *PINT32;
+
+typedef System::Byte UINT8;
+
+typedef System::Byte *PUINT8;
+
+typedef System::Word USHORT;
+
+typedef unsigned __int64 ULONGLONG;
+
+typedef int LONG;
+
+typedef NativeUInt SIZE_T;
+
+typedef NativeUInt HMONITOR;
+
+typedef System::StaticArray<float, 4> TFloatArray4;
+
+typedef System::StaticArray<float, 3> TFloatArray3;
+
+typedef System::StaticArray<float, 2> TFloatArray2;
+
+typedef TFloatArray4 *PFloatArray4;
+
+typedef TFloatArray3 *PFloatArray3;
+
+typedef TFloatArray2 *PFloatArray2;
+
+typedef System::StaticArray<unsigned, 4> TUINTArray4;
+
+enum DECLSPEC_DENUM TDWRITE_MEASURING_MODE : unsigned int { DWRITE_MEASURING_MODE_NATURAL, DWRITE_MEASURING_MODE_GDI_CLASSIC, DWRITE_MEASURING_MODE_GDI_NATURAL };
+
+typedef TDWRITE_MEASURING_MODE TDWriteMeasuringMode;
+
+enum DECLSPEC_DENUM TDWRITE_GLYPH_IMAGE_FORMATS : unsigned int { DWRITE_GLYPH_IMAGE_FORMATS_NONE, DWRITE_GLYPH_IMAGE_FORMATS_TRUETYPE, DWRITE_GLYPH_IMAGE_FORMATS_CFF, DWRITE_GLYPH_IMAGE_FORMATS_COLR = 0x4, DWRITE_GLYPH_IMAGE_FORMATS_SVG = 0x8, DWRITE_GLYPH_IMAGE_FORMATS_PNG = 0x10, DWRITE_GLYPH_IMAGE_FORMATS_JPEG = 0x20, DWRITE_GLYPH_IMAGE_FORMATS_TIFF = 0x40, DWRITE_GLYPH_IMAGE_FORMATS_PREMULTIPLIED_B8G8R8A8 = 0x80 };
+
+typedef System::_di_IInterface *PIUnknown;
+
+enum DECLSPEC_DENUM TDWRITE_FONT_FILE_TYPE : unsigned int { DWRITE_FONT_FILE_TYPE_UNKNOWN, DWRITE_FONT_FILE_TYPE_CFF, DWRITE_FONT_FILE_TYPE_TRUETYPE, DWRITE_FONT_FILE_TYPE_OPENTYPE_COLLECTION, DWRITE_FONT_FILE_TYPE_TYPE1_PFM, DWRITE_FONT_FILE_TYPE_TYPE1_PFB, DWRITE_FONT_FILE_TYPE_VECTOR, DWRITE_FONT_FILE_TYPE_BITMAP, DWRITE_FONT_FILE_TYPE_TRUETYPE_COLLECTION = 3 };
+
+enum DECLSPEC_DENUM DWRITE_FONT_FACE_TYPE : unsigned int { DWRITE_FONT_FACE_TYPE_CFF, DWRITE_FONT_FACE_TYPE_TRUETYPE, DWRITE_FONT_FACE_TYPE_OPENTYPE_COLLECTION, DWRITE_FONT_FACE_TYPE_TYPE1, DWRITE_FONT_FACE_TYPE_VECTOR, DWRITE_FONT_FACE_TYPE_BITMAP, DWRITE_FONT_FACE_TYPE_UNKNOWN, DWRITE_FONT_FACE_TYPE_RAW_CFF, DWRITE_FONT_FACE_TYPE_TRUETYPE_COLLECTION = 2 };
+
+enum DECLSPEC_DENUM DWRITE_FONT_SIMULATIONS : unsigned int { DWRITE_FONT_SIMULATIONS_NONE, DWRITE_FONT_SIMULATIONS_BOLD, DWRITE_FONT_SIMULATIONS_OBLIQUE };
+
+enum DECLSPEC_DENUM DWRITE_FONT_WEIGHT : unsigned int { DWRITE_FONT_WEIGHT_THIN = 100, DWRITE_FONT_WEIGHT_EXTRA_LIGHT = 200, DWRITE_FONT_WEIGHT_ULTRA_LIGHT = 200, DWRITE_FONT_WEIGHT_LIGHT = 300, DWRITE_FONT_WEIGHT_SEMI_LIGHT = 350, DWRITE_FONT_WEIGHT_NORMAL = 400, DWRITE_FONT_WEIGHT_REGULAR = 400, DWRITE_FONT_WEIGHT_MEDIUM = 500, DWRITE_FONT_WEIGHT_DEMI_BOLD = 600, DWRITE_FONT_WEIGHT_SEMI_BOLD = 600, DWRITE_FONT_WEIGHT_BOLD = 700, DWRITE_FONT_WEIGHT_EXTRA_BOLD = 800, DWRITE_FONT_WEIGHT_ULTRA_BOLD = 800, DWRITE_FONT_WEIGHT_BLACK = 900, DWRITE_FONT_WEIGHT_HEAVY = 900, DWRITE_FONT_WEIGHT_EXTRA_BLACK = 950, DWRITE_FONT_WEIGHT_ULTRA_BLACK = 950 };
+
+typedef DWRITE_FONT_WEIGHT TDWriteFontWeight;
+
+enum DECLSPEC_DENUM DWRITE_FONT_STRETCH : unsigned int { DWRITE_FONT_STRETCH_UNDEFINED, DWRITE_FONT_STRETCH_ULTRA_CONDENSED, DWRITE_FONT_STRETCH_EXTRA_CONDENSED, DWRITE_FONT_STRETCH_CONDENSED, DWRITE_FONT_STRETCH_SEMI_CONDENSED, DWRITE_FONT_STRETCH_NORMAL, DWRITE_FONT_STRETCH_MEDIUM = 5, DWRITE_FONT_STRETCH_SEMI_EXPANDED, DWRITE_FONT_STRETCH_EXPANDED, DWRITE_FONT_STRETCH_EXTRA_EXPANDED, DWRITE_FONT_STRETCH_ULTRA_EXPANDED };
+
+enum DECLSPEC_DENUM DWRITE_FONT_STYLE : unsigned int { DWRITE_FONT_STYLE_NORMAL, DWRITE_FONT_STYLE_OBLIQUE, DWRITE_FONT_STYLE_ITALIC };
+
+typedef DWRITE_FONT_STYLE TDWriteFontStyle;
+
+enum DECLSPEC_DENUM TDWRITE_INFORMATIONAL_STRING_ID : unsigned int { DWRITE_INFORMATIONAL_STRING_NONE, DWRITE_INFORMATIONAL_STRING_COPYRIGHT_NOTICE, DWRITE_INFORMATIONAL_STRING_VERSION_STRINGS, DWRITE_INFORMATIONAL_STRING_TRADEMARK, DWRITE_INFORMATIONAL_STRING_MANUFACTURER, DWRITE_INFORMATIONAL_STRING_DESIGNER, DWRITE_INFORMATIONAL_STRING_DESIGNER_URL, DWRITE_INFORMATIONAL_STRING_DESCRIPTION, DWRITE_INFORMATIONAL_STRING_FONT_VENDOR_URL, DWRITE_INFORMATIONAL_STRING_LICENSE_DESCRIPTION, DWRITE_INFORMATIONAL_STRING_LICENSE_INFO_URL, DWRITE_INFORMATIONAL_STRING_WIN32_FAMILY_NAMES, DWRITE_INFORMATIONAL_STRING_WIN32_SUBFAMILY_NAMES, DWRITE_INFORMATIONAL_STRING_TYPOGRAPHIC_FAMILY_NAMES, DWRITE_INFORMATIONAL_STRING_TYPOGRAPHIC_SUBFAMILY_NAMES, 
+	DWRITE_INFORMATIONAL_STRING_SAMPLE_TEXT, DWRITE_INFORMATIONAL_STRING_FULL_NAME, DWRITE_INFORMATIONAL_STRING_POSTSCRIPT_NAME, DWRITE_INFORMATIONAL_STRING_POSTSCRIPT_CID_NAME, DWRITE_INFORMATIONAL_STRING_WEIGHT_STRETCH_STYLE_FAMILY_NAME, DWRITE_INFORMATIONAL_STRING_DESIGN_SCRIPT_LANGUAGE_TAG, DWRITE_INFORMATIONAL_STRING_SUPPORTED_SCRIPT_LANGUAGE_TAG, DWRITE_INFORMATIONAL_STRING_PREFERRED_FAMILY_NAMES = 13, DWRITE_INFORMATIONAL_STRING_PREFERRED_SUBFAMILY_NAMES, DWRITE_INFORMATIONAL_STRING_WWS_FAMILY_NAME = 19 };
+
+struct DECLSPEC_DRECORD DWRITE_FONT_METRICS
+{
+public:
+	System::Word designUnitsPerEm;
+	System::Word ascent;
+	System::Word descent;
+	short lineGap;
+	System::Word capHeight;
+	System::Word xHeight;
+	short underlinePosition;
+	System::Word underlineThickness;
+	short strikethroughPosition;
+	System::Word strikethroughThickness;
+};
+
+
+struct DECLSPEC_DRECORD TDWRITE_GLYPH_METRICS
+{
+public:
+	int leftSideBearing;
+	unsigned advanceWidth;
+	int rightSideBearing;
+	int topSideBearing;
+	unsigned advanceHeight;
+	int bottomSideBearing;
+	int verticalOriginY;
+};
+
+
+typedef TDWRITE_GLYPH_METRICS *PDWRITE_GLYPH_METRICS;
+
+struct DECLSPEC_DRECORD TDWRITE_GLYPH_OFFSET
+{
+public:
+	float advanceOffset;
+	float ascenderOffset;
+};
+
+
+typedef TDWRITE_GLYPH_OFFSET *PDWRITE_GLYPH_OFFSET;
+
+enum DECLSPEC_DENUM TDWRITE_FACTORY_TYPE : unsigned int { DWRITE_FACTORY_TYPE_SHARED, DWRITE_FACTORY_TYPE_ISOLATED };
+
+enum DECLSPEC_DENUM DWRITE_PIXEL_GEOMETRY : unsigned int { DWRITE_PIXEL_GEOMETRY_FLAT, DWRITE_PIXEL_GEOMETRY_RGB, DWRITE_PIXEL_GEOMETRY_BGR };
+
+enum DECLSPEC_DENUM DWRITE_RENDERING_MODE : unsigned int { DWRITE_RENDERING_MODE_DEFAULT, DWRITE_RENDERING_MODE_ALIASED, DWRITE_RENDERING_MODE_GDI_CLASSIC, DWRITE_RENDERING_MODE_GDI_NATURAL, DWRITE_RENDERING_MODE_NATURAL, DWRITE_RENDERING_MODE_NATURAL_SYMMETRIC, DWRITE_RENDERING_MODE_OUTLINE, DWRITE_RENDERING_MODE_CLEARTYPE_GDI_CLASSIC = 2, DWRITE_RENDERING_MODE_CLEARTYPE_GDI_NATURAL, DWRITE_RENDERING_MODE_CLEARTYPE_NATURAL, DWRITE_RENDERING_MODE_CLEARTYPE_NATURAL_SYMMETRIC };
+
+enum DECLSPEC_DENUM TDWRITE_RENDERING_MODE1 : unsigned int { DWRITE_RENDERING_MODE1_DEFAULT, DWRITE_RENDERING_MODE1_ALIASED, DWRITE_RENDERING_MODE1_GDI_CLASSIC, DWRITE_RENDERING_MODE1_GDI_NATURAL, DWRITE_RENDERING_MODE1_NATURAL, DWRITE_RENDERING_MODE1_NATURAL_SYMMETRIC, DWRITE_RENDERING_MODE1_OUTLINE, DWRITE_RENDERING_MODE1_NATURAL_SYMMETRIC_DOWNSAMPLED };
+
+typedef DWRITE_RENDERING_MODE TDWriteRenderingMode;
+
+struct DECLSPEC_DRECORD TDWRITE_MATRIX
+{
+public:
+	float m11;
+	float m12;
+	float m21;
+	float m22;
+	float dx;
+	float dy;
+};
+
+
+typedef TDWRITE_MATRIX *PDWRITE_MATRIX;
+
+enum DECLSPEC_DENUM TDWRITE_READING_DIRECTION : unsigned int { DWRITE_READING_DIRECTION_LEFT_TO_RIGHT, DWRITE_READING_DIRECTION_RIGHT_TO_LEFT, DWRITE_READING_DIRECTION_TOP_TO_BOTTOM, DWRITE_READING_DIRECTION_BOTTOM_TO_TOP };
+
+enum DECLSPEC_DENUM TDWRITE_FLOW_DIRECTION : unsigned int { DWRITE_FLOW_DIRECTION_TOP_TO_BOTTOM, DWRITE_FLOW_DIRECTION_BOTTOM_TO_TOP, DWRITE_FLOW_DIRECTION_LEFT_TO_RIGHT, DWRITE_FLOW_DIRECTION_RIGHT_TO_LEFT };
+
+enum DECLSPEC_DENUM TDWRITE_TEXT_ALIGNMENT : unsigned int { DWRITE_TEXT_ALIGNMENT_LEADING, DWRITE_TEXT_ALIGNMENT_TRAILING, DWRITE_TEXT_ALIGNMENT_CENTER, DWRITE_TEXT_ALIGNMENT_JUSTIFIED };
+
+enum DECLSPEC_DENUM TDWRITE_PARAGRAPH_ALIGNMENT : unsigned int { DWRITE_PARAGRAPH_ALIGNMENT_NEAR, DWRITE_PARAGRAPH_ALIGNMENT_FAR, DWRITE_PARAGRAPH_ALIGNMENT_CENTER };
+
+enum DECLSPEC_DENUM TDWRITE_WORD_WRAPPING : unsigned int { DWRITE_WORD_WRAPPING_WRAP, DWRITE_WORD_WRAPPING_NO_WRAP, DWRITE_WORD_WRAPPING_EMERGENCY_BREAK, DWRITE_WORD_WRAPPING_WHOLE_WORD, DWRITE_WORD_WRAPPING_CHARACTER };
+
+enum DECLSPEC_DENUM DWRITE_LINE_SPACING_METHOD : unsigned int { DWRITE_LINE_SPACING_METHOD_DEFAULT, DWRITE_LINE_SPACING_METHOD_UNIFORM };
+
+enum DECLSPEC_DENUM TDWRITE_TRIMMING_GRANULARITY : unsigned int { DWRITE_TRIMMING_GRANULARITY_NONE, DWRITE_TRIMMING_GRANULARITY_CHARACTER, DWRITE_TRIMMING_GRANULARITY_WORD };
+
+enum DECLSPEC_DENUM DWRITE_FONT_FEATURE_TAG : unsigned int { DWRITE_FONT_FEATURE_TAG_ALTERNATIVE_FRACTIONS = 1668441697, DWRITE_FONT_FEATURE_TAG_PETITE_CAPITALS_FROM_CAPITALS = 1668297315, DWRITE_FONT_FEATURE_TAG_SMALL_CAPITALS_FROM_CAPITALS = 1668493923, DWRITE_FONT_FEATURE_TAG_CONTEXTUAL_ALTERNATES = 1953259875, DWRITE_FONT_FEATURE_TAG_CASE_SENSITIVE_FORMS = 1702060387, DWRITE_FONT_FEATURE_TAG_GLYPH_COMPOSITION_DECOMPOSITION = 1886217059, DWRITE_FONT_FEATURE_TAG_CONTEXTUAL_LIGATURES = 1734962275, DWRITE_FONT_FEATURE_TAG_CAPITAL_SPACING = 1886613603, DWRITE_FONT_FEATURE_TAG_CONTEXTUAL_SWASH = 1752658787, DWRITE_FONT_FEATURE_TAG_CURSIVE_POSITIONING = 1936880995, DWRITE_FONT_FEATURE_TAG_DEFAULT = 1953261156, DWRITE_FONT_FEATURE_TAG_DISCRETIONARY_LIGATURES = 1734962276, 
+	DWRITE_FONT_FEATURE_TAG_EXPERT_FORMS = 1953527909, DWRITE_FONT_FEATURE_TAG_FRACTIONS = 1667330662, DWRITE_FONT_FEATURE_TAG_FULL_WIDTH = 1684633446, DWRITE_FONT_FEATURE_TAG_HALF_FORMS = 1718378856, DWRITE_FONT_FEATURE_TAG_HALANT_FORMS = 1852596584, DWRITE_FONT_FEATURE_TAG_ALTERNATE_HALF_WIDTH = 1953259880, DWRITE_FONT_FEATURE_TAG_HISTORICAL_FORMS = 1953720680, DWRITE_FONT_FEATURE_TAG_HORIZONTAL_KANA_ALTERNATES = 1634626408, DWRITE_FONT_FEATURE_TAG_HISTORICAL_LIGATURES = 1734962280, DWRITE_FONT_FEATURE_TAG_HALF_WIDTH = 1684633448, DWRITE_FONT_FEATURE_TAG_HOJO_KANJI_FORMS = 1869246312, DWRITE_FONT_FEATURE_TAG_JIS04_FORMS = 875589738, DWRITE_FONT_FEATURE_TAG_JIS78_FORMS = 943157354, DWRITE_FONT_FEATURE_TAG_JIS83_FORMS = 859336810, 
+	DWRITE_FONT_FEATURE_TAG_JIS90_FORMS = 809070698, DWRITE_FONT_FEATURE_TAG_KERNING = 1852990827, DWRITE_FONT_FEATURE_TAG_STANDARD_LIGATURES = 1634167148, DWRITE_FONT_FEATURE_TAG_LINING_FIGURES = 1836412524, DWRITE_FONT_FEATURE_TAG_LOCALIZED_FORMS = 1818455916, DWRITE_FONT_FEATURE_TAG_MARK_POSITIONING = 1802658157, DWRITE_FONT_FEATURE_TAG_MATHEMATICAL_GREEK = 1802659693, DWRITE_FONT_FEATURE_TAG_MARK_TO_MARK_POSITIONING = 1802333037, DWRITE_FONT_FEATURE_TAG_ALTERNATE_ANNOTATION_FORMS = 1953259886, DWRITE_FONT_FEATURE_TAG_NLC_KANJI_FORMS = 1801677934, DWRITE_FONT_FEATURE_TAG_OLD_STYLE_FIGURES = 1836412527, DWRITE_FONT_FEATURE_TAG_ORDINALS = 1852076655, DWRITE_FONT_FEATURE_TAG_PROPORTIONAL_ALTERNATE_WIDTH = 1953259888, DWRITE_FONT_FEATURE_TAG_PETITE_CAPITALS = 1885430640, 
+	DWRITE_FONT_FEATURE_TAG_PROPORTIONAL_FIGURES = 1836412528, DWRITE_FONT_FEATURE_TAG_PROPORTIONAL_WIDTHS = 1684633456, DWRITE_FONT_FEATURE_TAG_QUARTER_WIDTHS, DWRITE_FONT_FEATURE_TAG_REQUIRED_LIGATURES = 1734962290, DWRITE_FONT_FEATURE_TAG_RUBY_NOTATION_FORMS = 2036495730, DWRITE_FONT_FEATURE_TAG_STYLISTIC_ALTERNATES = 1953259891, DWRITE_FONT_FEATURE_TAG_SCIENTIFIC_INFERIORS = 1718511987, DWRITE_FONT_FEATURE_TAG_SMALL_CAPITALS = 1885564275, DWRITE_FONT_FEATURE_TAG_SIMPLIFIED_FORMS = 1819307379, DWRITE_FONT_FEATURE_TAG_STYLISTIC_SET_1 = 825258867, DWRITE_FONT_FEATURE_TAG_STYLISTIC_SET_2 = 842036083, DWRITE_FONT_FEATURE_TAG_STYLISTIC_SET_3 = 858813299, DWRITE_FONT_FEATURE_TAG_STYLISTIC_SET_4 = 875590515, DWRITE_FONT_FEATURE_TAG_STYLISTIC_SET_5 = 892367731, 
+	DWRITE_FONT_FEATURE_TAG_STYLISTIC_SET_6 = 909144947, DWRITE_FONT_FEATURE_TAG_STYLISTIC_SET_7 = 925922163, DWRITE_FONT_FEATURE_TAG_STYLISTIC_SET_8 = 942699379, DWRITE_FONT_FEATURE_TAG_STYLISTIC_SET_9 = 959476595, DWRITE_FONT_FEATURE_TAG_STYLISTIC_SET_10 = 808547187, DWRITE_FONT_FEATURE_TAG_STYLISTIC_SET_11 = 825324403, DWRITE_FONT_FEATURE_TAG_STYLISTIC_SET_12 = 842101619, DWRITE_FONT_FEATURE_TAG_STYLISTIC_SET_13 = 858878835, DWRITE_FONT_FEATURE_TAG_STYLISTIC_SET_14 = 875656051, DWRITE_FONT_FEATURE_TAG_STYLISTIC_SET_15 = 892433267, DWRITE_FONT_FEATURE_TAG_STYLISTIC_SET_16 = 909210483, DWRITE_FONT_FEATURE_TAG_STYLISTIC_SET_17 = 925987699, DWRITE_FONT_FEATURE_TAG_STYLISTIC_SET_18 = 942764915, DWRITE_FONT_FEATURE_TAG_STYLISTIC_SET_19 = 959542131, 
+	DWRITE_FONT_FEATURE_TAG_STYLISTIC_SET_20 = 808612723, DWRITE_FONT_FEATURE_TAG_SUBSCRIPT = 1935832435, DWRITE_FONT_FEATURE_TAG_SUPERSCRIPT = 1936749939, DWRITE_FONT_FEATURE_TAG_SWASH = 1752397683, DWRITE_FONT_FEATURE_TAG_TITLING = 1819568500, DWRITE_FONT_FEATURE_TAG_TRADITIONAL_NAME_FORMS = 1835101812, DWRITE_FONT_FEATURE_TAG_TABULAR_FIGURES = 1836412532, DWRITE_FONT_FEATURE_TAG_TRADITIONAL_FORMS = 1684107892, DWRITE_FONT_FEATURE_TAG_THIRD_WIDTHS = 1684633460, DWRITE_FONT_FEATURE_TAG_UNICASE = 1667853941, DWRITE_FONT_FEATURE_TAG_VERTICAL_WRITING = 1953654134, DWRITE_FONT_FEATURE_TAG_VERTICAL_ALTERNATES_AND_ROTATION = 846492278, DWRITE_FONT_FEATURE_TAG_SLASHED_ZERO = 1869768058 };
+
+typedef DWRITE_FONT_FEATURE_TAG *PDWRITE_FONT_FEATURE_TAG;
+
+struct DECLSPEC_DRECORD DWRITE_TEXT_RANGE
+{
+public:
+	unsigned startPosition;
+	unsigned length;
+};
+
+
+typedef DWRITE_TEXT_RANGE *PDWRITE_TEXT_RANGE;
+
+typedef DWRITE_TEXT_RANGE TDWriteTextRange;
+
+struct DECLSPEC_DRECORD DWRITE_FONT_FEATURE
+{
+public:
+	DWRITE_FONT_FEATURE_TAG nameTag;
+	unsigned parameter;
+};
+
+
+typedef DWRITE_FONT_FEATURE PDWRITE_FONT_FEATURE;
+
+struct DECLSPEC_DRECORD TDWRITE_TYPOGRAPHIC_FEATURES
+{
+public:
+	DWRITE_FONT_FEATURE features;
+	unsigned featureCount;
+};
+
+
+typedef TDWRITE_TYPOGRAPHIC_FEATURES *PDWRITE_TYPOGRAPHIC_FEATURES;
+
+struct DECLSPEC_DRECORD TDWRITE_TRIMMING
+{
+public:
+	TDWRITE_TRIMMING_GRANULARITY granularity;
+	unsigned delimiter;
+	unsigned delimiterCount;
+};
+
+
+typedef TDWRITE_TRIMMING *PDWRITE_TRIMMING;
+
+enum DECLSPEC_DENUM TDWRITE_SCRIPT_SHAPES : unsigned int { DWRITE_SCRIPT_SHAPES_DEFAULT, DWRITE_SCRIPT_SHAPES_NO_VISUAL };
+
+struct DECLSPEC_DRECORD TDWRITE_SCRIPT_ANALYSIS
+{
+public:
+	System::Word script;
+	TDWRITE_SCRIPT_SHAPES shapes;
+};
+
+
+typedef TDWRITE_SCRIPT_ANALYSIS *PDWRITE_SCRIPT_ANALYSIS;
+
+enum DECLSPEC_DENUM TDWRITE_BREAK_CONDITION : unsigned int { DWRITE_BREAK_CONDITION_NEUTRAL, DWRITE_BREAK_CONDITION_CAN_BREAK, DWRITE_BREAK_CONDITION_MAY_NOT_BREAK, DWRITE_BREAK_CONDITION_MUST_BREAK };
+
+enum DECLSPEC_DENUM DWRITE_NUMBER_SUBSTITUTION_METHOD : unsigned int { DWRITE_NUMBER_SUBSTITUTION_METHOD_FROM_CULTURE, DWRITE_NUMBER_SUBSTITUTION_METHOD_CONTEXTUAL, DWRITE_NUMBER_SUBSTITUTION_METHOD_NONE, DWRITE_NUMBER_SUBSTITUTION_METHOD_NATIONAL, DWRITE_NUMBER_SUBSTITUTION_METHOD_TRADITIONAL };
+
+enum DECLSPEC_DENUM TDWRITE_PANOSE_FAMILY : unsigned int { DWRITE_PANOSE_FAMILY_ANY, DWRITE_PANOSE_FAMILY_NO_FIT, DWRITE_PANOSE_FAMILY_TEXT_DISPLAY, DWRITE_PANOSE_FAMILY_SCRIPT, DWRITE_PANOSE_FAMILY_DECORATIVE, DWRITE_PANOSE_FAMILY_SYMBOL, DWRITE_PANOSE_FAMILY_PICTORIAL = 5 };
+
+enum DECLSPEC_DENUM TDWRITE_PANOSE_SERIF_STYLE : unsigned int { DWRITE_PANOSE_SERIF_STYLE_ANY, DWRITE_PANOSE_SERIF_STYLE_NO_FIT, DWRITE_PANOSE_SERIF_STYLE_COVE, DWRITE_PANOSE_SERIF_STYLE_OBTUSE_COVE, DWRITE_PANOSE_SERIF_STYLE_SQUARE_COVE, DWRITE_PANOSE_SERIF_STYLE_OBTUSE_SQUARE_COVE, DWRITE_PANOSE_SERIF_STYLE_SQUARE, DWRITE_PANOSE_SERIF_STYLE_THIN, DWRITE_PANOSE_SERIF_STYLE_OVAL, DWRITE_PANOSE_SERIF_STYLE_EXAGGERATED, DWRITE_PANOSE_SERIF_STYLE_TRIANGLE, DWRITE_PANOSE_SERIF_STYLE_NORMAL_SANS, DWRITE_PANOSE_SERIF_STYLE_OBTUSE_SANS, DWRITE_PANOSE_SERIF_STYLE_PERPENDICULAR_SANS, DWRITE_PANOSE_SERIF_STYLE_FLARED, DWRITE_PANOSE_SERIF_STYLE_ROUNDED, DWRITE_PANOSE_SERIF_STYLE_SCRIPT, DWRITE_PANOSE_SERIF_STYLE_PERP_SANS = 13, DWRITE_PANOSE_SERIF_STYLE_BONE = 8 };
+
+enum DECLSPEC_DENUM TDWRITE_PANOSE_WEIGHT : unsigned int { DWRITE_PANOSE_WEIGHT_ANY, DWRITE_PANOSE_WEIGHT_NO_FIT, DWRITE_PANOSE_WEIGHT_VERY_LIGHT, DWRITE_PANOSE_WEIGHT_LIGHT, DWRITE_PANOSE_WEIGHT_THIN, DWRITE_PANOSE_WEIGHT_BOOK, DWRITE_PANOSE_WEIGHT_MEDIUM, DWRITE_PANOSE_WEIGHT_DEMI, DWRITE_PANOSE_WEIGHT_BOLD, DWRITE_PANOSE_WEIGHT_HEAVY, DWRITE_PANOSE_WEIGHT_BLACK, DWRITE_PANOSE_WEIGHT_EXTRA_BLACK, DWRITE_PANOSE_WEIGHT_NORD = 11 };
+
+enum DECLSPEC_DENUM TDWRITE_PANOSE_PROPORTION : unsigned int { DWRITE_PANOSE_PROPORTION_ANY, DWRITE_PANOSE_PROPORTION_NO_FIT, DWRITE_PANOSE_PROPORTION_OLD_STYLE, DWRITE_PANOSE_PROPORTION_MODERN, DWRITE_PANOSE_PROPORTION_EVEN_WIDTH, DWRITE_PANOSE_PROPORTION_EXPANDED, DWRITE_PANOSE_PROPORTION_CONDENSED, DWRITE_PANOSE_PROPORTION_VERY_EXPANDED, DWRITE_PANOSE_PROPORTION_VERY_CONDENSED, DWRITE_PANOSE_PROPORTION_MONOSPACED };
+
+enum DECLSPEC_DENUM TDWRITE_PANOSE_CONTRAST : unsigned int { DWRITE_PANOSE_CONTRAST_ANY, DWRITE_PANOSE_CONTRAST_NO_FIT, DWRITE_PANOSE_CONTRAST_NONE, DWRITE_PANOSE_CONTRAST_VERY_LOW, DWRITE_PANOSE_CONTRAST_LOW, DWRITE_PANOSE_CONTRAST_MEDIUM_LOW, DWRITE_PANOSE_CONTRAST_MEDIUM, DWRITE_PANOSE_CONTRAST_MEDIUM_HIGH, DWRITE_PANOSE_CONTRAST_HIGH, DWRITE_PANOSE_CONTRAST_VERY_HIGH, DWRITE_PANOSE_CONTRAST_HORIZONTAL_LOW, DWRITE_PANOSE_CONTRAST_HORIZONTAL_MEDIUM, DWRITE_PANOSE_CONTRAST_HORIZONTAL_HIGH, DWRITE_PANOSE_CONTRAST_BROKEN };
+
+enum DECLSPEC_DENUM TDWRITE_PANOSE_STROKE_VARIATION : unsigned int { DWRITE_PANOSE_STROKE_VARIATION_ANY, DWRITE_PANOSE_STROKE_VARIATION_NO_FIT, DWRITE_PANOSE_STROKE_VARIATION_NO_VARIATION, DWRITE_PANOSE_STROKE_VARIATION_GRADUAL_DIAGONAL, DWRITE_PANOSE_STROKE_VARIATION_GRADUAL_TRANSITIONAL, DWRITE_PANOSE_STROKE_VARIATION_GRADUAL_VERTICAL, DWRITE_PANOSE_STROKE_VARIATION_GRADUAL_HORIZONTAL, DWRITE_PANOSE_STROKE_VARIATION_RAPID_VERTICAL, DWRITE_PANOSE_STROKE_VARIATION_RAPID_HORIZONTAL, DWRITE_PANOSE_STROKE_VARIATION_INSTANT_VERTICAL, DWRITE_PANOSE_STROKE_VARIATION_INSTANT_HORIZONTAL };
+
+enum DECLSPEC_DENUM TDWRITE_PANOSE_ARM_STYLE : unsigned int { DWRITE_PANOSE_ARM_STYLE_ANY, DWRITE_PANOSE_ARM_STYLE_NO_FIT, DWRITE_PANOSE_ARM_STYLE_STRAIGHT_ARMS_HORIZONTAL, DWRITE_PANOSE_ARM_STYLE_STRAIGHT_ARMS_WEDGE, DWRITE_PANOSE_ARM_STYLE_STRAIGHT_ARMS_VERTICAL, DWRITE_PANOSE_ARM_STYLE_STRAIGHT_ARMS_SINGLE_SERIF, DWRITE_PANOSE_ARM_STYLE_STRAIGHT_ARMS_DOUBLE_SERIF, DWRITE_PANOSE_ARM_STYLE_NONSTRAIGHT_ARMS_HORIZONTAL, DWRITE_PANOSE_ARM_STYLE_NONSTRAIGHT_ARMS_WEDGE, DWRITE_PANOSE_ARM_STYLE_NONSTRAIGHT_ARMS_VERTICAL, DWRITE_PANOSE_ARM_STYLE_NONSTRAIGHT_ARMS_SINGLE_SERIF, DWRITE_PANOSE_ARM_STYLE_NONSTRAIGHT_ARMS_DOUBLE_SERIF, DWRITE_PANOSE_ARM_STYLE_STRAIGHT_ARMS_HORZ = 2, DWRITE_PANOSE_ARM_STYLE_STRAIGHT_ARMS_VERT = 4, DWRITE_PANOSE_ARM_STYLE_BENT_ARMS_HORZ = 7, 
+	DWRITE_PANOSE_ARM_STYLE_BENT_ARMS_WEDGE, DWRITE_PANOSE_ARM_STYLE_BENT_ARMS_VERT, DWRITE_PANOSE_ARM_STYLE_BENT_ARMS_SINGLE_SERIF, DWRITE_PANOSE_ARM_STYLE_BENT_ARMS_DOUBLE_SERIF };
+
+enum DECLSPEC_DENUM TDWRITE_PANOSE_LETTERFORM : unsigned int { DWRITE_PANOSE_LETTERFORM_ANY, DWRITE_PANOSE_LETTERFORM_NO_FIT, DWRITE_PANOSE_LETTERFORM_NORMAL_CONTACT, DWRITE_PANOSE_LETTERFORM_NORMAL_WEIGHTED, DWRITE_PANOSE_LETTERFORM_NORMAL_BOXED, DWRITE_PANOSE_LETTERFORM_NORMAL_FLATTENED, DWRITE_PANOSE_LETTERFORM_NORMAL_ROUNDED, DWRITE_PANOSE_LETTERFORM_NORMAL_OFF_CENTER, DWRITE_PANOSE_LETTERFORM_NORMAL_SQUARE, DWRITE_PANOSE_LETTERFORM_OBLIQUE_CONTACT, DWRITE_PANOSE_LETTERFORM_OBLIQUE_WEIGHTED, DWRITE_PANOSE_LETTERFORM_OBLIQUE_BOXED, DWRITE_PANOSE_LETTERFORM_OBLIQUE_FLATTENED, DWRITE_PANOSE_LETTERFORM_OBLIQUE_ROUNDED, DWRITE_PANOSE_LETTERFORM_OBLIQUE_OFF_CENTER, DWRITE_PANOSE_LETTERFORM_OBLIQUE_SQUARE };
+
+enum DECLSPEC_DENUM TDWRITE_PANOSE_MIDLINE : unsigned int { DWRITE_PANOSE_MIDLINE_ANY, DWRITE_PANOSE_MIDLINE_NO_FIT, DWRITE_PANOSE_MIDLINE_STANDARD_TRIMMED, DWRITE_PANOSE_MIDLINE_STANDARD_POINTED, DWRITE_PANOSE_MIDLINE_STANDARD_SERIFED, DWRITE_PANOSE_MIDLINE_HIGH_TRIMMED, DWRITE_PANOSE_MIDLINE_HIGH_POINTED, DWRITE_PANOSE_MIDLINE_HIGH_SERIFED, DWRITE_PANOSE_MIDLINE_CONSTANT_TRIMMED, DWRITE_PANOSE_MIDLINE_CONSTANT_POINTED, DWRITE_PANOSE_MIDLINE_CONSTANT_SERIFED, DWRITE_PANOSE_MIDLINE_LOW_TRIMMED, DWRITE_PANOSE_MIDLINE_LOW_POINTED, DWRITE_PANOSE_MIDLINE_LOW_SERIFED };
+
+enum DECLSPEC_DENUM TDWRITE_PANOSE_XHEIGHT : unsigned int { DWRITE_PANOSE_XHEIGHT_ANY, DWRITE_PANOSE_XHEIGHT_NO_FIT, DWRITE_PANOSE_XHEIGHT_CONSTANT_SMALL, DWRITE_PANOSE_XHEIGHT_CONSTANT_STANDARD, DWRITE_PANOSE_XHEIGHT_CONSTANT_LARGE, DWRITE_PANOSE_XHEIGHT_DUCKING_SMALL, DWRITE_PANOSE_XHEIGHT_DUCKING_STANDARD, DWRITE_PANOSE_XHEIGHT_DUCKING_LARGE, DWRITE_PANOSE_XHEIGHT_CONSTANT_STD = 3, DWRITE_PANOSE_XHEIGHT_DUCKING_STD = 6 };
+
+enum DECLSPEC_DENUM TDWRITE_PANOSE_TOOL_KIND : unsigned int { DWRITE_PANOSE_TOOL_KIND_ANY, DWRITE_PANOSE_TOOL_KIND_NO_FIT, DWRITE_PANOSE_TOOL_KIND_FLAT_NIB, DWRITE_PANOSE_TOOL_KIND_PRESSURE_POINT, DWRITE_PANOSE_TOOL_KIND_ENGRAVED, DWRITE_PANOSE_TOOL_KIND_BALL, DWRITE_PANOSE_TOOL_KIND_BRUSH, DWRITE_PANOSE_TOOL_KIND_ROUGH, DWRITE_PANOSE_TOOL_KIND_FELT_PEN_BRUSH_TIP, DWRITE_PANOSE_TOOL_KIND_WILD_BRUSH };
+
+enum DECLSPEC_DENUM TDWRITE_PANOSE_SPACING : unsigned int { DWRITE_PANOSE_SPACING_ANY, DWRITE_PANOSE_SPACING_NO_FIT, DWRITE_PANOSE_SPACING_PROPORTIONAL_SPACED, DWRITE_PANOSE_SPACING_MONOSPACED };
+
+enum DECLSPEC_DENUM TDWRITE_PANOSE_ASPECT_RATIO : unsigned int { DWRITE_PANOSE_ASPECT_RATIO_ANY, DWRITE_PANOSE_ASPECT_RATIO_NO_FIT, DWRITE_PANOSE_ASPECT_RATIO_VERY_CONDENSED, DWRITE_PANOSE_ASPECT_RATIO_CONDENSED, DWRITE_PANOSE_ASPECT_RATIO_NORMAL, DWRITE_PANOSE_ASPECT_RATIO_EXPANDED, DWRITE_PANOSE_ASPECT_RATIO_VERY_EXPANDED };
+
+enum DECLSPEC_DENUM TDWRITE_PANOSE_SCRIPT_TOPOLOGY : unsigned int { DWRITE_PANOSE_SCRIPT_TOPOLOGY_ANY, DWRITE_PANOSE_SCRIPT_TOPOLOGY_NO_FIT, DWRITE_PANOSE_SCRIPT_TOPOLOGY_ROMAN_DISCONNECTED, DWRITE_PANOSE_SCRIPT_TOPOLOGY_ROMAN_TRAILING, DWRITE_PANOSE_SCRIPT_TOPOLOGY_ROMAN_CONNECTED, DWRITE_PANOSE_SCRIPT_TOPOLOGY_CURSIVE_DISCONNECTED, DWRITE_PANOSE_SCRIPT_TOPOLOGY_CURSIVE_TRAILING, DWRITE_PANOSE_SCRIPT_TOPOLOGY_CURSIVE_CONNECTED, DWRITE_PANOSE_SCRIPT_TOPOLOGY_BLACKLETTER_DISCONNECTED, DWRITE_PANOSE_SCRIPT_TOPOLOGY_BLACKLETTER_TRAILING, DWRITE_PANOSE_SCRIPT_TOPOLOGY_BLACKLETTER_CONNECTED };
+
+enum DECLSPEC_DENUM TDWRITE_PANOSE_SCRIPT_FORM : unsigned int { DWRITE_PANOSE_SCRIPT_FORM_ANY, DWRITE_PANOSE_SCRIPT_FORM_NO_FIT, DWRITE_PANOSE_SCRIPT_FORM_UPRIGHT_NO_WRAPPING, DWRITE_PANOSE_SCRIPT_FORM_UPRIGHT_SOME_WRAPPING, DWRITE_PANOSE_SCRIPT_FORM_UPRIGHT_MORE_WRAPPING, DWRITE_PANOSE_SCRIPT_FORM_UPRIGHT_EXTREME_WRAPPING, DWRITE_PANOSE_SCRIPT_FORM_OBLIQUE_NO_WRAPPING, DWRITE_PANOSE_SCRIPT_FORM_OBLIQUE_SOME_WRAPPING, DWRITE_PANOSE_SCRIPT_FORM_OBLIQUE_MORE_WRAPPING, DWRITE_PANOSE_SCRIPT_FORM_OBLIQUE_EXTREME_WRAPPING, DWRITE_PANOSE_SCRIPT_FORM_EXAGGERATED_NO_WRAPPING, DWRITE_PANOSE_SCRIPT_FORM_EXAGGERATED_SOME_WRAPPING, DWRITE_PANOSE_SCRIPT_FORM_EXAGGERATED_MORE_WRAPPING, DWRITE_PANOSE_SCRIPT_FORM_EXAGGERATED_EXTREME_WRAPPING };
+
+enum DECLSPEC_DENUM TDWRITE_PANOSE_FINIALS : unsigned int { DWRITE_PANOSE_FINIALS_ANY, DWRITE_PANOSE_FINIALS_NO_FIT, DWRITE_PANOSE_FINIALS_NONE_NO_LOOPS, DWRITE_PANOSE_FINIALS_NONE_CLOSED_LOOPS, DWRITE_PANOSE_FINIALS_NONE_OPEN_LOOPS, DWRITE_PANOSE_FINIALS_SHARP_NO_LOOPS, DWRITE_PANOSE_FINIALS_SHARP_CLOSED_LOOPS, DWRITE_PANOSE_FINIALS_SHARP_OPEN_LOOPS, DWRITE_PANOSE_FINIALS_TAPERED_NO_LOOPS, DWRITE_PANOSE_FINIALS_TAPERED_CLOSED_LOOPS, DWRITE_PANOSE_FINIALS_TAPERED_OPEN_LOOPS, DWRITE_PANOSE_FINIALS_ROUND_NO_LOOPS, DWRITE_PANOSE_FINIALS_ROUND_CLOSED_LOOPS, DWRITE_PANOSE_FINIALS_ROUND_OPEN_LOOPS };
+
+enum DECLSPEC_DENUM TDWRITE_PANOSE_XASCENT : unsigned int { DWRITE_PANOSE_XASCENT_ANY, DWRITE_PANOSE_XASCENT_NO_FIT, DWRITE_PANOSE_XASCENT_VERY_LOW, DWRITE_PANOSE_XASCENT_LOW, DWRITE_PANOSE_XASCENT_MEDIUM, DWRITE_PANOSE_XASCENT_HIGH, DWRITE_PANOSE_XASCENT_VERY_HIGH };
+
+enum DECLSPEC_DENUM TDWRITE_PANOSE_DECORATIVE_CLASS : unsigned int { DWRITE_PANOSE_DECORATIVE_CLASS_ANY, DWRITE_PANOSE_DECORATIVE_CLASS_NO_FIT, DWRITE_PANOSE_DECORATIVE_CLASS_DERIVATIVE, DWRITE_PANOSE_DECORATIVE_CLASS_NONSTANDARD_TOPOLOGY, DWRITE_PANOSE_DECORATIVE_CLASS_NONSTANDARD_ELEMENTS, DWRITE_PANOSE_DECORATIVE_CLASS_NONSTANDARD_ASPECT, DWRITE_PANOSE_DECORATIVE_CLASS_INITIALS, DWRITE_PANOSE_DECORATIVE_CLASS_CARTOON, DWRITE_PANOSE_DECORATIVE_CLASS_PICTURE_STEMS, DWRITE_PANOSE_DECORATIVE_CLASS_ORNAMENTED, DWRITE_PANOSE_DECORATIVE_CLASS_TEXT_AND_BACKGROUND, DWRITE_PANOSE_DECORATIVE_CLASS_COLLAGE, DWRITE_PANOSE_DECORATIVE_CLASS_MONTAGE };
+
+enum DECLSPEC_DENUM TDWRITE_PANOSE_ASPECT : unsigned int { DWRITE_PANOSE_ASPECT_ANY, DWRITE_PANOSE_ASPECT_NO_FIT, DWRITE_PANOSE_ASPECT_SUPER_CONDENSED, DWRITE_PANOSE_ASPECT_VERY_CONDENSED, DWRITE_PANOSE_ASPECT_CONDENSED, DWRITE_PANOSE_ASPECT_NORMAL, DWRITE_PANOSE_ASPECT_EXTENDED, DWRITE_PANOSE_ASPECT_VERY_EXTENDED, DWRITE_PANOSE_ASPECT_SUPER_EXTENDED, DWRITE_PANOSE_ASPECT_MONOSPACED };
+
+enum DECLSPEC_DENUM TDWRITE_PANOSE_FILL : unsigned int { DWRITE_PANOSE_FILL_ANY, DWRITE_PANOSE_FILL_NO_FIT, DWRITE_PANOSE_FILL_STANDARD_SOLID_FILL, DWRITE_PANOSE_FILL_NO_FILL, DWRITE_PANOSE_FILL_PATTERNED_FILL, DWRITE_PANOSE_FILL_COMPLEX_FILL, DWRITE_PANOSE_FILL_SHAPED_FILL, DWRITE_PANOSE_FILL_DRAWN_DISTRESSED };
+
+enum DECLSPEC_DENUM TDWRITE_PANOSE_LINING : unsigned int { DWRITE_PANOSE_LINING_ANY, DWRITE_PANOSE_LINING_NO_FIT, DWRITE_PANOSE_LINING_NONE, DWRITE_PANOSE_LINING_INLINE, DWRITE_PANOSE_LINING_OUTLINE, DWRITE_PANOSE_LINING_ENGRAVED, DWRITE_PANOSE_LINING_SHADOW, DWRITE_PANOSE_LINING_RELIEF, DWRITE_PANOSE_LINING_BACKDROP };
+
+enum DECLSPEC_DENUM TDWRITE_PANOSE_DECORATIVE_TOPOLOGY : unsigned int { DWRITE_PANOSE_DECORATIVE_TOPOLOGY_ANY, DWRITE_PANOSE_DECORATIVE_TOPOLOGY_NO_FIT, DWRITE_PANOSE_DECORATIVE_TOPOLOGY_STANDARD, DWRITE_PANOSE_DECORATIVE_TOPOLOGY_SQUARE, DWRITE_PANOSE_DECORATIVE_TOPOLOGY_MULTIPLE_SEGMENT, DWRITE_PANOSE_DECORATIVE_TOPOLOGY_ART_DECO, DWRITE_PANOSE_DECORATIVE_TOPOLOGY_UNEVEN_WEIGHTING, DWRITE_PANOSE_DECORATIVE_TOPOLOGY_DIVERSE_ARMS, DWRITE_PANOSE_DECORATIVE_TOPOLOGY_DIVERSE_FORMS, DWRITE_PANOSE_DECORATIVE_TOPOLOGY_LOMBARDIC_FORMS, DWRITE_PANOSE_DECORATIVE_TOPOLOGY_UPPER_CASE_IN_LOWER_CASE, DWRITE_PANOSE_DECORATIVE_TOPOLOGY_IMPLIED_TOPOLOGY, DWRITE_PANOSE_DECORATIVE_TOPOLOGY_HORSESHOE_E_AND_A, DWRITE_PANOSE_DECORATIVE_TOPOLOGY_CURSIVE, 
+	DWRITE_PANOSE_DECORATIVE_TOPOLOGY_BLACKLETTER, DWRITE_PANOSE_DECORATIVE_TOPOLOGY_SWASH_VARIANCE };
+
+enum DECLSPEC_DENUM TDWRITE_PANOSE_CHARACTER_RANGES : unsigned int { DWRITE_PANOSE_CHARACTER_RANGES_ANY, DWRITE_PANOSE_CHARACTER_RANGES_NO_FIT, DWRITE_PANOSE_CHARACTER_RANGES_EXTENDED_COLLECTION, DWRITE_PANOSE_CHARACTER_RANGES_LITERALS, DWRITE_PANOSE_CHARACTER_RANGES_NO_LOWER_CASE, DWRITE_PANOSE_CHARACTER_RANGES_SMALL_CAPS };
+
+enum DECLSPEC_DENUM TDWRITE_PANOSE_SYMBOL_KIND : unsigned int { DWRITE_PANOSE_SYMBOL_KIND_ANY, DWRITE_PANOSE_SYMBOL_KIND_NO_FIT, DWRITE_PANOSE_SYMBOL_KIND_MONTAGES, DWRITE_PANOSE_SYMBOL_KIND_PICTURES, DWRITE_PANOSE_SYMBOL_KIND_SHAPES, DWRITE_PANOSE_SYMBOL_KIND_SCIENTIFIC, DWRITE_PANOSE_SYMBOL_KIND_MUSIC, DWRITE_PANOSE_SYMBOL_KIND_EXPERT, DWRITE_PANOSE_SYMBOL_KIND_PATTERNS, DWRITE_PANOSE_SYMBOL_KIND_BOARDERS, DWRITE_PANOSE_SYMBOL_KIND_ICONS, DWRITE_PANOSE_SYMBOL_KIND_LOGOS, DWRITE_PANOSE_SYMBOL_KIND_INDUSTRY_SPECIFIC };
+
+enum DECLSPEC_DENUM TDWRITE_PANOSE_SYMBOL_ASPECT_RATIO : unsigned int { DWRITE_PANOSE_SYMBOL_ASPECT_RATIO_ANY, DWRITE_PANOSE_SYMBOL_ASPECT_RATIO_NO_FIT, DWRITE_PANOSE_SYMBOL_ASPECT_RATIO_NO_WIDTH, DWRITE_PANOSE_SYMBOL_ASPECT_RATIO_EXCEPTIONALLY_WIDE, DWRITE_PANOSE_SYMBOL_ASPECT_RATIO_SUPER_WIDE, DWRITE_PANOSE_SYMBOL_ASPECT_RATIO_VERY_WIDE, DWRITE_PANOSE_SYMBOL_ASPECT_RATIO_WIDE, DWRITE_PANOSE_SYMBOL_ASPECT_RATIO_NORMAL, DWRITE_PANOSE_SYMBOL_ASPECT_RATIO_NARROW, DWRITE_PANOSE_SYMBOL_ASPECT_RATIO_VERY_NARROW };
+
+enum DECLSPEC_DENUM TDWRITE_OUTLINE_THRESHOLD : unsigned int { DWRITE_OUTLINE_THRESHOLD_ANTIALIASED, DWRITE_OUTLINE_THRESHOLD_ALIASED };
+
+enum DECLSPEC_DENUM TDWRITE_BASELINE : unsigned int { DWRITE_BASELINE_DEFAULT, DWRITE_BASELINE_ROMAN, DWRITE_BASELINE_CENTRAL, DWRITE_BASELINE_MATH, DWRITE_BASELINE_HANGING, DWRITE_BASELINE_IDEOGRAPHIC_BOTTOM, DWRITE_BASELINE_IDEOGRAPHIC_TOP, DWRITE_BASELINE_MINIMUM, DWRITE_BASELINE_MAXIMUM };
+
+enum DECLSPEC_DENUM TDWRITE_VERTICAL_GLYPH_ORIENTATION : unsigned int { DWRITE_VERTICAL_GLYPH_ORIENTATION_DEFAULT, DWRITE_VERTICAL_GLYPH_ORIENTATION_STACKED };
+
+enum DECLSPEC_DENUM TDWRITE_GLYPH_ORIENTATION_ANGLE : unsigned int { DWRITE_GLYPH_ORIENTATION_ANGLE_0_DEGREES, DWRITE_GLYPH_ORIENTATION_ANGLE_90_DEGREES, DWRITE_GLYPH_ORIENTATION_ANGLE_180_DEGREES, DWRITE_GLYPH_ORIENTATION_ANGLE_270_DEGREES };
+
+struct DECLSPEC_DRECORD TDWRITE_CARET_METRICS
+{
+public:
+	short slopeRise;
+	short slopeRun;
+	short offset;
+};
+
+
+typedef TDWRITE_CARET_METRICS *PDWRITE_CARET_METRICS;
+
+struct DECLSPEC_DRECORD TDWRITE_UNICODE_RANGE
+{
+public:
+	unsigned First;
+	unsigned last;
+};
+
+
+typedef TDWRITE_UNICODE_RANGE *PDWRITE_UNICODE_RANGE;
+
+typedef System::Int8 Unsigned_Bits1;
+
+typedef System::Int8 Unsigned_Bits2;
+
+typedef System::Int8 Unsigned_Bits4;
+
+typedef System::Byte Unsigned_Bits8;
+
+typedef System::Word Unsigned_Bits9;
+
+typedef System::Word Unsigned_Bits11;
+
+typedef System::Word Unsigned_Bits12;
+
+typedef System::Word Unsigned_Bits15;
+
+typedef int Unsigned_Bits25;
+
+typedef int Unsigned_Bits26;
+
+typedef int Unsigned_Bits30;
+
+struct DECLSPEC_DRECORD TDWRITE_SCRIPT_PROPERTIES
+{
+public:
+	unsigned isoScriptCode;
+	unsigned isoScriptNumber;
+	unsigned clusterLookahead;
+	unsigned justificationCharacter;
+	Unsigned_Bits1 restrictCaretToClusters;
+	Unsigned_Bits1 usesWordDividers;
+	Unsigned_Bits1 isDiscreteWriting;
+	Unsigned_Bits1 isBlockWriting;
+	Unsigned_Bits1 isDistributedWithinCluster;
+	Unsigned_Bits1 isConnectedWriting;
+	Unsigned_Bits1 isCursiveWriting;
+	Unsigned_Bits25 reserved;
+};
+
+
+typedef TDWRITE_SCRIPT_PROPERTIES *PDWRITE_SCRIPT_PROPERTIES;
+
+struct DECLSPEC_DRECORD TDWRITE_JUSTIFICATION_OPPORTUNITY
+{
+public:
+	float expansionMinimum;
+	float expansionMaximum;
+	float compressionMaximum;
+	Unsigned_Bits8 expansionPriority;
+	Unsigned_Bits8 compressionPriority;
+	Unsigned_Bits1 allowResidualExpansion;
+	Unsigned_Bits1 allowResidualCompression;
+	Unsigned_Bits1 applyToLeadingEdge;
+	Unsigned_Bits1 applyToTrailingEdge;
+	Unsigned_Bits12 reserved;
+};
+
+
+typedef TDWRITE_JUSTIFICATION_OPPORTUNITY *PDWRITE_JUSTIFICATION_OPPORTUNITY;
+
+struct DECLSPEC_DRECORD TDWRITE_FONT_METRICS1
+{
+public:
+	System::Word designUnitsPerEm;
+	System::Word ascent;
+	System::Word descent;
+	short lineGap;
+	System::Word capHeight;
+	System::Word xHeight;
+	short underlinePosition;
+	System::Word underlineThickness;
+	short strikethroughPosition;
+	System::Word strikethroughThickness;
+	short glyphBoxLeft;
+	short glyphBoxTop;
+	short glyphBoxRight;
+	short glyphBoxBottom;
+	short subscriptPositionX;
+	short subscriptPositionY;
+	short subscriptSizeX;
+	short subscriptSizeY;
+	short superscriptPositionX;
+	short superscriptPositionY;
+	short superscriptSizeX;
+	short superscriptSizeY;
+	System::LongBool hasTypographicMetrics;
+};
+
+
+typedef TDWRITE_FONT_METRICS1 *PDWRITE_FONT_METRICS1;
+
+enum DECLSPEC_DENUM TDWRITE_TEXT_ANTIALIAS_MODE : unsigned int { DWRITE_TEXT_ANTIALIAS_MODE_CLEARTYPE, DWRITE_TEXT_ANTIALIAS_MODE_GRAYSCALE };
+
+typedef TDWRITE_PANOSE *PDWRITE_PANOSE;
+
+enum DECLSPEC_DENUM TDWRITE_OPTICAL_ALIGNMENT : unsigned int { DWRITE_OPTICAL_ALIGNMENT_NONE, DWRITE_OPTICAL_ALIGNMENT_NO_SIDE_BEARINGS };
+
+enum DECLSPEC_DENUM TDWRITE_GRID_FIT_MODE : unsigned int { DWRITE_GRID_FIT_MODE_DEFAULT, DWRITE_GRID_FIT_MODE_DISABLED, DWRITE_GRID_FIT_MODE_ENABLED };
+
+struct DECLSPEC_DRECORD DWRITE_TEXT_METRICS1
+{
+public:
+	float left;
+	float top;
+	float Width;
+	float widthIncludingTrailingWhitespace;
+	float Height;
+	float layoutWidth;
+	float layoutHeight;
+	unsigned maxBidiReorderingDepth;
+	unsigned lineCount;
+	float heightIncludingTrailingWhitespace;
+};
+
+
+typedef DWRITE_TEXT_METRICS1 *PDWRITE_TEXT_METRICS1;
+
+struct DECLSPEC_DRECORD TD3DCOLORVALUE
+{
+public:
+	void __fastcall Init(unsigned rgb, const float alpha)/* overload */;
+	void __fastcall Init(const float lr, const float lg, const float lb, const float la)/* overload */;
+	
+public:
+	union
+	{
+		struct 
+		{
+			float dvR;
+			float dvG;
+			float dvB;
+			float dvA;
+		};
+		struct 
+		{
+			float r;
+			float g;
+			float b;
+			float a;
+		};
+		
+	};
+};
+
+
+typedef TD3DCOLORVALUE TDWRITE_COLOR_F;
+
+typedef TD3DCOLORVALUE *PDWRITE_COLOR_F;
+
+typedef TD3DCOLORVALUE TD2D1ColorF;
+
+__interface  INTERFACE_UUID("{6D4865FE-0AB8-4D91-8F62-5DD6BE34A3E0}") IDWriteFontFileStream  : public System::IInterface 
+{
+	virtual HRESULT __stdcall ReadFileFragment(void * &fragmentStart, unsigned __int64 fileOffset, unsigned __int64 fragmentSize, void * &fragmentContext) = 0 ;
+	virtual void __stdcall ReleaseFileFragment(void * fragmentContext) = 0 ;
+	virtual HRESULT __stdcall GetFileSize(unsigned __int64 &fileSize) = 0 ;
+	virtual HRESULT __stdcall GetLastWriteTime(unsigned __int64 &lastWriteTime) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{727CAD4E-D6AF-4C9E-8A08-D695B11CAA49}") IDWriteFontFileLoader  : public System::IInterface 
+{
+	virtual HRESULT __stdcall CreateStreamFromKey(void * fontFileReferenceKey, unsigned fontFileReferenceKeySize, /* out */ _di_IDWriteFontFileStream &fontFileStream) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{B2D9F3EC-C9FE-4A11-A2EC-D86208F7C0A2}") IDWriteLocalFontFileLoader  : public IDWriteFontFileLoader 
+{
+	virtual HRESULT __stdcall GetFilePathLengthFromKey(void * fontFileReferenceKey, unsigned fontFileReferenceKeySize, /* out */ unsigned &filePathLength) = 0 ;
+	virtual HRESULT __stdcall GetFilePathFromKey(void * fontFileReferenceKey, unsigned fontFileReferenceKeySize, System::WideChar * filePath, unsigned filePathSize) = 0 ;
+	virtual HRESULT __stdcall GetLastWriteTimeFromKey(void * fontFileReferenceKey, unsigned fontFileReferenceKeySize, /* out */ _FILETIME &lastWriteTime) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{739D886A-CEF5-47DC-8769-1A8B41BEBBB0}") IDWriteFontFile  : public System::IInterface 
+{
+	virtual HRESULT __stdcall GetReferenceKey(/* out */ void * &fontFileReferenceKey, /* out */ unsigned &fontFileReferenceKeySize) = 0 ;
+	virtual HRESULT __stdcall GetLoader(/* out */ _di_IDWriteFontFileLoader &fontFileLoader) = 0 ;
+	virtual HRESULT __stdcall Analyze(/* out */ System::LongBool &isSupportedFontType, /* out */ TDWRITE_FONT_FILE_TYPE &fontFileType, /* out */ DWRITE_FONT_FACE_TYPE &fontFaceType, /* out */ unsigned &numberOfFaces) = 0 ;
+};
+
+typedef _di_IDWriteFontFile *PIDWriteFontFile;
+
+__interface  INTERFACE_UUID("{2F0DA53A-2ADD-47CD-82EE-D9EC34688E75}") IDWriteRenderingParams  : public System::IInterface 
+{
+	virtual float __stdcall GetGamma() = 0 ;
+	virtual float __stdcall GetEnhancedContrast() = 0 ;
+	virtual float __stdcall GetClearTypeLevel() = 0 ;
+	virtual DWRITE_PIXEL_GEOMETRY __stdcall GetPixelGeometry() = 0 ;
+	virtual DWRITE_RENDERING_MODE __stdcall GetRenderingMode() = 0 ;
+};
+
+__interface  INTERFACE_UUID("{5F49804D-7024-4D43-BFA9-D25984F53849}") IDWriteFontFace  : public System::IInterface 
+{
+	virtual DWRITE_FONT_FACE_TYPE __stdcall GetType() = 0 ;
+	virtual HRESULT __stdcall GetFiles(unsigned &numberOfFiles, /* out */ PIDWriteFontFile &fontFiles) = 0 ;
+	virtual unsigned __stdcall GetIndex() = 0 ;
+	virtual DWRITE_FONT_SIMULATIONS __stdcall GetSimulations() = 0 ;
+	virtual System::LongBool __stdcall IsSymbolFont() = 0 ;
+	virtual void __stdcall GetMetrics(/* out */ DWRITE_FONT_METRICS &fontFaceMetrics) = 0 ;
+	virtual System::Word __stdcall GetGlyphCount() = 0 ;
+	virtual HRESULT __stdcall GetDesignGlyphMetrics(PUINT16 glyphIndices, unsigned glyphCount, /* out */ PDWRITE_GLYPH_METRICS &glyphMetrics, System::LongBool isSideways = false) = 0 ;
+	virtual HRESULT __stdcall GetGlyphIndices(PUINT32 codePoints, unsigned codePointCount, /* out */ PUINT16 &glyphIndices) = 0 ;
+	virtual HRESULT __stdcall TryGetFontTable(unsigned openTypeTableTag, /* out */ void * &tableData, /* out */ unsigned &tableSize, /* out */ void * &tableContext, /* out */ System::LongBool &exists) = 0 ;
+	virtual void __stdcall ReleaseFontTable(void * tableContext) = 0 ;
+	virtual HRESULT __stdcall GetGlyphRunOutline(float emSize, PUINT16 glyphIndices, Winapi::Windows::PSingle glyphAdvances, PDWRITE_GLYPH_OFFSET glyphOffsets, unsigned glyphCount, System::LongBool isSideways, System::LongBool isRightToLeft, System::_di_IInterface geometrySink) = 0 ;
+	virtual HRESULT __stdcall GetRecommendedRenderingMode(float emSize, float pixelsPerDip, TDWRITE_MEASURING_MODE measuringMode, _di_IDWriteRenderingParams renderingParams, /* out */ DWRITE_RENDERING_MODE &renderingMode) = 0 ;
+	virtual HRESULT __stdcall GetGdiCompatibleMetrics(float emSize, float pixelsPerDip, PDWRITE_MATRIX transform, /* out */ DWRITE_FONT_METRICS &fontFaceMetrics) = 0 ;
+	virtual HRESULT __stdcall GetGdiCompatibleGlyphMetrics(float emSize, float pixelsPerDip, PDWRITE_MATRIX transform, System::LongBool useGdiNatural, PUINT16 glyphIndices, unsigned glyphCount, /* out */ PDWRITE_GLYPH_METRICS &glyphMetrics, System::LongBool isSideways = false) = 0 ;
+};
+
+struct DECLSPEC_DRECORD TDWRITE_GLYPH_RUN
+{
+public:
+	_di_IDWriteFontFace fontFace;
+	float fontEmSize;
+	unsigned glyphCount;
+	System::Word *glyphIndices;
+	float *glyphAdvances;
+	TDWRITE_GLYPH_OFFSET *glyphOffsets;
+	System::LongBool isSideways;
+	unsigned bidiLevel;
+};
+
+
+typedef TDWRITE_GLYPH_RUN *PDWRITE_GLYPH_RUN;
+
+typedef TDWRITE_GLYPH_RUN TDWriteGlyphRun;
+
+struct DECLSPEC_DRECORD TDWRITE_GLYPH_RUN_DESCRIPTION
+{
+public:
+	System::WideChar *localeName;
+	System::WideChar *_string;
+	unsigned stringLength;
+	System::Word *clusterMap;
+	unsigned textPosition;
+};
+
+
+typedef TDWRITE_GLYPH_RUN_DESCRIPTION *PDWRITE_GLYPH_RUN_DESCRIPTION;
+
+struct DECLSPEC_DRECORD TDWRITE_UNDERLINE
+{
+public:
+	float Width;
+	float thickness;
+	float offset;
+	float runHeight;
+	TDWRITE_READING_DIRECTION readingDirection;
+	TDWRITE_FLOW_DIRECTION flowDirection;
+	System::WideChar *localeName;
+	TDWRITE_MEASURING_MODE measuringMode;
+};
+
+
+typedef TDWRITE_UNDERLINE *PDWRITE_UNDERLINE;
+
+struct DECLSPEC_DRECORD TDWRITE_STRIKETHROUGH
+{
+public:
+	float Width;
+	float thickness;
+	float offset;
+	TDWRITE_READING_DIRECTION readingDirection;
+	TDWRITE_FLOW_DIRECTION flowDirection;
+	System::WideChar *localeName;
+	TDWRITE_MEASURING_MODE measuringMode;
+};
+
+
+typedef TDWRITE_STRIKETHROUGH *PDWRITE_STRIKETHROUGH;
+
+struct DECLSPEC_DRECORD DWRITE_LINE_METRICS
+{
+public:
+	unsigned length;
+	unsigned trailingWhitespaceLength;
+	unsigned newlineLength;
+	float Height;
+	float baseline;
+	System::LongBool isTrimmed;
+};
+
+
+typedef DWRITE_LINE_METRICS *PDWRITE_LINE_METRICS;
+
+enum DECLSPEC_DENUM TDWRITE_LOCALITY : unsigned int { DWRITE_LOCALITY_REMOTE, DWRITE_LOCALITY_PARTIAL, DWRITE_LOCALITY_LOCAL };
+
+enum DECLSPEC_DENUM TDWRITE_FONT_PROPERTY_ID : unsigned int { DWRITE_FONT_PROPERTY_ID_NONE, DWRITE_FONT_PROPERTY_ID_FAMILY_NAME, DWRITE_FONT_PROPERTY_ID_PREFERRED_FAMILY_NAME, DWRITE_FONT_PROPERTY_ID_FACE_NAME, DWRITE_FONT_PROPERTY_ID_FULL_NAME, DWRITE_FONT_PROPERTY_ID_WIN32_FAMILY_NAME, DWRITE_FONT_PROPERTY_ID_POSTSCRIPT_NAME, DWRITE_FONT_PROPERTY_ID_DESIGN_SCRIPT_LANGUAGE_TAG, DWRITE_FONT_PROPERTY_ID_SUPPORTED_SCRIPT_LANGUAGE_TAG, DWRITE_FONT_PROPERTY_ID_SEMANTIC_TAG, DWRITE_FONT_PROPERTY_ID_WEIGHT, DWRITE_FONT_PROPERTY_ID_STRETCH, DWRITE_FONT_PROPERTY_ID_STYLE, DWRITE_FONT_PROPERTY_ID_TOTAL };
+
+struct DECLSPEC_DRECORD TDWRITE_FONT_PROPERTY
+{
+public:
+	TDWRITE_FONT_PROPERTY_ID propertyId;
+	System::WideChar *propertyValue;
+	System::WideChar *localeName;
+};
+
+
+typedef TDWRITE_FONT_PROPERTY *PDWRITE_FONT_PROPERTY;
+
+__interface  INTERFACE_UUID("{72755049-5FF7-435D-8348-4BE97CFA6C7C}") IDWriteFontFileEnumerator  : public System::IInterface 
+{
+	virtual HRESULT __stdcall MoveNext(System::LongBool &hasCurrentFile) = 0 ;
+	virtual HRESULT __stdcall GetCurrentFontFile(/* out */ _di_IDWriteFontFile &fontFile) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{CCA920E4-52F0-492B-BFA8-29C72EE0A468}") IDWriteFontCollectionLoader  : public System::IInterface 
+{
+	virtual HRESULT __stdcall CreateEnumeratorFromKey(_di_IDWriteFactory factory, void * collectionKey, unsigned collectionKeySize, /* out */ _di_IDWriteFontFileEnumerator &fontFileEnumerator) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{08256209-099A-4B34-B86D-C22B110E7771}") IDWriteLocalizedStrings  : public System::IInterface 
+{
+	virtual unsigned __stdcall GetCount() = 0 ;
+	virtual HRESULT __stdcall FindLocaleName(System::WideChar * localeName, /* out */ unsigned &index, /* out */ System::LongBool &exists) = 0 ;
+	virtual HRESULT __stdcall GetLocaleNameLength(unsigned index, /* out */ unsigned &length) = 0 ;
+	virtual HRESULT __stdcall GetLocaleName(unsigned index, /* out */ System::WideChar * &localeName, unsigned size) = 0 ;
+	virtual HRESULT __stdcall GetStringLength(unsigned index, /* out */ unsigned &length) = 0 ;
+	virtual HRESULT __stdcall GetString(unsigned index, System::WideChar * stringBuffer, unsigned size) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{A84CEE02-3EEA-4EEE-A827-87C1A02A0FCC}") IDWriteFontCollection  : public System::IInterface 
+{
+	virtual unsigned __stdcall GetFontFamilyCount() = 0 ;
+	virtual HRESULT __stdcall GetFontFamily(unsigned index, /* out */ _di_IDWriteFontFamily &fontFamily) = 0 ;
+	virtual HRESULT __stdcall FindFamilyName(System::WideChar * familyName, /* out */ unsigned &index, /* out */ System::LongBool &exists) = 0 ;
+	virtual HRESULT __stdcall GetFontFromFontFace(_di_IDWriteFontFace fontFace, /* out */ _di_IDWriteFont &font) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{5E7FA7CA-DDE3-424C-89F0-9FCD6FED58CD}") IDWriteFontFaceReference  : public System::IInterface 
+{
+	virtual HRESULT __stdcall CreateFontFace(/* out */ _di_IDWriteFontFace3 &fontFace) = 0 ;
+	virtual HRESULT __stdcall CreateFontFaceWithSimulations(DWRITE_FONT_SIMULATIONS fontFaceSimulationFlags, /* out */ _di_IDWriteFontFace3 &fontFace) = 0 ;
+	virtual bool __stdcall Equals(_di_IDWriteFontFaceReference fontFaceReference) = 0 ;
+	virtual unsigned __stdcall GetFontFaceIndex() = 0 ;
+	virtual DWRITE_FONT_SIMULATIONS __stdcall GetSimulations() = 0 ;
+	virtual HRESULT __stdcall GetFontFile(/* out */ _di_IDWriteFontFile &fontFile) = 0 ;
+	virtual unsigned __int64 __stdcall GetLocalFileSize() = 0 ;
+	virtual unsigned __int64 __stdcall GetFileSize() = 0 ;
+	virtual HRESULT __stdcall GetFileTime(/* out */ _FILETIME &lastWriteTime) = 0 ;
+	virtual TDWRITE_LOCALITY __stdcall GetLocality() = 0 ;
+	virtual HRESULT __stdcall EnqueueFontDownloadRequest() = 0 ;
+	virtual HRESULT __stdcall EnqueueCharacterDownloadRequest(System::WideChar * characters, unsigned characterCount) = 0 ;
+	virtual HRESULT __stdcall EnqueueGlyphDownloadRequest(PUINT16 glyphIndices, unsigned glyphCount) = 0 ;
+	virtual HRESULT __stdcall EnqueueFileFragmentDownloadRequest(unsigned __int64 fileOffset, unsigned __int64 fragmentSize) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{CFEE3140-1157-47CA-8B85-31BFCF3F2D0E}") IDWriteStringList  : public System::IInterface 
+{
+	virtual unsigned __stdcall GetCount() = 0 ;
+	virtual HRESULT __stdcall GetLocaleNameLength(unsigned listIndex, /* out */ unsigned &length) = 0 ;
+	virtual HRESULT __stdcall GetLocaleName(unsigned listIndex, System::WideChar * localeName, unsigned size) = 0 ;
+	virtual HRESULT __stdcall GetStringLength(unsigned listIndex, /* out */ unsigned &length) = 0 ;
+	virtual HRESULT __stdcall GetString(unsigned listIndex, /* out */ System::WideChar * &stringBuffer, unsigned stringBufferSize) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{53585141-D9F8-4095-8321-D73CF6BD116B}") IDWriteFontSet  : public System::IInterface 
+{
+	virtual unsigned __stdcall GetFontCount() = 0 ;
+	virtual HRESULT __stdcall GetFontFaceReference(unsigned listIndex, /* out */ _di_IDWriteFontFaceReference &fontFaceReference) = 0 ;
+	virtual HRESULT __stdcall FindFontFaceReference(_di_IDWriteFontFaceReference fontFaceReference, /* out */ unsigned &listIndex, /* out */ bool &exists) = 0 ;
+	virtual HRESULT __stdcall FindFontFace(_di_IDWriteFontFace fontFace, /* out */ unsigned &listIndex, /* out */ bool &exists) = 0 ;
+	virtual HRESULT __stdcall GetPropertyValues(unsigned listIndex, TDWRITE_FONT_PROPERTY_ID propertyId, /* out */ bool &exists, /* out */ _di_IDWriteLocalizedStrings &values) = 0 /* overload */;
+	virtual HRESULT __stdcall GetPropertyValues(TDWRITE_FONT_PROPERTY_ID propertyID, System::WideChar * preferredLocaleNames, /* out */ _di_IDWriteStringList &values) = 0 /* overload */;
+	virtual HRESULT __stdcall GetPropertyValues(TDWRITE_FONT_PROPERTY_ID propertyID, /* out */ _di_IDWriteStringList &values) = 0 /* overload */;
+	virtual HRESULT __stdcall GetPropertyOccurrenceCount(const TDWRITE_FONT_PROPERTY &_property, /* out */ unsigned &propertyOccurrenceCount) = 0 ;
+	virtual HRESULT __stdcall GetMatchingFonts(PDWRITE_FONT_PROPERTY properties, unsigned propertyCount, /* out */ _di_IDWriteFontSet &filteredSet) = 0 /* overload */;
+	virtual HRESULT __stdcall GetMatchingFonts(System::WideChar * familyName, DWRITE_FONT_WEIGHT fontWeight, DWRITE_FONT_STRETCH fontStretch, DWRITE_FONT_STYLE fontStyle, /* out */ _di_IDWriteFontSet &filteredSet) = 0 /* overload */;
+};
+
+__interface  INTERFACE_UUID("{1A0D8438-1D97-4EC1-AEF9-A2FB86ED6ACB}") IDWriteFontList  : public System::IInterface 
+{
+	virtual HRESULT __stdcall GetFontCollection(/* out */ _di_IDWriteFontCollection &fontCollection) = 0 ;
+	virtual unsigned __stdcall GetFontCount() = 0 ;
+	virtual HRESULT __stdcall GetFont(unsigned index, /* out */ _di_IDWriteFont &font) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{DA20D8EF-812A-4C43-9802-62EC4ABD7ADD}") IDWriteFontFamily  : public IDWriteFontList 
+{
+	virtual HRESULT __stdcall GetFamilyNames(/* out */ _di_IDWriteLocalizedStrings &names) = 0 ;
+	virtual HRESULT __stdcall GetFirstMatchingFont(DWRITE_FONT_WEIGHT weight, DWRITE_FONT_STRETCH stretch, DWRITE_FONT_STYLE style, /* out */ _di_IDWriteFont &matchingFont) = 0 ;
+	virtual HRESULT __stdcall GetMatchingFonts(DWRITE_FONT_WEIGHT weight, DWRITE_FONT_STRETCH stretch, DWRITE_FONT_STYLE style, /* out */ _di_IDWriteFontList &matchingFonts) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{DA20D8EF-812A-4C43-9802-62EC4ABD7ADF}") IDWriteFontFamily1  : public IDWriteFontFamily 
+{
+	virtual TDWRITE_LOCALITY __stdcall GetFontLocality(unsigned listIndex) = 0 ;
+	HIDESBASE virtual HRESULT __stdcall GetFont(unsigned listIndex, /* out */ _di_IDWriteFont3 &font) = 0 ;
+	virtual HRESULT __stdcall GetFontFaceReference(unsigned listIndex, /* out */ _di_IDWriteFontFaceReference &fontFaceReference) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{53585141-D9F8-4095-8321-D73CF6BD116C}") IDWriteFontCollection1  : public IDWriteFontCollection 
+{
+	virtual HRESULT __stdcall GetFontSet(/* out */ _di_IDWriteFontSet &fontSet) = 0 ;
+	HIDESBASE virtual HRESULT __stdcall GetFontFamily(unsigned index, /* out */ _di_IDWriteFontFamily1 &fontFamily) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{ACD16696-8C14-4F5D-877E-FE3FC1D32737}") IDWriteFont  : public System::IInterface 
+{
+	virtual HRESULT __stdcall GetFontFamily(/* out */ _di_IDWriteFontFamily &fontFamily) = 0 ;
+	virtual DWRITE_FONT_WEIGHT __stdcall GetWeight() = 0 ;
+	virtual DWRITE_FONT_STRETCH __stdcall GetStretch() = 0 ;
+	virtual DWRITE_FONT_STYLE __stdcall GetStyle() = 0 ;
+	virtual System::LongBool __stdcall IsSymbolFont() = 0 ;
+	virtual HRESULT __stdcall GetFaceNames(/* out */ _di_IDWriteLocalizedStrings &names) = 0 ;
+	virtual HRESULT __stdcall GetInformationalStrings(TDWRITE_INFORMATIONAL_STRING_ID informationalStringID, /* out */ _di_IDWriteLocalizedStrings &informationalStrings, /* out */ System::LongBool &exists) = 0 ;
+	virtual DWRITE_FONT_SIMULATIONS __stdcall GetSimulations() = 0 ;
+	virtual void __stdcall GetMetrics(/* out */ DWRITE_FONT_METRICS &fontMetrics) = 0 ;
+	virtual HRESULT __stdcall HasCharacter(unsigned unicodeValue, /* out */ System::LongBool &exists) = 0 ;
+	virtual HRESULT __stdcall CreateFontFace(/* out */ _di_IDWriteFontFace &fontFace) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{9C906818-31D7-4FD3-A151-7C5E225DB55A}") IDWriteTextFormat  : public System::IInterface 
+{
+	virtual HRESULT __stdcall SetTextAlignment(TDWRITE_TEXT_ALIGNMENT textAlignment) = 0 ;
+	virtual HRESULT __stdcall SetParagraphAlignment(TDWRITE_PARAGRAPH_ALIGNMENT paragraphAlignment) = 0 ;
+	virtual HRESULT __stdcall SetWordWrapping(TDWRITE_WORD_WRAPPING wordWrapping) = 0 ;
+	virtual HRESULT __stdcall SetReadingDirection(TDWRITE_READING_DIRECTION readingDirection) = 0 ;
+	virtual HRESULT __stdcall SetFlowDirection(TDWRITE_FLOW_DIRECTION flowDirection) = 0 ;
+	virtual HRESULT __stdcall SetIncrementalTabStop(float incrementalTabStop) = 0 ;
+	virtual HRESULT __stdcall SetTrimming(PDWRITE_TRIMMING trimmingOptions, _di_IDWriteInlineObject trimmingSign) = 0 ;
+	virtual HRESULT __stdcall SetLineSpacing(DWRITE_LINE_SPACING_METHOD lineSpacingMethod, float lineSpacing, float baseline) = 0 ;
+	virtual TDWRITE_TEXT_ALIGNMENT __stdcall GetTextAlignment() = 0 ;
+	virtual TDWRITE_PARAGRAPH_ALIGNMENT __stdcall GetParagraphAlignment() = 0 ;
+	virtual TDWRITE_WORD_WRAPPING __stdcall GetWordWrapping() = 0 ;
+	virtual TDWRITE_READING_DIRECTION __stdcall GetReadingDirection() = 0 ;
+	virtual TDWRITE_FLOW_DIRECTION __stdcall GetFlowDirection() = 0 ;
+	virtual float __stdcall GetIncrementalTabStop() = 0 ;
+	virtual HRESULT __stdcall GetTrimming(/* out */ TDWRITE_TRIMMING &trimmingOptions, /* out */ _di_IDWriteInlineObject &trimmingSign) = 0 ;
+	virtual HRESULT __stdcall GetLineSpacing(/* out */ DWRITE_LINE_SPACING_METHOD &lineSpacingMethod, /* out */ float &lineSpacing, /* out */ float &baseline) = 0 ;
+	virtual HRESULT __stdcall GetFontCollection(/* out */ _di_IDWriteFontCollection &fontCollection) = 0 ;
+	virtual HRESULT __stdcall GetFontFamilyNameLength() = 0 ;
+	virtual unsigned __stdcall GetFontFamilyName(System::WideChar * fontFamilyName, unsigned nameSize) = 0 ;
+	virtual DWRITE_FONT_WEIGHT __stdcall GetFontWeight() = 0 ;
+	virtual DWRITE_FONT_STYLE __stdcall GetFontStyle() = 0 ;
+	virtual DWRITE_FONT_STRETCH __stdcall GetFontStretch() = 0 ;
+	virtual float __stdcall GetFontSize() = 0 ;
+	virtual HRESULT __stdcall GetLocaleNameLength() = 0 ;
+	virtual unsigned __stdcall GetLocaleName(/* out */ System::WideChar * &localeName, unsigned nameSize) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{55F1112B-1DC2-4B3C-9541-F46894ED85B6}") IDWriteTypography  : public System::IInterface 
+{
+	virtual HRESULT __stdcall AddFontFeature(DWRITE_FONT_FEATURE fontFeature) = 0 ;
+	virtual unsigned __stdcall GetFontFeatureCount() = 0 ;
+	virtual HRESULT __stdcall GetFontFeature(unsigned fontFeatureIndex, /* out */ DWRITE_FONT_FEATURE &fontFeature) = 0 ;
+};
+
+struct DECLSPEC_DRECORD TDWRITE_LINE_BREAKPOINT
+{
+public:
+	System::Byte Value;
+};
+
+
+struct DECLSPEC_DRECORD TDWRITE_SHAPING_TEXT_PROPERTIES
+{
+public:
+	System::Word Value;
+};
+
+
+struct DECLSPEC_DRECORD TDWRITE_SHAPING_GLYPH_PROPERTIES
+{
+public:
+	System::Word Value;
+};
+
+
+typedef TDWRITE_LINE_BREAKPOINT *PDWRITE_LINE_BREAKPOINT;
+
+typedef TDWRITE_SHAPING_TEXT_PROPERTIES *PDWRITE_SHAPING_TEXT_PROPERTIES;
+
+typedef TDWRITE_SHAPING_GLYPH_PROPERTIES *PDWRITE_SHAPING_GLYPH_PROPERTIES;
+
+__interface  INTERFACE_UUID("{14885CC9-BAB0-4F90-B6ED-5C366A2CD03D}") IDWriteNumberSubstitution  : public System::IInterface 
+{
+	
+};
+
+__interface  INTERFACE_UUID("{688E1A58-5094-47C8-ADC8-FBCEA60AE92B}") IDWriteTextAnalysisSource  : public System::IInterface 
+{
+	virtual HRESULT __stdcall GetTextAtPosition(unsigned textPosition, /* out */ System::WideChar * &textString, /* out */ unsigned &textLength) = 0 ;
+	virtual HRESULT __stdcall GetTextBeforePosition(unsigned textPosition, /* out */ System::WideChar * &textString, /* out */ unsigned &textLength) = 0 ;
+	virtual TDWRITE_READING_DIRECTION __stdcall GetParagraphReadingDirection() = 0 ;
+	virtual HRESULT __stdcall GetLocaleName(unsigned textPosition, /* out */ unsigned &textLength, /* out */ System::WideChar * &localeName) = 0 ;
+	virtual HRESULT __stdcall GetNumberSubstitution(unsigned textPosition, /* out */ unsigned &textLength, /* out */ _di_IDWriteNumberSubstitution &numberSubstitution) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{5810CD44-0CA0-4701-B3FA-BEC5182AE4F6}") IDWriteTextAnalysisSink  : public System::IInterface 
+{
+	virtual HRESULT __stdcall SetScriptAnalysis(unsigned textPosition, unsigned textLength, PDWRITE_SCRIPT_ANALYSIS scriptAnalysis) = 0 ;
+	virtual HRESULT __stdcall SetLineBreakpoints(unsigned textPosition, unsigned textLength, PDWRITE_LINE_BREAKPOINT lineBreakpoints) = 0 ;
+	virtual HRESULT __stdcall SetBidiLevel(unsigned textPosition, unsigned textLength, System::Byte explicitLevel, System::Byte resolvedLevel) = 0 ;
+	virtual HRESULT __stdcall SetNumberSubstitution(unsigned textPosition, unsigned textLength, _di_IDWriteNumberSubstitution numberSubstitution) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{B7E6163E-7F46-43B4-84B3-E4E6249C365D}") IDWriteTextAnalyzer  : public System::IInterface 
+{
+	virtual HRESULT __stdcall AnalyzeScript(_di_IDWriteTextAnalysisSource analysisSource, unsigned textPosition, unsigned textLength, _di_IDWriteTextAnalysisSink analysisSink) = 0 ;
+	virtual HRESULT __stdcall AnalyzeBidi(_di_IDWriteTextAnalysisSource analysisSource, unsigned textPosition, unsigned textLength, _di_IDWriteTextAnalysisSink analysisSink) = 0 ;
+	virtual HRESULT __stdcall AnalyzeNumberSubstitution(_di_IDWriteTextAnalysisSource analysisSource, unsigned textPosition, unsigned textLength, _di_IDWriteTextAnalysisSink analysisSink) = 0 ;
+	virtual HRESULT __stdcall AnalyzeLineBreakpoints(_di_IDWriteTextAnalysisSource analysisSource, unsigned textPosition, unsigned textLength, _di_IDWriteTextAnalysisSink analysisSink) = 0 ;
+	virtual HRESULT __stdcall GetGlyphs(System::WideChar * textString, unsigned textLength, _di_IDWriteFontFace fontFace, System::LongBool isSideways, System::LongBool isRightToLeft, PDWRITE_SCRIPT_ANALYSIS scriptAnalysis, System::WideChar * localeName, _di_IDWriteNumberSubstitution numberSubstitution, PDWRITE_TYPOGRAPHIC_FEATURES features, PUINT32 featureRangeLengths, unsigned featureRanges, unsigned maxGlyphCount, /* out */ PUINT16 &clusterMap, /* out */ PDWRITE_SHAPING_TEXT_PROPERTIES &textProps, /* out */ PUINT16 &glyphIndices, /* out */ PDWRITE_SHAPING_GLYPH_PROPERTIES &glyphProps, /* out */ unsigned &actualGlyphCount) = 0 ;
+	virtual HRESULT __stdcall GetGlyphPlacements(System::WideChar * textString, PUINT16 clusterMap, PDWRITE_SHAPING_TEXT_PROPERTIES textProps, unsigned textLength, System::Word glyphIndices, PDWRITE_SHAPING_GLYPH_PROPERTIES glyphProps, unsigned glyphCount, _di_IDWriteFontFace fontFace, float fontEmSize, System::LongBool isSideways, System::LongBool isRightToLeft, PDWRITE_SCRIPT_ANALYSIS scriptAnalysis, System::WideChar * localeName, PDWRITE_TYPOGRAPHIC_FEATURES features, PUINT32 featureRangeLengths, unsigned featureRanges, /* out */ Winapi::Windows::PSingle &glyphAdvances, /* out */ PDWRITE_GLYPH_OFFSET &glyphOffsets) = 0 ;
+	virtual HRESULT __stdcall GetGdiCompatibleGlyphPlacements(System::WideChar * textString, PUINT16 clusterMap, PDWRITE_SHAPING_TEXT_PROPERTIES textProps, unsigned textLength, PUINT16 glyphIndices, PDWRITE_SHAPING_GLYPH_PROPERTIES glyphProps, unsigned glyphCount, _di_IDWriteFontFace fontFace, float fontEmSize, float pixelsPerDip, PDWRITE_MATRIX transform, System::LongBool useGdiNatural, System::LongBool isSideways, System::LongBool isRightToLeft, PDWRITE_SCRIPT_ANALYSIS scriptAnalysis, System::WideChar * localeName, PDWRITE_TYPOGRAPHIC_FEATURES features, PUINT32 featureRangeLengths, unsigned featureRanges, /* out */ Winapi::Windows::PSingle &glyphAdvances, /* out */ PDWRITE_GLYPH_OFFSET &glyphOffsets) = 0 ;
+};
+
+struct DECLSPEC_DRECORD TDWRITE_CLUSTER_METRICS
+{
+public:
+	float Width;
+	System::Word length;
+	System::Word Value;
+};
+
+
+typedef TDWRITE_CLUSTER_METRICS *PDWRITE_CLUSTER_METRICS;
+
+struct DECLSPEC_DRECORD DWRITE_TEXT_METRICS
+{
+public:
+	float left;
+	float top;
+	float Width;
+	float widthIncludingTrailingWhitespace;
+	float Height;
+	float layoutWidth;
+	float layoutHeight;
+	unsigned maxBidiReorderingDepth;
+	unsigned lineCount;
+};
+
+
+typedef DWRITE_TEXT_METRICS *PDWRITE_TEXT_METRICS;
+
+struct DECLSPEC_DRECORD TDWRITE_INLINE_OBJECT_METRICS
+{
+public:
+	float Width;
+	float Height;
+	float baseline;
+	System::LongBool supportsSideways;
+};
+
+
+typedef TDWRITE_INLINE_OBJECT_METRICS *PDWRITE_INLINE_OBJECT_METRICS;
+
+struct DECLSPEC_DRECORD TDWRITE_OVERHANG_METRICS
+{
+public:
+	float left;
+	float top;
+	float right;
+	float bottom;
+};
+
+
+typedef TDWRITE_OVERHANG_METRICS *PDWRITE_OVERHANG_METRICS;
+
+struct DECLSPEC_DRECORD DWRITE_HIT_TEST_METRICS
+{
+public:
+	unsigned textPosition;
+	unsigned length;
+	float left;
+	float top;
+	float Width;
+	float Height;
+	unsigned bidiLevel;
+	System::LongBool isText;
+	System::LongBool isTrimmed;
+};
+
+
+typedef DWRITE_HIT_TEST_METRICS *PDWRITE_HIT_TEST_METRICS;
+
+__interface  INTERFACE_UUID("{8339FDE3-106F-47AB-8373-1C6295EB10B3}") IDWriteInlineObject  : public System::IInterface 
+{
+	virtual HRESULT __stdcall Draw(void * clientDrawingContext, _di_IDWriteTextRenderer renderer, float originX, float originY, System::LongBool isSideways, System::LongBool isRightToLeft, System::_di_IInterface clientDrawingEffect) = 0 ;
+	virtual HRESULT __stdcall GetMetrics(/* out */ TDWRITE_INLINE_OBJECT_METRICS &metrics) = 0 ;
+	virtual HRESULT __stdcall GetOverhangMetrics(/* out */ TDWRITE_OVERHANG_METRICS &overhangs) = 0 ;
+	virtual HRESULT __stdcall GetBreakConditions(/* out */ TDWRITE_BREAK_CONDITION &breakConditionBefore, /* out */ TDWRITE_BREAK_CONDITION &breakConditionAfter) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{EAF3A2DA-ECF4-4D24-B644-B34F6842024B}") IDWritePixelSnapping  : public System::IInterface 
+{
+	virtual HRESULT __stdcall IsPixelSnappingDisabled(void * clientDrawingContext, /* out */ System::LongBool &isDisabled) = 0 ;
+	virtual HRESULT __stdcall GetCurrentTransform(void * clientDrawingContext, /* out */ TDWRITE_MATRIX &transform) = 0 ;
+	virtual HRESULT __stdcall GetPixelsPerDip(void * clientDrawingContext, /* out */ float &pixelsPerDip) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{EF8A8135-5CC6-45FE-8825-C5A0724EB819}") IDWriteTextRenderer  : public IDWritePixelSnapping 
+{
+	virtual HRESULT __stdcall DrawGlyphRun(void * clientDrawingContext, float baselineOriginX, float baselineOriginY, TDWRITE_MEASURING_MODE measuringMode, PDWRITE_GLYPH_RUN glyphRun, PDWRITE_GLYPH_RUN_DESCRIPTION glyphRunDescription, System::_di_IInterface clientDrawingEffect) = 0 ;
+	virtual HRESULT __stdcall DrawUnderline(void * clientDrawingContext, float baselineOriginX, float baselineOriginY, PDWRITE_UNDERLINE underline, System::_di_IInterface clientDrawingEffect) = 0 ;
+	virtual HRESULT __stdcall DrawStrikethrough(void * clientDrawingContext, float baselineOriginX, float baselineOriginY, PDWRITE_STRIKETHROUGH strikethrough, System::_di_IInterface clientDrawingEffect) = 0 ;
+	virtual HRESULT __stdcall DrawInlineObject(void * clientDrawingContext, float originX, float originY, _di_IDWriteInlineObject inlineObject, System::LongBool isSideways, System::LongBool isRightToLeft, System::_di_IInterface clientDrawingEffect) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{53737037-6D14-410B-9BFE-0B182BB70961}") IDWriteTextLayout  : public IDWriteTextFormat 
+{
+	virtual HRESULT __stdcall SetMaxWidth(float maxWidth) = 0 ;
+	virtual HRESULT __stdcall SetMaxHeight(float maxHeight) = 0 ;
+	virtual HRESULT __stdcall SetFontCollection(_di_IDWriteFontCollection fontCollection, DWRITE_TEXT_RANGE textRange) = 0 ;
+	virtual HRESULT __stdcall SetFontFamilyName(System::WideChar * fontFamilyName, DWRITE_TEXT_RANGE textRange) = 0 ;
+	virtual HRESULT __stdcall SetFontWeight(DWRITE_FONT_WEIGHT fontWeight, DWRITE_TEXT_RANGE textRange) = 0 ;
+	virtual HRESULT __stdcall SetFontStyle(DWRITE_FONT_STYLE fontStyle, DWRITE_TEXT_RANGE textRange) = 0 ;
+	virtual HRESULT __stdcall SetFontStretch(DWRITE_FONT_STRETCH fontStretch, DWRITE_TEXT_RANGE textRange) = 0 ;
+	virtual HRESULT __stdcall SetFontSize(float fontSize, DWRITE_TEXT_RANGE textRange) = 0 ;
+	virtual HRESULT __stdcall SetUnderline(System::LongBool hasUnderline, DWRITE_TEXT_RANGE textRange) = 0 ;
+	virtual HRESULT __stdcall SetStrikethrough(System::LongBool hasStrikethrough, DWRITE_TEXT_RANGE textRange) = 0 ;
+	virtual HRESULT __stdcall SetDrawingEffect(System::_di_IInterface drawingEffect, DWRITE_TEXT_RANGE textRange) = 0 ;
+	virtual HRESULT __stdcall SetInlineObject(_di_IDWriteInlineObject inlineObject, DWRITE_TEXT_RANGE textRange) = 0 ;
+	virtual HRESULT __stdcall SetTypography(_di_IDWriteTypography typography, DWRITE_TEXT_RANGE textRange) = 0 ;
+	virtual HRESULT __stdcall SetLocaleName(System::WideChar * localeName, DWRITE_TEXT_RANGE textRange) = 0 ;
+	virtual float __stdcall GetMaxWidth() = 0 ;
+	virtual float __stdcall GetMaxHeight() = 0 ;
+	HIDESBASE virtual HRESULT __stdcall GetFontCollection(unsigned currentPosition, /* out */ _di_IDWriteFontCollection &fontCollection, /* out */ DWRITE_TEXT_RANGE &textRange) = 0 ;
+	HIDESBASE virtual HRESULT __stdcall GetFontFamilyNameLength(unsigned currentPosition, /* out */ unsigned &nameLength, /* out */ DWRITE_TEXT_RANGE &textRange) = 0 ;
+	HIDESBASE virtual HRESULT __stdcall GetFontFamilyName(unsigned currentPosition, /* out */ System::WideChar * &fontFamilyName, unsigned nameSize, /* out */ DWRITE_TEXT_RANGE &textRange) = 0 ;
+	HIDESBASE virtual HRESULT __stdcall GetFontWeight(unsigned currentPosition, /* out */ DWRITE_FONT_WEIGHT &fontWeight, /* out */ DWRITE_TEXT_RANGE &textRange) = 0 ;
+	HIDESBASE virtual HRESULT __stdcall GetFontStyle(unsigned currentPosition, /* out */ DWRITE_FONT_STYLE &fontStyle, /* out */ DWRITE_TEXT_RANGE &textRange) = 0 ;
+	HIDESBASE virtual HRESULT __stdcall GetFontStretch(unsigned currentPosition, /* out */ DWRITE_FONT_STRETCH &fontStretch, /* out */ DWRITE_TEXT_RANGE &textRange) = 0 ;
+	HIDESBASE virtual HRESULT __stdcall GetFontSize(unsigned currentPosition, /* out */ float &fontSize, /* out */ DWRITE_TEXT_RANGE &textRange) = 0 ;
+	virtual HRESULT __stdcall GetUnderline(unsigned currentPosition, /* out */ System::LongBool &hasUnderline, /* out */ DWRITE_TEXT_RANGE &textRange) = 0 ;
+	virtual HRESULT __stdcall GetStrikethrough(unsigned currentPosition, /* out */ System::LongBool &hasStrikethrough, /* out */ DWRITE_TEXT_RANGE &textRange) = 0 ;
+	virtual HRESULT __stdcall GetDrawingEffect(unsigned currentPosition, /* out */ System::_di_IInterface &drawingEffect, /* out */ DWRITE_TEXT_RANGE &textRange) = 0 ;
+	virtual HRESULT __stdcall GetInlineObject(unsigned currentPosition, /* out */ _di_IDWriteInlineObject &inlineObject, /* out */ DWRITE_TEXT_RANGE &textRange) = 0 ;
+	virtual HRESULT __stdcall GetTypography(unsigned currentPosition, /* out */ _di_IDWriteTypography &typography, /* out */ DWRITE_TEXT_RANGE &textRange) = 0 ;
+	HIDESBASE virtual HRESULT __stdcall GetLocaleNameLength(unsigned currentPosition, /* out */ unsigned &nameLength, /* out */ DWRITE_TEXT_RANGE &textRange) = 0 ;
+	HIDESBASE virtual HRESULT __stdcall GetLocaleName(unsigned currentPosition, /* out */ System::WideChar * &localeName, unsigned nameSize, /* out */ DWRITE_TEXT_RANGE &textRange) = 0 ;
+	virtual HRESULT __stdcall Draw(void * clientDrawingContext, _di_IDWriteTextRenderer renderer, float originX, float originY) = 0 ;
+	virtual HRESULT __stdcall GetLineMetrics(PDWRITE_LINE_METRICS lineMetrics, unsigned maxLineCount, /* out */ unsigned &actualLineCount) = 0 ;
+	virtual HRESULT __stdcall GetMetrics(/* out */ DWRITE_TEXT_METRICS &textMetrics) = 0 ;
+	virtual HRESULT __stdcall GetOverhangMetrics(/* out */ TDWRITE_OVERHANG_METRICS &overhangs) = 0 ;
+	virtual HRESULT __stdcall GetClusterMetrics(/* out */ PDWRITE_CLUSTER_METRICS &clusterMetrics, unsigned maxClusterCount, /* out */ unsigned &actualClusterCount) = 0 ;
+	virtual HRESULT __stdcall DetermineMinWidth(/* out */ float &minWidth) = 0 ;
+	virtual HRESULT __stdcall HitTestPoint(float pointX, float pointY, /* out */ System::LongBool &isTrailingHit, /* out */ System::LongBool &isInside, /* out */ DWRITE_HIT_TEST_METRICS &hitTestMetrics) = 0 ;
+	virtual HRESULT __stdcall HitTestTextPosition(unsigned textPosition, System::LongBool isTrailingHit, /* out */ float &pointX, /* out */ float &pointY, /* out */ DWRITE_HIT_TEST_METRICS &hitTestMetrics) = 0 ;
+	virtual HRESULT __stdcall HitTestTextRange(unsigned textPosition, unsigned textLength, const float originX, const float originY, DWRITE_HIT_TEST_METRICS &hitTestMetrics, unsigned maxHitTestMetricsCount, /* out */ unsigned &actualHitTestMetricsCount) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{5E5A32A3-8DFF-4773-9FF6-0696EAB77267}") IDWriteBitmapRenderTarget  : public System::IInterface 
+{
+	virtual HRESULT __stdcall DrawGlyphRun(float baselineOriginX, float baselineOriginY, TDWRITE_MEASURING_MODE measuringMode, PDWRITE_GLYPH_RUN glyphRun, _di_IDWriteRenderingParams renderingParams, unsigned textColor, /* out */ System::Types::TRect &blackBoxRect) = 0 ;
+	virtual HDC __stdcall GetMemoryDC() = 0 ;
+	virtual float __stdcall GetPixelsPerDip() = 0 ;
+	virtual HRESULT __stdcall SetPixelsPerDip(float pixelsPerDip) = 0 ;
+	virtual HRESULT __stdcall GetCurrentTransform(/* out */ TDWRITE_MATRIX &transform) = 0 ;
+	virtual HRESULT __stdcall SetCurrentTransform(PDWRITE_MATRIX transform) = 0 ;
+	virtual HRESULT __stdcall GetSize(/* out */ System::Types::TSize &size) = 0 ;
+	virtual HRESULT __stdcall Resize(unsigned Width, unsigned Height) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{1EDD9491-9853-4299-898F-6432983B6F3A}") IDWriteGdiInterop  : public System::IInterface 
+{
+	virtual HRESULT __stdcall CreateFontFromLOGFONT(Winapi::Windows::PLogFontW logFont, /* out */ _di_IDWriteFont &font) = 0 ;
+	virtual HRESULT __stdcall ConvertFontToLOGFONT(_di_IDWriteFont font, /* out */ tagLOGFONTW &logFont, /* out */ System::LongBool &isSystemFont) = 0 ;
+	virtual HRESULT __stdcall ConvertFontFaceToLOGFONT(_di_IDWriteFontFace font, /* out */ tagLOGFONTW &logFont) = 0 ;
+	virtual HRESULT __stdcall CreateFontFaceFromHdc(HDC hdc, /* out */ _di_IDWriteFontFace &fontFace) = 0 ;
+	virtual HRESULT __stdcall CreateBitmapRenderTarget(HDC hdc, unsigned Width, unsigned Height, /* out */ _di_IDWriteBitmapRenderTarget &renderTarget) = 0 ;
+};
+
+enum DECLSPEC_DENUM TDWRITE_TEXTURE_TYPE : unsigned int { DWRITE_TEXTURE_ALIASED_1x1, DWRITE_TEXTURE_CLEARTYPE_3x1 };
+
+__interface  INTERFACE_UUID("{7D97DBF7-E085-42D4-81E3-6A883BDED118}") IDWriteGlyphRunAnalysis  : public System::IInterface 
+{
+	virtual HRESULT __stdcall GetAlphaTextureBounds(TDWRITE_TEXTURE_TYPE textureType, /* out */ System::Types::TRect &textureBounds) = 0 ;
+	virtual HRESULT __stdcall CreateAlphaTexture(TDWRITE_TEXTURE_TYPE textureType, System::Types::PRect textureBounds, /* out */ System::PByte &alphaValues, unsigned bufferSize) = 0 ;
+	virtual HRESULT __stdcall GetAlphaBlendParams(_di_IDWriteRenderingParams renderingParams, /* out */ float &blendGamma, /* out */ float &blendEnhancedContrast, /* out */ float &blendClearTypeLevel) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{B859EE5A-D838-4B5B-A2E8-1ADC7D93DB48}") IDWriteFactory  : public System::IInterface 
+{
+	virtual HRESULT __stdcall GetSystemFontCollection(/* out */ _di_IDWriteFontCollection &fontCollection, System::LongBool checkForUpdates = false) = 0 ;
+	virtual HRESULT __stdcall CreateCustomFontCollection(const _di_IDWriteFontCollectionLoader collectionLoader, void * collectionKey, unsigned collectionKeySize, /* out */ _di_IDWriteFontCollection &fontCollection) = 0 ;
+	virtual HRESULT __stdcall RegisterFontCollectionLoader(const _di_IDWriteFontCollectionLoader fontCollectionLoader) = 0 ;
+	virtual HRESULT __stdcall UnregisterFontCollectionLoader(const _di_IDWriteFontCollectionLoader fontCollectionLoader) = 0 ;
+	virtual HRESULT __stdcall CreateFontFileReference(System::WideChar * filePath, Winapi::Windows::PFileTime lastWriteTime, /* out */ _di_IDWriteFontFile &fontFile) = 0 ;
+	virtual HRESULT __stdcall CreateCustomFontFileReference(void * fontFileReferenceKey, unsigned fontFileReferenceKeySize, _di_IDWriteFontFileLoader fontFileLoader, /* out */ _di_IDWriteFontFile &fontFile) = 0 ;
+	virtual HRESULT __stdcall CreateFontFace(DWRITE_FONT_FACE_TYPE fontFaceType, unsigned numberOfFiles, PIDWriteFontFile fontFiles, unsigned faceIndex, DWRITE_FONT_SIMULATIONS fontFaceSimulationFlags, /* out */ _di_IDWriteFontFace &fontFace) = 0 ;
+	virtual HRESULT __stdcall CreateRenderingParams(/* out */ _di_IDWriteRenderingParams &renderingParams) = 0 ;
+	virtual HRESULT __stdcall CreateMonitorRenderingParams(NativeUInt monitor, /* out */ _di_IDWriteRenderingParams &renderingParams) = 0 ;
+	virtual HRESULT __stdcall CreateCustomRenderingParams(float gamma, float enhancedContrast, float clearTypeLevel, DWRITE_PIXEL_GEOMETRY pixelGeometry, DWRITE_RENDERING_MODE renderingMode, /* out */ _di_IDWriteRenderingParams &renderingParams) = 0 ;
+	virtual HRESULT __stdcall RegisterFontFileLoader(const _di_IDWriteFontFileLoader fontFileLoader) = 0 ;
+	virtual HRESULT __stdcall UnregisterFontFileLoader(const _di_IDWriteFontFileLoader fontFileLoader) = 0 ;
+	virtual HRESULT __stdcall CreateTextFormat(const System::WideChar * fontFamilyName, const _di_IDWriteFontCollection fontCollection, DWRITE_FONT_WEIGHT fontWeight, DWRITE_FONT_STYLE fontStyle, DWRITE_FONT_STRETCH fontStretch, const float fontSize, const System::WideChar * localeName, /* out */ _di_IDWriteTextFormat &textFormat) = 0 ;
+	virtual HRESULT __stdcall CreateTypography(/* out */ _di_IDWriteTypography &typography) = 0 ;
+	virtual HRESULT __stdcall GetGdiInterop(/* out */ _di_IDWriteGdiInterop &gdiInterop) = 0 ;
+	virtual HRESULT __stdcall CreateTextLayout(const System::WideChar * _string, unsigned stringLength, const _di_IDWriteTextFormat textFormat, const float maxWidth, const float maxHeight, /* out */ _di_IDWriteTextLayout &textLayout) = 0 ;
+	virtual HRESULT __stdcall CreateGdiCompatibleTextLayout(System::WideChar * _string, unsigned stringLength, _di_IDWriteTextFormat textFormat, float layoutWidth, float layoutHeight, float pixelsPerDip, PDWRITE_MATRIX transform, System::LongBool useGdiNatural, /* out */ _di_IDWriteTextLayout &textLayout) = 0 ;
+	virtual HRESULT __stdcall CreateEllipsisTrimmingSign(_di_IDWriteTextFormat textFormat, /* out */ _di_IDWriteInlineObject &trimmingSign) = 0 ;
+	virtual HRESULT __stdcall CreateTextAnalyzer(/* out */ _di_IDWriteTextAnalyzer &textAnalyzer) = 0 ;
+	virtual HRESULT __stdcall CreateNumberSubstitution(DWRITE_NUMBER_SUBSTITUTION_METHOD substitutionMethod, System::WideChar * localeName, System::LongBool ignoreUserOverride, /* out */ _di_IDWriteNumberSubstitution &numberSubstitution) = 0 ;
+	virtual HRESULT __stdcall CreateGlyphRunAnalysis(PDWRITE_GLYPH_RUN glyphRun, float pixelsPerDip, PDWRITE_MATRIX transform, DWRITE_RENDERING_MODE renderingMode, TDWRITE_MEASURING_MODE measuringMode, float baselineOriginX, float baselineOriginY, /* out */ _di_IDWriteGlyphRunAnalysis &glyphRunAnalysis) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{30572F99-DAC6-41DB-A16E-0486307E606A}") IDWriteFactory1  : public IDWriteFactory 
+{
+	virtual HRESULT __stdcall GetEudcFontCollection(/* out */ _di_IDWriteFontCollection &fontCollection, System::LongBool checkForUpdates = false) = 0 ;
+	HIDESBASE virtual HRESULT __stdcall CreateCustomRenderingParams(float gamma, float enhancedContrast, float enhancedContrastGrayscale, float clearTypeLevel, DWRITE_PIXEL_GEOMETRY pixelGeometry, DWRITE_RENDERING_MODE renderingMode, /* out */ _di_IDWriteRenderingParams1 &renderingParams) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{A71EFDB4-9FDB-4838-AD90-CFC3BE8C3DAF}") IDWriteFontFace1  : public IDWriteFontFace 
+{
+	HIDESBASE virtual void __stdcall GetMetrics(/* out */ TDWRITE_FONT_METRICS1 &fontMetrics) = 0 ;
+	HIDESBASE virtual HRESULT __stdcall GetGdiCompatibleMetrics(float emSize, float pixelsPerDip, TDWRITE_MATRIX transform, /* out */ TDWRITE_FONT_METRICS1 &fontMetrics) = 0 ;
+	virtual void __stdcall GetCaretMetrics(/* out */ TDWRITE_CARET_METRICS &caretMetrics) = 0 ;
+	virtual HRESULT __stdcall GetUnicodeRanges(unsigned maxRangeCount, /* out */ PDWRITE_UNICODE_RANGE &unicodeRanges, /* out */ unsigned &actualRangeCount) = 0 ;
+	virtual System::LongBool __stdcall IsMonospacedFont() = 0 ;
+	virtual HRESULT __stdcall GetDesignGlyphAdvances(unsigned glyphCount, PUINT16 glyphIndices, /* out */ PINT32 &glyphAdvances, System::LongBool isSideways = false) = 0 ;
+	virtual HRESULT __stdcall GetGdiCompatibleGlyphAdvances(float emSize, float pixelsPerDip, TDWRITE_MATRIX transform, System::LongBool useGdiNatural, System::LongBool isSideways, unsigned glyphCount, PUINT16 glyphIndices, /* out */ PINT32 &glyphAdvances) = 0 ;
+	virtual HRESULT __stdcall GetKerningPairAdjustments(unsigned glyphCount, PUINT16 glyphIndices, /* out */ PINT32 &glyphAdvanceAdjustments) = 0 ;
+	virtual System::LongBool __stdcall HasKerningPairs() = 0 ;
+	HIDESBASE virtual HRESULT __stdcall GetRecommendedRenderingMode(float fontEmSize, float dpiX, float dpiY, TDWRITE_MATRIX transform, System::LongBool isSideways, TDWRITE_OUTLINE_THRESHOLD outlineThreshold, TDWRITE_MEASURING_MODE measuringMode, /* out */ DWRITE_RENDERING_MODE &renderingMode) = 0 ;
+	virtual HRESULT __stdcall GetVerticalGlyphVariants(unsigned glyphCount, PUINT16 nominalGlyphIndices, /* out */ PUINT16 &verticalGlyphIndices) = 0 ;
+	virtual System::LongBool __stdcall HasVerticalGlyphVariants() = 0 ;
+};
+
+__interface  INTERFACE_UUID("{ACD16696-8C14-4F5D-877E-FE3FC1D32738}") IDWriteFont1  : public IDWriteFont 
+{
+	HIDESBASE virtual void __stdcall GetMetrics(/* out */ TDWRITE_FONT_METRICS1 &fontMetrics) = 0 ;
+	virtual void __stdcall GetPanose(/* out */ TDWRITE_PANOSE &panose) = 0 ;
+	virtual HRESULT __stdcall GetUnicodeRanges(unsigned maxRangeCount, /* out */ PDWRITE_UNICODE_RANGE &unicodeRanges, /* out */ unsigned &actualRangeCount) = 0 ;
+	virtual System::LongBool __stdcall IsMonospacedFont() = 0 ;
+};
+
+__interface  INTERFACE_UUID("{94413CF4-A6FC-4248-8B50-6674348FCAD3}") IDWriteRenderingParams1  : public IDWriteRenderingParams 
+{
+	virtual float __stdcall GetGrayscaleEnhancedContrast() = 0 ;
+};
+
+__interface  INTERFACE_UUID("{80DAD800-E21F-4E83-96CE-BFCCE500DB7C}") IDWriteTextAnalyzer1  : public IDWriteTextAnalyzer 
+{
+	virtual HRESULT __stdcall ApplyCharacterSpacing(float leadingSpacing, float trailingSpacing, float minimumAdvanceWidth, unsigned textLength, unsigned glyphCount, PUINT16 clusterMap, Winapi::Windows::PSingle glyphAdvances, PDWRITE_GLYPH_OFFSET glyphOffsets, PDWRITE_SHAPING_GLYPH_PROPERTIES glyphProperties, /* out */ Winapi::Windows::PSingle &modifiedGlyphAdvances, /* out */ PDWRITE_GLYPH_OFFSET &modifiedGlyphOffsets) = 0 ;
+	virtual HRESULT __stdcall GetBaseline(_di_IDWriteFontFace fontFace, TDWRITE_BASELINE baseline, System::LongBool isVertical, System::LongBool isSimulationAllowed, TDWRITE_SCRIPT_ANALYSIS scriptAnalysis, System::WideChar * localeName, /* out */ int &baselineCoordinate, /* out */ System::LongBool &exists) = 0 ;
+	virtual HRESULT __stdcall AnalyzeVerticalGlyphOrientation(_di_IDWriteTextAnalysisSource1 analysisSource, unsigned textPosition, unsigned textLength, _di_IDWriteTextAnalysisSink1 analysisSink) = 0 ;
+	virtual HRESULT __stdcall GetGlyphOrientationTransform(TDWRITE_GLYPH_ORIENTATION_ANGLE glyphOrientationAngle, System::LongBool isSideways, /* out */ TDWRITE_MATRIX &transform) = 0 ;
+	virtual HRESULT __stdcall GetScriptProperties(TDWRITE_SCRIPT_ANALYSIS scriptAnalysis, /* out */ TDWRITE_SCRIPT_PROPERTIES &scriptProperties) = 0 ;
+	virtual HRESULT __stdcall GetTextComplexity(System::WideChar * textString, unsigned textLength, _di_IDWriteFontFace fontFace, /* out */ System::LongBool &isTextSimple, /* out */ unsigned &textLengthRead, /* out */ PUINT16 &glyphIndices) = 0 ;
+	virtual HRESULT __stdcall GetJustificationOpportunities(_di_IDWriteFontFace fontFace, float fontEmSize, TDWRITE_SCRIPT_ANALYSIS scriptAnalysis, unsigned textLength, unsigned glyphCount, System::WideChar * textString, PUINT16 clusterMap, PDWRITE_SHAPING_GLYPH_PROPERTIES glyphProperties, /* out */ PDWRITE_JUSTIFICATION_OPPORTUNITY &justificationOpportunities) = 0 ;
+	virtual HRESULT __stdcall JustifyGlyphAdvances(float lineWidth, unsigned glyphCount, PDWRITE_JUSTIFICATION_OPPORTUNITY justificationOpportunities, Winapi::Windows::PSingle glyphAdvances, PDWRITE_GLYPH_OFFSET glyphOffsets, /* out */ Winapi::Windows::PSingle &justifiedGlyphAdvances, /* out */ PDWRITE_GLYPH_OFFSET &justifiedGlyphOffsets) = 0 ;
+	virtual HRESULT __stdcall GetJustifiedGlyphs(_di_IDWriteFontFace fontFace, float fontEmSize, TDWRITE_SCRIPT_ANALYSIS scriptAnalysis, unsigned textLength, unsigned glyphCount, unsigned maxGlyphCount, PUINT16 clusterMap, PUINT16 glyphIndices, Winapi::Windows::PSingle glyphAdvances, Winapi::Windows::PSingle justifiedGlyphAdvances, PDWRITE_GLYPH_OFFSET justifiedGlyphOffsets, PDWRITE_SHAPING_GLYPH_PROPERTIES glyphProperties, /* out */ unsigned &actualGlyphCount, /* out */ PUINT16 &modifiedClusterMap, /* out */ PUINT16 &modifiedGlyphIndices, /* out */ Winapi::Windows::PSingle &modifiedGlyphAdvances, /* out */ PDWRITE_GLYPH_OFFSET &modifiedGlyphOffsets) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{639CFAD8-0FB4-4B21-A58A-067920120009}") IDWriteTextAnalysisSource1  : public IDWriteTextAnalysisSource 
+{
+	virtual HRESULT __stdcall GetVerticalGlyphOrientation(unsigned textPosition, /* out */ unsigned &textLength, /* out */ TDWRITE_VERTICAL_GLYPH_ORIENTATION &glyphOrientation, /* out */ System::Byte &bidiLevel) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{B0D941A0-85E7-4D8B-9FD3-5CED9934482A}") IDWriteTextAnalysisSink1  : public IDWriteTextAnalysisSink 
+{
+	virtual HRESULT __stdcall SetGlyphOrientation(unsigned textPosition, unsigned textLength, TDWRITE_GLYPH_ORIENTATION_ANGLE glyphOrientationAngle, System::Byte adjustedBidiLevel, System::LongBool isSideways, System::LongBool isRightToLeft) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{9064D822-80A7-465C-A986-DF65F78B8FEB}") IDWriteTextLayout1  : public IDWriteTextLayout 
+{
+	virtual HRESULT __stdcall SetPairKerning(System::LongBool isPairKerningEnabled, DWRITE_TEXT_RANGE textRange) = 0 ;
+	virtual HRESULT __stdcall GetPairKerning(unsigned currentPosition, /* out */ System::LongBool &isPairKerningEnabled, /* out */ DWRITE_TEXT_RANGE &textRange) = 0 ;
+	virtual HRESULT __stdcall SetCharacterSpacing(float leadingSpacing, float trailingSpacing, float minimumAdvanceWidth, DWRITE_TEXT_RANGE textRange) = 0 ;
+	virtual HRESULT __stdcall GetCharacterSpacing(unsigned currentPosition, /* out */ float &leadingSpacing, /* out */ float &trailingSpacing, /* out */ float &minimumAdvanceWidth, /* out */ DWRITE_TEXT_RANGE &textRange) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{791E8298-3EF3-4230-9880-C9BDECC42064}") IDWriteBitmapRenderTarget1  : public IDWriteBitmapRenderTarget 
+{
+	virtual HRESULT __stdcall GetTextAntialiasMode() = 0 ;
+	virtual TDWRITE_TEXT_ANTIALIAS_MODE __stdcall SetTextAntialiasMode(TDWRITE_TEXT_ANTIALIAS_MODE antialiasMode) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{D3E0E934-22A0-427E-AAE4-7D9574B59DB1}") IDWriteTextRenderer1  : public IDWriteTextRenderer 
+{
+	HIDESBASE virtual HRESULT __stdcall DrawGlyphRun(void * clientDrawingContext, float baselineOriginX, float baselineOriginY, TDWRITE_GLYPH_ORIENTATION_ANGLE orientationAngle, TDWRITE_MEASURING_MODE measuringMode, const TDWRITE_GLYPH_RUN &glyphRun, const TDWRITE_GLYPH_RUN_DESCRIPTION &glyphRunDescription, System::_di_IInterface clientDrawingEffect) = 0 ;
+	HIDESBASE virtual HRESULT __stdcall DrawUnderline(void * clientDrawingContext, float baselineOriginX, float baselineOriginY, TDWRITE_GLYPH_ORIENTATION_ANGLE orientationAngle, const TDWRITE_UNDERLINE &underline, System::_di_IInterface clientDrawingEffect) = 0 ;
+	HIDESBASE virtual HRESULT __stdcall DrawStrikethrough(void * clientDrawingContext, float baselineOriginX, float baselineOriginY, TDWRITE_GLYPH_ORIENTATION_ANGLE orientationAngle, const TDWRITE_STRIKETHROUGH &strikethrough, System::_di_IInterface clientDrawingEffect) = 0 ;
+	HIDESBASE virtual HRESULT __stdcall DrawInlineObject(void * clientDrawingContext, float originX, float originY, TDWRITE_GLYPH_ORIENTATION_ANGLE orientationAngle, _di_IDWriteInlineObject inlineObject, System::LongBool isSideways, System::LongBool isRightToLeft, System::_di_IInterface clientDrawingEffect) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{5F174B49-0D8B-4CFB-8BCA-F1CCE9D06C67}") IDWriteTextFormat1  : public IDWriteTextFormat 
+{
+	virtual HRESULT __stdcall SetVerticalGlyphOrientation(TDWRITE_VERTICAL_GLYPH_ORIENTATION glyphOrientation) = 0 ;
+	virtual TDWRITE_VERTICAL_GLYPH_ORIENTATION __stdcall GetVerticalGlyphOrientation() = 0 ;
+	virtual HRESULT __stdcall SetLastLineWrapping(System::LongBool isLastLineWrappingEnabled) = 0 ;
+	virtual System::LongBool __stdcall GetLastLineWrapping() = 0 ;
+	virtual HRESULT __stdcall SetOpticalAlignment(TDWRITE_OPTICAL_ALIGNMENT opticalAlignment) = 0 ;
+	virtual TDWRITE_OPTICAL_ALIGNMENT __stdcall GetOpticalAlignment() = 0 ;
+	virtual HRESULT __stdcall SetFontFallback(_di_IDWriteFontFallback fontFallback) = 0 ;
+	virtual HRESULT __stdcall GetFontFallback(/* out */ _di_IDWriteFontFallback &fontFallback) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{1093C18F-8D5E-43F0-B064-0917311B525E}") IDWriteTextLayout2  : public IDWriteTextLayout1 
+{
+	HIDESBASE virtual HRESULT __stdcall GetMetrics(/* out */ DWRITE_TEXT_METRICS1 &textMetrics) = 0 ;
+	virtual HRESULT __stdcall SetVerticalGlyphOrientation(TDWRITE_VERTICAL_GLYPH_ORIENTATION glyphOrientation) = 0 ;
+	virtual TDWRITE_VERTICAL_GLYPH_ORIENTATION __stdcall GetVerticalGlyphOrientation() = 0 ;
+	virtual HRESULT __stdcall SetLastLineWrapping(System::LongBool isLastLineWrappingEnabled) = 0 ;
+	virtual System::LongBool __stdcall GetLastLineWrapping() = 0 ;
+	virtual HRESULT __stdcall SetOpticalAlignment(TDWRITE_OPTICAL_ALIGNMENT opticalAlignment) = 0 ;
+	virtual TDWRITE_OPTICAL_ALIGNMENT __stdcall GetOpticalAlignment() = 0 ;
+	virtual HRESULT __stdcall SetFontFallback(_di_IDWriteFontFallback fontFallback) = 0 ;
+	virtual HRESULT __stdcall GetFontFallback(/* out */ _di_IDWriteFontFallback &fontFallback) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{553A9FF3-5693-4DF7-B52B-74806F7F2EB9}") IDWriteTextAnalyzer2  : public IDWriteTextAnalyzer1 
+{
+	HIDESBASE virtual HRESULT __stdcall GetGlyphOrientationTransform(TDWRITE_GLYPH_ORIENTATION_ANGLE glyphOrientationAngle, System::LongBool isSideways, float originX, float originY, /* out */ TDWRITE_MATRIX &transform) = 0 ;
+	virtual HRESULT __stdcall GetTypographicFeatures(_di_IDWriteFontFace fontFace, TDWRITE_SCRIPT_ANALYSIS scriptAnalysis, System::WideChar * localeName, unsigned maxTagCount, /* out */ unsigned &actualTagCount, /* out */ PDWRITE_FONT_FEATURE_TAG &tags) = 0 ;
+	virtual HRESULT __stdcall CheckTypographicFeature(_di_IDWriteFontFace fontFace, TDWRITE_SCRIPT_ANALYSIS scriptAnalysis, System::WideChar * localeName, DWRITE_FONT_FEATURE_TAG featureTag, unsigned glyphCount, PUINT16 glyphIndices, /* out */ PUINT8 &featureApplies) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{EFA008F9-F7A1-48BF-B05C-F224713CC0FF}") IDWriteFontFallback  : public System::IInterface 
+{
+	virtual HRESULT __stdcall MapCharacters(_di_IDWriteTextAnalysisSource analysisSource, unsigned textPosition, unsigned textLength, _di_IDWriteFontCollection baseFontCollection, System::WideChar * baseFamilyName, DWRITE_FONT_WEIGHT baseWeight, DWRITE_FONT_STYLE baseStyle, DWRITE_FONT_STRETCH baseStretch, /* out */ unsigned &mappedLength, /* out */ _di_IDWriteFont &mappedFont, /* out */ float &scale) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{FD882D06-8ABA-4FB8-B849-8BE8B73E14DE}") IDWriteFontFallbackBuilder  : public System::IInterface 
+{
+	virtual HRESULT __stdcall AddMapping(PDWRITE_UNICODE_RANGE ranges, unsigned rangesCount, System::WideChar * targetFamilyNames, unsigned targetFamilyNamesCount, _di_IDWriteFontCollection fontCollection = _di_IDWriteFontCollection(), System::WideChar * localeName = (System::WideChar *)(0x0), System::WideChar * baseFamilyName = (System::WideChar *)(0x0), float scale = 1.000000E+00f) = 0 ;
+	virtual HRESULT __stdcall AddMappings(_di_IDWriteFontFallback fontFallback) = 0 ;
+	virtual HRESULT __stdcall CreateFontFallback(/* out */ _di_IDWriteFontFallback &fontFallback) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{29748ED6-8C9C-4A6A-BE0B-D912E8538944}") IDWriteFont2  : public IDWriteFont1 
+{
+	virtual System::LongBool __stdcall IsColorFont() = 0 ;
+};
+
+__interface  INTERFACE_UUID("{29748ED6-8C9C-4A6A-BE0B-D912E8538944}") IDWriteFont3  : public IDWriteFont2 
+{
+	HIDESBASE virtual HRESULT __stdcall CreateFontFace(/* out */ _di_IDWriteFontFace3 &fontFace) = 0 ;
+	virtual bool __stdcall Equals(_di_IDWriteFont font) = 0 ;
+	virtual HRESULT __stdcall GetFontFaceReference(/* out */ _di_IDWriteFontFaceReference &fontFaceReference) = 0 ;
+	HIDESBASE virtual System::LongBool __stdcall HasCharacter(unsigned unicodeValue) = 0 ;
+	virtual TDWRITE_LOCALITY __stdcall GetLocality() = 0 ;
+};
+
+__interface  INTERFACE_UUID("{D8B768FF-64BC-4E66-982B-EC8E87F693F7}") IDWriteFontFace2  : public IDWriteFontFace1 
+{
+	virtual System::LongBool __stdcall IsColorFont() = 0 ;
+	virtual unsigned __stdcall GetColorPaletteCount() = 0 ;
+	virtual unsigned __stdcall GetPaletteEntryCount() = 0 ;
+	virtual HRESULT __stdcall GetPaletteEntries(unsigned colorPaletteIndex, unsigned firstEntryIndex, unsigned entryCount, /* out */ PDWRITE_COLOR_F &paletteEntries) = 0 ;
+	HIDESBASE virtual HRESULT __stdcall GetRecommendedRenderingMode(float fontEmSize, float dpiX, float dpiY, const TDWRITE_MATRIX &transform, System::LongBool isSideways, TDWRITE_OUTLINE_THRESHOLD outlineThreshold, TDWRITE_MEASURING_MODE measuringMode, _di_IDWriteRenderingParams renderingParams, /* out */ DWRITE_RENDERING_MODE &renderingMode, /* out */ TDWRITE_GRID_FIT_MODE &gridFitMode) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{D37D7598-09BE-4222-A236-2081341CC1F2}") IDWriteFontFace3  : public IDWriteFontFace2 
+{
+	virtual HRESULT __stdcall GetFontFaceReference(/* out */ _di_IDWriteFontFaceReference &fontFaceReference) = 0 ;
+	virtual void __stdcall GetPanose(/* out */ TDWRITE_PANOSE &panose) = 0 ;
+	virtual DWRITE_FONT_WEIGHT __stdcall GetWeight() = 0 ;
+	virtual DWRITE_FONT_STRETCH __stdcall GetStretch() = 0 ;
+	virtual DWRITE_FONT_STYLE __stdcall GetStyle() = 0 ;
+	virtual HRESULT __stdcall GetFamilyNames(/* out */ _di_IDWriteLocalizedStrings &names) = 0 ;
+	virtual HRESULT __stdcall GetFaceNames(/* out */ _di_IDWriteLocalizedStrings &names) = 0 ;
+	virtual HRESULT __stdcall GetInformationalStrings(TDWRITE_INFORMATIONAL_STRING_ID informationalStringID, /* out */ _di_IDWriteLocalizedStrings &informationalStrings, /* out */ bool &exists) = 0 ;
+	virtual bool __stdcall HasCharacter(unsigned unicodeValue) = 0 ;
+	HIDESBASE virtual HRESULT __stdcall GetRecommendedRenderingMode(float fontEmSize, float dpiX, float dpiY, const TDWRITE_MATRIX &transform, bool isSideways, TDWRITE_OUTLINE_THRESHOLD outlineThreshold, TDWRITE_MEASURING_MODE measuringMode, _di_IDWriteRenderingParams renderingParams, /* out */ TDWRITE_RENDERING_MODE1 &renderingMode, /* out */ TDWRITE_GRID_FIT_MODE &gridFitMode) = 0 ;
+	virtual bool __stdcall IsCharacterLocal(unsigned unicodeValue) = 0 ;
+	virtual bool __stdcall IsGlyphLocal(System::Word glyphId) = 0 ;
+	virtual HRESULT __stdcall AreCharactersLocal(System::WideChar * characters, unsigned characterCount, bool enqueueIfNotLocal, /* out */ bool &isLocal) = 0 ;
+	virtual HRESULT __stdcall AreGlyphsLocal(PUINT16 glyphIndices, unsigned glyphCount, bool enqueueIfNotLocal, /* out */ bool &isLocal) = 0 ;
+};
+
+struct DECLSPEC_DRECORD TDWRITE_COLOR_GLYPH_RUN
+{
+public:
+	TDWRITE_GLYPH_RUN glyphRun;
+	TDWRITE_GLYPH_RUN_DESCRIPTION *glyphRunDescription;
+	float baselineOriginX;
+	float baselineOriginY;
+	TD3DCOLORVALUE runColor;
+	System::Word paletteIndex;
+};
+
+
+typedef TDWRITE_COLOR_GLYPH_RUN *PDWRITE_COLOR_GLYPH_RUN;
+
+__interface  INTERFACE_UUID("{D31FBE17-F157-41A2-8D24-CB779E0560E8}") IDWriteColorGlyphRunEnumerator  : public System::IInterface 
+{
+	virtual HRESULT __stdcall MoveNext(/* out */ System::LongBool &hasRun) = 0 ;
+	virtual HRESULT __stdcall GetCurrentRun(/* out */ PDWRITE_COLOR_GLYPH_RUN &colorGlyphRun) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{F9D711C3-9777-40AE-87E8-3E5AF9BF0948}") IDWriteRenderingParams2  : public IDWriteRenderingParams1 
+{
+	virtual TDWRITE_GRID_FIT_MODE __stdcall GetGridFitMode() = 0 ;
+};
+
+__interface  INTERFACE_UUID("{0439FC60-CA44-4994-8DEE-3A9AF7B732EC}") IDWriteFactory2  : public IDWriteFactory1 
+{
+	virtual HRESULT __stdcall GetSystemFontFallback(/* out */ _di_IDWriteFontFallback &fontFallback) = 0 ;
+	virtual HRESULT __stdcall CreateFontFallbackBuilder(/* out */ _di_IDWriteFontFallbackBuilder &fontFallbackBuilder) = 0 ;
+	virtual HRESULT __stdcall TranslateColorGlyphRun(float baselineOriginX, float baselineOriginY, const TDWRITE_GLYPH_RUN &glyphRun, const TDWRITE_GLYPH_RUN_DESCRIPTION &glyphRunDescription, TDWRITE_MEASURING_MODE measuringMode, const TDWRITE_MATRIX &worldToDeviceTransform, unsigned colorPaletteIndex, /* out */ _di_IDWriteColorGlyphRunEnumerator &colorLayers) = 0 ;
+	HIDESBASE virtual HRESULT __stdcall CreateCustomRenderingParams(float gamma, float enhancedContrast, float grayscaleEnhancedContrast, float clearTypeLevel, DWRITE_PIXEL_GEOMETRY pixelGeometry, DWRITE_RENDERING_MODE renderingMode, TDWRITE_GRID_FIT_MODE gridFitMode, /* out */ _di_IDWriteRenderingParams2 &renderingParams) = 0 ;
+	HIDESBASE virtual HRESULT __stdcall CreateGlyphRunAnalysis(const TDWRITE_GLYPH_RUN &glyphRun, const TDWRITE_MATRIX &transform, DWRITE_RENDERING_MODE renderingMode, TDWRITE_MEASURING_MODE measuringMode, TDWRITE_GRID_FIT_MODE gridFitMode, TDWRITE_TEXT_ANTIALIAS_MODE antialiasMode, float baselineOriginX, float baselineOriginY, /* out */ _di_IDWriteGlyphRunAnalysis &glyphRunAnalysis) = 0 ;
+};
+
+struct DECLSPEC_DRECORD TDXGI_RGB
+{
+public:
+	float Red;
+	float Green;
+	float Blue;
+};
+
+
+typedef TD3DCOLORVALUE TDXGI_RGBA;
+
+typedef TD3DCOLORVALUE *PDXGI_RGBA;
+
+struct DECLSPEC_DRECORD TDXGI_GAMMA_CONTROL
+{
+public:
+	TDXGI_RGB Scale;
+	TDXGI_RGB Offset;
+	System::StaticArray<TDXGI_RGB, 1025> GammaCurve;
+};
+
+
+typedef TDXGI_GAMMA_CONTROL *PDXGI_GAMMA_CONTROL;
+
+struct DECLSPEC_DRECORD TDXGI_GAMMA_CONTROL_CAPABILITIES
+{
+public:
+	System::LongBool ScaleAndOffsetSupported;
+	float MaxConvertedValue;
+	float MinConvertedValue;
+	unsigned NumGammaControlPoints;
+	System::StaticArray<float, 1025> ControlPointPositions;
+};
+
+
+typedef TDXGI_GAMMA_CONTROL_CAPABILITIES *PDXGI_GAMMA_CONTROL_CAPABILITIES;
+
+struct DECLSPEC_DRECORD TDXGI_RATIONAL
+{
+public:
+	unsigned Numerator;
+	unsigned Denominator;
+};
+
+
+typedef TDXGI_RATIONAL *PDXGI_RATIONAL;
+
+enum DECLSPEC_DENUM TDXGI_MODE_SCANLINE_ORDER : unsigned int { DXGI_MODE_SCANLINE_ORDER_UNSPECIFIED, DXGI_MODE_SCANLINE_ORDER_PROGRESSIVE, DXGI_MODE_SCANLINE_ORDER_UPPER_FIELD_FIRST, DXGI_MODE_SCANLINE_ORDER_LOWER_FIELD_FIRST };
+
+enum DECLSPEC_DENUM TDXGI_MODE_SCALING : unsigned int { DXGI_MODE_SCALING_UNSPECIFIED, DXGI_MODE_SCALING_CENTERED, DXGI_MODE_SCALING_STRETCHED };
+
+enum DECLSPEC_DENUM TDXGI_MODE_ROTATION : unsigned int { DXGI_MODE_ROTATION_UNSPECIFIED, DXGI_MODE_ROTATION_IDENTITY, DXGI_MODE_ROTATION_ROTATE90, DXGI_MODE_ROTATION_ROTATE180, DXGI_MODE_ROTATION_ROTATE270 };
+
+struct DECLSPEC_DRECORD TDXGI_MODE_DESC
+{
+public:
+	unsigned Width;
+	unsigned Height;
+	TDXGI_RATIONAL RefreshRate;
+	unsigned Format;
+	TDXGI_MODE_SCANLINE_ORDER ScanlineOrdering;
+	TDXGI_MODE_SCALING Scaling;
+};
+
+
+typedef TDXGI_MODE_DESC *PDXGI_MODE_DESC;
+
+struct DECLSPEC_DRECORD TDXGI_SAMPLE_DESC
+{
+public:
+	unsigned Count;
+	unsigned Quality;
+};
+
+
+typedef TDXGI_SAMPLE_DESC *PDXGI_SAMPLE_DESC;
+
+struct DECLSPEC_DRECORD TDXGI_JPEG_DC_HUFFMAN_TABLE
+{
+public:
+	System::StaticArray<System::Byte, 12> CodeCounts;
+	System::StaticArray<System::Byte, 12> CodeValues;
+};
+
+
+struct DECLSPEC_DRECORD TDXGI_JPEG_AC_HUFFMAN_TABLE
+{
+public:
+	System::StaticArray<System::Byte, 16> CodeCounts;
+	System::StaticArray<System::Byte, 162> CodeValues;
+};
+
+
+struct DECLSPEC_DRECORD TDXGI_JPEG_QUANTIZATION_TABLE
+{
+public:
+	System::StaticArray<System::Byte, 64> Elements;
+};
+
+
+typedef unsigned TDXGI_USAGE;
+
+struct DECLSPEC_DRECORD TDXGI_FRAME_STATISTICS
+{
+public:
+	unsigned PresentCount;
+	unsigned PresentRefreshCount;
+	unsigned SyncRefreshCount;
+	_LARGE_INTEGER SyncQPCTime;
+	_LARGE_INTEGER SyncGPUTime;
+};
+
+
+struct DECLSPEC_DRECORD TDXGI_MAPPED_RECT
+{
+public:
+	int Pitch;
+	System::Byte *pBits;
+};
+
+
+struct DECLSPEC_DRECORD TLUID
+{
+public:
+	unsigned LowPart;
+	int HighPart;
+};
+
+
+typedef TLUID *PLUID;
+
+struct DECLSPEC_DRECORD TDXGI_ADAPTER_DESC
+{
+public:
+	System::StaticArray<System::WideChar, 128> Description;
+	unsigned VendorId;
+	unsigned DeviceId;
+	unsigned SubSysId;
+	unsigned Revision;
+	NativeUInt DedicatedVideoMemory;
+	NativeUInt DedicatedSystemMemory;
+	NativeUInt SharedSystemMemory;
+	TLUID AdapterLuid;
+};
+
+
+struct DECLSPEC_DRECORD TDXGI_OUTPUT_DESC
+{
+public:
+	System::StaticArray<System::WideChar, 32> DeviceName;
+	System::Types::TRect DesktopCoordinates;
+	System::LongBool AttachedToDesktop;
+	TDXGI_MODE_ROTATION Rotation;
+	NativeUInt Monitor;
+};
+
+
+typedef TDXGI_OUTPUT_DESC *PDXGI_OUTPUT_DESC;
+
+struct DECLSPEC_DRECORD TDXGI_SHARED_RESOURCE
+{
+public:
+	NativeUInt Handle;
+};
+
+
+typedef TDXGI_SHARED_RESOURCE *PDXGI_SHARED_RESOURCE;
+
+enum DECLSPEC_DENUM TDXGI_RESIDENCY : unsigned int { DXGI_RESIDENCY_FULLY_RESIDENT = 1, DXGI_RESIDENCY_RESIDENT_IN_SHARED_MEMORY, DXGI_RESIDENCY_EVICTED_TO_DISK };
+
+typedef TDXGI_RESIDENCY *PDXGI_RESIDENCY;
+
+struct DECLSPEC_DRECORD TDXGI_SURFACE_DESC
+{
+public:
+	unsigned Width;
+	unsigned Height;
+	unsigned Format;
+	TDXGI_SAMPLE_DESC SampleDesc;
+};
+
+
+typedef TDXGI_SURFACE_DESC *PDXGI_SURFACE_DESC;
+
+enum DECLSPEC_DENUM TDXGI_SWAP_EFFECT : unsigned int { DXGI_SWAP_EFFECT_DISCARD, DXGI_SWAP_EFFECT_SEQUENTIAL, DXGI_SWAP_EFFECT_FLIP_SEQUENTIAL = 3, DXGI_SWAP_EFFECT_FLIP_DISCARD };
+
+enum DECLSPEC_DENUM TDXGI_SWAP_CHAIN_FLAG : unsigned int { DXGI_SWAP_CHAIN_FLAG_NONPREROTATED = 0x1, DXGI_SWAP_CHAIN_FLAG_ALLOW_MODE_SWITCH, DXGI_SWAP_CHAIN_FLAG_GDI_COMPATIBLE = 0x4, DXGI_SWAP_CHAIN_FLAG_RESTRICTED_CONTENT = 0x8, DXGI_SWAP_CHAIN_FLAG_RESTRICT_SHARED_RESOURCE_DRIVER = 0x10, DXGI_SWAP_CHAIN_FLAG_DISPLAY_ONLY = 0x20, DXGI_SWAP_CHAIN_FLAG_FRAME_LATENCY_WAITABLE_OBJECT = 0x40, DXGI_SWAP_CHAIN_FLAG_FOREGROUND_LAYER = 0x80, DXGI_SWAP_CHAIN_FLAG_FULLSCREEN_VIDEO = 0x100, DXGI_SWAP_CHAIN_FLAG_YUV_VIDEO = 0x200, DXGI_SWAP_CHAIN_FLAG_HW_PROTECTED = 0x400, DXGI_SWAP_CHAIN_FLAG_ALLOW_TEARING = 0x800, DXGI_SWAP_CHAIN_FLAG_RESTRICTED_TO_ALL_HOLOGRAPHIC_DISPLAYS = 0x1000 };
+
+struct DECLSPEC_DRECORD TDXGI_SWAP_CHAIN_DESC
+{
+public:
+	TDXGI_MODE_DESC BufferDesc;
+	TDXGI_SAMPLE_DESC SampleDesc;
+	unsigned BufferUsage;
+	unsigned BufferCount;
+	HWND OutputWindow;
+	System::LongBool Windowed;
+	TDXGI_SWAP_EFFECT SwapEffect;
+	unsigned Flags;
+};
+
+
+typedef TDXGI_SWAP_CHAIN_DESC *PDXGI_SWAP_CHAIN_DESC;
+
+__interface  INTERFACE_UUID("{AEC22FB8-76F3-4639-9BE0-28EB43A67A2E}") IDXGIObject  : public System::IInterface 
+{
+	virtual HRESULT __stdcall SetPrivateData(GUID Name, unsigned DataSize, const void * pData) = 0 ;
+	virtual HRESULT __stdcall SetPrivateDataInterface(GUID Name, const System::_di_IInterface pUnknown) = 0 ;
+	virtual HRESULT __stdcall GetPrivateData(GUID Name, unsigned &pDataSize, /* out */ void * &pData) = 0 ;
+	virtual HRESULT __stdcall GetParent(const GUID &riid, /* out */ void * &ppParent) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{3D3E0379-F9DE-4D58-BB6C-18D62992F1A6}") IDXGIDeviceSubObject  : public IDXGIObject 
+{
+	virtual HRESULT __stdcall GetDevice(const GUID &riid, /* out */ void * &ppDevice) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{035F3AB4-482E-4E50-B41F-8A7F8BD8960B}") IDXGIResource  : public IDXGIDeviceSubObject 
+{
+	virtual HRESULT __stdcall GetSharedHandle(/* out */ NativeUInt &pSharedHandle) = 0 ;
+	virtual HRESULT __stdcall GetUsage(/* out */ unsigned &pUsage) = 0 ;
+	virtual HRESULT __stdcall SetEvictionPriority(unsigned EvictionPriority) = 0 ;
+	virtual HRESULT __stdcall GetEvictionPriority(/* out */ unsigned &pEvictionPriority) = 0 ;
+};
+
+typedef _di_IDXGIResource *PIDXGIResource;
+
+__interface  INTERFACE_UUID("{9D8E1289-D7B3-465F-8126-250E349AF85D}") IDXGIKeyedMutex  : public IDXGIDeviceSubObject 
+{
+	virtual HRESULT __stdcall AcquireSync(unsigned __int64 Key, unsigned dwMilliseconds) = 0 ;
+	virtual HRESULT __stdcall ReleaseSync(unsigned __int64 Key) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{CAFCB56C-6AC3-4889-BF47-9E23BBD260EC}") IDXGISurface  : public IDXGIDeviceSubObject 
+{
+	virtual HRESULT __stdcall GetDesc(/* out */ TDXGI_SURFACE_DESC &pDesc) = 0 ;
+	virtual HRESULT __stdcall Map(/* out */ TDXGI_MAPPED_RECT &pLockedRect, unsigned MapFlags) = 0 ;
+	virtual HRESULT __stdcall Unmap() = 0 ;
+};
+
+typedef _di_IDXGISurface *PIDXGISurface;
+
+__interface  INTERFACE_UUID("{4AE63092-6327-4C1B-80AE-BFE12EA32B86}") IDXGISurface1  : public IDXGISurface 
+{
+	virtual HRESULT __stdcall GetDC(System::LongBool Discard, /* out */ HDC &phdc) = 0 ;
+	virtual HRESULT __stdcall ReleaseDC(System::Types::PRect pDirtyRect) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{2411E7E1-12AC-4CCF-BD14-9798E8534DC0}") IDXGIAdapter  : public IDXGIObject 
+{
+	virtual HRESULT __stdcall EnumOutputs(unsigned Output, /* out */ _di_IDXGIOutput &ppOutput) = 0 ;
+	virtual HRESULT __stdcall GetDesc(/* out */ TDXGI_ADAPTER_DESC &pDesc) = 0 ;
+	virtual HRESULT __stdcall CheckInterfaceSupport(const GUID &InterfaceName, /* out */ _LARGE_INTEGER &pUMDVersion) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{AE02EEDB-C735-4690-8D52-5A8DC20213AA}") IDXGIOutput  : public IDXGIObject 
+{
+	virtual HRESULT __stdcall GetDesc(/* out */ TDXGI_OUTPUT_DESC &pDesc) = 0 ;
+	virtual HRESULT __stdcall GetDisplayModeList(unsigned EnumFormat, unsigned Flags, unsigned &pNumModes, PDXGI_MODE_DESC pDesc) = 0 ;
+	virtual HRESULT __stdcall FindClosestMatchingMode(const PDXGI_MODE_DESC pModeToMatch, /* out */ TDXGI_MODE_DESC &pClosestMatch, System::_di_IInterface pConcernedDevice) = 0 ;
+	virtual HRESULT __stdcall WaitForVBlank() = 0 ;
+	virtual HRESULT __stdcall TakeOwnership(System::_di_IInterface pDevice, System::LongBool Exclusive) = 0 ;
+	virtual void __stdcall ReleaseOwnership() = 0 ;
+	virtual HRESULT __stdcall GetGammaControlCapabilities(/* out */ TDXGI_GAMMA_CONTROL_CAPABILITIES &pGammaCaps) = 0 ;
+	virtual HRESULT __stdcall SetGammaControl(const PDXGI_GAMMA_CONTROL pArray) = 0 ;
+	virtual HRESULT __stdcall GetGammaControl(/* out */ TDXGI_GAMMA_CONTROL &pArray) = 0 ;
+	virtual HRESULT __stdcall SetDisplaySurface(_di_IDXGISurface pScanoutSurface) = 0 ;
+	virtual HRESULT __stdcall GetDisplaySurfaceData(_di_IDXGISurface pDestination) = 0 ;
+	virtual HRESULT __stdcall GetFrameStatistics(/* out */ TDXGI_FRAME_STATISTICS &pStats) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{310D36A0-D2E7-4C0A-AA04-6A9D23B8886A}") IDXGISwapChain  : public IDXGIDeviceSubObject 
+{
+	virtual HRESULT __stdcall Present(unsigned SyncInterval, unsigned Flags) = 0 ;
+	virtual HRESULT __stdcall GetBuffer(unsigned Buffer, const GUID &riid, /* out */ void *ppSurface) = 0 ;
+	virtual HRESULT __stdcall SetFullscreenState(System::LongBool Fullscreen, _di_IDXGIOutput pTarget) = 0 ;
+	virtual HRESULT __stdcall GetFullscreenState(/* out */ System::LongBool &pFullscreen, /* out */ _di_IDXGIOutput &ppTarget) = 0 ;
+	virtual HRESULT __stdcall GetDesc(/* out */ TDXGI_SWAP_CHAIN_DESC &pDesc) = 0 ;
+	virtual HRESULT __stdcall ResizeBuffers(unsigned BufferCount, unsigned Width, unsigned Height, unsigned NewFormat, unsigned SwapChainFlags) = 0 ;
+	virtual HRESULT __stdcall ResizeTarget(const PDXGI_MODE_DESC pNewTargetParameters) = 0 ;
+	virtual HRESULT __stdcall GetContainingOutput(/* out */ _di_IDXGIOutput &ppOutput) = 0 ;
+	virtual HRESULT __stdcall GetFrameStatistics(/* out */ TDXGI_FRAME_STATISTICS &pStats) = 0 ;
+	virtual HRESULT __stdcall GetLastPresentCount(/* out */ unsigned &pLastPresentCount) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{7B7166EC-21C7-44AE-B21A-C9AE321AE369}") IDXGIFactory  : public IDXGIObject 
+{
+	virtual HRESULT __stdcall EnumAdapters(unsigned Adapter, /* out */ _di_IDXGIAdapter &ppAdapter) = 0 ;
+	virtual HRESULT __stdcall MakeWindowAssociation(HWND WindowHandle, unsigned Flags) = 0 ;
+	virtual HRESULT __stdcall GetWindowAssociation(/* out */ HWND &pWindowHandle) = 0 ;
+	virtual HRESULT __stdcall CreateSwapChain(System::_di_IInterface pDevice, const TDXGI_SWAP_CHAIN_DESC &Desc, /* out */ _di_IDXGISwapChain &ppSwapChain) = 0 ;
+	virtual HRESULT __stdcall CreateSoftwareAdapter(NativeUInt Module, /* out */ _di_IDXGIAdapter &ppAdapter) = 0 ;
+};
+
+typedef _di_IDXGIFactory *PIDXGIFactory;
+
+__interface  INTERFACE_UUID("{54EC77FA-1377-44E6-8C32-88FD5F44C84C}") IDXGIDevice  : public IDXGIObject 
+{
+	virtual HRESULT __stdcall GetAdapter(/* out */ _di_IDXGIAdapter &pAdapter) = 0 ;
+	virtual HRESULT __stdcall CreateSurface(PDXGI_SURFACE_DESC pDesc, unsigned NumSurfaces, unsigned Usage, const PDXGI_SHARED_RESOURCE pSharedResource, /* out */ _di_IDXGISurface &ppSurface) = 0 ;
+	virtual HRESULT __stdcall QueryResourceResidency(const PIUnknown ppResources, /* out */ PDXGI_RESIDENCY &pResidencyStatus, unsigned NumResources) = 0 ;
+	virtual HRESULT __stdcall SetGPUThreadPriority(int Priority) = 0 ;
+	virtual HRESULT __stdcall GetGPUThreadPriority(/* out */ int &pPriority) = 0 ;
+};
+
+struct DECLSPEC_DRECORD TDXGI_ADAPTER_DESC1
+{
+public:
+	System::StaticArray<System::WideChar, 128> Description;
+	unsigned VendorId;
+	unsigned DeviceId;
+	unsigned SubSysId;
+	unsigned Revision;
+	NativeUInt DedicatedVideoMemory;
+	NativeUInt DedicatedSystemMemory;
+	NativeUInt SharedSystemMemory;
+	TLUID AdapterLuid;
+	unsigned Flags;
+};
+
+
+struct DECLSPEC_DRECORD TDXGI_DISPLAY_COLOR_SPACE
+{
+public:
+	System::StaticArray<System::StaticArray<float, 2>, 8> PrimaryCoordinates;
+	System::StaticArray<System::StaticArray<float, 2>, 16> WhitePoints;
+};
+
+
+__interface  INTERFACE_UUID("{770AAE78-F26F-4DBA-A829-253C83D1B387}") IDXGIFactory1  : public IDXGIFactory 
+{
+	virtual HRESULT __stdcall EnumAdapters1(unsigned Adapter, /* out */ _di_IDXGIAdapter1 &ppAdapter) = 0 ;
+	virtual System::LongBool __stdcall IsCurrent() = 0 ;
+};
+
+__interface  INTERFACE_UUID("{29038F61-3839-4626-91FD-086879011A05}") IDXGIAdapter1  : public IDXGIAdapter 
+{
+	virtual HRESULT __stdcall GetDesc1(/* out */ TDXGI_ADAPTER_DESC1 &pDesc) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{77DB970F-6276-48BA-BA28-070143B4392C}") IDXGIDevice1  : public IDXGIDevice 
+{
+	virtual HRESULT __stdcall SetMaximumFrameLatency(unsigned MaxLatency) = 0 ;
+	virtual HRESULT __stdcall GetMaximumFrameLatency(/* out */ unsigned &pMaxLatency) = 0 ;
+};
+
+struct DECLSPEC_DRECORD D2D1_PIXEL_FORMAT
+{
+public:
+	unsigned format;
+	unsigned alphaMode;
+};
+
+
+typedef D2D1_PIXEL_FORMAT *PD2D1_PIXEL_FORMAT;
+
+#pragma pack(push,1)
+struct DECLSPEC_DRECORD TD2D_POINT_2U
+{
+public:
+	int x;
+	int y;
+};
+#pragma pack(pop)
+
+
+struct DECLSPEC_DRECORD TD2D_POINT_2F
+{
+public:
+	float x;
+	float y;
+};
+
+
+typedef System::Types::TPoint TD2D_POINT_2L;
+
+struct DECLSPEC_DRECORD TD2D_VECTOR_2F
+{
+public:
+	float x;
+	float y;
+};
+
+
+struct DECLSPEC_DRECORD TD2D_VECTOR_3F
+{
+public:
+	float x;
+	float y;
+	float z;
+};
+
+
+struct DECLSPEC_DRECORD TD2D_VECTOR_4F
+{
+public:
+	float x;
+	float y;
+	float z;
+	float w;
+};
+
+
+struct DECLSPEC_DRECORD TD2D_RECT_F
+{
+public:
+	float left;
+	float top;
+	float right;
+	float bottom;
+	void __fastcall Init(const float ALeft = 0.000000E+00f, const float ATop = 0.000000E+00f, const float ARight = 0.000000E+00f, const float ABottom = 0.000000E+00f);
+};
+
+
+typedef TD2D_RECT_F D2D_RECT_F;
+
+#pragma pack(push,1)
+struct DECLSPEC_DRECORD TD2D_RECT_U
+{
+public:
+	int left;
+	int top;
+	int right;
+	int bottom;
+	static System::LongBool __fastcall _op_Equality(const TD2D_RECT_U &a, const TD2D_RECT_U &b);
+	System::LongBool __fastcall operator==(const TD2D_RECT_U& __rhs) { return TD2D_RECT_U::_op_Equality(*this, __rhs); };
+};
+#pragma pack(pop)
+
+
+typedef System::Types::TRect TD2D_RECT_L;
+
+struct DECLSPEC_DRECORD TD2D_SIZE_F
+{
+public:
+	float Width;
+	float Height;
+};
+
+
+struct DECLSPEC_DRECORD D2D_SIZE_U
+{
+public:
+	unsigned Width;
+	unsigned Height;
+	static System::LongBool __fastcall _op_Equality(const D2D_SIZE_U &a, const D2D_SIZE_U &b);
+	System::LongBool __fastcall operator==(const D2D_SIZE_U& __rhs) { return D2D_SIZE_U::_op_Equality(*this, __rhs); };
+};
+
+
+typedef TD3DCOLORVALUE TD2D_COLOR_F;
+
+struct DECLSPEC_DRECORD TD2D_MATRIX_3X2_F
+{
+public:
+	float _11;
+	float _12;
+	float _21;
+	float _22;
+	float _31;
+	float _32;
+	static TD2D_MATRIX_3X2_F __fastcall _op_Multiply(const TD2D_MATRIX_3X2_F &a, const TD2D_MATRIX_3X2_F &b);
+	TD2D_MATRIX_3X2_F __fastcall operator*(const TD2D_MATRIX_3X2_F& __rhs) { return TD2D_MATRIX_3X2_F::_op_Multiply(*this, __rhs); };
+	static TD2D_POINT_2F __fastcall _op_Multiply(const TD2D_POINT_2F &a, const TD2D_MATRIX_3X2_F &b);
+	static TD2D_MATRIX_3X2_F __fastcall Identity();
+	static TD2D_MATRIX_3X2_F __fastcall Translation(const TD2D_SIZE_F &size)/* overload */;
+	static TD2D_MATRIX_3X2_F __fastcall Translation(const float x, const float y)/* overload */;
+	static TD2D_MATRIX_3X2_F __fastcall Rotation(const float angle, const TD2D_POINT_2F &center)/* overload */;
+	static TD2D_MATRIX_3X2_F __fastcall Rotation(const float angle, const float x, const float y)/* overload */;
+	static TD2D_MATRIX_3X2_F __fastcall Rotation(const float angle)/* overload */;
+	void __fastcall Skew(float angleX, float angleY, const TD2D_POINT_2F &center)/* overload */;
+	void __fastcall Skew(float angleX, float angleY)/* overload */;
+	static TD2D_MATRIX_3X2_F __fastcall Scale(const TD2D_SIZE_F &size, const TD2D_POINT_2F &center)/* overload */;
+	static TD2D_MATRIX_3X2_F __fastcall Scale(const float x, const float y, const TD2D_POINT_2F &center)/* overload */;
+	static TD2D_MATRIX_3X2_F __fastcall Scale(const TD2D_SIZE_F &size)/* overload */;
+	static TD2D_MATRIX_3X2_F __fastcall Scale(const float x, const float y)/* overload */;
+	float __fastcall Determinant();
+	System::LongBool __fastcall IsInvertible();
+	System::LongBool __fastcall Invert();
+	System::LongBool __fastcall IsIdentity();
+	static TD2D_MATRIX_3X2_F __fastcall SetProduct(const TD2D_MATRIX_3X2_F &a, const TD2D_MATRIX_3X2_F &b);
+	TD2D_POINT_2F __fastcall TransformPoint(const TD2D_POINT_2F &point);
+	TD2D_RECT_F __fastcall TransformRect(const TD2D_RECT_F &R);
+};
+
+
+struct DECLSPEC_DRECORD TD2D_MATRIX_4X3_F
+{
+public:
+	void __fastcall Init()/* overload */;
+	void __fastcall Init(float m11, float m12, float m13, float m21, float m22, float m23, float m31, float m32, float m33, float m41, float m42, float m43)/* overload */;
+	
+public:
+	union
+	{
+		struct 
+		{
+			System::StaticArray<System::StaticArray<float, 3>, 4> m;
+		};
+		struct 
+		{
+			float _11;
+			float _12;
+			float _13;
+			float _21;
+			float _22;
+			float _23;
+			float _31;
+			float _32;
+			float _33;
+			float _41;
+			float _42;
+			float _43;
+		};
+		
+	};
+};
+
+
+struct DECLSPEC_DRECORD TD2D_MATRIX_4X4_F
+{
+public:
+	void __fastcall Translation(const float x, const float y, const float z);
+	void __fastcall Scale(const float x, const float y, const float z);
+	void __fastcall RotationX(const float degreeX);
+	void __fastcall RotationY(const float degreeY);
+	void __fastcall RotationZ(const float degreeZ);
+	void __fastcall RotationArbitraryAxis(float x, float y, float z, float degree);
+	void __fastcall SkewX(float degreeX);
+	void __fastcall SkewY(float degreeY);
+	void __fastcall PerspectiveProjection(const float depth);
+	void __fastcall Init()/* overload */;
+	void __fastcall Init(float m11, float m12, float m13, float m14, float m21, float m22, float m23, float m24, float m31, float m32, float m33, float m34, float m41, float m42, float m43, float m44)/* overload */;
+	float __fastcall Determinant();
+	System::LongBool __fastcall IsIdentity();
+	void __fastcall SetProduct(const TD2D_MATRIX_4X4_F &a, const TD2D_MATRIX_4X4_F &b);
+	static TD2D_MATRIX_4X4_F __fastcall _op_Multiply(const TD2D_MATRIX_4X4_F &a, const TD2D_MATRIX_4X4_F &b);
+	TD2D_MATRIX_4X4_F __fastcall operator*(const TD2D_MATRIX_4X4_F& __rhs) { return TD2D_MATRIX_4X4_F::_op_Multiply(*this, __rhs); };
+	static System::LongBool __fastcall _op_Equality(const TD2D_MATRIX_4X4_F &a, const TD2D_MATRIX_4X4_F &b);
+	System::LongBool __fastcall operator==(const TD2D_MATRIX_4X4_F& __rhs) { return TD2D_MATRIX_4X4_F::_op_Equality(*this, __rhs); };
+	static System::LongBool __fastcall _op_Inequality(const TD2D_MATRIX_4X4_F &a, const TD2D_MATRIX_4X4_F &b);
+	System::LongBool __fastcall operator!=(const TD2D_MATRIX_4X4_F& __rhs) { return TD2D_MATRIX_4X4_F::_op_Inequality(*this, __rhs); };
+	
+public:
+	union
+	{
+		struct 
+		{
+			System::StaticArray<System::StaticArray<float, 4>, 4> m;
+		};
+		struct 
+		{
+			float _11;
+			float _12;
+			float _13;
+			float _14;
+			float _21;
+			float _22;
+			float _23;
+			float _24;
+			float _31;
+			float _32;
+			float _33;
+			float _34;
+			float _41;
+			float _42;
+			float _43;
+			float _44;
+		};
+		
+	};
+};
+
+
+struct DECLSPEC_DRECORD TD2D_MATRIX_5X4_F
+{
+public:
+	void __fastcall Init()/* overload */;
+	void __fastcall Init(const float m11, const float m12, const float m13, const float m14, const float m21, const float m22, const float m23, const float m24, const float m31, const float m32, const float m33, const float m34, const float m41, const float m42, const float m43, const float m44, const float m51, const float m52, const float m53, const float m54)/* overload */;
+	
+public:
+	union
+	{
+		struct 
+		{
+			System::StaticArray<System::StaticArray<float, 4>, 5> m;
+		};
+		struct 
+		{
+			float _11;
+			float _12;
+			float _13;
+			float _14;
+			float _21;
+			float _22;
+			float _23;
+			float _24;
+			float _31;
+			float _32;
+			float _33;
+			float _34;
+			float _41;
+			float _42;
+			float _43;
+			float _44;
+			float _51;
+			float _52;
+			float _53;
+			float _54;
+		};
+		
+	};
+};
+
+
+typedef TD2D_POINT_2U TD2D1_POINT_2U;
+
+typedef TD2D_POINT_2U *PD2D1_POINT_2U;
+
+typedef TD2D_POINT_2F TD2D1_POINT_2F;
+
+typedef TD2D_POINT_2F *PD2D1_POINT_2F;
+
+typedef TD2D_RECT_F TD2D1_RECT_F;
+
+typedef TD2D_RECT_F *PD2D1_RECT_F;
+
+typedef TD2D_RECT_U TD2D1_RECT_U;
+
+typedef TD2D_RECT_U *PD2D1_RECT_U;
+
+typedef TD2D_SIZE_F D2D1_SIZE_F;
+
+typedef TD2D_SIZE_F *PD2D1_SIZE_F;
+
+typedef D2D_SIZE_U TD2D1_SIZE_U;
+
+typedef D2D_SIZE_U *PD2D1_SIZE_U;
+
+typedef TD3DCOLORVALUE TD2D1_COLOR_F;
+
+typedef TD3DCOLORVALUE *PD2D1_COLOR_F;
+
+typedef TD2D_MATRIX_3X2_F TD2D1_MATRIX_3X2_F;
+
+typedef TD2D_MATRIX_3X2_F *PD2D1_MATRIX_3X2_F;
+
+typedef TD2D_MATRIX_3X2_F D2D1_MATRIX_3X2_F;
+
+typedef TD2D_MATRIX_3X2_F TDWRITEMATRIX;
+
+typedef unsigned __int64 TD2D1_TAG;
+
+typedef unsigned __int64 *PD2D1_TAG;
+
+struct DECLSPEC_DRECORD TD2D1_BITMAP_PROPERTIES
+{
+public:
+	D2D1_PIXEL_FORMAT pixelFormat;
+	float dpiX;
+	float dpiY;
+};
+
+
+typedef TD2D1_BITMAP_PROPERTIES *PD2D1_BITMAP_PROPERTIES;
+
+typedef TD2D1_BITMAP_PROPERTIES TD2D1BitmapProperties;
+
+struct DECLSPEC_DRECORD D2D1_GRADIENT_STOP
+{
+public:
+	float position;
+	TD3DCOLORVALUE color;
+};
+
+
+typedef D2D1_GRADIENT_STOP *PD2D1_GRADIENT_STOP;
+
+struct DECLSPEC_DRECORD D2D1_BRUSH_PROPERTIES
+{
+public:
+	float opacity;
+	TD2D_MATRIX_3X2_F transform;
+};
+
+
+typedef D2D1_BRUSH_PROPERTIES *PD2D1_BRUSH_PROPERTIES;
+
+struct DECLSPEC_DRECORD D2D1_BITMAP_BRUSH_PROPERTIES
+{
+public:
+	unsigned extendModeX;
+	unsigned extendModeY;
+	unsigned interpolationMode;
+};
+
+
+typedef D2D1_BITMAP_BRUSH_PROPERTIES *PD2D1_BITMAP_BRUSH_PROPERTIES;
+
+struct DECLSPEC_DRECORD D2D1_LINEAR_GRADIENT_BRUSH_PROPERTIES
+{
+public:
+	TD2D_POINT_2F startPoint;
+	TD2D_POINT_2F endPoint;
+};
+
+
+typedef D2D1_LINEAR_GRADIENT_BRUSH_PROPERTIES *PD2D1_LINEAR_GRADIENT_BRUSH_PROPERTIES;
+
+struct DECLSPEC_DRECORD D2D1_RADIAL_GRADIENT_BRUSH_PROPERTIES
+{
+public:
+	TD2D_POINT_2F center;
+	TD2D_POINT_2F gradientOriginOffset;
+	float radiusX;
+	float radiusY;
+};
+
+
+typedef D2D1_RADIAL_GRADIENT_BRUSH_PROPERTIES *PD2D1_RADIAL_GRADIENT_BRUSH_PROPERTIES;
+
+struct DECLSPEC_DRECORD TD2D1_BEZIER_SEGMENT
+{
+public:
+	TD2D_POINT_2F point1;
+	TD2D_POINT_2F point2;
+	TD2D_POINT_2F point3;
+};
+
+
+typedef TD2D1_BEZIER_SEGMENT *PD2D1_BEZIER_SEGMENT;
+
+struct DECLSPEC_DRECORD TD2D1_TRIANGLE
+{
+public:
+	TD2D_POINT_2F point1;
+	TD2D_POINT_2F point2;
+	TD2D_POINT_2F point3;
+};
+
+
+typedef TD2D1_TRIANGLE *PD2D1_TRIANGLE;
+
+struct DECLSPEC_DRECORD TD2D1_ARC_SEGMENT
+{
+public:
+	TD2D_POINT_2F point;
+	TD2D_SIZE_F size;
+	float rotationAngle;
+	unsigned sweepDirection;
+	unsigned arcSize;
+};
+
+
+typedef TD2D1_ARC_SEGMENT *PD2D1_ARC_SEGMENT;
+
+typedef TD2D1_ARC_SEGMENT TD2D1ArcSegment;
+
+struct DECLSPEC_DRECORD TD2D1_QUADRATIC_BEZIER_SEGMENT
+{
+public:
+	TD2D_POINT_2F point1;
+	TD2D_POINT_2F point2;
+};
+
+
+typedef TD2D1_QUADRATIC_BEZIER_SEGMENT *PD2D1_QUADRATIC_BEZIER_SEGMENT;
+
+struct DECLSPEC_DRECORD D2D1_ELLIPSE
+{
+public:
+	TD2D_POINT_2F point;
+	float radiusX;
+	float radiusY;
+};
+
+
+typedef D2D1_ELLIPSE *PD2D1_ELLIPSE;
+
+struct DECLSPEC_DRECORD D2D1_ROUNDED_RECT
+{
+public:
+	TD2D_RECT_F rect;
+	float radiusX;
+	float radiusY;
+};
+
+
+typedef D2D1_ROUNDED_RECT *PD2D1_ROUNDED_RECT;
+
+struct DECLSPEC_DRECORD D2D1_STROKE_STYLE_PROPERTIES
+{
+public:
+	unsigned startCap;
+	unsigned endCap;
+	unsigned dashCap;
+	unsigned lineJoin;
+	float miterLimit;
+	unsigned dashStyle;
+	float dashOffset;
+};
+
+
+typedef D2D1_STROKE_STYLE_PROPERTIES *PD2D1_STROKE_STYLE_PROPERTIES;
+
+typedef System::Types::TRect TD2D1_RECT_L;
+
+typedef System::Types::TRect *PD2D1_RECT_L;
+
+typedef System::Types::TPoint TD2D1_POINT_2L;
+
+typedef System::Types::TPoint *PD2D1_POINT_2L;
+
+typedef System::PByte WICInProcPointer;
+
+typedef void * PWICInProcPointer;
+
+typedef GUID TREFWICPixelFormatGUID;
+
+typedef GUID TWICPixelFormatGUID;
+
+typedef GUID *PWICPixelFormatGUID;
+
+typedef unsigned TWICColor;
+
+typedef unsigned *PWICColor;
+
+typedef System::DynamicArray<unsigned> TWICColorArray;
+
+typedef TWICColorArray *PWICColorArray;
+
+struct DECLSPEC_DRECORD TWICRect
+{
+public:
+	int X;
+	int Y;
+	int Width;
+	int Height;
+};
+
+
+typedef TWICRect *PWICRect;
+
+enum DECLSPEC_DENUM TWICColorContextType : unsigned int { WICColorContextUninitialized, WICColorContextProfile, WICColorContextExifColorSpace };
+
+enum DECLSPEC_DENUM TWICBitmapCreateCacheOption : unsigned int { WICBitmapNoCache, WICBitmapCacheOnDemand, WICBitmapCacheOnLoad, WICBITMAPCREATECACHEOPTION_FORCE_DWORD = 2147483647 };
+
+enum DECLSPEC_DENUM TWICDecodeOptions : unsigned int { WICDecodeMetadataCacheOnDemand, WICDecodeMetadataCacheOnLoad, WICMETADATACACHEOPTION_FORCE_DWORD = 2147483647 };
+
+enum DECLSPEC_DENUM TWICBitmapEncoderCacheOption : unsigned int { WICBitmapEncoderCacheInMemory, WICBitmapEncoderCacheTempFile, WICBitmapEncoderNoCache, WICBITMAPENCODERCACHEOPTION_FORCE_DWORD = 2147483647 };
+
+enum DECLSPEC_DENUM TWICComponentType : unsigned int { WICDecoder = 1, WICEncoder, WICPixelFormatConverter = 4, WICMetadataReader = 8, WICMetadataWriter = 16, WICPixelFormat = 32, WICAllComponents = 63, WICCOMPONENTTYPE_FORCE_DWORD = 2147483647 };
+
+struct DECLSPEC_DRECORD TWICBitmapPattern
+{
+public:
+	_ULARGE_INTEGER Position;
+	unsigned Length;
+	System::Byte *Pattern;
+	System::Byte *Mask;
+	System::LongBool EndOfStream;
+};
+
+
+typedef TWICBitmapPattern *PWICBitmapPattern;
+
+enum DECLSPEC_DENUM TWICBitmapInterpolationMode : unsigned int { WICBitmapInterpolationModeNearestNeighbor, WICBitmapInterpolationModeLinear, WICBitmapInterpolationModeCubic, WICBitmapInterpolationModeFant, WICBITMAPINTERPOLATIONMODE_FORCE_DWORD = 2147483647 };
+
+enum DECLSPEC_DENUM TWICBitmapPaletteType : unsigned int { WICBitmapPaletteTypeCustom, WICBitmapPaletteTypeMedianCut, WICBitmapPaletteTypeFixedBW, WICBitmapPaletteTypeFixedHalftone8, WICBitmapPaletteTypeFixedHalftone27, WICBitmapPaletteTypeFixedHalftone64, WICBitmapPaletteTypeFixedHalftone125, WICBitmapPaletteTypeFixedHalftone216, WICBitmapPaletteTypeFixedWebPalette = 7, WICBitmapPaletteTypeFixedHalftone252, WICBitmapPaletteTypeFixedHalftone256, WICBitmapPaletteTypeFixedGray4, WICBitmapPaletteTypeFixedGray16, WICBitmapPaletteTypeFixedGray256, WICBITMAPPALETTETYPE_FORCE_DWORD = 2147483647 };
+
+enum DECLSPEC_DENUM TWICBitmapDitherType : unsigned int { WICBitmapDitherTypeNone, WICBitmapDitherTypeSolid = 0, WICBitmapDitherTypeOrdered4x4, WICBitmapDitherTypeOrdered8x8, WICBitmapDitherTypeOrdered16x16, WICBitmapDitherTypeSpiral4x4, WICBitmapDitherTypeSpiral8x8, WICBitmapDitherTypeDualSpiral4x4, WICBitmapDitherTypeDualSpiral8x8, WICBitmapDitherTypeErrorDiffusion, WICBITMAPDITHERTYPE_FORCE_DWORD = 2147483647 };
+
+enum DECLSPEC_DENUM TWICBitmapAlphaChannelOption : unsigned int { WICBitmapUseAlpha, WICBitmapUsePremultipliedAlpha, WICBitmapIgnoreAlpha, WICBITMAPALPHACHANNELOPTIONS_FORCE_DWORD = 2147483647 };
+
+enum DECLSPEC_DENUM TWICBitmapTransformOptions : unsigned int { WICBitmapTransformRotate0, WICBitmapTransformRotate90, WICBitmapTransformRotate180, WICBitmapTransformRotate270, WICBitmapTransformFlipHorizontal = 8, WICBitmapTransformFlipVertical = 16, WICBITMAPTRANSFORMOPTIONS_FORCE_DWORD = 2147483647 };
+
+enum DECLSPEC_DENUM TWICBitmapLockFlags : unsigned int { WICBitmapLockRead = 1, WICBitmapLockWrite, WICBITMAPLOCKFLAGS_FORCE_DWORD = 2147483647 };
+
+enum DECLSPEC_DENUM TWICBitmapDecoderCapabilities : unsigned int { WICBitmapDecoderCapabilitySameEncoder = 1, WICBitmapDecoderCapabilityCanDecodeAllImages, WICBitmapDecoderCapabilityCanDecodeSomeImages = 4, WICBitmapDecoderCapabilityCanEnumerateMetadata = 8, WICBitmapDecoderCapabilityCanDecodeThumbnail = 16, WICBITMAPDECODERCAPABILITIES_FORCE_DWORD = 2147483647 };
+
+enum DECLSPEC_DENUM TWICProgressOperation : unsigned int { WICProgressOperationCopyPixels = 1, WICProgressOperationWritePixels, WICProgressOperationAll = 65535, WICPROGRESSOPERATION_FORCE_DWORD = 2147483647 };
+
+enum DECLSPEC_DENUM TWICGifLogicalScreenDescriptorProperties : unsigned int { WICGifLogicalScreenSignature = 1, WICGifLogicalScreenDescriptorWidth, WICGifLogicalScreenDescriptorHeight, WICGifLogicalScreenDescriptorGlobalColorTableFlag, WICGifLogicalScreenDescriptorColorResolution, WICGifLogicalScreenDescriptorSortFlag, WICGifLogicalScreenDescriptorGlobalColorTableSize, WICGifLogicalScreenDescriptorBackgroundColorIndex, WICGifLogicalScreenDescriptorPixelAspectRatio, WICGifLogicalScreenDescriptorProperties_FORCE_DWORD = 2147483647 };
+
+enum DECLSPEC_DENUM TWICGifImageDescriptorProperties : unsigned int { WICGifImageDescriptorLeft = 1, WICGifImageDescriptorTop, WICGifImageDescriptorWidth, WICGifImageDescriptorHeight, WICGifImageDescriptorLocalColorTableFlag, WICGifImageDescriptorInterlaceFlag, WICGifImageDescriptorSortFlag, WICGifImageDescriptorLocalColorTableSize, WICGifImageDescriptorProperties_FORCE_DWORD = 2147483647 };
+
+enum DECLSPEC_DENUM TWICGifGraphicControlExtensionProperties : unsigned int { WICGifGraphicControlExtensionDisposal = 1, WICGifGraphicControlExtensionUserInputFlag, WICGifGraphicControlExtensionTransparencyFlag, WICGifGraphicControlExtensionDelay, WICGifGraphicControlExtensionTransparentColorIndex, WICGifGraphicControlExtensionProperties_FORCE_DWORD = 2147483647 };
+
+enum DECLSPEC_DENUM TWICGifApplicationExtensionProperties : unsigned int { WICGifApplicationExtensionApplication = 1, WICGifApplicationExtensionData, WICGifApplicationExtensionProperties_FORCE_DWORD = 2147483647 };
+
+enum DECLSPEC_DENUM TWICGifCommentExtensionProperties : unsigned int { WICGifCommentExtensionText = 1, WICGifCommentExtensionProperties_FORCE_DWORD = 2147483647 };
+
+enum DECLSPEC_DENUM TWICJpegCommentProperties : unsigned int { WICJpegCommentText = 1, WICJpegCommentProperties_FORCE_DWORD = 2147483647 };
+
+enum DECLSPEC_DENUM TWICJpegLuminanceProperties : unsigned int { WICJpegLuminanceTable = 1, WICJpegLuminanceProperties_FORCE_DWORD = 2147483647 };
+
+enum DECLSPEC_DENUM TWICJpegChrominanceProperties : unsigned int { WICJpegChrominanceTable = 1, WICJpegChrominanceProperties_FORCE_DWORD = 2147483647 };
+
+enum DECLSPEC_DENUM TWIC8BIMIptcProperties : unsigned int { WIC8BIMIptcPString, WIC8BIMIptcEmbeddedIPTC, WIC8BIMIptcProperties_FORCE_DWORD = 2147483647 };
+
+enum DECLSPEC_DENUM TWIC8BIMResolutionInfoProperties : unsigned int { WIC8BIMResolutionInfoPString = 1, WIC8BIMResolutionInfoHResolution, WIC8BIMResolutionInfoHResolutionUnit, WIC8BIMResolutionInfoWidthUnit, WIC8BIMResolutionInfoVResolution, WIC8BIMResolutionInfoVResolutionUnit, WIC8BIMResolutionInfoHeightUnit, WIC8BIMResolutionInfoProperties_FORCE_DWORD = 2147483647 };
+
+enum DECLSPEC_DENUM TWIC8BIMIptcDigestProperties : unsigned int { WIC8BIMIptcDigestPString = 1, WIC8BIMIptcDigestIptcDigest, WIC8BIMIptcDigestProperties_FORCE_DWORD = 2147483647 };
+
+enum DECLSPEC_DENUM TWICPngGamaProperties : unsigned int { WICPngGamaGamma = 1, WICPngGamaProperties_FORCE_DWORD = 2147483647 };
+
+enum DECLSPEC_DENUM TWICPngBkgdProperties : unsigned int { WICPngBkgdBackgroundColor = 1, WICPngBkgdProperties_FORCE_DWORD = 2147483647 };
+
+enum DECLSPEC_DENUM TWICPngItxtProperties : unsigned int { WICPngItxtKeyword = 1, WICPngItxtCompressionFlag, WICPngItxtLanguageTag, WICPngItxtTranslatedKeyword, WICPngItxtText, WICPngItxtProperties_FORCE_DWORD = 2147483647 };
+
+enum DECLSPEC_DENUM TWICPngChrmProperties : unsigned int { WICPngChrmWhitePointX = 1, WICPngChrmWhitePointY, WICPngChrmRedX, WICPngChrmRedY, WICPngChrmGreenX, WICPngChrmGreenY, WICPngChrmBlueX, WICPngChrmBlueY, WICPngChrmProperties_FORCE_DWORD = 2147483647 };
+
+enum DECLSPEC_DENUM TWICPngHistProperties : unsigned int { WICPngHistFrequencies = 1, WICPngHistProperties_FORCE_DWORD = 2147483647 };
+
+enum DECLSPEC_DENUM TWICPngIccpProperties : unsigned int { WICPngIccpProfileName = 1, WICPngIccpProfileData, WICPngIccpProperties_FORCE_DWORD = 2147483647 };
+
+enum DECLSPEC_DENUM TWICPngSrgbProperties : unsigned int { WICPngSrgbRenderingIntent = 1, WICPngSrgbProperties_FORCE_DWORD = 2147483647 };
+
+enum DECLSPEC_DENUM TWICPngTimeProperties : unsigned int { WICPngTimeYear = 1, WICPngTimeMonth, WICPngTimeDay, WICPngTimeHour, WICPngTimeMinute, WICPngTimeSecond, WICPngTimeProperties_FORCE_DWORD = 2147483647 };
+
+enum DECLSPEC_DENUM TWICSectionAccessLevel : unsigned int { WICSectionAccessLevelRead = 1, WICSectionAccessLevelReadWrite = 3, WICSectionAccessLevel_FORCE_DWORD = 2147483647 };
+
+enum DECLSPEC_DENUM TWICPixelFormatNumericRepresentation : unsigned int { WICPixelFormatNumericRepresentationUnspecified, WICPixelFormatNumericRepresentationIndexed, WICPixelFormatNumericRepresentationUnsignedInteger, WICPixelFormatNumericRepresentationSignedInteger, WICPixelFormatNumericRepresentationFixed, WICPixelFormatNumericRepresentationFloat, WICPixelFormatNumericRepresentation_FORCE_DWORD = 2147483647 };
+
+enum DECLSPEC_DENUM TWICPlanarOptions : unsigned int { WICPlanarOptionsDefault, WICPlanarOptionsPreserveSubsampling, WICPLANAROPTIONS_FORCE_DWORD = 2147483647 };
+
+struct DECLSPEC_DRECORD TWICImageParameters
+{
+public:
+	D2D1_PIXEL_FORMAT PixelFormat;
+	float DpiX;
+	float DpiY;
+	float Top;
+	float Left;
+	unsigned PixelWidth;
+	unsigned PixelHeight;
+};
+
+
+typedef TWICImageParameters *PWICImageParameters;
+
+struct DECLSPEC_DRECORD TWICBitmapPlaneDescription
+{
+public:
+	GUID Format;
+	unsigned Width;
+	unsigned Height;
+};
+
+
+typedef TWICBitmapPlaneDescription *PWICBitmapPlaneDescription;
+
+struct DECLSPEC_DRECORD TWICBitmapPlane
+{
+public:
+	GUID Format;
+	System::Byte *pbBuffer;
+	unsigned cbStride;
+	unsigned cbBufferSize;
+};
+
+
+typedef TWICBitmapPlane *PWICBitmapPlane;
+
+enum DECLSPEC_DENUM TWICTiffCompressionOption : unsigned int { WICTiffCompressionDontCare, WICTiffCompressionNone, WICTiffCompressionCCITT3, WICTiffCompressionCCITT4, WICTiffCompressionLZW, WICTiffCompressionRLE, WICTiffCompressionZIP, WICTiffCompressionLZWHDifferencing, WICTIFFCOMPRESSIONOPTION_FORCE_DWORD = 2147483647 };
+
+enum DECLSPEC_DENUM TWICJpegYCrCbSubsamplingOption : unsigned int { WICJpegYCrCbSubsamplingDefault, WICJpegYCrCbSubsampling420, WICJpegYCrCbSubsampling422, WICJpegYCrCbSubsampling444, WICJpegYCrCbSubsampling440, WICJPEGYCRCBSUBSAMPLING_FORCE_DWORD = 2147483647 };
+
+enum DECLSPEC_DENUM TWICPngFilterOption : unsigned int { WICPngFilterUnspecified, WICPngFilterNone, WICPngFilterSub, WICPngFilterUp, WICPngFilterAverage, WICPngFilterPaeth, WICPngFilterAdaptive, WICPNGFILTEROPTION_FORCE_DWORD = 2147483647 };
+
+enum DECLSPEC_DENUM TWICNamedWhitePoint : unsigned int { WICWhitePointDefault = 1, WICWhitePointDaylight, WICWhitePointCloudy = 4, WICWhitePointShade = 8, WICWhitePointTungsten = 16, WICWhitePointFluorescent = 32, WICWhitePointFlash = 64, WICWhitePointUnderwater = 128, WICWhitePointCustom = 256, WICWhitePointAutoWhiteBalance = 512, WICWhitePointAsShot = 1, WICNAMEDWHITEPOINT_FORCE_DWORD = 2147483647 };
+
+enum DECLSPEC_DENUM TWICRawCapabilities : unsigned int { WICRawCapabilityNotSupported, WICRawCapabilityGetSupported, WICRawCapabilityFullySupported, WICRAWCAPABILITIES_FORCE_DWORD = 2147483647 };
+
+enum DECLSPEC_DENUM TWICRawRotationCapabilities : unsigned int { WICRawRotationCapabilityNotSupported, WICRawRotationCapabilityGetSupported, WICRawRotationCapabilityNinetyDegreesSupported, WICRawRotationCapabilityFullySupported, WICRAWROTATIONCAPABILITIES_FORCE_DWORD = 2147483647 };
+
+struct DECLSPEC_DRECORD TWICRawCapabilitiesInfo
+{
+public:
+	unsigned cbSize;
+	unsigned CodecMajorVersion;
+	unsigned CodecMinorVersion;
+	TWICRawCapabilities ExposureCompensationSupport;
+	TWICRawCapabilities ContrastSupport;
+	TWICRawCapabilities RGBWhitePointSupport;
+	TWICRawCapabilities NamedWhitePointSupport;
+	unsigned NamedWhitePointSupportMask;
+	TWICRawCapabilities KelvinWhitePointSupport;
+	TWICRawCapabilities GammaSupport;
+	TWICRawCapabilities TintSupport;
+	TWICRawCapabilities SaturationSupport;
+	TWICRawCapabilities SharpnessSupport;
+	TWICRawCapabilities NoiseReductionSupport;
+	TWICRawCapabilities DestinationColorProfileSupport;
+	TWICRawCapabilities ToneCurveSupport;
+	TWICRawRotationCapabilities RotationSupport;
+	TWICRawCapabilities RenderModeSupport;
+};
+
+
+typedef TWICRawCapabilitiesInfo *PWICRawCapabilitiesInfo;
+
+enum DECLSPEC_DENUM TWICRawParameterSet : unsigned int { WICAsShotParameterSet = 1, WICUserAdjustedParameterSet, WICAutoAdjustedParameterSet, WICRAWPARAMETERSET_FORCE_DWORD = 2147483647 };
+
+enum DECLSPEC_DENUM TWICRawRenderMode : unsigned int { WICRawRenderModeDraft = 1, WICRawRenderModeNormal, WICRawRenderModeBestQuality, WICRAWRENDERMODE_FORCE_DWORD = 2147483647 };
+
+struct DECLSPEC_DRECORD TWICRawToneCurvePoint
+{
+public:
+	double Input;
+	double Output;
+};
+
+
+typedef TWICRawToneCurvePoint *PWICRawToneCurvePoint;
+
+struct DECLSPEC_DRECORD TWICRawToneCurve
+{
+public:
+	unsigned cPoints;
+	System::StaticArray<TWICRawToneCurvePoint, 1> aPoints;
+};
+
+
+typedef TWICRawToneCurve *PWICRawToneCurve;
+
+enum DECLSPEC_DENUM TWICDdsDimension : unsigned int { WICDdsTexture1D, WICDdsTexture2D, WICDdsTexture3D, WICDdsTextureCube, WICDDSTEXTURE_FORCE_DWORD = 2147483647 };
+
+enum DECLSPEC_DENUM TWICDdsAlphaMode : unsigned int { WICDdsAlphaModeUnknown, WICDdsAlphaModeStraight, WICDdsAlphaModePremultiplied, WICDdsAlphaModeOpaque, WICDdsAlphaModeCustom, WICDDSALPHAMODE_FORCE_DWORD = 2147483647 };
+
+struct DECLSPEC_DRECORD TWICDdsParameters
+{
+public:
+	unsigned Width;
+	unsigned Height;
+	unsigned Depth;
+	unsigned MipLevels;
+	unsigned ArraySize;
+	unsigned DxgiFormat;
+	TWICDdsDimension Dimension;
+	TWICDdsAlphaMode AlphaMode;
+};
+
+
+typedef TWICDdsParameters *PWICDdsParameters;
+
+struct DECLSPEC_DRECORD TWICDdsFormatInfo
+{
+public:
+	unsigned DxgiFormat;
+	unsigned BytesPerBlock;
+	unsigned BlockWidth;
+	unsigned BlockHeight;
+};
+
+
+typedef TWICDdsFormatInfo *PWICDdsFormatInfo;
+
+typedef _di_IWICBitmapSource *PIWICBitmapSource;
+
+__interface  INTERFACE_UUID("{00000040-A8F2-4877-BA0A-FD2B6645FB94}") IWICPalette  : public System::IInterface 
+{
+	virtual HRESULT __stdcall InitializePredefined(TWICBitmapPaletteType ePaletteType, System::LongBool fAddTransparentColor) = 0 ;
+	virtual HRESULT __stdcall InitializeCustom(PWICColor pColors, unsigned cCount) = 0 ;
+	virtual HRESULT __stdcall InitializeFromBitmap(_di_IWICBitmapSource pISurface, unsigned cCount, System::LongBool fAddTransparentColor) = 0 ;
+	virtual HRESULT __stdcall InitializeFromPalette(_di_IWICPalette pIPalette) = 0 ;
+	virtual HRESULT __stdcall GetType(/* out */ TWICBitmapPaletteType &pePaletteType) = 0 ;
+	virtual HRESULT __stdcall GetColorCount(/* out */ unsigned &pcCount) = 0 ;
+	virtual HRESULT __stdcall GetColors(unsigned cCount, PWICColor &pColors, /* out */ unsigned &pcActualColors) = 0 ;
+	virtual HRESULT __stdcall IsBlackWhite(/* out */ System::LongBool &pfIsBlackWhite) = 0 ;
+	virtual HRESULT __stdcall IsGrayscale(/* out */ System::LongBool &pfIsGrayscale) = 0 ;
+	virtual HRESULT __stdcall HasAlpha(/* out */ System::LongBool &pfHasAlpha) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{00000120-A8F2-4877-BA0A-FD2B6645FB94}") IWICBitmapSource  : public System::IInterface 
+{
+	virtual HRESULT __stdcall GetSize(/* out */ unsigned &puiWidth, /* out */ unsigned &puiHeight) = 0 ;
+	virtual HRESULT __stdcall GetPixelFormat(/* out */ GUID &pPixelFormat) = 0 ;
+	virtual HRESULT __stdcall GetResolution(/* out */ double &pDpiX, /* out */ double &pDpiY) = 0 ;
+	virtual HRESULT __stdcall CopyPalette(_di_IWICPalette pIPalette) = 0 ;
+	virtual HRESULT __stdcall CopyPixels(PWICRect prc, unsigned cbStride, unsigned cbBufferSize, /* out */ System::PByte &pbBuffer) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{00000301-A8F2-4877-BA0A-FD2B6645FB94}") IWICFormatConverter  : public IWICBitmapSource 
+{
+	virtual HRESULT __stdcall Initialize(_di_IWICBitmapSource pISource, const GUID &dstFormat, TWICBitmapDitherType dither, _di_IWICPalette pIPalette, double alphaThresholdPercent, TWICBitmapPaletteType paletteTranslate) = 0 ;
+	virtual HRESULT __stdcall CanConvert(const GUID &srcPixelFormat, const GUID &dstPixelFormat, /* out */ System::LongBool &pfCanConvert) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{BEBEE9CB-83B0-4DCC-8132-B0AAA55EAC96}") IWICPlanarFormatConverter  : public IWICBitmapSource 
+{
+	virtual HRESULT __stdcall Initialize(PIWICBitmapSource ppPlanes, unsigned cPlanes, const GUID &dstFormat, TWICBitmapDitherType dither, _di_IWICPalette pIPalette, double alphaThresholdPercent, TWICBitmapPaletteType paletteTranslate) = 0 ;
+	virtual HRESULT __stdcall CanConvert(PWICPixelFormatGUID pSrcPixelFormats, unsigned cSrcPlanes, const GUID &dstPixelFormat, /* out */ System::LongBool &pfCanConvert) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{00000302-A8F2-4877-BA0A-FD2B6645FB94}") IWICBitmapScaler  : public IWICBitmapSource 
+{
+	virtual HRESULT __stdcall Initialize(_di_IWICBitmapSource pISource, unsigned uiWidth, unsigned uiHeight, TWICBitmapInterpolationMode mode) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{E4FBCF03-223D-4E81-9333-D635556DD1B5}") IWICBitmapClipper  : public IWICBitmapSource 
+{
+	virtual HRESULT __stdcall Initialize(_di_IWICBitmapSource pISource, PWICRect prc) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{5009834F-2D6A-41CE-9E1B-17C5AFF7A782}") IWICBitmapFlipRotator  : public IWICBitmapSource 
+{
+	virtual HRESULT __stdcall Initialize(_di_IWICBitmapSource pISource, TWICBitmapTransformOptions options) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{00000123-A8F2-4877-BA0A-FD2B6645FB94}") IWICBitmapLock  : public System::IInterface 
+{
+	virtual HRESULT __stdcall GetSize(/* out */ unsigned &puiWidth, /* out */ unsigned &puiHeight) = 0 ;
+	virtual HRESULT __stdcall GetStride(/* out */ unsigned &pcbStride) = 0 ;
+	virtual HRESULT __stdcall GetDataPointer(/* out */ unsigned &pcbBufferSize, /* out */ void * &ppbData) = 0 ;
+	virtual HRESULT __stdcall GetPixelFormat(/* out */ GUID &pPixelFormat) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{00000121-A8F2-4877-BA0A-FD2B6645FB94}") IWICBitmap  : public IWICBitmapSource 
+{
+	virtual HRESULT __stdcall Lock(PWICRect prcLock, unsigned flags, /* out */ _di_IWICBitmapLock &ppILock) = 0 ;
+	virtual HRESULT __stdcall SetPalette(_di_IWICPalette pIPalette) = 0 ;
+	virtual HRESULT __stdcall SetResolution(double dpiX, double dpiY) = 0 ;
+};
+
+typedef _di_IWICBitmap *PIWICBitmap;
+
+__interface  INTERFACE_UUID("{3C613A02-34B2-44EA-9A7C-45AEA9C6FD6D}") IWICColorContext  : public System::IInterface 
+{
+	virtual HRESULT __stdcall InitializeFromFilename(System::WideChar * wzFilename) = 0 ;
+	virtual HRESULT __stdcall InitializeFromMemory(System::PByte pbBuffer, unsigned cbBufferSize) = 0 ;
+	virtual HRESULT __stdcall InitializeFromExifColorSpace(unsigned Value) = 0 ;
+	virtual HRESULT __stdcall GetType(/* out */ TWICColorContextType &pType) = 0 ;
+	virtual HRESULT __stdcall GetProfileBytes(unsigned cbBuffer, System::PByte &pbBuffer, /* out */ unsigned &pcbActual) = 0 ;
+	virtual HRESULT __stdcall GetExifColorSpace(/* out */ unsigned &pValue) = 0 ;
+};
+
+typedef _di_IWICColorContext *PIWICColorContext;
+
+__interface  INTERFACE_UUID("{B66F034F-D0E2-40AB-B436-6DE39E321A94}") IWICColorTransform  : public IWICBitmapSource 
+{
+	virtual HRESULT __stdcall Initialize(_di_IWICBitmapSource pIBitmapSource, _di_IWICColorContext pIContextSource, _di_IWICColorContext pIContextDest, const GUID &pixelFmtDest) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{B84E2C09-78C9-4AC4-8BD3-524AE1663A2F}") IWICFastMetadataEncoder  : public System::IInterface 
+{
+	virtual HRESULT __stdcall Commit() = 0 ;
+	virtual HRESULT __stdcall GetMetadataQueryWriter(/* out */ _di_IWICMetadataQueryWriter &ppIMetadataQueryWriter) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{135FF860-22B7-4DDF-B0F6-218F4F299A43}") IWICStream  : public IStream 
+{
+	virtual HRESULT __stdcall InitializeFromIStream(_di_IStream pIStream) = 0 ;
+	virtual HRESULT __stdcall InitializeFromFilename(System::WideChar * wzFileName, unsigned dwDesiredAccess) = 0 ;
+	virtual HRESULT __stdcall InitializeFromMemory(void * pbBuffer, unsigned cbBufferSize) = 0 ;
+	virtual HRESULT __stdcall InitializeFromIStreamRegion(_di_IStream pIStream, _ULARGE_INTEGER ulOffset, _ULARGE_INTEGER ulMaxSize) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{DC2BB46D-3F07-481E-8625-220C4AEDBB33}") IWICEnumMetadataItem  : public System::IInterface 
+{
+	virtual HRESULT __stdcall Next(unsigned celt, Winapi::Activex::PPropVariant &rgeltSchema, Winapi::Activex::PPropVariant &rgeltId, Winapi::Activex::PPropVariant &rgeltValue, /* out */ unsigned &pceltFetched) = 0 ;
+	virtual HRESULT __stdcall Skip(unsigned celt) = 0 ;
+	virtual HRESULT __stdcall Reset() = 0 ;
+	virtual HRESULT __stdcall Clone(/* out */ _di_IWICEnumMetadataItem &ppIEnumMetadataItem) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{30989668-E1C9-4597-B395-458EEDB808DF}") IWICMetadataQueryReader  : public System::IInterface 
+{
+	virtual HRESULT __stdcall GetContainerFormat(/* out */ GUID &pguidContainerFormat) = 0 ;
+	virtual HRESULT __stdcall GetLocation(unsigned cchMaxLength, System::WideChar * &wzNamespace, /* out */ unsigned &pcchActualLength) = 0 ;
+	virtual HRESULT __stdcall GetMetadataByName(System::WideChar * wzName, tagPROPVARIANT &pvarValue) = 0 ;
+	virtual HRESULT __stdcall GetEnumerator(/* out */ _di_IEnumString &ppIEnumString) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{A721791A-0DEF-4D06-BD91-2118BF1DB10B}") IWICMetadataQueryWriter  : public IWICMetadataQueryReader 
+{
+	virtual HRESULT __stdcall SetMetadataByName(System::WideChar * wzName, Winapi::Activex::PPropVariant pvarValue) = 0 ;
+	virtual HRESULT __stdcall RemoveMetadataByName(System::WideChar * wzName) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{00000103-A8F2-4877-BA0A-FD2B6645FB94}") IWICBitmapEncoder  : public System::IInterface 
+{
+	virtual HRESULT __stdcall Initialize(_di_IStream pIStream, TWICBitmapEncoderCacheOption cacheOption) = 0 ;
+	virtual HRESULT __stdcall GetContainerFormat(/* out */ GUID &pguidContainerFormat) = 0 ;
+	virtual HRESULT __stdcall GetEncoderInfo(/* out */ _di_IWICBitmapEncoderInfo &ppIEncoderInfo) = 0 ;
+	virtual HRESULT __stdcall SetColorContexts(unsigned cCount, PIWICColorContext ppIColorContext) = 0 ;
+	virtual HRESULT __stdcall SetPalette(_di_IWICPalette pIPalette) = 0 ;
+	virtual HRESULT __stdcall SetThumbnail(_di_IWICBitmapSource pIThumbnail) = 0 ;
+	virtual HRESULT __stdcall SetPreview(_di_IWICBitmapSource pIPreview) = 0 ;
+	virtual HRESULT __stdcall CreateNewFrame(/* out */ _di_IWICBitmapFrameEncode &ppIFrameEncode, _di_IPropertyBag2 &ppIEncoderOptions) = 0 ;
+	virtual HRESULT __stdcall Commit() = 0 ;
+	virtual HRESULT __stdcall GetMetadataQueryWriter(/* out */ _di_IWICMetadataQueryWriter &ppIMetadataQueryWriter) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{00000105-A8F2-4877-BA0A-FD2B6645FB94}") IWICBitmapFrameEncode  : public System::IInterface 
+{
+	virtual HRESULT __stdcall Initialize(_di_IPropertyBag2 pIEncoderOptions) = 0 ;
+	virtual HRESULT __stdcall SetSize(unsigned uiWidth, unsigned uiHeight) = 0 ;
+	virtual HRESULT __stdcall SetResolution(double dpiX, double dpiY) = 0 ;
+	virtual HRESULT __stdcall SetPixelFormat(GUID &pPixelFormat) = 0 ;
+	virtual HRESULT __stdcall SetColorContexts(unsigned cCount, PIWICColorContext ppIColorContext) = 0 ;
+	virtual HRESULT __stdcall SetPalette(_di_IWICPalette pIPalette) = 0 ;
+	virtual HRESULT __stdcall SetThumbnail(_di_IWICBitmapSource pIThumbnail) = 0 ;
+	virtual HRESULT __stdcall WritePixels(unsigned lineCount, unsigned cbStride, unsigned cbBufferSize, System::PByte pbPixels) = 0 ;
+	virtual HRESULT __stdcall WriteSource(_di_IWICBitmapSource pIBitmapSource, PWICRect prc) = 0 ;
+	virtual HRESULT __stdcall Commit() = 0 ;
+	virtual HRESULT __stdcall GetMetadataQueryWriter(/* out */ _di_IWICMetadataQueryWriter &ppIMetadataQueryWriter) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{F928B7B8-2221-40C1-B72E-7E82F1974D1A}") IWICPlanarBitmapFrameEncode  : public System::IInterface 
+{
+	virtual HRESULT __stdcall WritePixels(unsigned lineCount, PWICBitmapPlane pPlanes, unsigned cPlanes) = 0 ;
+	virtual HRESULT __stdcall WriteSource(PIWICBitmapSource ppPlanes, unsigned cPlanes, PWICRect prcSource) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{9EDDE9E7-8DEE-47EA-99DF-E6FAF2ED44BF}") IWICBitmapDecoder  : public System::IInterface 
+{
+	virtual HRESULT __stdcall QueryCapability(_di_IStream pIStream, /* out */ unsigned &pdwCapability) = 0 ;
+	virtual HRESULT __stdcall Initialize(_di_IStream pIStream, TWICDecodeOptions cacheOptions) = 0 ;
+	virtual HRESULT __stdcall GetContainerFormat(/* out */ GUID &pguidContainerFormat) = 0 ;
+	virtual HRESULT __stdcall GetDecoderInfo(/* out */ _di_IWICBitmapDecoderInfo &pIDecoderInfo) = 0 ;
+	virtual HRESULT __stdcall CopyPalette(_di_IWICPalette pIPalette) = 0 ;
+	virtual HRESULT __stdcall GetMetadataQueryReader(/* out */ _di_IWICMetadataQueryReader &ppIMetadataQueryReader) = 0 ;
+	virtual HRESULT __stdcall GetPreview(/* out */ _di_IWICBitmapSource &ppIBitmapSource) = 0 ;
+	virtual HRESULT __stdcall GetColorContexts(unsigned cCount, PIWICColorContext &ppIColorContexts, /* out */ unsigned &pcActualCount) = 0 ;
+	virtual HRESULT __stdcall GetThumbnail(/* out */ _di_IWICBitmapSource &ppIThumbnail) = 0 ;
+	virtual HRESULT __stdcall GetFrameCount(/* out */ unsigned &pCount) = 0 ;
+	virtual HRESULT __stdcall GetFrame(unsigned index, /* out */ _di_IWICBitmapFrameDecode &ppIBitmapFrame) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{3B16811B-6A43-4EC9-B713-3D5A0C13B940}") IWICBitmapSourceTransform  : public System::IInterface 
+{
+	virtual HRESULT __stdcall CopyPixels(PWICRect prc, unsigned uiWidth, unsigned uiHeight, PWICPixelFormatGUID pguidDstFormat, TWICBitmapTransformOptions dstTransform, unsigned nStride, unsigned cbBufferSize, /* out */ System::PByte &pbBuffer) = 0 ;
+	virtual HRESULT __stdcall GetClosestSize(unsigned &puiWidth, unsigned &puiHeight) = 0 ;
+	virtual HRESULT __stdcall GetClosestPixelFormat(GUID &pguidDstFormat) = 0 ;
+	virtual HRESULT __stdcall DoesSupportTransform(TWICBitmapTransformOptions dstTransform, /* out */ System::LongBool &pfIsSupported) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{3AFF9CCE-BE95-4303-B927-E7D16FF4A613}") IWICPlanarBitmapSourceTransform  : public System::IInterface 
+{
+	virtual HRESULT __stdcall DoesSupportTransform(unsigned &puiWidth, unsigned &puiHeight, TWICBitmapTransformOptions dstTransform, TWICPlanarOptions dstPlanarOptions, PWICPixelFormatGUID pguidDstFormats, /* out */ PWICBitmapPlaneDescription &pPlaneDescriptions, unsigned cPlanes, /* out */ System::LongBool &pfIsSupported) = 0 ;
+	virtual HRESULT __stdcall CopyPixels(PWICRect prcSource, unsigned uiWidth, unsigned uiHeight, TWICBitmapTransformOptions dstTransform, TWICPlanarOptions dstPlanarOptions, PWICBitmapPlane pDstPlanes, unsigned cPlanes) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{3B16811B-6A43-4EC9-A813-3D930C13B940}") IWICBitmapFrameDecode  : public IWICBitmapSource 
+{
+	virtual HRESULT __stdcall GetMetadataQueryReader(/* out */ _di_IWICMetadataQueryReader &ppIMetadataQueryReader) = 0 ;
+	virtual HRESULT __stdcall GetColorContexts(unsigned cCount, PIWICColorContext &ppIColorContexts, /* out */ unsigned &pcActualCount) = 0 ;
+	virtual HRESULT __stdcall GetThumbnail(/* out */ _di_IWICBitmapSource &ppIThumbnail) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{DAAC296F-7AA5-4DBF-8D15-225C5976F891}") IWICProgressiveLevelControl  : public System::IInterface 
+{
+	virtual HRESULT __stdcall GetLevelCount(/* out */ unsigned &pcLevels) = 0 ;
+	virtual HRESULT __stdcall GetCurrentLevel(/* out */ unsigned &pnLevel) = 0 ;
+	virtual HRESULT __stdcall SetCurrentLevel(unsigned nLevel) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{4776F9CD-9517-45FA-BF24-E89C5EC5C60C}") IWICProgressCallback  : public System::IInterface 
+{
+	virtual HRESULT __stdcall Notify(unsigned uFrameNum, TWICProgressOperation operation, double dblProgress) = 0 ;
+};
+
+typedef HRESULT __stdcall (*PFNProgressNotification)(void * pvData, unsigned uFrameNum, TWICProgressOperation operation, double dblProgress);
+
+__interface  INTERFACE_UUID("{64C1024E-C3CF-4462-8078-88C2B11C46D9}") IWICBitmapCodecProgressNotification  : public System::IInterface 
+{
+	virtual HRESULT __stdcall RegisterProgressNotification(PFNProgressNotification pfnProgressNotification, void * pvData, unsigned dwProgressFlags) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{23BC3F0A-698B-4357-886B-F24D50671334}") IWICComponentInfo  : public System::IInterface 
+{
+	virtual HRESULT __stdcall GetComponentType(/* out */ TWICComponentType &pType) = 0 ;
+	virtual HRESULT __stdcall GetCLSID(/* out */ GUID &pclsid) = 0 ;
+	virtual HRESULT __stdcall GetSigningStatus(/* out */ unsigned &pStatus) = 0 ;
+	virtual HRESULT __stdcall GetAuthor(unsigned cchAuthor, System::WideChar * &wzAuthor, /* out */ unsigned &pcchActual) = 0 ;
+	virtual HRESULT __stdcall GetVendorGUID(/* out */ GUID &pguidVendor) = 0 ;
+	virtual HRESULT __stdcall GetVersion(unsigned cchVersion, System::WideChar * &wzVersion, /* out */ unsigned &pcchActual) = 0 ;
+	virtual HRESULT __stdcall GetSpecVersion(unsigned cchSpecVersion, System::WideChar * &wzSpecVersion, /* out */ unsigned &pcchActual) = 0 ;
+	virtual HRESULT __stdcall GetFriendlyName(unsigned cchFriendlyName, System::WideChar * &wzFriendlyName, /* out */ unsigned &pcchActual) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{9F34FB65-13F4-4F15-BC57-3726B5E53D9F}") IWICFormatConverterInfo  : public IWICComponentInfo 
+{
+	virtual HRESULT __stdcall GetPixelFormats(unsigned cFormats, PWICPixelFormatGUID &pPixelFormatGUIDs, /* out */ unsigned &pcActual) = 0 ;
+	virtual HRESULT __stdcall CreateInstance(/* out */ _di_IWICFormatConverter &ppIConverter) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{E87A44C4-B76E-4C47-8B09-298EB12A2714}") IWICBitmapCodecInfo  : public IWICComponentInfo 
+{
+	virtual HRESULT __stdcall GetContainerFormat(/* out */ GUID &pguidContainerFormat) = 0 ;
+	virtual HRESULT __stdcall GetPixelFormats(unsigned cFormats, System::PGUID &pguidPixelFormats, /* out */ unsigned &pcActual) = 0 ;
+	virtual HRESULT __stdcall GetColorManagementVersion(unsigned cchColorManagementVersion, System::WideChar * &wzColorManagementVersion, /* out */ unsigned &pcchActual) = 0 ;
+	virtual HRESULT __stdcall GetDeviceManufacturer(unsigned cchDeviceManufacturer, System::WideChar * &wzDeviceManufacturer, /* out */ unsigned &pcchActual) = 0 ;
+	virtual HRESULT __stdcall GetDeviceModels(unsigned cchDeviceModels, System::WideChar * &wzDeviceModels, /* out */ unsigned &pcchActual) = 0 ;
+	virtual HRESULT __stdcall GetMimeTypes(unsigned cchMimeTypes, System::WideChar * &wzMimeTypes, /* out */ unsigned &pcchActual) = 0 ;
+	virtual HRESULT __stdcall GetFileExtensions(unsigned cchFileExtensions, System::WideChar * &wzFileExtensions, /* out */ unsigned &pcchActual) = 0 ;
+	virtual HRESULT __stdcall DoesSupportAnimation(/* out */ System::LongBool &pfSupportAnimation) = 0 ;
+	virtual HRESULT __stdcall DoesSupportChromakey(/* out */ System::LongBool &pfSupportChromakey) = 0 ;
+	virtual HRESULT __stdcall DoesSupportLossless(/* out */ System::LongBool &pfSupportLossless) = 0 ;
+	virtual HRESULT __stdcall DoesSupportMultiframe(/* out */ System::LongBool &pfSupportMultiframe) = 0 ;
+	virtual HRESULT __stdcall MatchesMimeType(System::WideChar * wzMimeType, /* out */ System::LongBool &pfMatches) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{94C9B4EE-A09F-4F92-8A1E-4A9BCE7E76FB}") IWICBitmapEncoderInfo  : public IWICBitmapCodecInfo 
+{
+	virtual HRESULT __stdcall CreateInstance(/* out */ _di_IWICBitmapEncoder &ppIBitmapEncoder) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{D8CD007F-D08F-4191-9BFC-236EA7F0E4B5}") IWICBitmapDecoderInfo  : public IWICBitmapCodecInfo 
+{
+	virtual HRESULT __stdcall GetPatterns(unsigned cbSizePatterns, /* out */ PWICBitmapPattern &pPatterns, unsigned &pcPatterns, unsigned &pcbPatternsActual) = 0 ;
+	virtual HRESULT __stdcall MatchesPattern(_di_IStream pIStream, /* out */ System::LongBool &pfMatches) = 0 ;
+	virtual HRESULT __stdcall CreateInstance(/* out */ _di_IWICBitmapDecoder &ppIBitmapDecoder) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{E8EDA601-3D48-431A-AB44-69059BE88BBE}") IWICPixelFormatInfo  : public IWICComponentInfo 
+{
+	virtual HRESULT __stdcall GetFormatGUID(/* out */ GUID &pFormat) = 0 ;
+	virtual HRESULT __stdcall GetColorContext(/* out */ _di_IWICColorContext &ppIColorContext) = 0 ;
+	virtual HRESULT __stdcall GetBitsPerPixel(/* out */ unsigned &puiBitsPerPixel) = 0 ;
+	virtual HRESULT __stdcall GetChannelCount(/* out */ unsigned &puiChannelCount) = 0 ;
+	virtual HRESULT __stdcall GetChannelMask(unsigned uiChannelIndex, unsigned cbMaskBuffer, System::PByte &pbMaskBuffer, /* out */ unsigned &pcbActual) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{A9DB33A2-AF5F-43C7-B679-74F5984B5AA4}") IWICPixelFormatInfo2  : public IWICPixelFormatInfo 
+{
+	virtual HRESULT __stdcall SupportsTransparency(/* out */ System::LongBool &pfSupportsTransparency) = 0 ;
+	virtual HRESULT __stdcall GetNumericRepresentation(/* out */ TWICPixelFormatNumericRepresentation &pNumericRepresentation) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{EC5EC8A9-C395-4314-9C77-54D7A935FF70}") IWICImagingFactory  : public System::IInterface 
+{
+	virtual HRESULT __stdcall CreateDecoderFromFilename(System::WideChar * wzFilename, System::PGUID pguidVendor, unsigned dwDesiredAccess, TWICDecodeOptions metadataOptions, /* out */ _di_IWICBitmapDecoder &ppIDecoder) = 0 ;
+	virtual HRESULT __stdcall CreateDecoderFromStream(_di_IStream pIStream, const GUID &pguidVendor, TWICDecodeOptions metadataOptions, /* out */ _di_IWICBitmapDecoder &ppIDecoder) = 0 ;
+	virtual HRESULT __stdcall CreateDecoderFromFileHandle(void * hFile, System::PGUID pguidVendor, TWICDecodeOptions metadataOptions, /* out */ _di_IWICBitmapDecoder &ppIDecoder) = 0 ;
+	virtual HRESULT __stdcall CreateComponentInfo(GUID clsidComponent, /* out */ _di_IWICComponentInfo &ppIInfo) = 0 ;
+	virtual HRESULT __stdcall CreateDecoder(const GUID &guidContainerFormat, System::PGUID pguidVendor, /* out */ _di_IWICBitmapDecoder &ppIDecoder) = 0 ;
+	virtual HRESULT __stdcall CreateEncoder(const GUID &guidContainerFormat, System::PGUID pguidVendor, /* out */ _di_IWICBitmapEncoder &ppIEncoder) = 0 ;
+	virtual HRESULT __stdcall CreatePalette(/* out */ _di_IWICPalette &ppIPalette) = 0 ;
+	virtual HRESULT __stdcall CreateFormatConverter(/* out */ _di_IWICFormatConverter &ppIFormatConverter) = 0 ;
+	virtual HRESULT __stdcall CreateBitmapScaler(/* out */ _di_IWICBitmapScaler &ppIBitmapScaler) = 0 ;
+	virtual HRESULT __stdcall CreateBitmapClipper(/* out */ _di_IWICBitmapClipper &ppIBitmapClipper) = 0 ;
+	virtual HRESULT __stdcall CreateBitmapFlipRotator(/* out */ _di_IWICBitmapFlipRotator &ppIBitmapFlipRotator) = 0 ;
+	virtual HRESULT __stdcall CreateStream(/* out */ _di_IWICStream &ppIWICStream) = 0 ;
+	virtual HRESULT __stdcall CreateColorContext(/* out */ _di_IWICColorContext &ppIWICColorContext) = 0 ;
+	virtual HRESULT __stdcall CreateColorTransformer(/* out */ _di_IWICColorTransform &ppIWICColorTransform) = 0 ;
+	virtual HRESULT __stdcall CreateBitmap(unsigned uiWidth, unsigned uiHeight, const GUID &pixelFormat, TWICBitmapCreateCacheOption option, /* out */ _di_IWICBitmap &ppIBitmap) = 0 ;
+	virtual HRESULT __stdcall CreateBitmapFromSource(_di_IWICBitmapSource pIBitmapSource, TWICBitmapCreateCacheOption option, /* out */ _di_IWICBitmap &ppIBitmap) = 0 ;
+	virtual HRESULT __stdcall CreateBitmapFromSourceRect(_di_IWICBitmapSource pIBitmapSource, unsigned x, unsigned y, unsigned Width, unsigned Height, /* out */ _di_IWICBitmap &ppIBitmap) = 0 ;
+	virtual HRESULT __stdcall CreateBitmapFromMemory(unsigned uiWidth, unsigned uiHeight, const GUID &pixelFormat, unsigned cbStride, unsigned cbBufferSize, System::PByte pbBuffer, /* out */ _di_IWICBitmap &ppIBitmap) = 0 ;
+	virtual HRESULT __stdcall CreateBitmapFromHBITMAP(HBITMAP hBitmap, HPALETTE hPalette, TWICBitmapAlphaChannelOption options, /* out */ _di_IWICBitmap &ppIBitmap) = 0 ;
+	virtual HRESULT __stdcall CreateBitmapFromHICON(HICON hIcon, /* out */ _di_IWICBitmap &ppIBitmap) = 0 ;
+	virtual HRESULT __stdcall CreateComponentEnumerator(unsigned componentTypes, unsigned options, /* out */ _di_IEnumUnknown &ppIEnumUnknown) = 0 ;
+	virtual HRESULT __stdcall CreateFastMetadataEncoderFromDecoder(_di_IWICBitmapDecoder pIDecoder, /* out */ _di_IWICFastMetadataEncoder &ppIFastEncoder) = 0 ;
+	virtual HRESULT __stdcall CreateFastMetadataEncoderFromFrameDecode(_di_IWICBitmapFrameDecode pIFrameDecoder, /* out */ _di_IWICFastMetadataEncoder &ppIFastEncoder) = 0 ;
+	virtual HRESULT __stdcall CreateQueryWriter(GUID guidMetadataFormat, System::PGUID pguidVendor, /* out */ _di_IWICMetadataQueryWriter &ppIQueryWriter) = 0 ;
+	virtual HRESULT __stdcall CreateQueryWriterFromReader(_di_IWICMetadataQueryReader pIQueryReader, System::PGUID pguidVendor, /* out */ _di_IWICMetadataQueryWriter &ppIQueryWriter) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{95C75A6E-3E8C-4EC2-85A8-AEBCC551E59B}") IWICDevelopRawNotificationCallback  : public System::IInterface 
+{
+	virtual HRESULT __stdcall Notify(unsigned NotificationMask) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{FBEC5E44-F7BE-4B65-B7F8-C0C81FEF026D}") IWICDevelopRaw  : public IWICBitmapFrameDecode 
+{
+	virtual HRESULT __stdcall QueryRawCapabilitiesInfo(PWICRawCapabilitiesInfo pInfo) = 0 ;
+	virtual HRESULT __stdcall LoadParameterSet(TWICRawParameterSet ParameterSet) = 0 ;
+	virtual HRESULT __stdcall GetCurrentParameterSet(/* out */ _di_IPropertyBag2 &ppCurrentParameterSet) = 0 ;
+	virtual HRESULT __stdcall SetExposureCompensation(double ev) = 0 ;
+	virtual HRESULT __stdcall GetExposureCompensation(/* out */ double &pEV) = 0 ;
+	virtual HRESULT __stdcall SetWhitePointRGB(unsigned Red, unsigned Green, unsigned Blue) = 0 ;
+	virtual HRESULT __stdcall GetWhitePointRGB(/* out */ unsigned &pRed, /* out */ unsigned &pGreen, /* out */ unsigned &pBlue) = 0 ;
+	virtual HRESULT __stdcall SetNamedWhitePoint(TWICNamedWhitePoint WhitePoint) = 0 ;
+	virtual HRESULT __stdcall GetNamedWhitePoint(/* out */ TWICNamedWhitePoint &pWhitePoint) = 0 ;
+	virtual HRESULT __stdcall SetWhitePointKelvin(unsigned WhitePointKelvin) = 0 ;
+	virtual HRESULT __stdcall GetWhitePointKelvin(/* out */ unsigned &pWhitePointKelvin) = 0 ;
+	virtual HRESULT __stdcall GetKelvinRangeInfo(/* out */ unsigned &pMinKelvinTemp, /* out */ unsigned &pMaxKelvinTemp, /* out */ unsigned &pKelvinTempStepValue) = 0 ;
+	virtual HRESULT __stdcall SetContrast(double Contrast) = 0 ;
+	virtual HRESULT __stdcall GetContrast(/* out */ double &pContrast) = 0 ;
+	virtual HRESULT __stdcall SetGamma(double Gamma) = 0 ;
+	virtual HRESULT __stdcall GetGamma(/* out */ double &pGamma) = 0 ;
+	virtual HRESULT __stdcall SetSharpness(double Sharpness) = 0 ;
+	virtual HRESULT __stdcall GetSharpness(/* out */ double &pSharpness) = 0 ;
+	virtual HRESULT __stdcall SetSaturation(double Saturation) = 0 ;
+	virtual HRESULT __stdcall GetSaturation(/* out */ double &pSaturation) = 0 ;
+	virtual HRESULT __stdcall SetTint(double Tint) = 0 ;
+	virtual HRESULT __stdcall GetTint(/* out */ double &pTint) = 0 ;
+	virtual HRESULT __stdcall SetNoiseReduction(double NoiseReduction) = 0 ;
+	virtual HRESULT __stdcall GetNoiseReduction(/* out */ double &pNoiseReduction) = 0 ;
+	virtual HRESULT __stdcall SetDestinationColorContext(_di_IWICColorContext pColorContext) = 0 ;
+	virtual HRESULT __stdcall SetToneCurve(unsigned cbToneCurveSize, PWICRawToneCurve pToneCurve) = 0 ;
+	virtual HRESULT __stdcall GetToneCurve(unsigned cbToneCurveBufferSize, /* out */ PWICRawToneCurve &pToneCurve, unsigned &pcbActualToneCurveBufferSize) = 0 ;
+	virtual HRESULT __stdcall SetRotation(double Rotation) = 0 ;
+	virtual HRESULT __stdcall GetRotation(/* out */ double &pRotation) = 0 ;
+	virtual HRESULT __stdcall SetRenderMode(TWICRawRenderMode RenderMode) = 0 ;
+	virtual HRESULT __stdcall GetRenderMode(/* out */ TWICRawRenderMode &pRenderMode) = 0 ;
+	virtual HRESULT __stdcall SetNotificationCallback(_di_IWICDevelopRawNotificationCallback pCallback) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{409CD537-8532-40CB-9774-E2FEB2DF4E9C}") IWICDdsDecoder  : public System::IInterface 
+{
+	virtual HRESULT __stdcall GetParameters(/* out */ TWICDdsParameters &pParameters) = 0 ;
+	virtual HRESULT __stdcall GetFrame(unsigned arrayIndex, unsigned mipLevel, unsigned sliceIndex, /* out */ _di_IWICBitmapFrameDecode &ppIBitmapFrame) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{5CACDB4C-407E-41B3-B936-D0F010CD6732}") IWICDdsEncoder  : public System::IInterface 
+{
+	virtual HRESULT __stdcall SetParameters(TWICDdsParameters pParameters) = 0 ;
+	virtual HRESULT __stdcall GetParameters(/* out */ TWICDdsParameters &pParameters) = 0 ;
+	virtual HRESULT __stdcall CreateNewFrame(/* out */ _di_IWICBitmapFrameEncode &ppIFrameEncode, /* out */ unsigned &pArrayIndex, /* out */ unsigned &pMipLevel, /* out */ unsigned &pSliceIndex) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{3D4C0C61-18A4-41E4-BD80-481A4FC9F464}") IWICDdsFrameDecode  : public System::IInterface 
+{
+	virtual HRESULT __stdcall GetSizeInBlocks(/* out */ unsigned &pWidthInBlocks, /* out */ unsigned &pHeightInBlocks) = 0 ;
+	virtual HRESULT __stdcall GetFormatInfo(/* out */ TWICDdsFormatInfo &pFormatInfo) = 0 ;
+	virtual HRESULT __stdcall CopyBlocks(PWICRect prcBoundsInBlocks, unsigned cbStride, unsigned cbBufferSize, /* out */ System::PByte &pbBuffer) = 0 ;
+};
+
+struct DECLSPEC_DRECORD TD2D1_BITMAP_PROPERTIES1
+{
+public:
+	D2D1_PIXEL_FORMAT pixelFormat;
+	float dpiX;
+	float dpiY;
+	unsigned bitmapOptions;
+	_di_ID2D1ColorContext colorContext;
+};
+
+
+typedef TD2D1_BITMAP_PROPERTIES1 *PD2D1_BITMAP_PROPERTIES1;
+
+struct DECLSPEC_DRECORD TD2D1_MAPPED_RECT
+{
+public:
+	unsigned pitch;
+	System::Byte *bits;
+};
+
+
+typedef TD2D1_MAPPED_RECT *PD2D1_MAPPED_RECT;
+
+struct DECLSPEC_DRECORD TD2D1_RENDERING_CONTROLS
+{
+public:
+	unsigned bufferPrecision;
+	D2D_SIZE_U tileSize;
+};
+
+
+typedef TD2D1_RENDERING_CONTROLS *PD2D1_RENDERING_CONTROLS;
+
+typedef _di_ID2D1Geometry *PID2D1Geometry;
+
+struct DECLSPEC_DRECORD TD2D1_EFFECT_INPUT_DESCRIPTION
+{
+public:
+	_di_ID2D1Effect effect;
+	unsigned inputIndex;
+	TD2D_RECT_F inputRectangle;
+};
+
+
+typedef TD2D1_EFFECT_INPUT_DESCRIPTION *PD2D1_EFFECT_INPUT_DESCRIPTION;
+
+typedef TD2D_VECTOR_2F TD2D1_VECTOR_2F;
+
+typedef TD2D_VECTOR_3F TD2D1_VECTOR_3F;
+
+typedef TD2D_VECTOR_4F TD2D1_VECTOR_4F;
+
+typedef TD2D_MATRIX_4X3_F TD2D1_MATRIX_4X3_F;
+
+typedef TD2D_MATRIX_4X3_F *PD2D1_MATRIX_4X3_F;
+
+typedef TD2D_MATRIX_4X4_F TD2D1_MATRIX_4X4_F;
+
+typedef TD2D_MATRIX_4X4_F *PD2D1_MATRIX_4X4_F;
+
+typedef TD2D_MATRIX_5X4_F TD2D1_MATRIX_5X4_F;
+
+typedef TD2D_MATRIX_5X4_F *PD2D1_MATRIX_5X4_F;
+
+struct DECLSPEC_DRECORD TD2D1_POINT_DESCRIPTION
+{
+public:
+	TD2D_POINT_2F point;
+	TD2D_POINT_2F unitTangentVector;
+	unsigned endSegment;
+	unsigned endFigure;
+	float lengthToEndSegment;
+};
+
+
+typedef TD2D1_POINT_DESCRIPTION *PD2D1_POINT_DESCRIPTION;
+
+struct DECLSPEC_DRECORD TD2D1_IMAGE_BRUSH_PROPERTIES
+{
+public:
+	TD2D_RECT_F sourceRectangle;
+	unsigned extendModeX;
+	unsigned extendModeY;
+	unsigned interpolationMode;
+};
+
+
+typedef TD2D1_IMAGE_BRUSH_PROPERTIES *PD2D1_IMAGE_BRUSH_PROPERTIES;
+
+typedef D2D1_BITMAP_BRUSH_PROPERTIES TD2D1_BITMAP_BRUSH_PROPERTIES1;
+
+typedef D2D1_BITMAP_BRUSH_PROPERTIES *PD2D1_BITMAP_BRUSH_PROPERTIES1;
+
+struct DECLSPEC_DRECORD D2D1_STROKE_STYLE_PROPERTIES1
+{
+public:
+	unsigned startCap;
+	unsigned endCap;
+	unsigned dashCap;
+	unsigned lineJoin;
+	float miterLimit;
+	unsigned dashStyle;
+	float dashOffset;
+	unsigned transformType;
+};
+
+
+typedef D2D1_STROKE_STYLE_PROPERTIES1 *PD2D1_STROKE_STYLE_PROPERTIES1;
+
+struct DECLSPEC_DRECORD D2D1_LAYER_PARAMETERS1
+{
+public:
+	TD2D_RECT_F contentBounds;
+	_di_ID2D1Geometry geometricMask;
+	unsigned maskAntialiasMode;
+	TD2D_MATRIX_3X2_F maskTransform;
+	float opacity;
+	_di_ID2D1Brush opacityBrush;
+	unsigned layerOptions;
+};
+
+
+typedef D2D1_LAYER_PARAMETERS1 *PD2D1_LAYER_PARAMETERS1;
+
+struct DECLSPEC_DRECORD TD2D1_DRAWING_STATE_DESCRIPTION1
+{
+public:
+	unsigned antialiasMode;
+	unsigned textAntialiasMode;
+	unsigned __int64 tag1;
+	unsigned __int64 tag2;
+	TD2D_MATRIX_3X2_F transform;
+	unsigned primitiveBlend;
+	unsigned unitMode;
+};
+
+
+typedef TD2D1_DRAWING_STATE_DESCRIPTION1 *PD2D1_DRAWING_STATE_DESCRIPTION1;
+
+struct DECLSPEC_DRECORD TD2D1_PRINT_CONTROL_PROPERTIES
+{
+public:
+	unsigned fontSubset;
+	float rasterDPI;
+	unsigned colorSpace;
+};
+
+
+typedef TD2D1_PRINT_CONTROL_PROPERTIES *PD2D1_PRINT_CONTROL_PROPERTIES;
+
+struct DECLSPEC_DRECORD TD2D1_CREATION_PROPERTIES
+{
+public:
+	unsigned threadingMode;
+	unsigned debugLevel;
+	unsigned options;
+};
+
+
+typedef TD2D1_CREATION_PROPERTIES *PD2D1_CREATION_PROPERTIES;
+
+typedef HRESULT __stdcall (*PD2D1_PROPERTY_SET_FUNCTION)(System::_di_IInterface effect, System::PByte Data, unsigned dataSize);
+
+typedef HRESULT __stdcall (*PD2D1_PROPERTY_GET_FUNCTION)(System::_di_IInterface effect, /* out */ System::PByte &Data, unsigned dataSize, /* out */ unsigned &actualSize);
+
+struct DECLSPEC_DRECORD TD2D1_PROPERTY_BINDING
+{
+public:
+	System::WideChar *propertyName;
+	PD2D1_PROPERTY_SET_FUNCTION setFunction;
+	PD2D1_PROPERTY_GET_FUNCTION getFunction;
+};
+
+
+typedef TD2D1_PROPERTY_BINDING *PD2D1_PROPERTY_BINDING;
+
+struct DECLSPEC_DRECORD TD2D1_RESOURCE_TEXTURE_PROPERTIES
+{
+public:
+	unsigned *extents;
+	unsigned dimensions;
+	unsigned bufferPrecision;
+	unsigned channelDepth;
+	unsigned filter;
+	unsigned *extendModes;
+};
+
+
+typedef TD2D1_RESOURCE_TEXTURE_PROPERTIES *PD2D1_RESOURCE_TEXTURE_PROPERTIES;
+
+struct DECLSPEC_DRECORD TD2D1_INPUT_ELEMENT_DESC
+{
+public:
+	char *semanticName;
+	unsigned semanticIndex;
+	unsigned format;
+	unsigned inputSlot;
+	unsigned alignedByteOffset;
+};
+
+
+typedef TD2D1_INPUT_ELEMENT_DESC *PD2D1_INPUT_ELEMENT_DESC;
+
+struct DECLSPEC_DRECORD TD2D1_VERTEX_BUFFER_PROPERTIES
+{
+public:
+	unsigned inputCount;
+	unsigned usage;
+	System::Byte *Data;
+	unsigned byteWidth;
+};
+
+
+typedef TD2D1_VERTEX_BUFFER_PROPERTIES *PD2D1_VERTEX_BUFFER_PROPERTIES;
+
+struct DECLSPEC_DRECORD TD2D1_CUSTOM_VERTEX_BUFFER_PROPERTIES
+{
+public:
+	System::Byte *shaderBufferWithInputSignature;
+	unsigned shaderBufferSize;
+	TD2D1_INPUT_ELEMENT_DESC *inputElements;
+	unsigned elementCount;
+	unsigned stride;
+};
+
+
+typedef TD2D1_CUSTOM_VERTEX_BUFFER_PROPERTIES *PD2D1_CUSTOM_VERTEX_BUFFER_PROPERTIES;
+
+struct DECLSPEC_DRECORD TD2D1_VERTEX_RANGE
+{
+public:
+	unsigned startVertex;
+	unsigned vertexCount;
+};
+
+
+typedef TD2D1_VERTEX_RANGE *PD2D1_VERTEX_RANGE;
+
+struct DECLSPEC_DRECORD TD2D1_BLEND_DESCRIPTION
+{
+public:
+	unsigned sourceBlend;
+	unsigned destinationBlend;
+	unsigned blendOperation;
+	unsigned sourceBlendAlpha;
+	unsigned destinationBlendAlpha;
+	unsigned blendOperationAlpha;
+	System::StaticArray<float, 4> blendFactor;
+};
+
+
+typedef TD2D1_BLEND_DESCRIPTION *PD2D1_BLEND_DESCRIPTION;
+
+struct DECLSPEC_DRECORD TD2D1_INPUT_DESCRIPTION
+{
+public:
+	unsigned filter;
+	unsigned levelOfDetailCount;
+};
+
+
+typedef TD2D1_INPUT_DESCRIPTION *PD2D1_INPUT_DESCRIPTION;
+
+struct DECLSPEC_DRECORD TD2D1_FEATURE_DATA_DOUBLES
+{
+public:
+	System::LongBool doublePrecisionFloatShaderOps;
+};
+
+
+struct DECLSPEC_DRECORD TD2D1_FEATURE_DATA_D3D10_X_HARDWARE_OPTIONS
+{
+public:
+	System::LongBool computeShaders_Plus_RawAndStructuredBuffers_Via_Shader_4_x;
+};
+
+
+struct DECLSPEC_DRECORD D2D1_LAYER_PARAMETERS
+{
+public:
+	TD2D_RECT_F contentBounds;
+	_di_ID2D1Geometry geometricMask;
+	unsigned maskAntialiasMode;
+	TD2D_MATRIX_3X2_F maskTransform;
+	float opacity;
+	_di_ID2D1Brush opacityBrush;
+	unsigned layerOptions;
+};
+
+
+typedef D2D1_LAYER_PARAMETERS *PD2D1_LAYER_PARAMETERS;
+
+struct DECLSPEC_DRECORD TD2D1_RENDER_TARGET_PROPERTIES
+{
+public:
+	unsigned _type;
+	D2D1_PIXEL_FORMAT pixelFormat;
+	float dpiX;
+	float dpiY;
+	unsigned usage;
+	unsigned minLevel;
+};
+
+
+typedef TD2D1_RENDER_TARGET_PROPERTIES *PD2D1_RENDER_TARGET_PROPERTIES;
+
+struct DECLSPEC_DRECORD TD2D1_HWND_RENDER_TARGET_PROPERTIES
+{
+public:
+	HWND hwnd;
+	D2D_SIZE_U pixelSize;
+	unsigned presentOptions;
+};
+
+
+typedef TD2D1_HWND_RENDER_TARGET_PROPERTIES *PD2D1_HWND_RENDER_TARGET_PROPERTIES;
+
+struct DECLSPEC_DRECORD TD2D1_DRAWING_STATE_DESCRIPTION
+{
+public:
+	unsigned antialiasMode;
+	unsigned textAntialiasMode;
+	unsigned __int64 tag1;
+	unsigned __int64 tag2;
+	TD2D_MATRIX_3X2_F transform;
+};
+
+
+typedef TD2D1_DRAWING_STATE_DESCRIPTION *PD2D1_DRAWING_STATE_DESCRIPTION;
+
+struct DECLSPEC_DRECORD TD2D1_FACTORY_OPTIONS
+{
+public:
+	unsigned debugLevel;
+};
+
+
+typedef TD2D1_FACTORY_OPTIONS *PD2D1_FACTORY_OPTIONS;
+
+__interface  INTERFACE_UUID("{2CD90691-12E2-11DC-9FED-001143A055F9}") ID2D1Resource  : public System::IInterface 
+{
+	virtual void __stdcall GetFactory(/* out */ _di_ID2D1Factory &factory) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{1C4820BB-5771-4518-A581-2FE4DD0EC657}") ID2D1ColorContext  : public ID2D1Resource 
+{
+	virtual unsigned __stdcall GetColorSpace() = 0 ;
+	virtual unsigned __stdcall GetProfileSize() = 0 ;
+	virtual HRESULT __stdcall GetProfile(/* out */ System::PByte &profile, unsigned profileSize) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{65019F75-8DA2-497C-B32C-DFA34E48EDE6}") ID2D1Image  : public ID2D1Resource 
+{
+	
+};
+
+__interface  INTERFACE_UUID("{A2296057-EA42-4099-983B-539FB6505426}") ID2D1Bitmap  : public ID2D1Image 
+{
+	virtual TD2D_SIZE_F __stdcall GetSize() = 0 ;
+	virtual D2D_SIZE_U __stdcall GetPixelSize() = 0 ;
+	virtual D2D1_PIXEL_FORMAT __stdcall GetPixelFormat() = 0 ;
+	virtual void __stdcall GetDpi(/* out */ float &dpiX, /* out */ float &dpiY) = 0 ;
+	virtual HRESULT __stdcall CopyFromBitmap(PD2D1_POINT_2U destPoint, _di_ID2D1Bitmap bitmap, PD2D1_RECT_U srcRect) = 0 ;
+	virtual HRESULT __stdcall CopyFromRenderTarget(const TD2D_POINT_2U &destPoint, _di_ID2D1RenderTarget renderTarget, const TD2D_RECT_U &srcRect) = 0 ;
+	virtual HRESULT __stdcall CopyFromMemory(PD2D1_RECT_U dstRect, void * srcData, unsigned pitch) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{2CD906A7-12E2-11DC-9FED-001143A055F9}") ID2D1GradientStopCollection  : public ID2D1Resource 
+{
+	virtual unsigned __stdcall GetGradientStopCount() = 0 ;
+	virtual void __stdcall GetGradientStops(/* out */ PD2D1_GRADIENT_STOP &gradientStops, unsigned gradientStopsCount) = 0 ;
+	virtual unsigned __stdcall GetColorInterpolationGamma() = 0 ;
+	virtual unsigned __stdcall GetExtendMode() = 0 ;
+};
+
+__interface  INTERFACE_UUID("{2CD906A8-12E2-11DC-9FED-001143A055F9}") ID2D1Brush  : public ID2D1Resource 
+{
+	virtual void __stdcall SetOpacity(const float opacity) = 0 ;
+	virtual void __stdcall SetTransform(PD2D1_MATRIX_3X2_F transform) = 0 ;
+	virtual float __stdcall GetOpacity() = 0 ;
+	virtual void __stdcall GetTransform(/* out */ TD2D_MATRIX_3X2_F &transform) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{2CD906AA-12E2-11DC-9FED-001143A055F9}") ID2D1BitmapBrush  : public ID2D1Brush 
+{
+	virtual void __stdcall SetExtendModeX(unsigned extendModeX) = 0 ;
+	virtual void __stdcall SetExtendModeY(unsigned extendModeY) = 0 ;
+	virtual void __stdcall SetInterpolationMode(unsigned interpolationMode) = 0 ;
+	virtual void __stdcall SetBitmap(_di_ID2D1Bitmap bitmap) = 0 ;
+	virtual unsigned __stdcall GetExtendModeX() = 0 ;
+	virtual unsigned __stdcall GetExtendModeY() = 0 ;
+	virtual unsigned __stdcall GetInterpolationMode() = 0 ;
+	virtual void __stdcall GetBitmap(/* out */ _di_ID2D1Bitmap &bitmap) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{2CD906A9-12E2-11DC-9FED-001143A055F9}") ID2D1SolidColorBrush  : public ID2D1Brush 
+{
+	virtual void __stdcall SetColor(const TD3DCOLORVALUE &color) = 0 ;
+	virtual TD3DCOLORVALUE __stdcall GetColor() = 0 ;
+};
+
+__interface  INTERFACE_UUID("{2CD906AB-12E2-11DC-9FED-001143A055F9}") ID2D1LinearGradientBrush  : public ID2D1Brush 
+{
+	virtual void __stdcall SetStartPoint(TD2D_POINT_2F startPoint) = 0 ;
+	virtual void __stdcall SetEndPoint(TD2D_POINT_2F endPoint) = 0 ;
+	virtual TD2D_POINT_2F __stdcall GetStartPoint() = 0 ;
+	virtual TD2D_POINT_2F __stdcall GetEndPoint() = 0 ;
+	virtual void __stdcall GetGradientStopCollection(/* out */ _di_ID2D1GradientStopCollection &gradientStopCollection) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{2CD906AC-12E2-11DC-9FED-001143A055F9}") ID2D1RadialGradientBrush  : public ID2D1Brush 
+{
+	virtual void __stdcall SetCenter(TD2D_POINT_2F center) = 0 ;
+	virtual void __stdcall SetGradientOriginOffset(TD2D_POINT_2F gradientOriginOffset) = 0 ;
+	virtual void __stdcall SetRadiusX(float radiusX) = 0 ;
+	virtual void __stdcall SetRadiusY(float radiusY) = 0 ;
+	virtual TD2D_POINT_2F __stdcall GetCenter() = 0 ;
+	virtual TD2D_POINT_2F __stdcall GetGradientOriginOffset() = 0 ;
+	virtual float __stdcall GetRadiusX() = 0 ;
+	virtual float __stdcall GetRadiusY() = 0 ;
+	virtual void __stdcall GetGradientStopCollection(/* out */ _di_ID2D1GradientStopCollection &gradientStopCollection) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{2CD9069D-12E2-11DC-9FED-001143A055F9}") ID2D1StrokeStyle  : public ID2D1Resource 
+{
+	virtual unsigned __stdcall GetStartCap() = 0 ;
+	virtual unsigned __stdcall GetEndCap() = 0 ;
+	virtual unsigned __stdcall GetDashCap() = 0 ;
+	virtual float __stdcall GetMiterLimit() = 0 ;
+	virtual unsigned __stdcall GetLineJoin() = 0 ;
+	virtual float __stdcall GetDashOffset() = 0 ;
+	virtual unsigned __stdcall GetDashStyle() = 0 ;
+	virtual unsigned __stdcall GetDashesCount() = 0 ;
+	virtual void __stdcall GetDashes(/* out */ Winapi::Windows::PSingle &dashes, unsigned dashesCount) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{2CD906A1-12E2-11DC-9FED-001143A055F9}") ID2D1Geometry  : public ID2D1Resource 
+{
+	virtual HRESULT __stdcall GetBounds(const TD2D_MATRIX_3X2_F &worldTransform, /* out */ TD2D_RECT_F &bounds) = 0 ;
+	virtual HRESULT __stdcall GetWidenedBounds(float strokeWidth, _di_ID2D1StrokeStyle strokeStyle, PD2D1_MATRIX_3X2_F worldTransform, float flatteningTolerance, /* out */ TD2D_RECT_F &bounds) = 0 ;
+	virtual HRESULT __stdcall StrokeContainsPoint(TD2D_POINT_2F point, float strokeWidth, _di_ID2D1StrokeStyle strokeStyle, PD2D1_MATRIX_3X2_F worldTransform, float flatteningTolerance, /* out */ System::LongBool &contains) = 0 ;
+	virtual HRESULT __stdcall FillContainsPoint(TD2D_POINT_2F point, const TD2D_MATRIX_3X2_F &worldTransform, float flatteningTolerance, /* out */ System::LongBool &contains) = 0 ;
+	virtual HRESULT __stdcall CompareWithGeometry(_di_ID2D1Geometry inputGeometry, PD2D1_MATRIX_3X2_F inputGeometryTransform, float flatteningTolerance, /* out */ unsigned &relation) = 0 ;
+	virtual HRESULT __stdcall Simplify(unsigned simplificationOption, PD2D1_MATRIX_3X2_F worldTransform, float flatteningTolerance, _di_ID2D1SimplifiedGeometrySink geometrySink) = 0 ;
+	virtual HRESULT __stdcall Tessellate(PD2D1_MATRIX_3X2_F worldTransform, float flatteningTolerance, _di_ID2D1TessellationSink tessellationSink) = 0 ;
+	virtual HRESULT __stdcall CombineWithGeometry(_di_ID2D1Geometry inputGeometry, unsigned combineMode, PD2D1_MATRIX_3X2_F inputGeometryTransform, float flatteningTolerance, _di_ID2D1SimplifiedGeometrySink geometrySink) = 0 ;
+	virtual HRESULT __stdcall Outline(PD2D1_MATRIX_3X2_F worldTransform, float flatteningTolerance, _di_ID2D1SimplifiedGeometrySink geometrySink) = 0 ;
+	virtual HRESULT __stdcall ComputeArea(PD2D1_MATRIX_3X2_F worldTransform, float flatteningTolerance, /* out */ float &area) = 0 ;
+	virtual HRESULT __stdcall ComputeLength(PD2D1_MATRIX_3X2_F worldTransform, float flatteningTolerance, /* out */ float &length) = 0 ;
+	virtual HRESULT __stdcall ComputePointAtLength(float length, PD2D1_MATRIX_3X2_F worldTransform, float flatteningTolerance, /* out */ TD2D_POINT_2F &point, /* out */ TD2D_POINT_2F &unitTangentVector) = 0 ;
+	virtual HRESULT __stdcall Widen(float strokeWidth, _di_ID2D1StrokeStyle strokeStyle, PD2D1_MATRIX_3X2_F worldTransform, float flatteningTolerance, _di_ID2D1SimplifiedGeometrySink geometrySink) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{2CD906A2-12E2-11DC-9FED-001143A055F9}") ID2D1RectangleGeometry  : public ID2D1Geometry 
+{
+	virtual void __stdcall GetRect(/* out */ TD2D_RECT_F &rect) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{2CD906A3-12E2-11DC-9FED-001143A055F9}") ID2D1RoundedRectangleGeometry  : public ID2D1Geometry 
+{
+	virtual void __stdcall GetRoundedRect(/* out */ D2D1_ROUNDED_RECT &roundedRect) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{2CD906A4-12E2-11DC-9FED-001143A055F9}") ID2D1EllipseGeometry  : public ID2D1Geometry 
+{
+	virtual void __stdcall GetEllipse(/* out */ D2D1_ELLIPSE &ellipse) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{2CD906A6-12E2-11DC-9FED-001143A055F9}") ID2D1GeometryGroup  : public ID2D1Geometry 
+{
+	virtual unsigned __stdcall GetFillMode() = 0 ;
+	virtual unsigned __stdcall GetSourceGeometryCount() = 0 ;
+	virtual void __stdcall GetSourceGeometries(/* out */ PID2D1Geometry &geometries, unsigned geometriesCount) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{2CD906BB-12E2-11DC-9FED-001143A055F9}") ID2D1TransformedGeometry  : public ID2D1Geometry 
+{
+	virtual void __stdcall GetSourceGeometry(/* out */ _di_ID2D1Geometry &sourceGeometry) = 0 ;
+	virtual void __stdcall GetTransform(/* out */ TD2D_MATRIX_3X2_F &transform) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{2CD9069E-12E2-11DC-9FED-001143A055F9}") ID2D1SimplifiedGeometrySink  : public System::IInterface 
+{
+	virtual void __stdcall SetFillMode(unsigned fillMode) = 0 ;
+	virtual void __stdcall SetSegmentFlags(unsigned vertexFlags) = 0 ;
+	virtual void __stdcall BeginFigure(TD2D_POINT_2F startPoint, unsigned figureBegin) = 0 ;
+	virtual void __stdcall AddLines(PD2D1_POINT_2F points, unsigned pointsCount) = 0 ;
+	virtual void __stdcall AddBeziers(PD2D1_BEZIER_SEGMENT beziers, unsigned beziersCount) = 0 ;
+	virtual void __stdcall EndFigure(unsigned figureEnd) = 0 ;
+	virtual HRESULT __stdcall Close() = 0 ;
+};
+
+__interface  INTERFACE_UUID("{2CD9069F-12E2-11DC-9FED-001143A055F9}") ID2D1GeometrySink  : public ID2D1SimplifiedGeometrySink 
+{
+	virtual void __stdcall AddLine(TD2D_POINT_2F point) = 0 ;
+	virtual void __stdcall AddBezier(const TD2D1_BEZIER_SEGMENT &bezier) = 0 ;
+	virtual void __stdcall AddQuadraticBezier(PD2D1_QUADRATIC_BEZIER_SEGMENT bezier) = 0 ;
+	virtual void __stdcall AddQuadraticBeziers(PD2D1_QUADRATIC_BEZIER_SEGMENT beziers, unsigned beziersCount) = 0 ;
+	virtual void __stdcall AddArc(const TD2D1_ARC_SEGMENT &arc) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{2CD906C1-12E2-11DC-9FED-001143A055F9}") ID2D1TessellationSink  : public System::IInterface 
+{
+	virtual void __stdcall AddTriangles(PD2D1_TRIANGLE triangles, unsigned trianglesCount) = 0 ;
+	virtual HRESULT __stdcall Close() = 0 ;
+};
+
+__interface  INTERFACE_UUID("{2CD906A5-12E2-11DC-9FED-001143A055F9}") ID2D1PathGeometry  : public ID2D1Geometry 
+{
+	virtual HRESULT __stdcall Open(/* out */ _di_ID2D1GeometrySink &geometrySink) = 0 ;
+	virtual HRESULT __stdcall Stream(_di_ID2D1GeometrySink geometrySink) = 0 ;
+	virtual HRESULT __stdcall GetSegmentCount(/* out */ unsigned &Count) = 0 ;
+	virtual HRESULT __stdcall GetFigureCount(/* out */ unsigned &Count) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{2CD906C2-12E2-11DC-9FED-001143A055F9}") ID2D1Mesh  : public ID2D1Resource 
+{
+	virtual HRESULT __stdcall Open(/* out */ _di_ID2D1TessellationSink &tessellationSink) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{2CD9069B-12E2-11DC-9FED-001143A055F9}") ID2D1Layer  : public ID2D1Resource 
+{
+	virtual TD2D_SIZE_F __stdcall GetSize() = 0 ;
+};
+
+__interface  INTERFACE_UUID("{28506E39-EBF6-46A1-BB47-FD85565AB957}") ID2D1DrawingStateBlock  : public ID2D1Resource 
+{
+	virtual void __stdcall GetDescription(/* out */ TD2D1_DRAWING_STATE_DESCRIPTION &stateDescription) = 0 ;
+	virtual void __stdcall SetDescription(PD2D1_DRAWING_STATE_DESCRIPTION stateDescription) = 0 ;
+	virtual void __stdcall SetTextRenderingParams(_di_IDWriteRenderingParams textRenderingParams = _di_IDWriteRenderingParams()) = 0 ;
+	virtual void __stdcall GetTextRenderingParams(/* out */ _di_IDWriteRenderingParams &textRenderingParams) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{2CD90694-12E2-11DC-9FED-001143A055F9}") ID2D1RenderTarget  : public ID2D1Resource 
+{
+	virtual HRESULT __stdcall CreateBitmap(D2D_SIZE_U size, void * srcData, unsigned pitch, const TD2D1_BITMAP_PROPERTIES &bitmapProperties, /* out */ _di_ID2D1Bitmap &bitmap) = 0 ;
+	virtual HRESULT __stdcall CreateBitmapFromWicBitmap(const _di_IWICBitmapSource wicBitmapSource, PD2D1_BITMAP_PROPERTIES bitmapProperties, /* out */ _di_ID2D1Bitmap &bitmap) = 0 ;
+	virtual HRESULT __stdcall CreateSharedBitmap(const GUID &riid, void * Data, const TD2D1_BITMAP_PROPERTIES &bitmapProperties, /* out */ _di_ID2D1Bitmap &bitmap) = 0 ;
+	virtual HRESULT __stdcall CreateBitmapBrush(_di_ID2D1Bitmap bitmap, PD2D1_BITMAP_BRUSH_PROPERTIES bitmapBrushProperties, PD2D1_BRUSH_PROPERTIES brushProperties, /* out */ _di_ID2D1BitmapBrush &bitmapBrush) = 0 ;
+	virtual HRESULT __stdcall CreateSolidColorBrush(const TD3DCOLORVALUE &color, PD2D1_BRUSH_PROPERTIES brushProperties, /* out */ _di_ID2D1SolidColorBrush &solidColorBrush) = 0 ;
+	virtual HRESULT __stdcall CreateGradientStopCollection(PD2D1_GRADIENT_STOP gradientStops, unsigned gradientStopsCount, unsigned colorInterpolationGamma, unsigned extendMode, /* out */ _di_ID2D1GradientStopCollection &gradientStopCollection) = 0 ;
+	virtual HRESULT __stdcall CreateLinearGradientBrush(D2D1_LINEAR_GRADIENT_BRUSH_PROPERTIES &linearGradientBrushProperties, PD2D1_BRUSH_PROPERTIES brushProperties, _di_ID2D1GradientStopCollection gradientStopCollection, /* out */ _di_ID2D1LinearGradientBrush &linearGradientBrush) = 0 ;
+	virtual HRESULT __stdcall CreateRadialGradientBrush(D2D1_RADIAL_GRADIENT_BRUSH_PROPERTIES &radialGradientBrushProperties, PD2D1_BRUSH_PROPERTIES brushProperties, _di_ID2D1GradientStopCollection gradientStopCollection, /* out */ _di_ID2D1RadialGradientBrush &radialGradientBrush) = 0 ;
+	virtual HRESULT __stdcall CreateCompatibleRenderTarget(PD2D1_SIZE_F desiredSize, PD2D1_SIZE_U desiredPixelSize, PD2D1_PIXEL_FORMAT desiredFormat, unsigned options, /* out */ _di_ID2D1BitmapRenderTarget &bitmapRenderTarget) = 0 ;
+	virtual HRESULT __stdcall CreateLayer(PD2D1_SIZE_F size, /* out */ _di_ID2D1Layer &layer) = 0 ;
+	virtual HRESULT __stdcall CreateMesh(/* out */ _di_ID2D1Mesh &mesh) = 0 ;
+	virtual void __stdcall DrawLine(TD2D_POINT_2F point0, TD2D_POINT_2F point1, _di_ID2D1Brush brush, const float strokeWidth = 1.000000E+00f, const _di_ID2D1StrokeStyle strokeStyle = _di_ID2D1StrokeStyle()) = 0 ;
+	virtual void __stdcall DrawRectangle(const TD2D_RECT_F &rect, _di_ID2D1Brush brush, float strokeWidth = 1.000000E+00f, _di_ID2D1StrokeStyle strokeStyle = _di_ID2D1StrokeStyle()) = 0 ;
+	virtual void __stdcall FillRectangle(const TD2D_RECT_F &rect, _di_ID2D1Brush brush) = 0 ;
+	virtual void __stdcall DrawRoundedRectangle(const D2D1_ROUNDED_RECT &roundedRect, _di_ID2D1Brush brush, float strokeWidth = 1.000000E+00f, _di_ID2D1StrokeStyle strokeStyle = _di_ID2D1StrokeStyle()) = 0 ;
+	virtual void __stdcall FillRoundedRectangle(const D2D1_ROUNDED_RECT &roundedRect, _di_ID2D1Brush brush) = 0 ;
+	virtual void __stdcall DrawEllipse(const D2D1_ELLIPSE &ellipse, _di_ID2D1Brush brush, float strokeWidth = 1.000000E+00f, _di_ID2D1StrokeStyle strokeStyle = _di_ID2D1StrokeStyle()) = 0 ;
+	virtual void __stdcall FillEllipse(const D2D1_ELLIPSE &ellipse, _di_ID2D1Brush brush) = 0 ;
+	virtual void __stdcall DrawGeometry(_di_ID2D1Geometry geometry, _di_ID2D1Brush brush, float strokeWidth = 1.000000E+00f, _di_ID2D1StrokeStyle strokeStyle = _di_ID2D1StrokeStyle()) = 0 ;
+	virtual void __stdcall FillGeometry(_di_ID2D1Geometry geometry, _di_ID2D1Brush brush, _di_ID2D1Brush opacityBrush = _di_ID2D1Brush()) = 0 ;
+	virtual void __stdcall FillMesh(_di_ID2D1Mesh mesh, _di_ID2D1Brush brush) = 0 ;
+	virtual void __stdcall FillOpacityMask(_di_ID2D1Bitmap opacityMask, _di_ID2D1Brush brush, unsigned content, PD2D1_RECT_F destinationRectangle = (PD2D1_RECT_F)(0x0), PD2D1_RECT_F sourceRectangle = (PD2D1_RECT_F)(0x0)) = 0 ;
+	virtual void __stdcall DrawBitmap(_di_ID2D1Bitmap bitmap, PD2D1_RECT_F destinationRectangle = (PD2D1_RECT_F)(0x0), float opacity = 1.000000E+00f, unsigned interpolationMode = (unsigned)(0x1), PD2D1_RECT_F sourceRectangle = (PD2D1_RECT_F)(0x0)) = 0 ;
+	virtual void __stdcall DrawText(System::WideChar * Text, unsigned stringLength, _di_IDWriteTextFormat textFormat, PD2D1_RECT_F layoutRect, _di_ID2D1Brush defaultFillBrush, unsigned options = (unsigned)(0x0), TDWRITE_MEASURING_MODE measuringMode = (TDWRITE_MEASURING_MODE)(0x0)) = 0 ;
+	virtual void __stdcall DrawTextLayout(TD2D_POINT_2F origin, const _di_IDWriteTextLayout textLayout, const _di_ID2D1Brush defaultFillBrush, unsigned options = (unsigned)(0x0)) = 0 ;
+	virtual void __stdcall DrawGlyphRun(TD2D_POINT_2F baselineOrigin, PDWRITE_GLYPH_RUN glyphRun, _di_ID2D1Brush foregroundBrush, TDWRITE_MEASURING_MODE measuringMode = (TDWRITE_MEASURING_MODE)(0x0)) = 0 ;
+	virtual void __stdcall SetTransform(const TD2D_MATRIX_3X2_F &transform) = 0 ;
+	virtual void __stdcall GetTransform(/* out */ TD2D_MATRIX_3X2_F &transform) = 0 ;
+	virtual void __stdcall SetAntialiasMode(unsigned antialiasMode) = 0 ;
+	virtual unsigned __stdcall GetAntialiasMode() = 0 ;
+	virtual void __stdcall SetTextAntialiasMode(unsigned textAntialiasMode) = 0 ;
+	virtual unsigned __stdcall GetTextAntialiasMode() = 0 ;
+	virtual void __stdcall SetTextRenderingParams(_di_IDWriteRenderingParams textRenderingParams = _di_IDWriteRenderingParams()) = 0 ;
+	virtual void __stdcall GetTextRenderingParams(/* out */ _di_IDWriteRenderingParams &textRenderingParams) = 0 ;
+	virtual void __stdcall SetTags(unsigned __int64 tag1, unsigned __int64 tag2) = 0 ;
+	virtual void __stdcall GetTags(/* out */ unsigned __int64 &tag1, /* out */ unsigned __int64 &tag2) = 0 ;
+	virtual void __stdcall PushLayer(const D2D1_LAYER_PARAMETERS &layerParameters, _di_ID2D1Layer layer) = 0 ;
+	virtual void __stdcall PopLayer() = 0 ;
+	virtual HRESULT __stdcall Flush(/* out */ unsigned __int64 &tag1, /* out */ unsigned __int64 &tag2) = 0 ;
+	virtual void __stdcall SaveDrawingState(_di_ID2D1DrawingStateBlock &drawingStateBlock) = 0 ;
+	virtual void __stdcall RestoreDrawingState(_di_ID2D1DrawingStateBlock drawingStateBlock) = 0 ;
+	virtual void __stdcall PushAxisAlignedClip(const TD2D_RECT_F &clipRect, unsigned antialiasMode) = 0 ;
+	virtual void __stdcall PopAxisAlignedClip() = 0 ;
+	virtual void __stdcall Clear(const TD3DCOLORVALUE &ClearColor) = 0 ;
+	virtual void __stdcall BeginDraw() = 0 ;
+	virtual HRESULT __stdcall EndDraw(PD2D1_TAG tag1 = (PD2D1_TAG)(0x0), PD2D1_TAG Tag2 = (PD2D1_TAG)(0x0)) = 0 ;
+	virtual D2D1_PIXEL_FORMAT __stdcall GetPixelFormat() = 0 ;
+	virtual void __stdcall SetDpi(float dpiX, float dpiY) = 0 ;
+	virtual void __stdcall GetDpi(/* out */ float &dpiX, /* out */ float &dpiY) = 0 ;
+	virtual TD2D_SIZE_F __stdcall GetSize() = 0 ;
+	virtual D2D_SIZE_U __stdcall GetPixelSize() = 0 ;
+	virtual unsigned __stdcall GetMaximumBitmapSize() = 0 ;
+	virtual System::LongBool __stdcall IsSupported(PD2D1_RENDER_TARGET_PROPERTIES renderTargetProperties) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{2CD90695-12E2-11DC-9FED-001143A055F9}") ID2D1BitmapRenderTarget  : public ID2D1RenderTarget 
+{
+	virtual HRESULT __stdcall GetBitmap(/* out */ _di_ID2D1Bitmap &bitmap) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{2CD90698-12E2-11DC-9FED-001143A055F9}") ID2D1HwndRenderTarget  : public ID2D1RenderTarget 
+{
+	virtual unsigned __stdcall CheckWindowState() = 0 ;
+	virtual HRESULT __stdcall Resize(PD2D1_SIZE_U pixelSize) = 0 ;
+	virtual HWND __stdcall GetHwnd() = 0 ;
+};
+
+__interface  INTERFACE_UUID("{E0DB51C3-6F77-4BAE-B3D5-E47509B35838}") ID2D1GdiInteropRenderTarget  : public System::IInterface 
+{
+	virtual HRESULT __stdcall GetDC(unsigned mode, /* out */ HDC &hdc) = 0 ;
+	virtual HRESULT __stdcall ReleaseDC(System::Types::PRect update) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{1C51BC64-DE61-46FD-9899-63A5D8F03950}") ID2D1DCRenderTarget  : public ID2D1RenderTarget 
+{
+	virtual HRESULT __stdcall BindDC(HDC hdc, const System::Types::TRect &pSubRect) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{06152247-6F50-465A-9245-118BFD3B6007}") ID2D1Factory  : public System::IInterface 
+{
+	virtual HRESULT __stdcall ReloadSystemMetrics() = 0 ;
+	virtual void __stdcall GetDesktopDpi(/* out */ float &dpiX, /* out */ float &dpiY) = 0 ;
+	virtual HRESULT __stdcall CreateRectangleGeometry(const PD2D1_RECT_F rectangle, /* out */ _di_ID2D1RectangleGeometry &rectangleGeometry) = 0 ;
+	virtual HRESULT __stdcall CreateRoundedRectangleGeometry(const D2D1_ROUNDED_RECT &roundedRectangle, /* out */ _di_ID2D1RoundedRectangleGeometry &roundedRectangleGeometry) = 0 ;
+	virtual HRESULT __stdcall CreateEllipseGeometry(PD2D1_ELLIPSE ellipse, /* out */ _di_ID2D1EllipseGeometry &ellipseGeometry) = 0 ;
+	virtual HRESULT __stdcall CreateGeometryGroup(unsigned fillMode, PID2D1Geometry geometries, unsigned geometriesCount, /* out */ _di_ID2D1GeometryGroup &geometryGroup) = 0 ;
+	virtual HRESULT __stdcall CreateTransformedGeometry(_di_ID2D1Geometry sourceGeometry, PD2D1_MATRIX_3X2_F transform, /* out */ _di_ID2D1TransformedGeometry &transformedGeometry) = 0 ;
+	virtual HRESULT __stdcall CreatePathGeometry(/* out */ _di_ID2D1PathGeometry &pathGeometry) = 0 ;
+	virtual HRESULT __stdcall CreateStrokeStyle(const D2D1_STROKE_STYLE_PROPERTIES &strokeStyleProperties, Winapi::Windows::PSingle dashes, unsigned dashesCount, /* out */ _di_ID2D1StrokeStyle &strokeStyle) = 0 ;
+	virtual HRESULT __stdcall CreateDrawingStateBlock(PD2D1_DRAWING_STATE_DESCRIPTION drawingStateDescription, _di_IDWriteRenderingParams textRenderingParams, /* out */ _di_ID2D1DrawingStateBlock &drawingStateBlock) = 0 ;
+	virtual HRESULT __stdcall CreateWicBitmapRenderTarget(_di_IWICBitmap target, const TD2D1_RENDER_TARGET_PROPERTIES &renderTargetProperties, /* out */ _di_ID2D1RenderTarget &renderTarget) = 0 ;
+	virtual HRESULT __stdcall CreateHwndRenderTarget(const TD2D1_RENDER_TARGET_PROPERTIES &renderTargetProperties, const TD2D1_HWND_RENDER_TARGET_PROPERTIES &hwndRenderTargetProperties, /* out */ _di_ID2D1HwndRenderTarget &hwndRenderTarget) = 0 ;
+	virtual HRESULT __stdcall CreateDxgiSurfaceRenderTarget(_di_IDXGISurface dxgiSurface, PD2D1_RENDER_TARGET_PROPERTIES renderTargetProperties, /* out */ _di_ID2D1RenderTarget &renderTarget) = 0 ;
+	virtual HRESULT __stdcall CreateDCRenderTarget(const TD2D1_RENDER_TARGET_PROPERTIES &renderTargetProperties, /* out */ _di_ID2D1DCRenderTarget &dcRenderTarget) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{82237326-8111-4F7C-BCF4-B5C1175564FE}") ID2D1GdiMetafileSink  : public System::IInterface 
+{
+	virtual HRESULT __stdcall ProcessRecord(unsigned recordType, void * recordData, unsigned recordDataSize) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{2F543DC3-CFC1-4211-864F-CFD91C6F3395}") ID2D1GdiMetafile  : public ID2D1Resource 
+{
+	virtual HRESULT __stdcall Stream(_di_ID2D1GdiMetafileSink sink) = 0 ;
+	virtual HRESULT __stdcall GetBounds(/* out */ TD2D_RECT_F &bounds) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{54D7898A-A061-40A7-BEC7-E465BCBA2C4F}") ID2D1CommandSink  : public System::IInterface 
+{
+	virtual HRESULT __stdcall BeginDraw() = 0 ;
+	virtual HRESULT __stdcall EndDraw() = 0 ;
+	virtual HRESULT __stdcall SetAntialiasMode(unsigned antialiasMode) = 0 ;
+	virtual HRESULT __stdcall SetTags(unsigned __int64 tag1, unsigned __int64 tag2) = 0 ;
+	virtual HRESULT __stdcall SetTextAntialiasMode(unsigned textAntialiasMode) = 0 ;
+	virtual HRESULT __stdcall SetTextRenderingParams(_di_IDWriteRenderingParams textRenderingParams) = 0 ;
+	virtual HRESULT __stdcall SetTransform(PD2D1_MATRIX_3X2_F transform) = 0 ;
+	virtual HRESULT __stdcall SetPrimitiveBlend(unsigned primitiveBlend) = 0 ;
+	virtual HRESULT __stdcall SetUnitMode(unsigned unitMode) = 0 ;
+	virtual HRESULT __stdcall Clear(PD2D1_COLOR_F color) = 0 ;
+	virtual HRESULT __stdcall DrawGlyphRun(TD2D_POINT_2F baselineOrigin, PDWRITE_GLYPH_RUN glyphRun, PDWRITE_GLYPH_RUN_DESCRIPTION glyphRunDescription, _di_ID2D1Brush foregroundBrush, TDWRITE_MEASURING_MODE measuringMode) = 0 ;
+	virtual HRESULT __stdcall DrawLine(TD2D_POINT_2F point0, TD2D_POINT_2F point1, _di_ID2D1Brush brush, float strokeWidth, _di_ID2D1StrokeStyle strokeStyle) = 0 ;
+	virtual HRESULT __stdcall DrawGeometry(_di_ID2D1Geometry geometry, _di_ID2D1Brush brush, float strokeWidth, _di_ID2D1StrokeStyle strokeStyle) = 0 ;
+	virtual HRESULT __stdcall DrawRectangle(PD2D1_RECT_F rect, _di_ID2D1Brush brush, float strokeWidth, _di_ID2D1StrokeStyle strokeStyle) = 0 ;
+	virtual HRESULT __stdcall DrawBitmap(_di_ID2D1Bitmap bitmap, PD2D1_RECT_F destinationRectangle, float opacity, unsigned interpolationMode, PD2D1_RECT_F sourceRectangle, PD2D1_MATRIX_4X4_F perspectiveTransform) = 0 ;
+	virtual HRESULT __stdcall DrawImage(_di_ID2D1Image image, PD2D1_POINT_2F targetOffset, PD2D1_RECT_F imageRectangle, unsigned interpolationMode, unsigned compositeMode) = 0 ;
+	virtual HRESULT __stdcall DrawGdiMetafile(_di_ID2D1GdiMetafile gdiMetafile, PD2D1_POINT_2F targetOffset) = 0 ;
+	virtual HRESULT __stdcall FillMesh(_di_ID2D1Mesh mesh, _di_ID2D1Brush brush) = 0 ;
+	virtual HRESULT __stdcall FillOpacityMask(_di_ID2D1Bitmap opacityMask, _di_ID2D1Brush brush, PD2D1_RECT_F destinationRectangle, PD2D1_RECT_F sourceRectangle) = 0 ;
+	virtual HRESULT __stdcall FillGeometry(_di_ID2D1Geometry geometry, _di_ID2D1Brush brush, _di_ID2D1Brush opacityBrush) = 0 ;
+	virtual HRESULT __stdcall FillRectangle(PD2D1_RECT_F rect, _di_ID2D1Brush brush) = 0 ;
+	virtual HRESULT __stdcall PushAxisAlignedClip(PD2D1_RECT_F clipRect, unsigned antialiasMode) = 0 ;
+	virtual HRESULT __stdcall PushLayer(PD2D1_LAYER_PARAMETERS1 layerParameters1, _di_ID2D1Layer layer) = 0 ;
+	virtual HRESULT __stdcall PopAxisAlignedClip() = 0 ;
+	virtual HRESULT __stdcall PopLayer() = 0 ;
+};
+
+__interface  INTERFACE_UUID("{B4F34A19-2383-4D76-94F6-EC343657C3DC}") ID2D1CommandList  : public ID2D1Image 
+{
+	virtual HRESULT __stdcall Stream(_di_ID2D1CommandSink sink) = 0 ;
+	virtual HRESULT __stdcall Close() = 0 ;
+};
+
+__interface  INTERFACE_UUID("{2C1D867D-C290-41C8-AE7E-34A98702E9A5}") ID2D1PrintControl  : public System::IInterface 
+{
+	virtual HRESULT __stdcall AddPage(_di_ID2D1CommandList commandList, TD2D_SIZE_F pageSize, _di_IStream pagePrintTicketStream, /* out */ unsigned __int64 &tag1, /* out */ unsigned __int64 &tag2) = 0 ;
+	virtual HRESULT __stdcall Close() = 0 ;
+};
+
+__interface  INTERFACE_UUID("{FE9E984D-3F95-407C-B5DB-CB94D4E8F87C}") ID2D1ImageBrush  : public ID2D1Brush 
+{
+	virtual void __stdcall SetImage(_di_ID2D1Image image) = 0 ;
+	virtual void __stdcall SetExtendModeX(unsigned extendModeX) = 0 ;
+	virtual void __stdcall SetExtendModeY(unsigned extendModeY) = 0 ;
+	virtual void __stdcall SetInterpolationMode(unsigned interpolationMode) = 0 ;
+	virtual void __stdcall SetSourceRectangle(TD2D_RECT_F sourceRectangle) = 0 ;
+	virtual void __stdcall GetImage(/* out */ _di_ID2D1Image &image) = 0 ;
+	virtual unsigned __stdcall GetExtendModeX() = 0 ;
+	virtual unsigned __stdcall GetExtendModeY() = 0 ;
+	virtual unsigned __stdcall GetInterpolationMode() = 0 ;
+	virtual void __stdcall GetSourceRectangle(/* out */ TD2D_RECT_F &sourceRectangle) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{41343A53-E41A-49A2-91CD-21793BBB62E5}") ID2D1BitmapBrush1  : public ID2D1BitmapBrush 
+{
+	virtual void __stdcall SetInterpolationMode1(unsigned interpolationMode) = 0 ;
+	virtual unsigned __stdcall GetInterpolationMode1() = 0 ;
+};
+
+__interface  INTERFACE_UUID("{10A72A66-E91C-43F4-993F-DDF4B82B0B4A}") ID2D1StrokeStyle1  : public ID2D1StrokeStyle 
+{
+	virtual unsigned __stdcall GetStrokeTransformType() = 0 ;
+};
+
+__interface  INTERFACE_UUID("{62BAA2D2-AB54-41B7-B872-787E0106A421}") ID2D1PathGeometry1  : public ID2D1PathGeometry 
+{
+	virtual HRESULT __stdcall ComputePointAndSegmentAtLength(float length, unsigned startSegment, PD2D1_MATRIX_3X2_F worldTransform, float flatteningTolerance, /* out */ TD2D1_POINT_DESCRIPTION &pointDescription) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{483473D7-CD46-4F9D-9D3A-3112AA80159D}") ID2D1Properties  : public System::IInterface 
+{
+	virtual unsigned __stdcall GetPropertyCount() = 0 ;
+	virtual HRESULT __stdcall GetPropertyName(unsigned index, /* out */ System::WideChar * &Name, unsigned nameCount) = 0 ;
+	virtual unsigned __stdcall GetPropertyNameLength(unsigned index) = 0 ;
+	virtual unsigned __stdcall GetType(unsigned index) = 0 ;
+	virtual unsigned __stdcall GetPropertyIndex(System::WideChar * Name) = 0 ;
+	virtual HRESULT __stdcall SetValueByName(System::WideChar * Name, unsigned _type, System::PByte Data, unsigned dataSize) = 0 ;
+	virtual HRESULT __stdcall SetValue(unsigned index, unsigned _type, System::PByte Data, unsigned dataSize) = 0 ;
+	virtual HRESULT __stdcall GetValueByName(System::WideChar * Name, unsigned _type, /* out */ System::PByte &Data, unsigned dataSize) = 0 ;
+	virtual HRESULT __stdcall GetValue(unsigned index, unsigned _type, /* out */ System::PByte &Data, unsigned dataSize) = 0 ;
+	virtual unsigned __stdcall GetValueSize(unsigned index) = 0 ;
+	virtual HRESULT __stdcall GetSubProperties(unsigned index, /* out */ _di_ID2D1Properties &subProperties) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{28211A43-7D89-476F-8181-2D6159B220AD}") ID2D1Effect  : public ID2D1Properties 
+{
+	virtual void __stdcall SetInput(unsigned index, _di_ID2D1Image input, System::LongBool invalidate = true) = 0 ;
+	virtual HRESULT __stdcall SetInputCount(unsigned inputCount) = 0 ;
+	virtual void __stdcall GetInput(unsigned index, /* out */ _di_ID2D1Image &input) = 0 ;
+	virtual unsigned __stdcall GetInputCount() = 0 ;
+	virtual void __stdcall GetOutput(/* out */ _di_ID2D1Image &outputImage) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{A898A84C-3873-4588-B08B-EBBF978DF041}") ID2D1Bitmap1  : public ID2D1Bitmap 
+{
+	virtual void __stdcall GetColorContext(/* out */ _di_ID2D1ColorContext &colorContext) = 0 ;
+	virtual unsigned __stdcall GetOptions() = 0 ;
+	virtual HRESULT __stdcall GetSurface(/* out */ _di_IDXGISurface &dxgiSurface) = 0 ;
+	virtual HRESULT __stdcall Map(unsigned options, /* out */ TD2D1_MAPPED_RECT &mappedRect) = 0 ;
+	virtual HRESULT __stdcall Unmap() = 0 ;
+};
+
+__interface  INTERFACE_UUID("{AE1572F4-5DD0-4777-998B-9279472AE63B}") ID2D1GradientStopCollection1  : public ID2D1GradientStopCollection 
+{
+	virtual void __stdcall GetGradientStops1(/* out */ PD2D1_GRADIENT_STOP &gradientStops, unsigned gradientStopsCount) = 0 ;
+	virtual unsigned __stdcall GetPreInterpolationSpace() = 0 ;
+	virtual unsigned __stdcall GetPostInterpolationSpace() = 0 ;
+	virtual unsigned __stdcall GetBufferPrecision() = 0 ;
+	virtual unsigned __stdcall GetColorInterpolationMode() = 0 ;
+};
+
+__interface  INTERFACE_UUID("{689F1F85-C72E-4E33-8F19-85754EFD5ACE}") ID2D1DrawingStateBlock1  : public ID2D1DrawingStateBlock 
+{
+	HIDESBASE virtual void __stdcall GetDescription(/* out */ TD2D1_DRAWING_STATE_DESCRIPTION1 &stateDescription) = 0 ;
+	HIDESBASE virtual void __stdcall SetDescription(PD2D1_DRAWING_STATE_DESCRIPTION1 stateDescription) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{E8F7FE7A-191C-466D-AD95-975678BDA998}") ID2D1DeviceContext  : public ID2D1RenderTarget 
+{
+	HIDESBASE virtual HRESULT __stdcall CreateBitmap(D2D_SIZE_U size, void * sourceData, unsigned pitch, const TD2D1_BITMAP_PROPERTIES1 &bitmapProperties, /* out */ _di_ID2D1Bitmap1 &bitmap) = 0 ;
+	HIDESBASE virtual HRESULT __stdcall CreateBitmapFromWicBitmap(_di_IWICBitmapSource wicBitmapSource, PD2D1_BITMAP_PROPERTIES1 bitmapProperties, /* out */ _di_ID2D1Bitmap1 &bitmap) = 0 ;
+	virtual HRESULT __stdcall CreateColorContext(unsigned space, System::PByte profile, unsigned profileSize, /* out */ _di_ID2D1ColorContext &colorContext) = 0 ;
+	virtual HRESULT __stdcall CreateColorContextFromFilename(System::WideChar * filename, /* out */ _di_ID2D1ColorContext &colorContext) = 0 ;
+	virtual HRESULT __stdcall CreateColorContextFromWicColorContext(_di_IWICColorContext wicColorContext, /* out */ _di_ID2D1ColorContext &colorContext) = 0 ;
+	virtual HRESULT __stdcall CreateBitmapFromDxgiSurface(_di_IDXGISurface surface, const TD2D1_BITMAP_PROPERTIES1 &bitmapProperties, /* out */ _di_ID2D1Bitmap1 &bitmap) = 0 ;
+	virtual HRESULT __stdcall CreateEffect(const GUID &effectId, /* out */ _di_ID2D1Effect &effect) = 0 ;
+	HIDESBASE virtual HRESULT __stdcall CreateGradientStopCollection(PD2D1_GRADIENT_STOP straightAlphaGradientStops, unsigned straightAlphaGradientStopsCount, unsigned preInterpolationSpace, unsigned postInterpolationSpace, unsigned bufferPrecision, unsigned extendMode, unsigned colorInterpolationMode, /* out */ _di_ID2D1GradientStopCollection1 &gradientStopCollection1) = 0 ;
+	virtual HRESULT __stdcall CreateImageBrush(_di_ID2D1Image image, PD2D1_IMAGE_BRUSH_PROPERTIES imageBrushProperties, PD2D1_BRUSH_PROPERTIES brushProperties, /* out */ _di_ID2D1ImageBrush &imageBrush) = 0 ;
+	HIDESBASE virtual HRESULT __stdcall CreateBitmapBrush(_di_ID2D1Bitmap bitmap, PD2D1_BITMAP_BRUSH_PROPERTIES1 bitmapBrushProperties, PD2D1_BRUSH_PROPERTIES brushProperties, /* out */ _di_ID2D1BitmapBrush1 &bitmapBrush) = 0 ;
+	virtual HRESULT __stdcall CreateCommandList(/* out */ _di_ID2D1CommandList &commandList) = 0 ;
+	virtual System::LongBool __stdcall IsDxgiFormatSupported(unsigned format) = 0 ;
+	virtual System::LongBool __stdcall IsBufferPrecisionSupported(unsigned bufferPrecision) = 0 ;
+	virtual HRESULT __stdcall GetImageLocalBounds(_di_ID2D1Image image, /* out */ TD2D_RECT_F &localBounds) = 0 ;
+	virtual HRESULT __stdcall GetImageWorldBounds(_di_ID2D1Image image, /* out */ TD2D_RECT_F &worldBounds) = 0 ;
+	virtual HRESULT __stdcall GetGlyphRunWorldBounds(TD2D_POINT_2F baselineOrigin, PDWRITE_GLYPH_RUN glyphRun, TDWRITE_MEASURING_MODE measuringMode, /* out */ TD2D_RECT_F &bounds) = 0 ;
+	virtual void __stdcall GetDevice(/* out */ _di_ID2D1Device &device) = 0 ;
+	virtual void __stdcall SetTarget(_di_ID2D1Image image) = 0 ;
+	virtual void __stdcall GetTarget(/* out */ _di_ID2D1Image &image) = 0 ;
+	virtual void __stdcall SetRenderingControls(PD2D1_RENDERING_CONTROLS renderingControls) = 0 ;
+	virtual void __stdcall GetRenderingControls(/* out */ TD2D1_RENDERING_CONTROLS &renderingControls) = 0 ;
+	virtual void __stdcall SetPrimitiveBlend(unsigned primitiveBlend) = 0 ;
+	virtual unsigned __stdcall GetPrimitiveBlend() = 0 ;
+	virtual void __stdcall SetUnitMode(unsigned unitMode) = 0 ;
+	virtual unsigned __stdcall GetUnitMode() = 0 ;
+	HIDESBASE virtual void __stdcall DrawGlyphRun(TD2D_POINT_2F baselineOrigin, PDWRITE_GLYPH_RUN glyphRun, PDWRITE_GLYPH_RUN_DESCRIPTION glyphRunDescription, _di_ID2D1Brush foregroundBrush, TDWRITE_MEASURING_MODE measuringMode = (TDWRITE_MEASURING_MODE)(0x0)) = 0 ;
+	virtual void __stdcall DrawImage(_di_ID2D1Image image, PD2D1_POINT_2F targetOffset = (PD2D1_POINT_2F)(0x0), PD2D1_RECT_F imageRectangle = (PD2D1_RECT_F)(0x0), unsigned interpolationMode = (unsigned)(0x1), unsigned compositeMode = (unsigned)(0x0)) = 0 ;
+	virtual void __stdcall DrawGdiMetafile(_di_ID2D1GdiMetafile gdiMetafile, PD2D1_POINT_2F targetOffset = (PD2D1_POINT_2F)(0x0)) = 0 ;
+	HIDESBASE virtual void __stdcall DrawBitmap(_di_ID2D1Bitmap bitmap, PD2D1_RECT_F destinationRectangle, const float opacity = 1.000000E+00f, unsigned interpolationMode = (unsigned)(0x1), PD2D1_RECT_F sourceRectangle = (PD2D1_RECT_F)(0x0), PD2D1_MATRIX_4X4_F perspectiveTransform = (PD2D1_MATRIX_4X4_F)(0x0)) = 0 ;
+	HIDESBASE virtual void __stdcall PushLayer(const D2D1_LAYER_PARAMETERS1 &layerParameters, _di_ID2D1Layer layer) = 0 ;
+	virtual HRESULT __stdcall InvalidateEffectInputRectangle(_di_ID2D1Effect effect, unsigned input, PD2D1_RECT_F inputRectangle) = 0 ;
+	virtual HRESULT __stdcall GetEffectInvalidRectangleCount(_di_ID2D1Effect effect, /* out */ unsigned &rectangleCount) = 0 ;
+	virtual HRESULT __stdcall GetEffectInvalidRectangles(_di_ID2D1Effect effect, /* out */ PD2D1_RECT_F &rectangles, unsigned rectanglesCount) = 0 ;
+	virtual HRESULT __stdcall GetEffectRequiredInputRectangles(_di_ID2D1Effect renderEffect, PD2D1_RECT_F renderImageRectangle, PD2D1_EFFECT_INPUT_DESCRIPTION inputDescriptions, /* out */ PD2D1_RECT_F &requiredInputRects, unsigned inputCount) = 0 ;
+	HIDESBASE virtual void __stdcall FillOpacityMask(_di_ID2D1Bitmap opacityMask, _di_ID2D1Brush brush, PD2D1_RECT_F destinationRectangle = (PD2D1_RECT_F)(0x0), PD2D1_RECT_F sourceRectangle = (PD2D1_RECT_F)(0x0)) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{1B8EFEC4-3019-4C27-964E-367202156906}") IPrintDocumentPackageTarget  : public System::IInterface 
+{
+	virtual HRESULT __stdcall GetPackageTargetTypes(/* out */ unsigned &targetCount, /* out */ System::PGUID &targetTypes) = 0 ;
+	virtual HRESULT __stdcall GetPackageTarget(GUID guidTargetType, GUID riid, /* out */ void * &ppvTarget) = 0 ;
+	virtual HRESULT __stdcall Cancel() = 0 ;
+};
+
+enum DECLSPEC_DENUM TPrintDocumentPackageCompletion : unsigned int { PrintDocumentPackageCompletion_InProgress, PrintDocumentPackageCompletion_Completed, PrintDocumentPackageCompletion_Canceled, PrintDocumentPackageCompletion_Failed };
+
+struct DECLSPEC_DRECORD TPrintDocumentPackageStatus
+{
+public:
+	unsigned JobId;
+	int CurrentDocument;
+	int CurrentPage;
+	int CurrentPageTotal;
+	TPrintDocumentPackageCompletion Completion;
+	HRESULT PackageStatus;
+};
+
+
+typedef TPrintDocumentPackageStatus *PPrintDocumentPackageStatus;
+
+__interface  INTERFACE_UUID("{ED90C8AD-5C34-4D05-A1EC-0E8A9B3AD7AF}") IPrintDocumentPackageStatusEvent  : public IDispatch 
+{
+	virtual HRESULT __stdcall PackageStatusUpdated(PPrintDocumentPackageStatus packageStatus) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{D2959BF7-B31B-4A3D-9600-712EB1335BA4}") IPrintDocumentPackageTargetFactory  : public System::IInterface 
+{
+	virtual HRESULT __stdcall CreateDocumentPackageTargetForPrintJob(System::WideChar * printerName, System::WideChar * jobName, _di_IStream jobOutputStream, _di_IStream jobPrintTicketStream, /* out */ _di_IPrintDocumentPackageTarget &docPackageTarget) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{47DD575D-AC05-4CDD-8049-9B02CD16F44C}") ID2D1Device  : public ID2D1Resource 
+{
+	virtual HRESULT __stdcall CreateDeviceContext(unsigned options, /* out */ _di_ID2D1DeviceContext &deviceContext) = 0 ;
+	virtual HRESULT __stdcall CreatePrintControl(_di_IWICImagingFactory wicFactory, _di_IPrintDocumentPackageTarget documentTarget, PD2D1_PRINT_CONTROL_PROPERTIES printControlProperties, /* out */ _di_ID2D1PrintControl &printControl) = 0 ;
+	virtual void __stdcall SetMaximumTextureMemory(unsigned __int64 maximumInBytes) = 0 ;
+	virtual unsigned __int64 __stdcall GetMaximumTextureMemory() = 0 ;
+	virtual void __stdcall ClearResources(unsigned millisecondsSinceUse = (unsigned)(0x0)) = 0 ;
+};
+
+typedef HRESULT __stdcall (*PD2D1_EFFECT_FACTORY)(/* out */ System::_di_IInterface &effectImpl);
+
+__interface  INTERFACE_UUID("{BB12D362-DAEE-4B9A-AA1D-14BA401CFA1F}") ID2D1Factory1  : public ID2D1Factory 
+{
+	virtual HRESULT __stdcall CreateDevice(_di_IDXGIDevice dxgiDevice, /* out */ _di_ID2D1Device &d2dDevice) = 0 ;
+	HIDESBASE virtual HRESULT __stdcall CreateStrokeStyle(D2D1_STROKE_STYLE_PROPERTIES1 &strokeStyleProperties, Winapi::Windows::PSingle dashes, unsigned dashesCount, /* out */ _di_ID2D1StrokeStyle1 &strokeStyle) = 0 ;
+	HIDESBASE virtual HRESULT __stdcall CreatePathGeometry(/* out */ _di_ID2D1PathGeometry1 &pathGeometry) = 0 ;
+	HIDESBASE virtual HRESULT __stdcall CreateDrawingStateBlock(PD2D1_DRAWING_STATE_DESCRIPTION1 drawingStateDescription, _di_IDWriteRenderingParams textRenderingParams, /* out */ _di_ID2D1DrawingStateBlock1 &drawingStateBlock) = 0 ;
+	virtual HRESULT __stdcall CreateGdiMetafile(_di_IStream metafileStream, /* out */ _di_ID2D1GdiMetafile &metafile) = 0 ;
+	virtual HRESULT __stdcall RegisterEffectFromStream(GUID classId, _di_IStream propertyXml, PD2D1_PROPERTY_BINDING bindings, unsigned bindingsCount, PD2D1_EFFECT_FACTORY effectFactory) = 0 ;
+	virtual HRESULT __stdcall RegisterEffectFromString(GUID classId, System::WideChar * propertyXml, PD2D1_PROPERTY_BINDING bindings, unsigned bindingsCount, PD2D1_EFFECT_FACTORY effectFactory) = 0 ;
+	virtual HRESULT __stdcall UnregisterEffect(GUID classId) = 0 ;
+	virtual HRESULT __stdcall GetRegisteredEffects(/* out */ System::PGUID &effects, unsigned effectsCount, /* out */ unsigned &effectsReturned, /* out */ unsigned &effectsRegistered) = 0 ;
+	virtual HRESULT __stdcall GetEffectProperties(GUID effectId, /* out */ _di_ID2D1Properties &properties) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{31E6E7BC-E0FF-4D46-8C64-A0A8C41C15D3}") ID2D1Multithread  : public System::IInterface 
+{
+	virtual System::LongBool __stdcall GetMultithreadProtected() = 0 ;
+	virtual void __stdcall Enter() = 0 ;
+	virtual void __stdcall Leave() = 0 ;
+};
+
+__interface  INTERFACE_UUID("{9B8B1336-00A5-4668-92B7-CED5D8BF9B7B}") ID2D1VertexBuffer  : public System::IInterface 
+{
+	virtual HRESULT __stdcall Map(/* out */ System::PByte &Data, unsigned bufferSize) = 0 ;
+	virtual HRESULT __stdcall Unmap() = 0 ;
+};
+
+__interface  INTERFACE_UUID("{688D15C3-02B0-438D-B13A-D1B44C32C39A}") ID2D1ResourceTexture  : public System::IInterface 
+{
+	virtual HRESULT __stdcall Update(PUINT32 minimumExtents, PUINT32 maximimumExtents, PUINT32 strides, unsigned dimensions, System::PByte Data, unsigned dataCount) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{519AE1BD-D19A-420D-B849-364F594776B7}") ID2D1RenderInfo  : public System::IInterface 
+{
+	virtual HRESULT __stdcall SetInputDescription(unsigned inputIndex, TD2D1_INPUT_DESCRIPTION inputDescription) = 0 ;
+	virtual HRESULT __stdcall SetOutputBuffer(unsigned bufferPrecision, unsigned channelDepth) = 0 ;
+	virtual void __stdcall SetCached(System::LongBool isCached) = 0 ;
+	virtual void __stdcall SetInstructionCountHint(unsigned instructionCount) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{693CE632-7F2F-45DE-93FE-18D88B37AA21}") ID2D1DrawInfo  : public ID2D1RenderInfo 
+{
+	virtual HRESULT __stdcall SetPixelShaderConstantBuffer(System::PByte buffer, unsigned bufferCount) = 0 ;
+	virtual HRESULT __stdcall SetResourceTexture(unsigned textureIndex, _di_ID2D1ResourceTexture resourceTexture) = 0 ;
+	virtual HRESULT __stdcall SetVertexShaderConstantBuffer(System::PByte buffer, unsigned bufferCount) = 0 ;
+	virtual HRESULT __stdcall SetPixelShader(GUID shaderId, unsigned pixelOptions = (unsigned)(0x0)) = 0 ;
+	virtual HRESULT __stdcall SetVertexProcessing(_di_ID2D1VertexBuffer vertexBuffer, unsigned vertexOptions, PD2D1_BLEND_DESCRIPTION blendDescription = (PD2D1_BLEND_DESCRIPTION)(0x0), PD2D1_VERTEX_RANGE vertexRange = (PD2D1_VERTEX_RANGE)(0x0), System::PGUID vertexShader = (System::PGUID)(0x0)) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{5598B14B-9FD7-48B7-9BDB-8F0964EB38BC}") ID2D1ComputeInfo  : public ID2D1RenderInfo 
+{
+	virtual HRESULT __stdcall SetComputeShaderConstantBuffer(System::PByte buffer, unsigned bufferCount) = 0 ;
+	virtual HRESULT __stdcall SetComputeShader(GUID shaderId) = 0 ;
+	virtual HRESULT __stdcall SetResourceTexture(unsigned textureIndex, _di_ID2D1ResourceTexture resourceTexture) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{B2EFE1E7-729F-4102-949F-505FA21BF666}") ID2D1TransformNode  : public System::IInterface 
+{
+	virtual unsigned __stdcall GetInputCount() = 0 ;
+};
+
+__interface  INTERFACE_UUID("{13D29038-C3E6-4034-9081-13B53A417992}") ID2D1TransformGraph  : public System::IInterface 
+{
+	virtual unsigned __stdcall GetInputCount() = 0 ;
+	virtual HRESULT __stdcall SetSingleTransformNode(_di_ID2D1TransformNode node) = 0 ;
+	virtual HRESULT __stdcall AddNode(_di_ID2D1TransformNode node) = 0 ;
+	virtual HRESULT __stdcall RemoveNode(_di_ID2D1TransformNode node) = 0 ;
+	virtual HRESULT __stdcall SetOutputNode(_di_ID2D1TransformNode node) = 0 ;
+	virtual HRESULT __stdcall ConnectNode(_di_ID2D1TransformNode fromNode, _di_ID2D1TransformNode toNode, unsigned toNodeInputIndex) = 0 ;
+	virtual HRESULT __stdcall ConnectToEffectInput(unsigned toEffectInputIndex, _di_ID2D1TransformNode node, unsigned toNodeInputIndex) = 0 ;
+	virtual void __stdcall Clear() = 0 ;
+	virtual HRESULT __stdcall SetPassthroughGraph(unsigned effectInputIndex) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{EF1A287D-342A-4F76-8FDB-DA0D6EA9F92B}") ID2D1Transform  : public ID2D1TransformNode 
+{
+	virtual HRESULT __stdcall MapOutputRectToInputRects(PD2D1_RECT_L outputRect, /* out */ PD2D1_RECT_L &inputRects, unsigned inputRectsCount) = 0 ;
+	virtual HRESULT __stdcall MapInputRectsToOutputRect(PD2D1_RECT_L inputRects, PD2D1_RECT_L inputOpaqueSubRects, unsigned inputRectCount, /* out */ System::Types::TRect &outputRect, /* out */ System::Types::TRect &outputOpaqueSubRect) = 0 ;
+	virtual HRESULT __stdcall MapInvalidRect(unsigned inputIndex, System::Types::TRect invalidInputRect, /* out */ System::Types::TRect &invalidOutputRect) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{36BFDCB6-9739-435D-A30D-A653BEFF6A6F}") ID2D1DrawTransform  : public ID2D1Transform 
+{
+	virtual HRESULT __stdcall SetDrawInfo(_di_ID2D1DrawInfo drawInfo) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{0D85573C-01E3-4F7D-BFD9-0D60608BF3C3}") ID2D1ComputeTransform  : public ID2D1Transform 
+{
+	virtual HRESULT __stdcall SetComputeInfo(_di_ID2D1ComputeInfo computeInfo) = 0 ;
+	virtual HRESULT __stdcall CalculateThreadgroups(PD2D1_RECT_L outputRect, /* out */ unsigned &dimensionX, /* out */ unsigned &dimensionY, /* out */ unsigned &dimensionZ) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{0359DC30-95E6-4568-9055-27720D130E93}") ID2D1AnalysisTransform  : public System::IInterface 
+{
+	virtual HRESULT __stdcall ProcessAnalysisResults(System::PByte analysisData, unsigned analysisDataCount) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{DB1800DD-0C34-4CF9-BE90-31CC0A5653E1}") ID2D1SourceTransform  : public ID2D1Transform 
+{
+	virtual HRESULT __stdcall SetRenderInfo(_di_ID2D1RenderInfo renderInfo) = 0 ;
+	virtual HRESULT __stdcall Draw(_di_ID2D1Bitmap1 target, PD2D1_RECT_L drawRect, TD2D_POINT_2U targetOrigin) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{1A799D8A-69F7-4E4C-9FED-437CCC6684CC}") ID2D1ConcreteTransform  : public ID2D1TransformNode 
+{
+	virtual HRESULT __stdcall SetOutputBuffer(unsigned bufferPrecision, unsigned channelDepth) = 0 ;
+	virtual void __stdcall SetCached(System::LongBool isCached) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{63AC0B32-BA44-450F-8806-7F4CA1FF2F1B}") ID2D1BlendTransform  : public ID2D1ConcreteTransform 
+{
+	virtual void __stdcall SetDescription(PD2D1_BLEND_DESCRIPTION description) = 0 ;
+	virtual void __stdcall GetDescription(/* out */ TD2D1_BLEND_DESCRIPTION &description) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{4998735C-3A19-473C-9781-656847E3A347}") ID2D1BorderTransform  : public ID2D1ConcreteTransform 
+{
+	virtual void __stdcall SetExtendModeX(unsigned extendMode) = 0 ;
+	virtual void __stdcall SetExtendModeY(unsigned extendMode) = 0 ;
+	virtual unsigned __stdcall GetExtendModeX() = 0 ;
+	virtual unsigned __stdcall GetExtendModeY() = 0 ;
+};
+
+__interface  INTERFACE_UUID("{3FE6ADEA-7643-4F53-BD14-A0CE63F24042}") ID2D1OffsetTransform  : public ID2D1TransformNode 
+{
+	virtual void __stdcall SetOffset(System::Types::TPoint offset) = 0 ;
+	virtual System::Types::TPoint __stdcall GetOffset() = 0 ;
+};
+
+__interface  INTERFACE_UUID("{90F732E2-5092-4606-A819-8651970BACCD}") ID2D1BoundsAdjustmentTransform  : public ID2D1TransformNode 
+{
+	virtual void __stdcall SetOutputBounds(PD2D1_RECT_L outputBounds) = 0 ;
+	virtual void __stdcall GetOutputBounds(/* out */ System::Types::TRect &outputBounds) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{A248FD3F-3E6C-4E63-9F03-7F68ECC91DB9}") ID2D1EffectImpl  : public System::IInterface 
+{
+	virtual HRESULT __stdcall Initialize(_di_ID2D1EffectContext effectContext, _di_ID2D1TransformGraph transformGraph) = 0 ;
+	virtual HRESULT __stdcall PrepareForRender(unsigned changeType) = 0 ;
+	virtual HRESULT __stdcall SetGraph(_di_ID2D1TransformGraph transformGraph) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{3D9F916B-27DC-4AD7-B4F1-64945340F563}") ID2D1EffectContext  : public System::IInterface 
+{
+	virtual void __stdcall GetDpi(/* out */ float &dpiX, /* out */ float &dpiY) = 0 ;
+	virtual HRESULT __stdcall CreateEffect(GUID effectId, /* out */ _di_ID2D1Effect &effect) = 0 ;
+	virtual HRESULT __stdcall GetMaximumSupportedFeatureLevel(unsigned* featureLevels, unsigned featureLevelsCount, /* out */ unsigned &maximumSupportedFeatureLevel) = 0 ;
+	virtual HRESULT __stdcall CreateTransformNodeFromEffect(_di_ID2D1Effect effect, /* out */ _di_ID2D1TransformNode &transformNode) = 0 ;
+	virtual HRESULT __stdcall CreateBlendTransform(unsigned numInputs, PD2D1_BLEND_DESCRIPTION blendDescription, /* out */ _di_ID2D1BlendTransform &transform) = 0 ;
+	virtual HRESULT __stdcall CreateBorderTransform(unsigned extendModeX, unsigned extendModeY, /* out */ _di_ID2D1BorderTransform &transform) = 0 ;
+	virtual HRESULT __stdcall CreateOffsetTransform(System::Types::TPoint offset, /* out */ _di_ID2D1OffsetTransform &transform) = 0 ;
+	virtual HRESULT __stdcall CreateBoundsAdjustmentTransform(PD2D1_RECT_L outputRectangle, /* out */ _di_ID2D1BoundsAdjustmentTransform &transform) = 0 ;
+	virtual HRESULT __stdcall LoadPixelShader(GUID shaderId, System::PByte shaderBuffer, unsigned shaderBufferCount) = 0 ;
+	virtual HRESULT __stdcall LoadVertexShader(GUID resourceId, System::PByte shaderBuffer, unsigned shaderBufferCount) = 0 ;
+	virtual HRESULT __stdcall LoadComputeShader(GUID resourceId, System::PByte shaderBuffer, unsigned shaderBufferCount) = 0 ;
+	virtual System::LongBool __stdcall IsShaderLoaded(GUID shaderId) = 0 ;
+	virtual HRESULT __stdcall CreateResourceTexture(System::PGUID resourceId, PD2D1_RESOURCE_TEXTURE_PROPERTIES resourceTextureProperties, System::PByte Data, PUINT32 strides, unsigned dataSize, /* out */ _di_ID2D1ResourceTexture &resourceTexture) = 0 ;
+	virtual HRESULT __stdcall FindResourceTexture(System::PGUID resourceId, /* out */ _di_ID2D1ResourceTexture &resourceTexture) = 0 ;
+	virtual HRESULT __stdcall CreateVertexBuffer(PD2D1_VERTEX_BUFFER_PROPERTIES vertexBufferProperties, System::PGUID resourceId, PD2D1_CUSTOM_VERTEX_BUFFER_PROPERTIES customVertexBufferProperties, /* out */ _di_ID2D1VertexBuffer &buffer) = 0 ;
+	virtual HRESULT __stdcall FindVertexBuffer(System::PGUID resourceId, /* out */ _di_ID2D1VertexBuffer &buffer) = 0 ;
+	virtual HRESULT __stdcall CreateColorContext(unsigned space, System::PByte profile, unsigned profileSize, /* out */ _di_ID2D1ColorContext &colorContext) = 0 ;
+	virtual HRESULT __stdcall CreateColorContextFromFilename(System::WideChar * filename, /* out */ _di_ID2D1ColorContext &colorContext) = 0 ;
+	virtual HRESULT __stdcall CreateColorContextFromWicColorContext(_di_IWICColorContext wicColorContext, /* out */ _di_ID2D1ColorContext &colorContext) = 0 ;
+	virtual HRESULT __stdcall CheckFeatureSupport(unsigned feature, /* out */ void * &featureSupportData, unsigned featureSupportDataSize) = 0 ;
+	virtual System::LongBool __stdcall IsBufferPrecisionSupported(unsigned bufferPrecision) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{A16907D7-BC02-4801-99E8-8CF7F485F774}") ID2D1GeometryRealization  : public ID2D1Resource 
+{
+	
+};
+
+__interface  INTERFACE_UUID("{D37F57E4-6908-459F-A199-E72F24F79987}") ID2D1DeviceContext1  : public ID2D1DeviceContext 
+{
+	virtual HRESULT __stdcall CreateFilledGeometryRealization(_di_ID2D1Geometry geometry, float flatteningTolerance, /* out */ _di_ID2D1GeometryRealization &geometryRealization) = 0 ;
+	virtual HRESULT __stdcall CreateStrokedGeometryRealization(_di_ID2D1Geometry geometry, float flatteningTolerance, float strokeWidth, _di_ID2D1StrokeStyle strokeStyle, /* out */ _di_ID2D1GeometryRealization &geometryRealization) = 0 ;
+	virtual void __stdcall DrawGeometryRealization(_di_ID2D1GeometryRealization geometryRealization, _di_ID2D1Brush brush) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{D21768E1-23A4-4823-A14B-7C3EBA85D658}") ID2D1Device1  : public ID2D1Device 
+{
+	virtual unsigned __stdcall GetRenderingPriority() = 0 ;
+	virtual void __stdcall SetRenderingPriority(unsigned renderingPriority) = 0 ;
+	HIDESBASE virtual HRESULT __stdcall CreateDeviceContext(unsigned options, /* out */ _di_ID2D1DeviceContext1 &deviceContext1) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{94F81A73-9212-4376-9C58-B16A3A0D3992}") ID2D1Factory2  : public ID2D1Factory1 
+{
+	HIDESBASE virtual HRESULT __stdcall CreateDevice(_di_IDXGIDevice dxgiDevice, /* out */ _di_ID2D1Device1 &d2dDevice1) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{9EB767FD-4269-4467-B8C2-EB30CB305743}") ID2D1CommandSink1  : public ID2D1CommandSink 
+{
+	virtual HRESULT __stdcall SetPrimitiveBlend1(unsigned primitiveBlend) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{04C75BF8-3CE1-473B-ACC5-3CC4F5E94999}") IWICImageEncoder  : public System::IInterface 
+{
+	virtual HRESULT __stdcall WriteFrame(_di_ID2D1Image pImage, _di_IWICBitmapFrameEncode pFrameEncode, const TWICImageParameters &pImageParameters) = 0 ;
+	virtual HRESULT __stdcall WriteFrameThumbnail(_di_ID2D1Image pImage, _di_IWICBitmapFrameEncode pFrameEncode, const TWICImageParameters &pImageParameters) = 0 ;
+	virtual HRESULT __stdcall WriteThumbnail(_di_ID2D1Image pImage, _di_IWICBitmapEncoder pEncoder, const TWICImageParameters &pImageParameters) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{7B816B45-1996-4476-B132-DE9E247C8AF0}") IWICImagingFactory2  : public IWICImagingFactory 
+{
+	virtual HRESULT __stdcall CreateImageEncoder(_di_ID2D1Device pD2DDevice, /* out */ _di_IWICImageEncoder &ppWICImageEncoder) = 0 ;
+};
+
+enum DECLSPEC_DENUM TD3D_DRIVER_TYPE : unsigned int { D3D_DRIVER_TYPE_UNKNOWN, D3D_DRIVER_TYPE_HARDWARE, D3D_DRIVER_TYPE_REFERENCE, D3D_DRIVER_TYPE_NULL, D3D_DRIVER_TYPE_SOFTWARE, D3D_DRIVER_TYPE_WARP };
+
+enum DECLSPEC_DENUM TD3D11_INPUT_CLASSIFICATION : unsigned int { D3D11_INPUT_PER_VERTEX_DATA, D3D11_INPUT_PER_INSTANCE_DATA };
+
+enum DECLSPEC_DENUM TD3D11_FILL_MODE : unsigned int { D3D11_FILL_WIREFRAME = 2, D3D11_FILL_SOLID };
+
+enum DECLSPEC_DENUM TD3D11_CULL_MODE : unsigned int { D3D11_CULL_NONE = 1, D3D11_CULL_FRONT, D3D11_CULL_BACK };
+
+enum DECLSPEC_DENUM TD3D11_RESOURCE_DIMENSION : unsigned int { D3D11_RESOURCE_DIMENSION_UNKNOWN, D3D11_RESOURCE_DIMENSION_BUFFER, D3D11_RESOURCE_DIMENSION_TEXTURE1D, D3D11_RESOURCE_DIMENSION_TEXTURE2D, D3D11_RESOURCE_DIMENSION_TEXTURE3D };
+
+enum DECLSPEC_DENUM TD3D11_DSV_DIMENSION : unsigned int { D3D11_DSV_DIMENSION_UNKNOWN, D3D11_DSV_DIMENSION_TEXTURE1D, D3D11_DSV_DIMENSION_TEXTURE1DARRAY, D3D11_DSV_DIMENSION_TEXTURE2D, D3D11_DSV_DIMENSION_TEXTURE2DARRAY, D3D11_DSV_DIMENSION_TEXTURE2DMS, D3D11_DSV_DIMENSION_TEXTURE2DMSARRAY };
+
+enum DECLSPEC_DENUM TD3D11_RTV_DIMENSION : unsigned int { D3D11_RTV_DIMENSION_UNKNOWN, D3D11_RTV_DIMENSION_BUFFER, D3D11_RTV_DIMENSION_TEXTURE1D, D3D11_RTV_DIMENSION_TEXTURE1DARRAY, D3D11_RTV_DIMENSION_TEXTURE2D, D3D11_RTV_DIMENSION_TEXTURE2DARRAY, D3D11_RTV_DIMENSION_TEXTURE2DMS, D3D11_RTV_DIMENSION_TEXTURE2DMSARRAY, D3D11_RTV_DIMENSION_TEXTURE3D };
+
+enum DECLSPEC_DENUM TD3D11_UAV_DIMENSION : unsigned int { D3D11_UAV_DIMENSION_UNKNOWN, D3D11_UAV_DIMENSION_BUFFER, D3D11_UAV_DIMENSION_TEXTURE1D, D3D11_UAV_DIMENSION_TEXTURE1DARRAY, D3D11_UAV_DIMENSION_TEXTURE2D, D3D11_UAV_DIMENSION_TEXTURE2DARRAY, D3D11_UAV_DIMENSION_TEXTURE3D = 8 };
+
+enum DECLSPEC_DENUM TD3D11_USAGE : unsigned int { D3D11_USAGE_DEFAULT, D3D11_USAGE_IMMUTABLE, D3D11_USAGE_DYNAMIC, D3D11_USAGE_STAGING };
+
+enum DECLSPEC_DENUM TD3D11_BIND_FLAG : unsigned int { D3D11_BIND_VERTEX_BUFFER = 0x1, D3D11_BIND_INDEX_BUFFER, D3D11_BIND_CONSTANT_BUFFER = 0x4, D3D11_BIND_SHADER_RESOURCE = 0x8, D3D11_BIND_STREAM_OUTPUT = 0x10, D3D11_BIND_RENDER_TARGET = 0x20, D3D11_BIND_DEPTH_STENCIL = 0x40, D3D11_BIND_UNORDERED_ACCESS = 0x80, D3D11_BIND_DECODER = 0x200, D3D11_BIND_VIDEO_ENCODER = 0x400 };
+
+enum DECLSPEC_DENUM TD3D11_CPU_ACCESS_FLAG : unsigned int { D3D11_CPU_ACCESS_WRITE = 0x10000, D3D11_CPU_ACCESS_READ = 0x20000 };
+
+enum DECLSPEC_DENUM TD3D11_RESOURCE_MISC_FLAG : unsigned int { D3D11_RESOURCE_MISC_GENERATE_MIPS = 0x1, D3D11_RESOURCE_MISC_SHARED, D3D11_RESOURCE_MISC_TEXTURECUBE = 0x4, D3D11_RESOURCE_MISC_DRAWINDIRECT_ARGS = 0x10, D3D11_RESOURCE_MISC_BUFFER_ALLOW_RAW_VIEWS = 0x20, D3D11_RESOURCE_MISC_BUFFER_STRUCTURED = 0x40, D3D11_RESOURCE_MISC_RESOURCE_CLAMP = 0x80, D3D11_RESOURCE_MISC_SHARED_KEYEDMUTEX = 0x100, D3D11_RESOURCE_MISC_GDI_COMPATIBLE = 0x200, D3D11_RESOURCE_MISC_SHARED_NTHANDLE = 0x800, D3D11_RESOURCE_MISC_RESTRICTED_CONTENT = 0x1000, D3D11_RESOURCE_MISC_RESTRICT_SHARED_RESOURCE = 0x2000, D3D11_RESOURCE_MISC_RESTRICT_SHARED_RESOURCE_DRIVER = 0x4000, D3D11_RESOURCE_MISC_GUARDED = 0x8000, D3D11_RESOURCE_MISC_TILE_POOL = 0x20000, D3D11_RESOURCE_MISC_TILED = 0x40000 };
+
+enum DECLSPEC_DENUM TD3D11_MAP : unsigned int { D3D11_MAP_READ = 1, D3D11_MAP_WRITE, D3D11_MAP_READ_WRITE, D3D11_MAP_WRITE_DISCARD, D3D11_MAP_WRITE_NO_OVERWRITE };
+
+enum DECLSPEC_DENUM TD3D11_MAP_FLAG : unsigned int { D3D11_MAP_FLAG_DO_NOT_WAIT = 0x100000 };
+
+enum DECLSPEC_DENUM TD3D11_RAISE_FLAG : unsigned int { D3D11_RAISE_FLAG_DRIVER_INTERNAL_ERROR = 0x1 };
+
+enum DECLSPEC_DENUM TD3D11_CLEAR_FLAG : unsigned int { D3D11_CLEAR_DEPTH = 0x1, D3D11_CLEAR_STENCIL };
+
+struct DECLSPEC_DRECORD TD3D11_INPUT_ELEMENT_DESC
+{
+public:
+	char *SemanticName;
+	unsigned SemanticIndex;
+	unsigned Format;
+	unsigned InputSlot;
+	unsigned AlignedByteOffset;
+	TD3D11_INPUT_CLASSIFICATION InputSlotClass;
+	unsigned InstanceDataStepRate;
+};
+
+
+typedef TD3D11_INPUT_ELEMENT_DESC *PD3D11_INPUT_ELEMENT_DESC;
+
+typedef unsigned TD3D11_PRIMITIVE_TOPOLOGY;
+
+typedef unsigned *PD3D11_PRIMITIVE_TOPOLOGY;
+
+typedef unsigned TD3D11_PRIMITIVE;
+
+typedef unsigned *PD3D11_PRIMITIVE;
+
+struct DECLSPEC_DRECORD TD3D11_SO_DECLARATION_ENTRY
+{
+public:
+	unsigned Stream;
+	char *SemanticName;
+	unsigned SemanticIndex;
+	System::Byte StartComponent;
+	System::Byte ComponentCount;
+	System::Byte OutputSlot;
+};
+
+
+typedef TD3D11_SO_DECLARATION_ENTRY *PD3D11_SO_DECLARATION_ENTRY;
+
+struct DECLSPEC_DRECORD TD3D11_VIEWPORT
+{
+public:
+	float TopLeftX;
+	float TopLeftY;
+	float Width;
+	float Height;
+	float MinDepth;
+	float MaxDepth;
+	static System::LongBool __fastcall _op_Equality(const TD3D11_VIEWPORT &a, const TD3D11_VIEWPORT &b);
+	System::LongBool __fastcall operator==(const TD3D11_VIEWPORT& __rhs) { return TD3D11_VIEWPORT::_op_Equality(*this, __rhs); };
+	static System::LongBool __fastcall _op_Inequality(const TD3D11_VIEWPORT &a, const TD3D11_VIEWPORT &b);
+	System::LongBool __fastcall operator!=(const TD3D11_VIEWPORT& __rhs) { return TD3D11_VIEWPORT::_op_Inequality(*this, __rhs); };
+	void __fastcall Init(const float AtopLeftX, const float AtopLeftY, const float AWidth, const float AHeight, const float AminDepth = 0.000000E+00f, const float AmaxDepth = 1.000000E+00f)/* overload */;
+	void __fastcall Init(_di_ID3D11Buffer InBuffer, _di_ID3D11RenderTargetView pRTView, const float AtopLeftX = 0.000000E+00f, const float AminDepth = 0.000000E+00f, const float AmaxDepth = 1.000000E+00f)/* overload */;
+	void __fastcall Init(_di_ID3D11Texture1D pTex1D, _di_ID3D11RenderTargetView pRTView, const float AtopLeftX = 0.000000E+00f, const float AminDepth = 0.000000E+00f, const float AmaxDepth = 1.000000E+00f)/* overload */;
+	void __fastcall Init(_di_ID3D11Texture2D pTex2D, _di_ID3D11RenderTargetView pRTView, const float AtopLeftX = 0.000000E+00f, const float AtopLeftY = 0.000000E+00f, const float AminDepth = 0.000000E+00f, const float AmaxDepth = 1.000000E+00f)/* overload */;
+	void __fastcall Init(_di_ID3D11Texture3D pTex3D, _di_ID3D11RenderTargetView pRTView, const float AtopLeftX = 0.000000E+00f, const float AtopLeftY = 0.000000E+00f, const float AminDepth = 0.000000E+00f, const float AmaxDepth = 1.000000E+00f)/* overload */;
+};
+
+
+typedef TD3D11_VIEWPORT *PD3D11_VIEWPORT;
+
+enum DECLSPEC_DENUM TD3D_SRV_DIMENSION : unsigned int { D3D_SRV_DIMENSION_UNKNOWN, D3D_SRV_DIMENSION_BUFFER, D3D_SRV_DIMENSION_TEXTURE1D, D3D_SRV_DIMENSION_TEXTURE1DARRAY, D3D_SRV_DIMENSION_TEXTURE2D, D3D_SRV_DIMENSION_TEXTURE2DARRAY, D3D_SRV_DIMENSION_TEXTURE2DMS, D3D_SRV_DIMENSION_TEXTURE2DMSARRAY, D3D_SRV_DIMENSION_TEXTURE3D, D3D_SRV_DIMENSION_TEXTURECUBE, D3D_SRV_DIMENSION_TEXTURECUBEARRAY, D3D_SRV_DIMENSION_BUFFEREX, D3D10_SRV_DIMENSION_UNKNOWN = 0, D3D10_SRV_DIMENSION_BUFFER, D3D10_SRV_DIMENSION_TEXTURE1D, D3D10_SRV_DIMENSION_TEXTURE1DARRAY, D3D10_SRV_DIMENSION_TEXTURE2D, D3D10_SRV_DIMENSION_TEXTURE2DARRAY, D3D10_SRV_DIMENSION_TEXTURE2DMS, D3D10_SRV_DIMENSION_TEXTURE2DMSARRAY, D3D10_SRV_DIMENSION_TEXTURE3D, D3D10_SRV_DIMENSION_TEXTURECUBE, 
+	D3D10_1_SRV_DIMENSION_UNKNOWN = 0, D3D10_1_SRV_DIMENSION_BUFFER, D3D10_1_SRV_DIMENSION_TEXTURE1D, D3D10_1_SRV_DIMENSION_TEXTURE1DARRAY, D3D10_1_SRV_DIMENSION_TEXTURE2D, D3D10_1_SRV_DIMENSION_TEXTURE2DARRAY, D3D10_1_SRV_DIMENSION_TEXTURE2DMS, D3D10_1_SRV_DIMENSION_TEXTURE2DMSARRAY, D3D10_1_SRV_DIMENSION_TEXTURE3D, D3D10_1_SRV_DIMENSION_TEXTURECUBE, D3D10_1_SRV_DIMENSION_TEXTURECUBEARRAY, D3D11_SRV_DIMENSION_UNKNOWN = 0, D3D11_SRV_DIMENSION_BUFFER, D3D11_SRV_DIMENSION_TEXTURE1D, D3D11_SRV_DIMENSION_TEXTURE1DARRAY, D3D11_SRV_DIMENSION_TEXTURE2D, D3D11_SRV_DIMENSION_TEXTURE2DARRAY, D3D11_SRV_DIMENSION_TEXTURE2DMS, D3D11_SRV_DIMENSION_TEXTURE2DMSARRAY, D3D11_SRV_DIMENSION_TEXTURE3D, D3D11_SRV_DIMENSION_TEXTURECUBE, D3D11_SRV_DIMENSION_TEXTURECUBEARRAY, 
+	D3D11_SRV_DIMENSION_BUFFEREX };
+
+struct DECLSPEC_DRECORD TD3D_SHADER_MACRO
+{
+public:
+	char *Name;
+	char *Definition;
+};
+
+
+typedef TD3D_SHADER_MACRO *PD3D_SHADER_MACRO;
+
+typedef TD3D_SRV_DIMENSION *PD3D11_SRV_DIMENSION;
+
+typedef System::Types::TRect TD3D11_RECT;
+
+typedef System::Types::TRect *PD3D11_RECT;
+
+struct DECLSPEC_DRECORD TD3D11_BOX
+{
+public:
+	unsigned left;
+	unsigned top;
+	unsigned front;
+	unsigned right;
+	unsigned bottom;
+	unsigned back;
+	static System::LongBool __fastcall _op_Equality(const TD3D11_BOX &a, const TD3D11_BOX &b);
+	System::LongBool __fastcall operator==(const TD3D11_BOX& __rhs) { return TD3D11_BOX::_op_Equality(*this, __rhs); };
+	static System::LongBool __fastcall _op_Inequality(const TD3D11_BOX &a, const TD3D11_BOX &b);
+	System::LongBool __fastcall operator!=(const TD3D11_BOX& __rhs) { return TD3D11_BOX::_op_Inequality(*this, __rhs); };
+	void __fastcall Init(int ALeft, int ATop, int AFront, int ARight, int ABottom, int ABack);
+};
+
+
+typedef TD3D11_BOX *PD3D11_BOX;
+
+__interface  INTERFACE_UUID("{1841E5C8-16B0-489B-BCC8-44CFB0D5DEAE}") ID3D11DeviceChild  : public System::IInterface 
+{
+	virtual void __stdcall GetDevice(/* out */ _di_ID3D11Device &ppDevice) = 0 ;
+	virtual HRESULT __stdcall GetPrivateData(GUID guid, unsigned &pDataSize, /* out */ void * &pData) = 0 ;
+	virtual HRESULT __stdcall SetPrivateData(GUID guid, unsigned DataSize, void * pData) = 0 ;
+	virtual HRESULT __stdcall SetPrivateDataInterface(GUID guid, System::_di_IInterface pData) = 0 ;
+};
+
+typedef _di_ID3D11DeviceChild *PID3D11DeviceChild;
+
+enum DECLSPEC_DENUM TD3D11_COMPARISON_FUNC : unsigned int { D3D11_COMPARISON_NEVER = 1, D3D11_COMPARISON_LESS, D3D11_COMPARISON_EQUAL, D3D11_COMPARISON_LESS_EQUAL, D3D11_COMPARISON_GREATER, D3D11_COMPARISON_NOT_EQUAL, D3D11_COMPARISON_GREATER_EQUAL, D3D11_COMPARISON_ALWAYS };
+
+enum DECLSPEC_DENUM TD3D11_DEPTH_WRITE_MASK : unsigned int { D3D11_DEPTH_WRITE_MASK_ZERO, D3D11_DEPTH_WRITE_MASK_ALL };
+
+enum DECLSPEC_DENUM TD3D11_STENCIL_OP : unsigned int { D3D11_STENCIL_OP_KEEP = 1, D3D11_STENCIL_OP_ZERO, D3D11_STENCIL_OP_REPLACE, D3D11_STENCIL_OP_INCR_SAT, D3D11_STENCIL_OP_DECR_SAT, D3D11_STENCIL_OP_INVERT, D3D11_STENCIL_OP_INCR, D3D11_STENCIL_OP_DECR };
+
+struct DECLSPEC_DRECORD TD3D11_DEPTH_STENCILOP_DESC
+{
+public:
+	TD3D11_STENCIL_OP StencilFailOp;
+	TD3D11_STENCIL_OP StencilDepthFailOp;
+	TD3D11_STENCIL_OP StencilPassOp;
+	TD3D11_COMPARISON_FUNC StencilFunc;
+};
+
+
+typedef TD3D11_DEPTH_STENCILOP_DESC *PD3D11_DEPTH_STENCILOP_DESC;
+
+struct DECLSPEC_DRECORD TD3D11_DEPTH_STENCIL_DESC
+{
+public:
+	System::LongBool DepthEnable;
+	TD3D11_DEPTH_WRITE_MASK DepthWriteMask;
+	TD3D11_COMPARISON_FUNC DepthFunc;
+	System::LongBool StencilEnable;
+	System::Byte StencilReadMask;
+	System::Byte StencilWriteMask;
+	TD3D11_DEPTH_STENCILOP_DESC FrontFace;
+	TD3D11_DEPTH_STENCILOP_DESC BackFace;
+	void __fastcall Init();
+	TD3D11_DEPTH_STENCILOP_DESC __fastcall defaultStencilOp();
+};
+
+
+typedef TD3D11_DEPTH_STENCIL_DESC *PD3D11_DEPTH_STENCIL_DESC;
+
+enum DECLSPEC_DENUM TD3D11_BLEND : unsigned int { D3D11_BLEND_ZERO = 1, D3D11_BLEND_ONE, D3D11_BLEND_SRC_COLOR, D3D11_BLEND_INV_SRC_COLOR, D3D11_BLEND_SRC_ALPHA, D3D11_BLEND_INV_SRC_ALPHA, D3D11_BLEND_DEST_ALPHA, D3D11_BLEND_INV_DEST_ALPHA, D3D11_BLEND_DEST_COLOR, D3D11_BLEND_INV_DEST_COLOR, D3D11_BLEND_SRC_ALPHA_SAT, D3D11_BLEND_BLEND_FACTOR = 14, D3D11_BLEND_INV_BLEND_FACTOR, D3D11_BLEND_SRC1_COLOR, D3D11_BLEND_INV_SRC1_COLOR, D3D11_BLEND_SRC1_ALPHA, D3D11_BLEND_INV_SRC1_ALPHA };
+
+enum DECLSPEC_DENUM TD3D11_BLEND_OP : unsigned int { D3D11_BLEND_OP_ADD = 1, D3D11_BLEND_OP_SUBTRACT, D3D11_BLEND_OP_REV_SUBTRACT, D3D11_BLEND_OP_MIN, D3D11_BLEND_OP_MAX };
+
+enum DECLSPEC_DENUM TD3D11_COLOR_WRITE_ENABLE : unsigned int { D3D11_COLOR_WRITE_ENABLE_RED = 1, D3D11_COLOR_WRITE_ENABLE_GREEN, D3D11_COLOR_WRITE_ENABLE_BLUE = 4, D3D11_COLOR_WRITE_ENABLE_ALPHA = 8, D3D11_COLOR_WRITE_ENABLE_ALL = 15 };
+
+struct DECLSPEC_DRECORD TD3D11_RENDER_TARGET_BLEND_DESC
+{
+public:
+	System::LongBool BlendEnable;
+	TD3D11_BLEND SrcBlend;
+	TD3D11_BLEND DestBlend;
+	TD3D11_BLEND_OP BlendOp;
+	TD3D11_BLEND SrcBlendAlpha;
+	TD3D11_BLEND DestBlendAlpha;
+	TD3D11_BLEND_OP BlendOpAlpha;
+	System::Byte RenderTargetWriteMask;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_BLEND_DESC
+{
+public:
+	System::LongBool AlphaToCoverageEnable;
+	System::LongBool IndependentBlendEnable;
+	System::StaticArray<TD3D11_RENDER_TARGET_BLEND_DESC, 8> RenderTarget;
+	void __fastcall Init();
+	TD3D11_RENDER_TARGET_BLEND_DESC __fastcall defaultRenderTargetBlendDesc();
+};
+
+
+typedef TD3D11_BLEND_DESC *PD3D11_BLEND_DESC;
+
+struct DECLSPEC_DRECORD TD3D11_RASTERIZER_DESC
+{
+public:
+	TD3D11_FILL_MODE FillMode;
+	TD3D11_CULL_MODE CullMode;
+	System::LongBool FrontCounterClockwise;
+	int DepthBias;
+	float DepthBiasClamp;
+	float SlopeScaledDepthBias;
+	System::LongBool DepthClipEnable;
+	System::LongBool ScissorEnable;
+	System::LongBool MultisampleEnable;
+	System::LongBool AntialiasedLineEnable;
+	void __fastcall Init();
+};
+
+
+typedef TD3D11_RASTERIZER_DESC *PD3D11_RASTERIZER_DESC;
+
+__interface  INTERFACE_UUID("{03823EFB-8D8F-4E1C-9AA2-F64BB2CBFDF1}") ID3D11DepthStencilState  : public ID3D11DeviceChild 
+{
+	virtual void __stdcall GetDesc(/* out */ TD3D11_DEPTH_STENCIL_DESC &pDesc) = 0 ;
+};
+
+typedef _di_ID3D11DepthStencilState *PID3D11DepthStencilState;
+
+__interface  INTERFACE_UUID("{75B68FAA-347D-4159-8F45-A0640F01CD9A}") ID3D11BlendState  : public ID3D11DeviceChild 
+{
+	virtual void __stdcall GetDesc(/* out */ TD3D11_BLEND_DESC &pDesc) = 0 ;
+};
+
+typedef _di_ID3D11BlendState *PID3D11BlendState;
+
+__interface  INTERFACE_UUID("{9BB4AB81-AB1A-4D8F-B506-FC04200B6EE7}") ID3D11RasterizerState  : public ID3D11DeviceChild 
+{
+	virtual void __stdcall GetDesc(/* out */ TD3D11_RASTERIZER_DESC &pDesc) = 0 ;
+};
+
+typedef _di_ID3D11RasterizerState *PID3D11RasterizerState;
+
+struct DECLSPEC_DRECORD TD3D11_SUBRESOURCE_DATA
+{
+public:
+	void *pSysMem;
+	unsigned SysMemPitch;
+	unsigned SysMemSlicePitch;
+};
+
+
+typedef TD3D11_SUBRESOURCE_DATA *PD3D11_SUBRESOURCE_DATA;
+
+struct DECLSPEC_DRECORD TD3D11_MAPPED_SUBRESOURCE
+{
+public:
+	void *pData;
+	unsigned RowPitch;
+	unsigned DepthPitch;
+};
+
+
+typedef TD3D11_MAPPED_SUBRESOURCE *PD3D11_MAPPED_SUBRESOURCE;
+
+__interface  INTERFACE_UUID("{DC8E63F3-D12B-4952-B47B-5E45026A862D}") ID3D11Resource  : public ID3D11DeviceChild 
+{
+	virtual void __stdcall GetType(/* out */ TD3D11_RESOURCE_DIMENSION &pResourceDimension) = 0 ;
+	virtual void __stdcall SetEvictionPriority(unsigned EvictionPriority) = 0 ;
+	virtual unsigned __stdcall GetEvictionPriority() = 0 ;
+};
+
+typedef _di_ID3D11Resource *PID3D11Resource;
+
+struct DECLSPEC_DRECORD TD3D11_BUFFER_DESC
+{
+public:
+	unsigned ByteWidth;
+	TD3D11_USAGE Usage;
+	unsigned BindFlags;
+	unsigned CPUAccessFlags;
+	unsigned MiscFlags;
+	unsigned StructureByteStride;
+	void __fastcall Init(unsigned AByteWidth, unsigned ABindFlags, TD3D11_USAGE AUsage = (TD3D11_USAGE)(0x0), unsigned ACPUAccessFlags = (unsigned)(0x0), unsigned AMiscFlags = (unsigned)(0x0), unsigned AStructureByteStride = (unsigned)(0x0));
+};
+
+
+typedef TD3D11_BUFFER_DESC *PD3D11_BUFFER_DESC;
+
+__interface  INTERFACE_UUID("{48570B85-D1EE-4FCD-A250-EB350722B037}") ID3D11Buffer  : public ID3D11Resource 
+{
+	virtual void __stdcall GetDesc(/* out */ TD3D11_BUFFER_DESC &pDesc) = 0 ;
+};
+
+typedef _di_ID3D11Buffer *PID3D11Buffer;
+
+struct DECLSPEC_DRECORD TD3D11_TEXTURE1D_DESC
+{
+public:
+	unsigned Width;
+	unsigned MipLevels;
+	unsigned ArraySize;
+	unsigned Format;
+	TD3D11_USAGE Usage;
+	unsigned BindFlags;
+	unsigned CPUAccessFlags;
+	unsigned MiscFlags;
+	void __fastcall Init(unsigned AFormat, unsigned AWidth, unsigned AArraySize = (unsigned)(0x1), unsigned AMipLevels = (unsigned)(0x0), unsigned ABindFlags = (unsigned)(0x8), TD3D11_USAGE AUsage = (TD3D11_USAGE)(0x0), unsigned ACPUAccessFlags = (unsigned)(0x0), unsigned AMiscFlags = (unsigned)(0x0));
+};
+
+
+typedef TD3D11_TEXTURE1D_DESC *PD3D11_TEXTURE1D_DESC;
+
+__interface  INTERFACE_UUID("{F8FB5C27-C6B3-4F75-A4C8-439AF2EF564C}") ID3D11Texture1D  : public ID3D11Resource 
+{
+	virtual void __stdcall GetDesc(/* out */ TD3D11_TEXTURE1D_DESC &pDesc) = 0 ;
+};
+
+struct DECLSPEC_DRECORD TD3D11_TEXTURE2D_DESC
+{
+public:
+	unsigned Width;
+	unsigned Height;
+	unsigned MipLevels;
+	unsigned ArraySize;
+	unsigned Format;
+	TDXGI_SAMPLE_DESC SampleDesc;
+	TD3D11_USAGE Usage;
+	unsigned BindFlags;
+	unsigned CPUAccessFlags;
+	unsigned MiscFlags;
+	void __fastcall Init(unsigned AFormat, unsigned AWidth, unsigned AHeight, unsigned AArraySize = (unsigned)(0x1), unsigned AMipLevels = (unsigned)(0x0), unsigned ABindFlags = (unsigned)(0x8), TD3D11_USAGE AUsage = (TD3D11_USAGE)(0x0), unsigned ACPUAccessFlags = (unsigned)(0x0), unsigned ASampleCount = (unsigned)(0x1), unsigned ASampleQuality = (unsigned)(0x0), unsigned AMiscFlags = (unsigned)(0x0));
+};
+
+
+typedef TD3D11_TEXTURE2D_DESC *PD3D11_TEXTURE2D_DESC;
+
+__interface  INTERFACE_UUID("{6F15AAF2-D208-4E89-9AB4-489535D34F9C}") ID3D11Texture2D  : public ID3D11Resource 
+{
+	virtual void __stdcall GetDesc(/* out */ TD3D11_TEXTURE2D_DESC &pDesc) = 0 ;
+};
+
+struct DECLSPEC_DRECORD TD3D11_TEXTURE3D_DESC
+{
+public:
+	unsigned Width;
+	unsigned Height;
+	unsigned Depth;
+	unsigned MipLevels;
+	unsigned Format;
+	TD3D11_USAGE Usage;
+	unsigned BindFlags;
+	unsigned CPUAccessFlags;
+	unsigned MiscFlags;
+	void __fastcall Init(unsigned AFormat, unsigned AWidth, unsigned AHeight, unsigned ADepth, unsigned AMipLevels = (unsigned)(0x0), unsigned ABindFlags = (unsigned)(0x8), TD3D11_USAGE AUsage = (TD3D11_USAGE)(0x0), unsigned ACPUAccessFlags = (unsigned)(0x0), unsigned AMiscFlags = (unsigned)(0x0));
+};
+
+
+typedef TD3D11_TEXTURE3D_DESC *PD3D11_TEXTURE3D_DESC;
+
+__interface  INTERFACE_UUID("{037E866E-F56D-4357-A8AF-9DABBE6E250E}") ID3D11Texture3D  : public ID3D11Resource 
+{
+	virtual void __stdcall GetDesc(/* out */ TD3D11_TEXTURE3D_DESC &pDesc) = 0 ;
+};
+
+enum DECLSPEC_DENUM TD3D11_TEXTURECUBE_FACE : unsigned int { D3D11_TEXTURECUBE_FACE_POSITIVE_X, D3D11_TEXTURECUBE_FACE_NEGATIVE_X, D3D11_TEXTURECUBE_FACE_POSITIVE_Y, D3D11_TEXTURECUBE_FACE_NEGATIVE_Y, D3D11_TEXTURECUBE_FACE_POSITIVE_Z, D3D11_TEXTURECUBE_FACE_NEGATIVE_Z };
+
+__interface  INTERFACE_UUID("{839D1216-BB2E-412B-B7F4-A9DBEBE08ED1}") ID3D11View  : public ID3D11DeviceChild 
+{
+	virtual void __stdcall GetResource(/* out */ _di_ID3D11Resource &ppResource) = 0 ;
+};
+
+struct DECLSPEC_DRECORD TD3D11_BUFFER_SRV
+{
+	
+public:
+	union
+	{
+		struct 
+		{
+			unsigned ElementOffset;
+			unsigned ElementWidth;
+		};
+		struct 
+		{
+			unsigned FirstElement;
+			unsigned NumElements;
+		};
+		
+	};
+};
+
+
+typedef TD3D11_BUFFER_SRV *PD3D11_BUFFER_SRV;
+
+enum DECLSPEC_DENUM TD3D11_BUFFEREX_SRV_FLAG : unsigned int { D3D11_BUFFEREX_SRV_FLAG_RAW = 0x1 };
+
+struct DECLSPEC_DRECORD TD3D11_BUFFEREX_SRV
+{
+public:
+	unsigned FirstElement;
+	unsigned NumElements;
+	unsigned Flags;
+};
+
+
+typedef TD3D11_BUFFEREX_SRV *PD3D11_BUFFEREX_SRV;
+
+struct DECLSPEC_DRECORD TD3D11_TEX1D_SRV
+{
+public:
+	unsigned MostDetailedMip;
+	unsigned MipLevels;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_TEX1D_ARRAY_SRV
+{
+public:
+	unsigned MostDetailedMip;
+	unsigned MipLevels;
+	unsigned FirstArraySlice;
+	unsigned ArraySize;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_TEX2D_SRV
+{
+public:
+	unsigned MostDetailedMip;
+	unsigned MipLevels;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_TEX2D_ARRAY_SRV
+{
+public:
+	unsigned MostDetailedMip;
+	unsigned MipLevels;
+	unsigned FirstArraySlice;
+	unsigned ArraySize;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_TEX3D_SRV
+{
+public:
+	unsigned MostDetailedMip;
+	unsigned MipLevels;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_TEXCUBE_SRV
+{
+public:
+	unsigned MostDetailedMip;
+	unsigned MipLevels;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_TEXCUBE_ARRAY_SRV
+{
+public:
+	unsigned MostDetailedMip;
+	unsigned MipLevels;
+	unsigned First2DArrayFace;
+	unsigned NumCubes;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_TEX2DMS_SRV
+{
+public:
+	unsigned UnusedField_NothingToDefine;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_TEX2DMS_ARRAY_SRV
+{
+public:
+	unsigned FirstArraySlice;
+	unsigned ArraySize;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_SHADER_RESOURCE_VIEW_DESC
+{
+public:
+	unsigned Format;
+	TD3D_SRV_DIMENSION ViewDimension;
+	void __fastcall Init(TD3D_SRV_DIMENSION AViewDimension, unsigned AFormat = (unsigned)(0x0), unsigned AMostDetailedMip = (unsigned)(0x0), int AMipLevels = 0xffffffff, unsigned AFirstArraySlice = (unsigned)(0x0), int AArraySize = 0xffffffff, unsigned AFlags = (unsigned)(0x0))/* overload */;
+	void __fastcall Init(_di_ID3D11Buffer ABuffer, unsigned Aformat, unsigned AfirstElement, unsigned AnumElements, unsigned Aflags = (unsigned)(0x0))/* overload */;
+	void __fastcall Init(_di_ID3D11Texture1D pTex1D, TD3D_SRV_DIMENSION AViewDimension, unsigned AFormat = (unsigned)(0x0), unsigned AmostDetailedMip = (unsigned)(0x0), int AmipLevels = 0xffffffff, unsigned AfirstArraySlice = (unsigned)(0x0), int AarraySize = 0xffffffff)/* overload */;
+	void __fastcall Init(_di_ID3D11Texture2D pTex2D, TD3D_SRV_DIMENSION AViewDimension, unsigned AFormat = (unsigned)(0x0), unsigned AMostDetailedMip = (unsigned)(0x0), int AMipLevels = 0xffffffff, unsigned AFirstArraySlice = (unsigned)(0x0), int AArraySize = 0xffffffff)/* overload */;
+	void __fastcall Init(_di_ID3D11Texture3D pTex3D, unsigned AFormat = (unsigned)(0x0), unsigned AMostDetailedMip = (unsigned)(0x0), int AMipLevels = 0xffffffff)/* overload */;
+	
+public:
+	union
+	{
+		struct 
+		{
+			TD3D11_BUFFEREX_SRV BufferEx;
+		};
+		struct 
+		{
+			TD3D11_TEXCUBE_ARRAY_SRV TextureCubeArray;
+		};
+		struct 
+		{
+			TD3D11_TEXCUBE_SRV TextureCube;
+		};
+		struct 
+		{
+			TD3D11_TEX3D_SRV Texture3D;
+		};
+		struct 
+		{
+			TD3D11_TEX2DMS_ARRAY_SRV Texture2DMSArray;
+		};
+		struct 
+		{
+			TD3D11_TEX2DMS_SRV Texture2DMS;
+		};
+		struct 
+		{
+			TD3D11_TEX2D_ARRAY_SRV Texture2DArray;
+		};
+		struct 
+		{
+			TD3D11_TEX2D_SRV Texture2D;
+		};
+		struct 
+		{
+			TD3D11_TEX1D_ARRAY_SRV Texture1DArray;
+		};
+		struct 
+		{
+			TD3D11_TEX1D_SRV Texture1D;
+		};
+		struct 
+		{
+			TD3D11_BUFFER_SRV Buffer;
+		};
+		
+	};
+};
+
+
+typedef TD3D11_SHADER_RESOURCE_VIEW_DESC *PD3D11_SHADER_RESOURCE_VIEW_DESC;
+
+__interface  INTERFACE_UUID("{B0E06FE0-8192-4E1A-B1CA-36D7414710B2}") ID3D11ShaderResourceView  : public ID3D11View 
+{
+	virtual void __stdcall GetDesc(/* out */ TD3D11_SHADER_RESOURCE_VIEW_DESC &pDesc) = 0 ;
+};
+
+typedef _di_ID3D11ShaderResourceView *PID3D11ShaderResourceView;
+
+struct DECLSPEC_DRECORD TD3D11_BUFFER_RTV
+{
+	
+public:
+	union
+	{
+		struct 
+		{
+			unsigned ElementOffset;
+			unsigned ElementWidth;
+		};
+		struct 
+		{
+			unsigned FirstElement;
+			unsigned NumElements;
+		};
+		
+	};
+};
+
+
+typedef TD3D11_BUFFER_RTV *PD3D11_BUFFER_RTV;
+
+struct DECLSPEC_DRECORD TD3D11_TEX1D_RTV
+{
+public:
+	unsigned MipSlice;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_TEX1D_ARRAY_RTV
+{
+public:
+	unsigned MipSlice;
+	unsigned FirstArraySlice;
+	unsigned ArraySize;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_TEX2D_RTV
+{
+public:
+	unsigned MipSlice;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_TEX2DMS_RTV
+{
+public:
+	unsigned UnusedField_NothingToDefine;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_TEX2D_ARRAY_RTV
+{
+public:
+	unsigned MipSlice;
+	unsigned FirstArraySlice;
+	unsigned ArraySize;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_TEX2DMS_ARRAY_RTV
+{
+public:
+	unsigned FirstArraySlice;
+	unsigned ArraySize;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_TEX3D_RTV
+{
+public:
+	unsigned MipSlice;
+	unsigned FirstWSlice;
+	unsigned WSize;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_RENDER_TARGET_VIEW_DESC
+{
+public:
+	unsigned Format;
+	TD3D11_RTV_DIMENSION ViewDimension;
+	void __fastcall Init(TD3D11_RTV_DIMENSION AViewDimension, unsigned AFormat = (unsigned)(0x0), unsigned mipSlice = (unsigned)(0x0), unsigned firstArraySlice = (unsigned)(0x0), int arraySize = 0xffffffff)/* overload */;
+	void __fastcall Init(_di_ID3D11Buffer pBuffer, unsigned AFormat, unsigned FirstElement, unsigned numElements)/* overload */;
+	void __fastcall Init(_di_ID3D11Texture1D pTex1D, TD3D11_RTV_DIMENSION AViewDimension, unsigned AFormat = (unsigned)(0x0), unsigned mipSlice = (unsigned)(0x0), unsigned firstArraySlice = (unsigned)(0x0), int arraySize = 0xffffffff)/* overload */;
+	void __fastcall Init(_di_ID3D11Texture2D pTex2D, TD3D11_RTV_DIMENSION AViewDimension, unsigned AFormat = (unsigned)(0x0), unsigned mipSlice = (unsigned)(0x0), unsigned firstArraySlice = (unsigned)(0x0), int arraySize = 0xffffffff)/* overload */;
+	void __fastcall Init(_di_ID3D11Texture3D pTex3D, unsigned AFormat = (unsigned)(0x0), unsigned mipSlice = (unsigned)(0x0), unsigned firstWSlice = (unsigned)(0x0), int wSize = 0xffffffff)/* overload */;
+	
+public:
+	union
+	{
+		struct 
+		{
+			TD3D11_TEX3D_RTV Texture3D;
+		};
+		struct 
+		{
+			TD3D11_TEX2DMS_ARRAY_RTV Texture2DMSArray;
+		};
+		struct 
+		{
+			TD3D11_TEX2DMS_RTV Texture2DMS;
+		};
+		struct 
+		{
+			TD3D11_TEX2D_ARRAY_RTV Texture2DArray;
+		};
+		struct 
+		{
+			TD3D11_TEX2D_RTV Texture2D;
+		};
+		struct 
+		{
+			TD3D11_TEX1D_ARRAY_RTV Texture1DArray;
+		};
+		struct 
+		{
+			TD3D11_TEX1D_RTV Texture1D;
+		};
+		struct 
+		{
+			TD3D11_BUFFER_RTV Buffer;
+		};
+		
+	};
+};
+
+
+typedef TD3D11_RENDER_TARGET_VIEW_DESC *PD3D11_RENDER_TARGET_VIEW_DESC;
+
+__interface  INTERFACE_UUID("{DFDBA067-0B8D-4865-875B-D7B4516CC164}") ID3D11RenderTargetView  : public ID3D11View 
+{
+	virtual void __stdcall GetDesc(/* out */ TD3D11_RENDER_TARGET_VIEW_DESC &pDesc) = 0 ;
+};
+
+typedef _di_ID3D11RenderTargetView *PID3D11RenderTargetView;
+
+struct DECLSPEC_DRECORD TD3D11_TEX1D_DSV
+{
+public:
+	unsigned MipSlice;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_TEX1D_ARRAY_DSV
+{
+public:
+	unsigned MipSlice;
+	unsigned FirstArraySlice;
+	unsigned ArraySize;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_TEX2D_DSV
+{
+public:
+	unsigned MipSlice;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_TEX2D_ARRAY_DSV
+{
+public:
+	unsigned MipSlice;
+	unsigned FirstArraySlice;
+	unsigned ArraySize;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_TEX2DMS_DSV
+{
+public:
+	unsigned UnusedField_NothingToDefine;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_TEX2DMS_ARRAY_DSV
+{
+public:
+	unsigned FirstArraySlice;
+	unsigned ArraySize;
+};
+
+
+enum DECLSPEC_DENUM TD3D11_DSV_FLAG : unsigned int { D3D11_DSV_READ_ONLY_DEPTH = 0x1, D3D11_DSV_READ_ONLY_STENCIL };
+
+struct DECLSPEC_DRECORD TD3D11_DEPTH_STENCIL_VIEW_DESC
+{
+public:
+	unsigned Format;
+	TD3D11_DSV_DIMENSION ViewDimension;
+	unsigned Flags;
+	void __fastcall Init(TD3D11_DSV_DIMENSION AViewDimension, unsigned AFormat = (unsigned)(0x0), unsigned mipSlice = (unsigned)(0x0), unsigned firstArraySlice = (unsigned)(0x0), int ArraySize = 0xffffffff, unsigned AFlags = (unsigned)(0x0))/* overload */;
+	void __fastcall Init(_di_ID3D11Texture1D pTex1D, TD3D11_DSV_DIMENSION AViewDimension, unsigned AFormat = (unsigned)(0x0), unsigned mipSlice = (unsigned)(0x0), unsigned firstArraySlice = (unsigned)(0x0), int arraySize = 0xffffffff, unsigned AFlags = (unsigned)(0x0))/* overload */;
+	void __fastcall Init(_di_ID3D11Texture2D pTex2D, TD3D11_DSV_DIMENSION AViewDimension, unsigned AFormat = (unsigned)(0x0), unsigned mipSlice = (unsigned)(0x0), unsigned firstArraySlice = (unsigned)(0x0), int arraySize = 0xffffffff, unsigned AFlags = (unsigned)(0x0))/* overload */;
+	
+public:
+	union
+	{
+		struct 
+		{
+			TD3D11_TEX2DMS_ARRAY_DSV Texture2DMSArray;
+		};
+		struct 
+		{
+			TD3D11_TEX2DMS_DSV Texture2DMS;
+		};
+		struct 
+		{
+			TD3D11_TEX2D_ARRAY_DSV Texture2DArray;
+		};
+		struct 
+		{
+			TD3D11_TEX2D_DSV Texture2D;
+		};
+		struct 
+		{
+			TD3D11_TEX1D_ARRAY_DSV Texture1DArray;
+		};
+		struct 
+		{
+			TD3D11_TEX1D_DSV Texture1D;
+		};
+		
+	};
+};
+
+
+typedef TD3D11_DEPTH_STENCIL_VIEW_DESC *PD3D11_DEPTH_STENCIL_VIEW_DESC;
+
+__interface  INTERFACE_UUID("{9FDAC92A-1876-48C3-AFAD-25B94F84A9B6}") ID3D11DepthStencilView  : public ID3D11View 
+{
+	virtual void __stdcall GetDesc(/* out */ TD3D11_DEPTH_STENCIL_VIEW_DESC &pDesc) = 0 ;
+};
+
+typedef _di_ID3D11DepthStencilView *PID3D11DepthStencilView;
+
+enum DECLSPEC_DENUM TD3D11_BUFFER_UAV_FLAG : unsigned int { D3D11_BUFFER_UAV_FLAG_RAW = 0x1, D3D11_BUFFER_UAV_FLAG_APPEND, D3D11_BUFFER_UAV_FLAG_COUNTER = 0x4 };
+
+struct DECLSPEC_DRECORD TD3D11_BUFFER_UAV
+{
+public:
+	unsigned FirstElement;
+	unsigned NumElements;
+	unsigned Flags;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_TEX1D_UAV
+{
+public:
+	unsigned MipSlice;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_TEX1D_ARRAY_UAV
+{
+public:
+	unsigned MipSlice;
+	unsigned FirstArraySlice;
+	unsigned ArraySize;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_TEX2D_UAV
+{
+public:
+	unsigned MipSlice;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_TEX2D_ARRAY_UAV
+{
+public:
+	unsigned MipSlice;
+	unsigned FirstArraySlice;
+	unsigned ArraySize;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_TEX3D_UAV
+{
+public:
+	unsigned MipSlice;
+	unsigned FirstWSlice;
+	unsigned WSize;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_UNORDERED_ACCESS_VIEW_DESC
+{
+public:
+	unsigned Format;
+	TD3D11_UAV_DIMENSION ViewDimension;
+	void __fastcall Init(TD3D11_UAV_DIMENSION AviewDimension, unsigned Aformat = (unsigned)(0x0), unsigned mipSlice = (unsigned)(0x0), unsigned firstArraySlice = (unsigned)(0x0), int arraySize = 0xffffffff, unsigned flags = (unsigned)(0x0))/* overload */;
+	void __fastcall Init(_di_ID3D11Buffer ABuffer, unsigned AFormat, unsigned firstElement, unsigned numElements, unsigned flags = (unsigned)(0x0))/* overload */;
+	void __fastcall Init(_di_ID3D11Texture1D pTex1D, TD3D11_UAV_DIMENSION AViewDimension, unsigned AFormat = (unsigned)(0x0), unsigned mipSlice = (unsigned)(0x0), unsigned firstArraySlice = (unsigned)(0x0), int arraySize = 0xffffffff)/* overload */;
+	void __fastcall Init(_di_ID3D11Texture2D pTex2D, TD3D11_UAV_DIMENSION AViewDimension, unsigned Aformat = (unsigned)(0x0), unsigned mipSlice = (unsigned)(0x0), unsigned firstArraySlice = (unsigned)(0x0), int arraySize = 0xffffffff)/* overload */;
+	void __fastcall Init(_di_ID3D11Texture3D pTex3D, unsigned AFormat = (unsigned)(0x0), unsigned mipSlice = (unsigned)(0x0), unsigned firstWSlice = (unsigned)(0x0), int wSize = 0xffffffff)/* overload */;
+	
+public:
+	union
+	{
+		struct 
+		{
+			TD3D11_TEX3D_UAV Texture3D;
+		};
+		struct 
+		{
+			TD3D11_TEX2D_ARRAY_UAV Texture2DArray;
+		};
+		struct 
+		{
+			TD3D11_TEX2D_UAV Texture2D;
+		};
+		struct 
+		{
+			TD3D11_TEX1D_ARRAY_UAV Texture1DArray;
+		};
+		struct 
+		{
+			TD3D11_TEX1D_UAV Texture1D;
+		};
+		struct 
+		{
+			TD3D11_BUFFER_UAV Buffer;
+		};
+		
+	};
+};
+
+
+typedef TD3D11_UNORDERED_ACCESS_VIEW_DESC *PD3D11_UNORDERED_ACCESS_VIEW_DESC;
+
+__interface  INTERFACE_UUID("{28ACF509-7F5C-48F6-8611-F316010A6380}") ID3D11UnorderedAccessView  : public ID3D11View 
+{
+	virtual void __stdcall GetDesc(/* out */ TD3D11_UNORDERED_ACCESS_VIEW_DESC &pDesc) = 0 ;
+};
+
+typedef _di_ID3D11UnorderedAccessView *PID3D11UnorderedAccessView;
+
+__interface  INTERFACE_UUID("{3B301D64-D678-4289-8897-22F8928B72F3}") ID3D11VertexShader  : public ID3D11DeviceChild 
+{
+	
+};
+
+typedef _di_ID3D11VertexShader *pID3D11VertexShader;
+
+__interface  INTERFACE_UUID("{8E5C6061-628A-4C8E-8264-BBE45CB3D5DD}") ID3D11HullShader  : public ID3D11DeviceChild 
+{
+	
+};
+
+typedef _di_ID3D11HullShader *PID3D11HullShader;
+
+__interface  INTERFACE_UUID("{F582C508-0F36-490C-9977-31EECE268CFA}") ID3D11DomainShader  : public ID3D11DeviceChild 
+{
+	
+};
+
+typedef _di_ID3D11DomainShader *PID3D11DomainShader;
+
+__interface  INTERFACE_UUID("{38325B96-EFFB-4022-BA02-2E795B70275C}") ID3D11GeometryShader  : public ID3D11DeviceChild 
+{
+	
+};
+
+typedef _di_ID3D11GeometryShader *PID3D11GeometryShader;
+
+__interface  INTERFACE_UUID("{EA82E40D-51DC-4F33-93D4-DB7C9125AE8C}") ID3D11PixelShader  : public ID3D11DeviceChild 
+{
+	
+};
+
+typedef _di_ID3D11PixelShader *PID3D11PixelShader;
+
+__interface  INTERFACE_UUID("{4F5B196E-C2BD-495E-BD01-1FDED38E4969}") ID3D11ComputeShader  : public ID3D11DeviceChild 
+{
+	
+};
+
+typedef _di_ID3D11ComputeShader *PID3D11ComputeShader;
+
+__interface  INTERFACE_UUID("{E4819DDC-4CF0-4025-BD26-5DE82A3E07B7}") ID3D11InputLayout  : public ID3D11DeviceChild 
+{
+	
+};
+
+typedef _di_ID3D11InputLayout *PID3D11InputLayout;
+
+enum DECLSPEC_DENUM TD3D11_FILTER : unsigned int { D3D11_FILTER_MIN_MAG_MIP_POINT, D3D11_FILTER_MIN_MAG_POINT_MIP_LINEAR, D3D11_FILTER_MIN_POINT_MAG_LINEAR_MIP_POINT = 4, D3D11_FILTER_MIN_POINT_MAG_MIP_LINEAR, D3D11_FILTER_MIN_LINEAR_MAG_MIP_POINT = 16, D3D11_FILTER_MIN_LINEAR_MAG_POINT_MIP_LINEAR, D3D11_FILTER_MIN_MAG_LINEAR_MIP_POINT = 20, D3D11_FILTER_MIN_MAG_MIP_LINEAR, D3D11_FILTER_ANISOTROPIC = 85, D3D11_FILTER_COMPARISON_MIN_MAG_MIP_POINT = 128, D3D11_FILTER_COMPARISON_MIN_MAG_POINT_MIP_LINEAR, D3D11_FILTER_COMPARISON_MIN_POINT_MAG_LINEAR_MIP_POINT = 132, D3D11_FILTER_COMPARISON_MIN_POINT_MAG_MIP_LINEAR, D3D11_FILTER_COMPARISON_MIN_LINEAR_MAG_MIP_POINT = 144, D3D11_FILTER_COMPARISON_MIN_LINEAR_MAG_POINT_MIP_LINEAR, 
+	D3D11_FILTER_COMPARISON_MIN_MAG_LINEAR_MIP_POINT = 148, D3D11_FILTER_COMPARISON_MIN_MAG_MIP_LINEAR, D3D11_FILTER_COMPARISON_ANISOTROPIC = 213, D3D11_FILTER_MINIMUM_MIN_MAG_MIP_POINT = 256, D3D11_FILTER_MINIMUM_MIN_MAG_POINT_MIP_LINEAR, D3D11_FILTER_MINIMUM_MIN_POINT_MAG_LINEAR_MIP_POINT = 260, D3D11_FILTER_MINIMUM_MIN_POINT_MAG_MIP_LINEAR, D3D11_FILTER_MINIMUM_MIN_LINEAR_MAG_MIP_POINT = 272, D3D11_FILTER_MINIMUM_MIN_LINEAR_MAG_POINT_MIP_LINEAR, D3D11_FILTER_MINIMUM_MIN_MAG_LINEAR_MIP_POINT = 276, D3D11_FILTER_MINIMUM_MIN_MAG_MIP_LINEAR, D3D11_FILTER_MINIMUM_ANISOTROPIC = 341, D3D11_FILTER_MAXIMUM_MIN_MAG_MIP_POINT = 384, D3D11_FILTER_MAXIMUM_MIN_MAG_POINT_MIP_LINEAR, D3D11_FILTER_MAXIMUM_MIN_POINT_MAG_LINEAR_MIP_POINT = 388, 
+	D3D11_FILTER_MAXIMUM_MIN_POINT_MAG_MIP_LINEAR, D3D11_FILTER_MAXIMUM_MIN_LINEAR_MAG_MIP_POINT = 400, D3D11_FILTER_MAXIMUM_MIN_LINEAR_MAG_POINT_MIP_LINEAR, D3D11_FILTER_MAXIMUM_MIN_MAG_LINEAR_MIP_POINT = 404, D3D11_FILTER_MAXIMUM_MIN_MAG_MIP_LINEAR, D3D11_FILTER_MAXIMUM_ANISOTROPIC = 469 };
+
+enum DECLSPEC_DENUM TD3D11_FILTER_TYPE : unsigned int { D3D11_FILTER_TYPE_POINT, D3D11_FILTER_TYPE_LINEAR };
+
+enum DECLSPEC_DENUM TD3D11_FILTER_REDUCTION_TYPE : unsigned int { D3D11_FILTER_REDUCTION_TYPE_STANDARD, D3D11_FILTER_REDUCTION_TYPE_COMPARISON, D3D11_FILTER_REDUCTION_TYPE_MINIMUM, D3D11_FILTER_REDUCTION_TYPE_MAXIMUM };
+
+enum DECLSPEC_DENUM TD3D11_TEXTURE_ADDRESS_MODE : unsigned int { D3D11_TEXTURE_ADDRESS_WRAP = 1, D3D11_TEXTURE_ADDRESS_MIRROR, D3D11_TEXTURE_ADDRESS_CLAMP, D3D11_TEXTURE_ADDRESS_BORDER, D3D11_TEXTURE_ADDRESS_MIRROR_ONCE };
+
+struct DECLSPEC_DRECORD TD3D11_SAMPLER_DESC
+{
+public:
+	TD3D11_FILTER Filter;
+	TD3D11_TEXTURE_ADDRESS_MODE AddressU;
+	TD3D11_TEXTURE_ADDRESS_MODE AddressV;
+	TD3D11_TEXTURE_ADDRESS_MODE AddressW;
+	float MipLODBias;
+	unsigned MaxAnisotropy;
+	TD3D11_COMPARISON_FUNC ComparisonFunc;
+	System::StaticArray<float, 4> BorderColor;
+	float MinLOD;
+	float MaxLOD;
+	void __fastcall Init()/* overload */;
+	void __fastcall Init(TD3D11_FILTER AFilter, TD3D11_TEXTURE_ADDRESS_MODE AAddressU, TD3D11_TEXTURE_ADDRESS_MODE AAddressV, TD3D11_TEXTURE_ADDRESS_MODE AAddressW, float AMipLODBias, unsigned AMaxAnisotropy, TD3D11_COMPARISON_FUNC AComparisonFunc, const TFloatArray4 &ABorderColor, float AMinLOD, float AMaxLOD)/* overload */;
+};
+
+
+typedef TD3D11_SAMPLER_DESC *PD3D11_SAMPLER_DESC;
+
+__interface  INTERFACE_UUID("{DA6FEA51-564C-4487-9810-F0D0F9B4E3A5}") ID3D11SamplerState  : public ID3D11DeviceChild 
+{
+	virtual void __stdcall GetDesc(/* out */ TD3D11_SAMPLER_DESC &pDesc) = 0 ;
+};
+
+typedef _di_ID3D11SamplerState *PID3D11SamplerState;
+
+enum DECLSPEC_DENUM TD3D11_FORMAT_SUPPORT : unsigned int { D3D11_FORMAT_SUPPORT_BUFFER = 0x1, D3D11_FORMAT_SUPPORT_IA_VERTEX_BUFFER, D3D11_FORMAT_SUPPORT_IA_INDEX_BUFFER = 0x4, D3D11_FORMAT_SUPPORT_SO_BUFFER = 0x8, D3D11_FORMAT_SUPPORT_TEXTURE1D = 0x10, D3D11_FORMAT_SUPPORT_TEXTURE2D = 0x20, D3D11_FORMAT_SUPPORT_TEXTURE3D = 0x40, D3D11_FORMAT_SUPPORT_TEXTURECUBE = 0x80, D3D11_FORMAT_SUPPORT_SHADER_LOAD = 0x100, D3D11_FORMAT_SUPPORT_SHADER_SAMPLE = 0x200, D3D11_FORMAT_SUPPORT_SHADER_SAMPLE_COMPARISON = 0x400, D3D11_FORMAT_SUPPORT_SHADER_SAMPLE_MONO_TEXT = 0x800, D3D11_FORMAT_SUPPORT_MIP = 0x1000, D3D11_FORMAT_SUPPORT_MIP_AUTOGEN = 0x2000, D3D11_FORMAT_SUPPORT_RENDER_TARGET = 0x4000, D3D11_FORMAT_SUPPORT_BLENDABLE = 0x8000, D3D11_FORMAT_SUPPORT_DEPTH_STENCIL = 0x10000, 
+	D3D11_FORMAT_SUPPORT_CPU_LOCKABLE = 0x20000, D3D11_FORMAT_SUPPORT_MULTISAMPLE_RESOLVE = 0x40000, D3D11_FORMAT_SUPPORT_DISPLAY = 0x80000, D3D11_FORMAT_SUPPORT_CAST_WITHIN_BIT_LAYOUT = 0x100000, D3D11_FORMAT_SUPPORT_MULTISAMPLE_RENDERTARGET = 0x200000, D3D11_FORMAT_SUPPORT_MULTISAMPLE_LOAD = 0x400000, D3D11_FORMAT_SUPPORT_SHADER_GATHER = 0x800000, D3D11_FORMAT_SUPPORT_BACK_BUFFER_CAST = 0x1000000, D3D11_FORMAT_SUPPORT_TYPED_UNORDERED_ACCESS_VIEW = 0x2000000, D3D11_FORMAT_SUPPORT_SHADER_GATHER_COMPARISON = 0x4000000, D3D11_FORMAT_SUPPORT_DECODER_OUTPUT = 0x8000000, D3D11_FORMAT_SUPPORT_VIDEO_PROCESSOR_OUTPUT = 0x10000000, D3D11_FORMAT_SUPPORT_VIDEO_PROCESSOR_INPUT = 0x20000000, D3D11_FORMAT_SUPPORT_VIDEO_ENCODER = 0x40000000 };
+
+enum DECLSPEC_DENUM TD3D11_FORMAT_SUPPORT2 : unsigned int { D3D11_FORMAT_SUPPORT2_UAV_ATOMIC_ADD = 0x1, D3D11_FORMAT_SUPPORT2_UAV_ATOMIC_BITWISE_OPS, D3D11_FORMAT_SUPPORT2_UAV_ATOMIC_COMPARE_STORE_OR_COMPARE_EXCHANGE = 0x4, D3D11_FORMAT_SUPPORT2_UAV_ATOMIC_EXCHANGE = 0x8, D3D11_FORMAT_SUPPORT2_UAV_ATOMIC_SIGNED_MIN_OR_MAX = 0x10, D3D11_FORMAT_SUPPORT2_UAV_ATOMIC_UNSIGNED_MIN_OR_MAX = 0x20, D3D11_FORMAT_SUPPORT2_UAV_TYPED_LOAD = 0x40, D3D11_FORMAT_SUPPORT2_UAV_TYPED_STORE = 0x80, D3D11_FORMAT_SUPPORT2_OUTPUT_MERGER_LOGIC_OP = 0x100, D3D11_FORMAT_SUPPORT2_TILED = 0x200, D3D11_FORMAT_SUPPORT2_SHAREABLE = 0x400 };
+
+__interface  INTERFACE_UUID("{4B35D0CD-1E15-4258-9C98-1B1333F6DD3B}") ID3D11Asynchronous  : public ID3D11DeviceChild 
+{
+	virtual unsigned __stdcall GetDataSize() = 0 ;
+};
+
+typedef _di_ID3D11Asynchronous *PID3D11Asynchronous;
+
+enum DECLSPEC_DENUM TD3D11_ASYNC_GETDATA_FLAG : unsigned int { D3D11_ASYNC_GETDATA_DONOTFLUSH = 0x1 };
+
+enum DECLSPEC_DENUM TD3D11_QUERY : unsigned int { D3D11_QUERY_EVENT, D3D11_QUERY_OCCLUSION, D3D11_QUERY_TIMESTAMP, D3D11_QUERY_TIMESTAMP_DISJOINT, D3D11_QUERY_PIPELINE_STATISTICS, D3D11_QUERY_OCCLUSION_PREDICATE, D3D11_QUERY_SO_STATISTICS, D3D11_QUERY_SO_OVERFLOW_PREDICATE, D3D11_QUERY_SO_STATISTICS_STREAM0, D3D11_QUERY_SO_OVERFLOW_PREDICATE_STREAM0, D3D11_QUERY_SO_STATISTICS_STREAM1, D3D11_QUERY_SO_OVERFLOW_PREDICATE_STREAM1, D3D11_QUERY_SO_STATISTICS_STREAM2, D3D11_QUERY_SO_OVERFLOW_PREDICATE_STREAM2, D3D11_QUERY_SO_STATISTICS_STREAM3, D3D11_QUERY_SO_OVERFLOW_PREDICATE_STREAM3 };
+
+enum DECLSPEC_DENUM TD3D11_QUERY_MISC_FLAG : unsigned int { D3D11_QUERY_MISC_PREDICATEHINT = 0x1 };
+
+struct DECLSPEC_DRECORD TD3D11_QUERY_DESC
+{
+public:
+	TD3D11_QUERY Query;
+	unsigned MiscFlags;
+	void __fastcall Init(TD3D11_QUERY AQuery, unsigned AMiscFlags = (unsigned)(0x0));
+};
+
+
+typedef TD3D11_QUERY_DESC *PD3D11_QUERY_DESC;
+
+__interface  INTERFACE_UUID("{D6C00747-87B7-425E-B84D-44D108560AFD}") ID3D11Query  : public ID3D11Asynchronous 
+{
+	virtual void __stdcall GetDesc(/* out */ TD3D11_QUERY_DESC &pDesc) = 0 ;
+};
+
+typedef _di_ID3D11Query *PID3D11Query;
+
+__interface  INTERFACE_UUID("{9EB576DD-9F77-4D86-81AA-8BAB5FE490E2}") ID3D11Predicate  : public ID3D11Query 
+{
+	
+};
+
+typedef _di_ID3D11Predicate *PID3D11Predicate;
+
+struct DECLSPEC_DRECORD TD3D11_QUERY_DATA_TIMESTAMP_DISJOINT
+{
+public:
+	unsigned __int64 Frequency;
+	System::LongBool Disjoint;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_QUERY_DATA_PIPELINE_STATISTICS
+{
+public:
+	unsigned __int64 IAVertices;
+	unsigned __int64 IAPrimitives;
+	unsigned __int64 VSInvocations;
+	unsigned __int64 GSInvocations;
+	unsigned __int64 GSPrimitives;
+	unsigned __int64 CInvocations;
+	unsigned __int64 CPrimitives;
+	unsigned __int64 PSInvocations;
+	unsigned __int64 HSInvocations;
+	unsigned __int64 DSInvocations;
+	unsigned __int64 CSInvocations;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_QUERY_DATA_SO_STATISTICS
+{
+public:
+	unsigned __int64 NumPrimitivesWritten;
+	unsigned __int64 PrimitivesStorageNeeded;
+};
+
+
+enum DECLSPEC_DENUM TD3D11_COUNTER : unsigned int { D3D11_COUNTER_DEVICE_DEPENDENT_0 = 0x40000000 };
+
+enum DECLSPEC_DENUM TD3D11_COUNTER_TYPE : unsigned int { D3D11_COUNTER_TYPE_FLOAT32, D3D11_COUNTER_TYPE_UINT16, D3D11_COUNTER_TYPE_UINT32, D3D11_COUNTER_TYPE_UINT64 };
+
+struct DECLSPEC_DRECORD TD3D11_COUNTER_DESC
+{
+public:
+	TD3D11_COUNTER Counter;
+	unsigned MiscFlags;
+	void __fastcall Init(TD3D11_COUNTER ACounter, unsigned AMiscFlags = (unsigned)(0x0));
+};
+
+
+typedef TD3D11_COUNTER_DESC *PD3D11_COUNTER_DESC;
+
+struct DECLSPEC_DRECORD TD3D11_COUNTER_INFO
+{
+public:
+	TD3D11_COUNTER LastDeviceDependentCounter;
+	unsigned NumSimultaneousCounters;
+	System::Byte NumDetectableParallelUnits;
+};
+
+
+typedef TD3D11_COUNTER_INFO *PD3D11_COUNTER_INFO;
+
+__interface  INTERFACE_UUID("{6E8C49FB-A371-4770-B440-29086022B741}") ID3D11Counter  : public ID3D11Asynchronous 
+{
+	virtual void __stdcall GetDesc(/* out */ TD3D11_COUNTER_DESC &pDesc) = 0 ;
+};
+
+typedef _di_ID3D11Counter *PID3D11Counter;
+
+enum DECLSPEC_DENUM TD3D11_DEVICE_CONTEXT_TYPE : unsigned int { D3D11_DEVICE_CONTEXT_IMMEDIATE, D3D11_DEVICE_CONTEXT_DEFERRED };
+
+struct DECLSPEC_DRECORD TD3D11_CLASS_INSTANCE_DESC
+{
+public:
+	unsigned InstanceId;
+	unsigned InstanceIndex;
+	unsigned TypeId;
+	unsigned ConstantBuffer;
+	unsigned BaseConstantBufferOffset;
+	unsigned BaseTexture;
+	unsigned BaseSampler;
+	System::LongBool Created;
+};
+
+
+__interface  INTERFACE_UUID("{A6CD7FAA-B0B7-4A2F-9436-8662A65797CB}") ID3D11ClassInstance  : public ID3D11DeviceChild 
+{
+	virtual void __stdcall GetClassLinkage(/* out */ _di_ID3D11ClassLinkage &ppLinkage) = 0 ;
+	virtual void __stdcall GetDesc(/* out */ TD3D11_CLASS_INSTANCE_DESC &pDesc) = 0 ;
+	virtual void __stdcall GetInstanceName(/* out */ char * &pInstanceName, NativeUInt &pBufferLength) = 0 ;
+	virtual void __stdcall GetTypeName(/* out */ char * &pTypeName, NativeUInt &pBufferLength) = 0 ;
+};
+
+typedef _di_ID3D11ClassInstance *PID3D11ClassInstance;
+
+__interface  INTERFACE_UUID("{DDF57CBA-9543-46E4-A12B-F207A0FE7FED}") ID3D11ClassLinkage  : public ID3D11DeviceChild 
+{
+	virtual HRESULT __stdcall GetClassInstance(char * pClassInstanceName, unsigned InstanceIndex, /* out */ _di_ID3D11ClassInstance &ppInstance) = 0 ;
+	virtual HRESULT __stdcall CreateClassInstance(char * pClassTypeName, unsigned ConstantBufferOffset, unsigned ConstantVectorOffset, unsigned TextureOffset, unsigned SamplerOffset, /* out */ _di_ID3D11ClassInstance &ppInstance) = 0 ;
+};
+
+typedef _di_ID3D11ClassLinkage *PID3D11ClassLinkage;
+
+__interface  INTERFACE_UUID("{A24BC4D1-769E-43F7-8013-98FF566C18E2}") ID3D11CommandList  : public ID3D11DeviceChild 
+{
+	virtual unsigned __stdcall GetContextFlags() = 0 ;
+};
+
+typedef _di_ID3D11CommandList *PID3D11CommandList;
+
+enum DECLSPEC_DENUM TD3D11_FEATURE : unsigned int { D3D11_FEATURE_THREADING, D3D11_FEATURE_DOUBLES, D3D11_FEATURE_FORMAT_SUPPORT, D3D11_FEATURE_FORMAT_SUPPORT2, D3D11_FEATURE_D3D10_X_HARDWARE_OPTIONS, D3D11_FEATURE_D3D11_OPTIONS, D3D11_FEATURE_ARCHITECTURE_INFO, D3D11_FEATURE_D3D9_OPTIONS, D3D11_FEATURE_SHADER_MIN_PRECISION_SUPPORT, D3D11_FEATURE_D3D9_SHADOW_SUPPORT, D3D11_FEATURE_D3D11_OPTIONS1, D3D11_FEATURE_D3D9_SIMPLE_INSTANCING_SUPPORT, D3D11_FEATURE_MARKER_SUPPORT, D3D11_FEATURE_D3D9_OPTIONS1, D3D11_FEATURE_D3D11_OPTIONS2, D3D11_FEATURE_D3D11_OPTIONS3, D3D11_FEATURE_GPU_VIRTUAL_ADDRESS_SUPPORT, D3D11_FEATURE_D3D11_OPTIONS4, D3D11_FEATURE_SHADER_CACHE };
+
+struct DECLSPEC_DRECORD TD3D11_FEATURE_DATA_THREADING
+{
+public:
+	System::LongBool DriverConcurrentCreates;
+	System::LongBool DriverCommandLists;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_FEATURE_DATA_DOUBLES
+{
+public:
+	System::LongBool DoublePrecisionFloatShaderOps;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_FEATURE_DATA_FORMAT_SUPPORT
+{
+public:
+	unsigned InFormat;
+	unsigned OutFormatSupport;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_FEATURE_DATA_FORMAT_SUPPORT2
+{
+public:
+	unsigned InFormat;
+	unsigned OutFormatSupport2;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_FEATURE_DATA_D3D10_X_HARDWARE_OPTIONS
+{
+public:
+	System::LongBool ComputeShaders_Plus_RawAndStructuredBuffers_Via_Shader_4_x;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_FEATURE_DATA_D3D11_OPTIONS
+{
+public:
+	System::LongBool OutputMergerLogicOp;
+	System::LongBool UAVOnlyRenderingForcedSampleCount;
+	System::LongBool DiscardAPIsSeenByDriver;
+	System::LongBool FlagsForUpdateAndCopySeenByDriver;
+	System::LongBool ClearView;
+	System::LongBool CopyWithOverlap;
+	System::LongBool ConstantBufferPartialUpdate;
+	System::LongBool ConstantBufferOffsetting;
+	System::LongBool MapNoOverwriteOnDynamicConstantBuffer;
+	System::LongBool MapNoOverwriteOnDynamicBufferSRV;
+	System::LongBool MultisampleRTVWithForcedSampleCountOne;
+	System::LongBool SAD4ShaderInstructions;
+	System::LongBool ExtendedDoublesShaderInstructions;
+	System::LongBool ExtendedResourceSharing;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_FEATURE_DATA_ARCHITECTURE_INFO
+{
+public:
+	System::LongBool TileBasedDeferredRenderer;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_FEATURE_DATA_D3D9_OPTIONS
+{
+public:
+	System::LongBool FullNonPow2TextureSupport;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_FEATURE_DATA_D3D9_SHADOW_SUPPORT
+{
+public:
+	System::LongBool SupportsDepthAsTextureWithLessEqualComparisonFilter;
+};
+
+
+enum DECLSPEC_DENUM TD3D11_SHADER_MIN_PRECISION_SUPPORT : unsigned int { D3D11_SHADER_MIN_PRECISION_10_BIT = 0x1, D3D11_SHADER_MIN_PRECISION_16_BIT };
+
+struct DECLSPEC_DRECORD TD3D11_FEATURE_DATA_SHADER_MIN_PRECISION_SUPPORT
+{
+public:
+	unsigned PixelShaderMinPrecision;
+	unsigned AllOtherShaderStagesMinPrecision;
+};
+
+
+enum DECLSPEC_DENUM TD3D11_TILED_RESOURCES_TIER : unsigned int { D3D11_TILED_RESOURCES_NOT_SUPPORTED, D3D11_TILED_RESOURCES_TIER_1, D3D11_TILED_RESOURCES_TIER_2 };
+
+struct DECLSPEC_DRECORD TD3D11_FEATURE_DATA_D3D11_OPTIONS1
+{
+public:
+	TD3D11_TILED_RESOURCES_TIER TiledResourcesTier;
+	System::LongBool MinMaxFiltering;
+	System::LongBool ClearViewAlsoSupportsDepthOnlyFormats;
+	System::LongBool MapOnDefaultBuffers;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_FEATURE_DATA_D3D9_SIMPLE_INSTANCING_SUPPORT
+{
+public:
+	System::LongBool SimpleInstancingSupported;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_FEATURE_DATA_MARKER_SUPPORT
+{
+public:
+	System::LongBool Profile;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_FEATURE_DATA_D3D9_OPTIONS1
+{
+public:
+	System::LongBool FullNonPow2TextureSupported;
+	System::LongBool DepthAsTextureWithLessEqualComparisonFilterSupported;
+	System::LongBool SimpleInstancingSupported;
+	System::LongBool TextureCubeFaceRenderTargetWithNonCubeDepthStencilSupported;
+};
+
+
+enum DECLSPEC_DENUM TD3D11_CONSERVATIVE_RASTERIZATION_TIER : unsigned int { D3D11_CONSERVATIVE_RASTERIZATION_NOT_SUPPORTED, D3D11_CONSERVATIVE_RASTERIZATION_TIER_1, D3D11_CONSERVATIVE_RASTERIZATION_TIER_2, D3D11_CONSERVATIVE_RASTERIZATION_TIER_3 };
+
+typedef TD3D11_CONSERVATIVE_RASTERIZATION_TIER *PD3D11_CONSERVATIVE_RASTERIZATION_TIER;
+
+struct DECLSPEC_DRECORD TD3D11_FEATURE_DATA_D3D11_OPTIONS2
+{
+public:
+	bool PSSpecifiedStencilRefSupported;
+	bool TypedUAVLoadAdditionalFormats;
+	bool ROVsSupported;
+	TD3D11_CONSERVATIVE_RASTERIZATION_TIER ConservativeRasterizationTier;
+	TD3D11_TILED_RESOURCES_TIER TiledResourcesTier;
+	bool MapOnDefaultTextures;
+	bool StandardSwizzle;
+	bool UnifiedMemoryArchitecture;
+};
+
+
+typedef TD3D11_FEATURE_DATA_D3D11_OPTIONS2 *PD3D11_FEATURE_DATA_D3D11_OPTIONS2;
+
+struct DECLSPEC_DRECORD TD3D11_FEATURE_DATA_D3D11_OPTIONS3
+{
+public:
+	bool VPAndRTArrayIndexFromAnyShaderFeedingRasterizer;
+};
+
+
+typedef TD3D11_FEATURE_DATA_D3D11_OPTIONS3 *PD3D11_FEATURE_DATA_D3D11_OPTIONS3;
+
+struct DECLSPEC_DRECORD TD3D11_FEATURE_DATA_GPU_VIRTUAL_ADDRESS_SUPPORT
+{
+public:
+	unsigned MaxGPUVirtualAddressBitsPerResource;
+	unsigned MaxGPUVirtualAddressBitsPerProcess;
+};
+
+
+typedef TD3D11_FEATURE_DATA_GPU_VIRTUAL_ADDRESS_SUPPORT *PD3D11_FEATURE_DATA_GPU_VIRTUAL_ADDRESS_SUPPORT;
+
+enum DECLSPEC_DENUM TD3D11_SHADER_CACHE_SUPPORT_FLAGS : unsigned int { D3D11_SHADER_CACHE_SUPPORT_NONE, D3D11_SHADER_CACHE_SUPPORT_AUTOMATIC_INPROC_CACHE, D3D11_SHADER_CACHE_SUPPORT_AUTOMATIC_DISK_CACHE };
+
+struct DECLSPEC_DRECORD TD3D11_FEATURE_DATA_SHADER_CACHE
+{
+public:
+	unsigned SupportFlags;
+};
+
+
+typedef TD3D11_FEATURE_DATA_SHADER_CACHE *PD3D11_FEATURE_DATA_SHADER_CACHE;
+
+__interface  INTERFACE_UUID("{C0BFA96C-E089-44FB-8EAF-26F8796190DA}") ID3D11DeviceContext  : public ID3D11DeviceChild 
+{
+	virtual void __stdcall VSSetConstantBuffers(unsigned StartSlot, unsigned NumBuffers, PID3D11Buffer ppConstantBuffers) = 0 ;
+	virtual void __stdcall PSSetShaderResources(unsigned StartSlot, unsigned NumViews, PID3D11ShaderResourceView ppShaderResourceViews) = 0 ;
+	virtual void __stdcall PSSetShader(_di_ID3D11PixelShader pPixelShader, PID3D11ClassInstance ppClassInstances, unsigned NumClassInstances) = 0 ;
+	virtual void __stdcall PSSetSamplers(unsigned StartSlot, unsigned NumSamplers, PID3D11SamplerState ppSamplers) = 0 ;
+	virtual void __stdcall VSSetShader(_di_ID3D11VertexShader pVertexShader, PID3D11ClassInstance ppClassInstances, unsigned NumClassInstances) = 0 ;
+	virtual void __stdcall DrawIndexed(unsigned IndexCount, unsigned StartIndexLocation, int BaseVertexLocation) = 0 ;
+	virtual void __stdcall Draw(unsigned VertexCount, unsigned StartVertexLocation) = 0 ;
+	virtual HRESULT __stdcall Map(_di_ID3D11Resource pResource, unsigned Subresource, TD3D11_MAP MapType, unsigned MapFlags, /* out */ TD3D11_MAPPED_SUBRESOURCE &pMappedResource) = 0 ;
+	virtual void __stdcall Unmap(_di_ID3D11Resource pResource, unsigned Subresource) = 0 ;
+	virtual void __stdcall PSSetConstantBuffers(unsigned StartSlot, unsigned NumBuffers, PID3D11Buffer ppConstantBuffers) = 0 ;
+	virtual void __stdcall IASetInputLayout(_di_ID3D11InputLayout pInputLayout) = 0 ;
+	virtual void __stdcall IASetVertexBuffers(unsigned StartSlot, unsigned NumBuffers, PID3D11Buffer ppVertexBuffers, PUINT pStrides, PUINT pOffsets) = 0 ;
+	virtual void __stdcall IASetIndexBuffer(_di_ID3D11Buffer pIndexBuffer, unsigned Format, unsigned Offset) = 0 ;
+	virtual void __stdcall DrawIndexedInstanced(unsigned IndexCountPerInstance, unsigned InstanceCount, unsigned StartIndexLocation, int BaseVertexLocation, unsigned StartInstanceLocation) = 0 ;
+	virtual void __stdcall DrawInstanced(unsigned VertexCountPerInstance, unsigned InstanceCount, unsigned StartVertexLocation, unsigned StartInstanceLocation) = 0 ;
+	virtual void __stdcall GSSetConstantBuffers(unsigned StartSlot, unsigned NumBuffers, PID3D11Buffer ppConstantBuffers) = 0 ;
+	virtual void __stdcall GSSetShader(_di_ID3D11GeometryShader pShader, PID3D11ClassInstance ppClassInstances, unsigned NumClassInstances) = 0 ;
+	virtual void __stdcall IASetPrimitiveTopology(unsigned Topology) = 0 ;
+	virtual void __stdcall VSSetShaderResources(unsigned StartSlot, unsigned NumViews, PID3D11ShaderResourceView ppShaderResourceViews) = 0 ;
+	virtual void __stdcall VSSetSamplers(unsigned StartSlot, unsigned NumSamplers, PID3D11SamplerState ppSamplers) = 0 ;
+	virtual void __stdcall _Begin(_di_ID3D11Asynchronous pAsync) = 0 ;
+	virtual void __stdcall _End(_di_ID3D11Asynchronous pAsync) = 0 ;
+	virtual HRESULT __stdcall GetData(_di_ID3D11Asynchronous pAsync, /* out */ void * &pData, unsigned DataSize, unsigned GetDataFlags) = 0 ;
+	virtual void __stdcall SetPredication(_di_ID3D11Predicate pPredicate, System::LongBool PredicateValue) = 0 ;
+	virtual void __stdcall GSSetShaderResources(unsigned StartSlot, unsigned NumViews, PID3D11ShaderResourceView ppShaderResourceViews) = 0 ;
+	virtual void __stdcall GSSetSamplers(unsigned StartSlot, unsigned NumSamplers, PID3D11SamplerState ppSamplers) = 0 ;
+	virtual void __stdcall OMSetRenderTargets(unsigned NumViews, PID3D11RenderTargetView ppRenderTargetViews, _di_ID3D11DepthStencilView pDepthStencilView) = 0 ;
+	virtual void __stdcall OMSetRenderTargetsAndUnorderedAccessViews(unsigned NumRTVs, PID3D11RenderTargetView ppRenderTargetViews, _di_ID3D11DepthStencilView pDepthStencilView, unsigned UAVStartSlot, unsigned NumUAVs, PID3D11UnorderedAccessView ppUnorderedAccessViews, PUINT pUAVInitialCounts) = 0 ;
+	virtual void __stdcall OMSetBlendState(_di_ID3D11BlendState pBlendState, const TFloatArray4 &BlendFactor, unsigned SampleMask) = 0 ;
+	virtual void __stdcall OMSetDepthStencilState(_di_ID3D11DepthStencilState pDepthStencilState, unsigned StencilRef) = 0 ;
+	virtual void __stdcall SOSetTargets(unsigned NumBuffers, PID3D11Buffer ppSOTargets, PUINT pOffsets) = 0 ;
+	virtual void __stdcall DrawAuto() = 0 ;
+	virtual void __stdcall DrawIndexedInstancedIndirect(_di_ID3D11Buffer pBufferForArgs, unsigned AlignedByteOffsetForArgs) = 0 ;
+	virtual void __stdcall DrawInstancedIndirect(_di_ID3D11Buffer pBufferForArgs, unsigned AlignedByteOffsetForArgs) = 0 ;
+	virtual void __stdcall Dispatch(unsigned ThreadGroupCountX, unsigned ThreadGroupCountY, unsigned ThreadGroupCountZ) = 0 ;
+	virtual void __stdcall DispatchIndirect(_di_ID3D11Buffer pBufferForArgs, unsigned AlignedByteOffsetForArgs) = 0 ;
+	virtual void __stdcall RSSetState(_di_ID3D11RasterizerState pRasterizerState) = 0 ;
+	virtual void __stdcall RSSetViewports(unsigned NumViewports, PD3D11_VIEWPORT pViewports) = 0 ;
+	virtual void __stdcall RSSetScissorRects(unsigned NumRects, PD3D11_RECT pRects) = 0 ;
+	virtual void __stdcall CopySubresourceRegion(_di_ID3D11Resource pDstResource, unsigned DstSubresource, unsigned DstX, unsigned DstY, unsigned DstZ, _di_ID3D11Resource pSrcResource, unsigned SrcSubresource, PD3D11_BOX pSrcBox) = 0 ;
+	virtual void __stdcall CopyResource(_di_ID3D11Resource pDstResource, _di_ID3D11Resource pSrcResource) = 0 ;
+	virtual void __stdcall UpdateSubresource(_di_ID3D11Resource pDstResource, unsigned DstSubresource, PD3D11_BOX pDstBox, void * pSrcData, unsigned SrcRowPitch, unsigned SrcDepthPitch) = 0 ;
+	virtual void __stdcall CopyStructureCount(_di_ID3D11Buffer pDstBuffer, unsigned DstAlignedByteOffset, _di_ID3D11UnorderedAccessView pSrcView) = 0 ;
+	virtual void __stdcall ClearRenderTargetView(_di_ID3D11RenderTargetView pRenderTargetView, const TFloatArray4 &ColorRGBA) = 0 ;
+	virtual void __stdcall ClearUnorderedAccessViewUINT(_di_ID3D11UnorderedAccessView pUnorderedAccessView, const TUINTArray4 &Values) = 0 ;
+	virtual void __stdcall ClearUnorderedAccessViewFloat(_di_ID3D11UnorderedAccessView pUnorderedAccessView, const TFloatArray4 &Values) = 0 ;
+	virtual void __stdcall ClearDepthStencilView(_di_ID3D11DepthStencilView pDepthStencilView, unsigned ClearFlags, float Depth, System::Byte Stencil) = 0 ;
+	virtual void __stdcall GenerateMips(_di_ID3D11ShaderResourceView pShaderResourceView) = 0 ;
+	virtual void __stdcall SetResourceMinLOD(_di_ID3D11Resource pResource, float MinLOD) = 0 ;
+	virtual float __stdcall GetResourceMinLOD(_di_ID3D11Resource pResource) = 0 ;
+	virtual void __stdcall ResolveSubresource(_di_ID3D11Resource pDstResource, unsigned DstSubresource, _di_ID3D11Resource pSrcResource, unsigned SrcSubresource, unsigned Format) = 0 ;
+	virtual void __stdcall ExecuteCommandList(_di_ID3D11CommandList pCommandList, System::LongBool RestoreContextState) = 0 ;
+	virtual void __stdcall HSSetShaderResources(unsigned StartSlot, unsigned NumViews, PID3D11ShaderResourceView ppShaderResourceViews) = 0 ;
+	virtual void __stdcall HSSetShader(_di_ID3D11HullShader pHullShader, PID3D11ClassInstance ppClassInstances, unsigned NumClassInstances) = 0 ;
+	virtual void __stdcall HSSetSamplers(unsigned StartSlot, unsigned NumSamplers, PID3D11SamplerState ppSamplers) = 0 ;
+	virtual void __stdcall HSSetConstantBuffers(unsigned StartSlot, unsigned NumBuffers, PID3D11Buffer ppConstantBuffers) = 0 ;
+	virtual void __stdcall DSSetShaderResources(unsigned StartSlot, unsigned NumViews, PID3D11ShaderResourceView ppShaderResourceViews) = 0 ;
+	virtual void __stdcall DSSetShader(_di_ID3D11DomainShader pDomainShader, PID3D11ClassInstance ppClassInstances, unsigned NumClassInstances) = 0 ;
+	virtual void __stdcall DSSetSamplers(unsigned StartSlot, unsigned NumSamplers, _di_ID3D11SamplerState ppSamplers) = 0 ;
+	virtual void __stdcall DSSetConstantBuffers(unsigned StartSlot, unsigned NumBuffers, PID3D11Buffer ppConstantBuffers) = 0 ;
+	virtual void __stdcall CSSetShaderResources(unsigned StartSlot, unsigned NumViews, _di_ID3D11ShaderResourceView ppShaderResourceViews) = 0 ;
+	virtual void __stdcall CSSetUnorderedAccessViews(unsigned StartSlot, unsigned NumUAVs, PID3D11UnorderedAccessView ppUnorderedAccessViews, PUINT pUAVInitialCounts) = 0 ;
+	virtual void __stdcall CSSetShader(_di_ID3D11ComputeShader pComputeShader, PID3D11ClassInstance ppClassInstances, unsigned NumClassInstances) = 0 ;
+	virtual void __stdcall CSSetSamplers(unsigned StartSlot, unsigned NumSamplers, PID3D11SamplerState ppSamplers) = 0 ;
+	virtual void __stdcall CSSetConstantBuffers(unsigned StartSlot, unsigned NumBuffers, PID3D11Buffer ppConstantBuffers) = 0 ;
+	virtual void __stdcall VSGetConstantBuffers(unsigned StartSlot, unsigned NumBuffers, /* out */ PID3D11Buffer &ppConstantBuffers) = 0 ;
+	virtual void __stdcall PSGetShaderResources(unsigned StartSlot, unsigned NumViews, /* out */ PID3D11ShaderResourceView &ppShaderResourceViews) = 0 ;
+	virtual void __stdcall PSGetShader(/* out */ _di_ID3D11PixelShader &ppPixelShader, /* out */ PID3D11ClassInstance &ppClassInstances, unsigned &pNumClassInstances) = 0 ;
+	virtual void __stdcall PSGetSamplers(unsigned StartSlot, unsigned NumSamplers, /* out */ PID3D11SamplerState &ppSamplers) = 0 ;
+	virtual void __stdcall VSGetShader(/* out */ _di_ID3D11VertexShader &ppVertexShader, /* out */ PID3D11ClassInstance &ppClassInstances, unsigned &pNumClassInstances) = 0 ;
+	virtual void __stdcall PSGetConstantBuffers(unsigned StartSlot, unsigned NumBuffers, /* out */ PID3D11Buffer &ppConstantBuffers) = 0 ;
+	virtual void __stdcall IAGetInputLayout(/* out */ _di_ID3D11InputLayout &ppInputLayout) = 0 ;
+	virtual void __stdcall IAGetVertexBuffers(unsigned StartSlot, unsigned NumBuffers, /* out */ PID3D11Buffer &ppVertexBuffers, /* out */ PUINT &pStrides, /* out */ PUINT &pOffsets) = 0 ;
+	virtual void __stdcall IAGetIndexBuffer(/* out */ _di_ID3D11Buffer &pIndexBuffer, /* out */ unsigned &Format, /* out */ unsigned &Offset) = 0 ;
+	virtual void __stdcall GSGetConstantBuffers(unsigned StartSlot, unsigned NumBuffers, /* out */ PID3D11Buffer &ppConstantBuffers) = 0 ;
+	virtual void __stdcall GSGetShader(/* out */ _di_ID3D11GeometryShader &ppGeometryShader, /* out */ PID3D11ClassInstance &ppClassInstances, unsigned &pNumClassInstances) = 0 ;
+	virtual void __stdcall IAGetPrimitiveTopology(/* out */ unsigned &pTopology) = 0 ;
+	virtual void __stdcall VSGetShaderResources(unsigned StartSlot, unsigned NumViews, /* out */ PID3D11ShaderResourceView &ppShaderResourceViews) = 0 ;
+	virtual void __stdcall VSGetSamplers(unsigned StartSlot, unsigned NumSamplers, /* out */ PID3D11SamplerState &ppSamplers) = 0 ;
+	virtual void __stdcall GetPredication(/* out */ _di_ID3D11Predicate &ppPredicate, /* out */ System::LongBool &pPredicateValue) = 0 ;
+	virtual void __stdcall GSGetShaderResources(unsigned StartSlot, unsigned NumViews, /* out */ PID3D11ShaderResourceView &ppShaderResourceViews) = 0 ;
+	virtual void __stdcall GSGetSamplers(unsigned StartSlot, unsigned NumSamplers, /* out */ PID3D11SamplerState &ppSamplers) = 0 ;
+	virtual void __stdcall OMGetRenderTargets(unsigned NumViews, /* out */ PID3D11RenderTargetView &ppRenderTargetViews, /* out */ _di_ID3D11DepthStencilView &ppDepthStencilView) = 0 ;
+	virtual void __stdcall OMGetRenderTargetsAndUnorderedAccessViews(unsigned NumRTVs, /* out */ PID3D11RenderTargetView &ppRenderTargetViews, /* out */ _di_ID3D11DepthStencilView &ppDepthStencilView, unsigned UAVStartSlot, unsigned NumUAVs, /* out */ PID3D11UnorderedAccessView &ppUnorderedAccessViews) = 0 ;
+	virtual void __stdcall OMGetBlendState(/* out */ _di_ID3D11BlendState &ppBlendState, /* out */ TFloatArray4 &BlendFactor, /* out */ unsigned &pSampleMask) = 0 ;
+	virtual void __stdcall OMGetDepthStencilState(/* out */ _di_ID3D11DepthStencilState &ppDepthStencilState, /* out */ unsigned &pStencilRef) = 0 ;
+	virtual void __stdcall SOGetTargets(unsigned NumBuffers, /* out */ PID3D11Buffer &ppSOTargets) = 0 ;
+	virtual void __stdcall RSGetState(/* out */ _di_ID3D11RasterizerState &ppRasterizerState) = 0 ;
+	virtual void __stdcall RSGetViewports(unsigned &pNumViewports, /* out */ PD3D11_VIEWPORT &pViewports) = 0 ;
+	virtual void __stdcall RSGetScissorRects(unsigned &pNumRects, /* out */ PD3D11_RECT &pRects) = 0 ;
+	virtual void __stdcall HSGetShaderResources(unsigned StartSlot, unsigned NumViews, /* out */ PID3D11ShaderResourceView &ppShaderResourceViews) = 0 ;
+	virtual void __stdcall HSGetShader(/* out */ _di_ID3D11HullShader &ppHullShader, /* out */ PID3D11ClassInstance &ppClassInstances, unsigned &pNumClassInstances) = 0 ;
+	virtual void __stdcall HSGetSamplers(unsigned StartSlot, unsigned NumSamplers, /* out */ PID3D11SamplerState &ppSamplers) = 0 ;
+	virtual void __stdcall HSGetConstantBuffers(unsigned StartSlot, unsigned NumBuffers, /* out */ PID3D11Buffer &ppConstantBuffers) = 0 ;
+	virtual void __stdcall DSGetShaderResources(unsigned StartSlot, unsigned NumViews, /* out */ PID3D11ShaderResourceView &ppShaderResourceViews) = 0 ;
+	virtual void __stdcall DSGetShader(/* out */ _di_ID3D11DomainShader &ppDomainShader, /* out */ PID3D11ClassInstance &ppClassInstances, unsigned &pNumClassInstances) = 0 ;
+	virtual void __stdcall DSGetSamplers(unsigned StartSlot, unsigned NumSamplers, /* out */ PID3D11SamplerState &ppSamplers) = 0 ;
+	virtual void __stdcall DSGetConstantBuffers(unsigned StartSlot, unsigned NumBuffers, /* out */ PID3D11Buffer &ppConstantBuffers) = 0 ;
+	virtual void __stdcall CSGetShaderResources(unsigned StartSlot, unsigned NumViews, /* out */ PID3D11ShaderResourceView &ppShaderResourceViews) = 0 ;
+	virtual void __stdcall CSGetUnorderedAccessViews(unsigned StartSlot, unsigned NumUAVs, /* out */ PID3D11UnorderedAccessView &ppUnorderedAccessViews) = 0 ;
+	virtual void __stdcall CSGetShader(/* out */ _di_ID3D11ComputeShader &ppComputeShader, /* out */ PID3D11ClassInstance &ppClassInstances, unsigned &pNumClassInstances) = 0 ;
+	virtual void __stdcall CSGetSamplers(unsigned StartSlot, unsigned NumSamplers, /* out */ PID3D11SamplerState &ppSamplers) = 0 ;
+	virtual void __stdcall CSGetConstantBuffers(unsigned StartSlot, unsigned NumBuffers, /* out */ PID3D11Buffer &ppConstantBuffers) = 0 ;
+	virtual void __stdcall ClearState() = 0 ;
+	virtual void __stdcall Flush() = 0 ;
+	virtual TD3D11_DEVICE_CONTEXT_TYPE __stdcall GetType() = 0 ;
+	virtual unsigned __stdcall GetContextFlags() = 0 ;
+	virtual HRESULT __stdcall FinishCommandList(System::LongBool RestoreDeferredContextState, /* out */ _di_ID3D11CommandList &ppCommandList) = 0 ;
+};
+
+struct DECLSPEC_DRECORD TD3D11_VIDEO_DECODER_DESC
+{
+public:
+	GUID Guid;
+	unsigned SampleWidth;
+	unsigned SampleHeight;
+	unsigned OutputFormat;
+};
+
+
+typedef TD3D11_VIDEO_DECODER_DESC *PD3D11_VIDEO_DECODER_DESC;
+
+struct DECLSPEC_DRECORD TD3D11_VIDEO_DECODER_CONFIG
+{
+public:
+	GUID guidConfigBitstreamEncryption;
+	GUID guidConfigMBcontrolEncryption;
+	GUID guidConfigResidDiffEncryption;
+	unsigned ConfigBitstreamRaw;
+	unsigned ConfigMBcontrolRasterOrder;
+	unsigned ConfigResidDiffHost;
+	unsigned ConfigSpatialResid8;
+	unsigned ConfigResid8Subtraction;
+	unsigned ConfigSpatialHost8or9Clipping;
+	unsigned ConfigSpatialResidInterleaved;
+	unsigned ConfigIntraResidUnsigned;
+	unsigned ConfigResidDiffAccelerator;
+	unsigned ConfigHostInverseScan;
+	unsigned ConfigSpecificIDCT;
+	unsigned Config4GroupedCoefs;
+	System::Word ConfigMinRenderTargetBuffCount;
+	System::Word ConfigDecoderSpecific;
+};
+
+
+typedef TD3D11_VIDEO_DECODER_CONFIG *PD3D11_VIDEO_DECODER_CONFIG;
+
+enum DECLSPEC_DENUM TD3D11_VIDEO_DECODER_BUFFER_TYPE : unsigned int { D3D11_VIDEO_DECODER_BUFFER_PICTURE_PARAMETERS, D3D11_VIDEO_DECODER_BUFFER_MACROBLOCK_CONTROL, D3D11_VIDEO_DECODER_BUFFER_RESIDUAL_DIFFERENCE, D3D11_VIDEO_DECODER_BUFFER_DEBLOCKING_CONTROL, D3D11_VIDEO_DECODER_BUFFER_INVERSE_QUANTIZATION_MATRIX, D3D11_VIDEO_DECODER_BUFFER_SLICE_CONTROL, D3D11_VIDEO_DECODER_BUFFER_BITSTREAM, D3D11_VIDEO_DECODER_BUFFER_MOTION_VECTOR, D3D11_VIDEO_DECODER_BUFFER_FILM_GRAIN };
+
+struct DECLSPEC_DRECORD TD3D11_AES_CTR_IV
+{
+public:
+	unsigned __int64 IV;
+	unsigned __int64 Count;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_ENCRYPTED_BLOCK_INFO
+{
+public:
+	unsigned NumEncryptedBytesAtBeginning;
+	unsigned NumBytesInSkipPattern;
+	unsigned NumBytesInEncryptPattern;
+};
+
+
+typedef TD3D11_ENCRYPTED_BLOCK_INFO *PD3D11_ENCRYPTED_BLOCK_INFO;
+
+struct DECLSPEC_DRECORD TD3D11_VIDEO_DECODER_BUFFER_DESC
+{
+public:
+	TD3D11_VIDEO_DECODER_BUFFER_TYPE BufferType;
+	unsigned BufferIndex;
+	unsigned DataOffset;
+	unsigned DataSize;
+	unsigned FirstMBaddress;
+	unsigned NumMBsInBuffer;
+	unsigned Width;
+	unsigned Height;
+	unsigned Stride;
+	unsigned ReservedBits;
+	void *pIV;
+	unsigned IVSize;
+	System::LongBool PartialEncryption;
+	TD3D11_ENCRYPTED_BLOCK_INFO EncryptedBlockInfo;
+};
+
+
+typedef TD3D11_VIDEO_DECODER_BUFFER_DESC *PD3D11_VIDEO_DECODER_BUFFER_DESC;
+
+struct DECLSPEC_DRECORD TD3D11_VIDEO_DECODER_EXTENSION
+{
+public:
+	unsigned _Function;
+	void *pPrivateInputData;
+	unsigned PrivateInputDataSize;
+	void *pPrivateOutputData;
+	unsigned PrivateOutputDataSize;
+	unsigned ResourceCount;
+	_di_ID3D11Resource *ppResourceList;
+};
+
+
+typedef TD3D11_VIDEO_DECODER_EXTENSION *PD3D11_VIDEO_DECODER_EXTENSION;
+
+__interface  INTERFACE_UUID("{3C9C5B51-995D-48D1-9B8D-FA5CAEDED65C}") ID3D11VideoDecoder  : public ID3D11DeviceChild 
+{
+	virtual HRESULT __stdcall GetCreationParameters(/* out */ TD3D11_VIDEO_DECODER_DESC &pVideoDesc, /* out */ TD3D11_VIDEO_DECODER_CONFIG &pConfig) = 0 ;
+	virtual HRESULT __stdcall GetDriverHandle(/* out */ NativeUInt &pDriverHandle) = 0 ;
+};
+
+enum DECLSPEC_DENUM TD3D11_VIDEO_PROCESSOR_FORMAT_SUPPORT : unsigned int { D3D11_VIDEO_PROCESSOR_FORMAT_SUPPORT_INPUT = 0x1, D3D11_VIDEO_PROCESSOR_FORMAT_SUPPORT_OUTPUT };
+
+enum DECLSPEC_DENUM TD3D11_VIDEO_PROCESSOR_DEVICE_CAPS : unsigned int { D3D11_VIDEO_PROCESSOR_DEVICE_CAPS_LINEAR_SPACE = 0x1, D3D11_VIDEO_PROCESSOR_DEVICE_CAPS_xvYCC, D3D11_VIDEO_PROCESSOR_DEVICE_CAPS_RGB_RANGE_CONVERSION = 0x4, D3D11_VIDEO_PROCESSOR_DEVICE_CAPS_YCbCr_MATRIX_CONVERSION = 0x8, D3D11_VIDEO_PROCESSOR_DEVICE_CAPS_NOMINAL_RANGE = 0x10 };
+
+enum DECLSPEC_DENUM TD3D11_VIDEO_PROCESSOR_FEATURE_CAPS : unsigned int { D3D11_VIDEO_PROCESSOR_FEATURE_CAPS_ALPHA_FILL = 0x1, D3D11_VIDEO_PROCESSOR_FEATURE_CAPS_CONSTRICTION, D3D11_VIDEO_PROCESSOR_FEATURE_CAPS_LUMA_KEY = 0x4, D3D11_VIDEO_PROCESSOR_FEATURE_CAPS_ALPHA_PALETTE = 0x8, D3D11_VIDEO_PROCESSOR_FEATURE_CAPS_LEGACY = 0x10, D3D11_VIDEO_PROCESSOR_FEATURE_CAPS_STEREO = 0x20, D3D11_VIDEO_PROCESSOR_FEATURE_CAPS_ROTATION = 0x40, D3D11_VIDEO_PROCESSOR_FEATURE_CAPS_ALPHA_STREAM = 0x80, D3D11_VIDEO_PROCESSOR_FEATURE_CAPS_PIXEL_ASPECT_RATIO = 0x100, D3D11_VIDEO_PROCESSOR_FEATURE_CAPS_MIRROR = 0x200, D3D11_VIDEO_PROCESSOR_FEATURE_CAPS_SHADER_USAGE = 0x400, D3D11_VIDEO_PROCESSOR_FEATURE_CAPS_METADATA_HDR10 = 0x800 };
+
+enum DECLSPEC_DENUM TD3D11_VIDEO_PROCESSOR_FILTER_CAPS : unsigned int { D3D11_VIDEO_PROCESSOR_FILTER_CAPS_BRIGHTNESS = 0x1, D3D11_VIDEO_PROCESSOR_FILTER_CAPS_CONTRAST, D3D11_VIDEO_PROCESSOR_FILTER_CAPS_HUE = 0x4, D3D11_VIDEO_PROCESSOR_FILTER_CAPS_SATURATION = 0x8, D3D11_VIDEO_PROCESSOR_FILTER_CAPS_NOISE_REDUCTION = 0x10, D3D11_VIDEO_PROCESSOR_FILTER_CAPS_EDGE_ENHANCEMENT = 0x20, D3D11_VIDEO_PROCESSOR_FILTER_CAPS_ANAMORPHIC_SCALING = 0x40, D3D11_VIDEO_PROCESSOR_FILTER_CAPS_STEREO_ADJUSTMENT = 0x80 };
+
+enum DECLSPEC_DENUM TD3D11_VIDEO_PROCESSOR_FORMAT_CAPS : unsigned int { D3D11_VIDEO_PROCESSOR_FORMAT_CAPS_RGB_INTERLACED = 0x1, D3D11_VIDEO_PROCESSOR_FORMAT_CAPS_RGB_PROCAMP, D3D11_VIDEO_PROCESSOR_FORMAT_CAPS_RGB_LUMA_KEY = 0x4, D3D11_VIDEO_PROCESSOR_FORMAT_CAPS_PALETTE_INTERLACED = 0x8 };
+
+enum DECLSPEC_DENUM TD3D11_VIDEO_PROCESSOR_AUTO_STREAM_CAPS : unsigned int { D3D11_VIDEO_PROCESSOR_AUTO_STREAM_CAPS_DENOISE = 0x1, D3D11_VIDEO_PROCESSOR_AUTO_STREAM_CAPS_DERINGING, D3D11_VIDEO_PROCESSOR_AUTO_STREAM_CAPS_EDGE_ENHANCEMENT = 0x4, D3D11_VIDEO_PROCESSOR_AUTO_STREAM_CAPS_COLOR_CORRECTION = 0x8, D3D11_VIDEO_PROCESSOR_AUTO_STREAM_CAPS_FLESH_TONE_MAPPING = 0x10, D3D11_VIDEO_PROCESSOR_AUTO_STREAM_CAPS_IMAGE_STABILIZATION = 0x20, D3D11_VIDEO_PROCESSOR_AUTO_STREAM_CAPS_SUPER_RESOLUTION = 0x40, D3D11_VIDEO_PROCESSOR_AUTO_STREAM_CAPS_ANAMORPHIC_SCALING = 0x80 };
+
+enum DECLSPEC_DENUM TD3D11_VIDEO_PROCESSOR_STEREO_CAPS : unsigned int { D3D11_VIDEO_PROCESSOR_STEREO_CAPS_MONO_OFFSET = 0x1, D3D11_VIDEO_PROCESSOR_STEREO_CAPS_ROW_INTERLEAVED, D3D11_VIDEO_PROCESSOR_STEREO_CAPS_COLUMN_INTERLEAVED = 0x4, D3D11_VIDEO_PROCESSOR_STEREO_CAPS_CHECKERBOARD = 0x8, D3D11_VIDEO_PROCESSOR_STEREO_CAPS_FLIP_MODE = 0x10 };
+
+struct DECLSPEC_DRECORD TD3D11_VIDEO_PROCESSOR_CAPS
+{
+public:
+	unsigned DeviceCaps;
+	unsigned FeatureCaps;
+	unsigned FilterCaps;
+	unsigned InputFormatCaps;
+	unsigned AutoStreamCaps;
+	unsigned StereoCaps;
+	unsigned RateConversionCapsCount;
+	unsigned MaxInputStreams;
+	unsigned MaxStreamStates;
+};
+
+
+typedef TD3D11_VIDEO_PROCESSOR_CAPS *PD3D11_VIDEO_PROCESSOR_CAPS;
+
+enum DECLSPEC_DENUM TD3D11_VIDEO_PROCESSOR_PROCESSOR_CAPS : unsigned int { D3D11_VIDEO_PROCESSOR_PROCESSOR_CAPS_DEINTERLACE_BLEND = 0x1, D3D11_VIDEO_PROCESSOR_PROCESSOR_CAPS_DEINTERLACE_BOB, D3D11_VIDEO_PROCESSOR_PROCESSOR_CAPS_DEINTERLACE_ADAPTIVE = 0x4, D3D11_VIDEO_PROCESSOR_PROCESSOR_CAPS_DEINTERLACE_MOTION_COMPENSATION = 0x8, D3D11_VIDEO_PROCESSOR_PROCESSOR_CAPS_INVERSE_TELECINE = 0x10, D3D11_VIDEO_PROCESSOR_PROCESSOR_CAPS_FRAME_RATE_CONVERSION = 0x20 };
+
+struct DECLSPEC_DRECORD TD3D11_VIDEO_PROCESSOR_RATE_CONVERSION_CAPS
+{
+public:
+	unsigned PastFrames;
+	unsigned FutureFrames;
+	unsigned ProcessorCaps;
+	unsigned ITelecineCaps;
+	unsigned CustomRateCount;
+};
+
+
+typedef TD3D11_VIDEO_PROCESSOR_RATE_CONVERSION_CAPS *PD3D11_VIDEO_PROCESSOR_RATE_CONVERSION_CAPS;
+
+enum DECLSPEC_DENUM TD3D11_CONTENT_PROTECTION_CAPS : unsigned int { D3D11_CONTENT_PROTECTION_CAPS_SOFTWARE = 0x1, D3D11_CONTENT_PROTECTION_CAPS_HARDWARE, D3D11_CONTENT_PROTECTION_CAPS_PROTECTION_ALWAYS_ON = 0x4, D3D11_CONTENT_PROTECTION_CAPS_PARTIAL_DECRYPTION = 0x8, D3D11_CONTENT_PROTECTION_CAPS_CONTENT_KEY = 0x10, D3D11_CONTENT_PROTECTION_CAPS_FRESHEN_SESSION_KEY = 0x20, D3D11_CONTENT_PROTECTION_CAPS_ENCRYPTED_READ_BACK = 0x40, D3D11_CONTENT_PROTECTION_CAPS_ENCRYPTED_READ_BACK_KEY = 0x80, D3D11_CONTENT_PROTECTION_CAPS_SEQUENTIAL_CTR_IV = 0x100, D3D11_CONTENT_PROTECTION_CAPS_ENCRYPT_SLICEDATA_ONLY = 0x200, D3D11_CONTENT_PROTECTION_CAPS_DECRYPTION_BLT = 0x400 };
+
+struct DECLSPEC_DRECORD TD3D11_VIDEO_CONTENT_PROTECTION_CAPS
+{
+public:
+	unsigned Caps;
+	unsigned KeyExchangeTypeCount;
+	unsigned BlockAlignmentSize;
+	unsigned __int64 ProtectedMemorySize;
+};
+
+
+typedef TD3D11_VIDEO_CONTENT_PROTECTION_CAPS *PD3D11_VIDEO_CONTENT_PROTECTION_CAPS;
+
+struct DECLSPEC_DRECORD TD3D11_VIDEO_PROCESSOR_CUSTOM_RATE
+{
+public:
+	TDXGI_RATIONAL CustomRate;
+	unsigned OutputFrames;
+	System::LongBool InputInterlaced;
+	unsigned InputFramesOrFields;
+};
+
+
+typedef TD3D11_VIDEO_PROCESSOR_CUSTOM_RATE *PD3D11_VIDEO_PROCESSOR_CUSTOM_RATE;
+
+enum DECLSPEC_DENUM TD3D11_VIDEO_PROCESSOR_FILTER : unsigned int { D3D11_VIDEO_PROCESSOR_FILTER_BRIGHTNESS, D3D11_VIDEO_PROCESSOR_FILTER_CONTRAST, D3D11_VIDEO_PROCESSOR_FILTER_HUE, D3D11_VIDEO_PROCESSOR_FILTER_SATURATION, D3D11_VIDEO_PROCESSOR_FILTER_NOISE_REDUCTION, D3D11_VIDEO_PROCESSOR_FILTER_EDGE_ENHANCEMENT, D3D11_VIDEO_PROCESSOR_FILTER_ANAMORPHIC_SCALING, D3D11_VIDEO_PROCESSOR_FILTER_STEREO_ADJUSTMENT };
+
+struct DECLSPEC_DRECORD TD3D11_VIDEO_PROCESSOR_FILTER_RANGE
+{
+public:
+	int Minimum;
+	int Maximum;
+	int _Default;
+	float Multiplier;
+};
+
+
+typedef TD3D11_VIDEO_PROCESSOR_FILTER_RANGE *PD3D11_VIDEO_PROCESSOR_FILTER_RANGE;
+
+enum DECLSPEC_DENUM TD3D11_VIDEO_FRAME_FORMAT : unsigned int { D3D11_VIDEO_FRAME_FORMAT_PROGRESSIVE, D3D11_VIDEO_FRAME_FORMAT_INTERLACED_TOP_FIELD_FIRST, D3D11_VIDEO_FRAME_FORMAT_INTERLACED_BOTTOM_FIELD_FIRST };
+
+enum DECLSPEC_DENUM TD3D11_VIDEO_USAGE : unsigned int { D3D11_VIDEO_USAGE_PLAYBACK_NORMAL, D3D11_VIDEO_USAGE_OPTIMAL_SPEED, D3D11_VIDEO_USAGE_OPTIMAL_QUALITY };
+
+struct DECLSPEC_DRECORD TD3D11_VIDEO_PROCESSOR_CONTENT_DESC
+{
+public:
+	TD3D11_VIDEO_FRAME_FORMAT InputFrameFormat;
+	TDXGI_RATIONAL InputFrameRate;
+	unsigned InputWidth;
+	unsigned InputHeight;
+	TDXGI_RATIONAL OutputFrameRate;
+	unsigned OutputWidth;
+	unsigned OutputHeight;
+	TD3D11_VIDEO_USAGE Usage;
+};
+
+
+typedef TD3D11_VIDEO_PROCESSOR_CONTENT_DESC *PD3D11_VIDEO_PROCESSOR_CONTENT_DESC;
+
+__interface  INTERFACE_UUID("{31627037-53AB-4200-9061-05FAA9AB45F9}") ID3D11VideoProcessorEnumerator  : public ID3D11DeviceChild 
+{
+	virtual HRESULT __stdcall GetVideoProcessorContentDesc(/* out */ TD3D11_VIDEO_PROCESSOR_CONTENT_DESC &pContentDesc) = 0 ;
+	virtual HRESULT __stdcall CheckVideoProcessorFormat(unsigned Format, /* out */ unsigned &pFlags) = 0 ;
+	virtual HRESULT __stdcall GetVideoProcessorCaps(/* out */ TD3D11_VIDEO_PROCESSOR_CAPS &pCaps) = 0 ;
+	virtual HRESULT __stdcall GetVideoProcessorRateConversionCaps(unsigned TypeIndex, /* out */ TD3D11_VIDEO_PROCESSOR_RATE_CONVERSION_CAPS &pCaps) = 0 ;
+	virtual HRESULT __stdcall GetVideoProcessorCustomRate(unsigned TypeIndex, unsigned CustomRateIndex, /* out */ TD3D11_VIDEO_PROCESSOR_CUSTOM_RATE &pRate) = 0 ;
+	virtual HRESULT __stdcall GetVideoProcessorFilterRange(TD3D11_VIDEO_PROCESSOR_FILTER Filter, /* out */ TD3D11_VIDEO_PROCESSOR_FILTER_RANGE &pRange) = 0 ;
+};
+
+struct DECLSPEC_DRECORD TD3D11_VIDEO_COLOR_RGBA
+{
+public:
+	float R;
+	float G;
+	float B;
+	float A;
+};
+
+
+typedef TD3D11_VIDEO_COLOR_RGBA *PD3D11_VIDEO_COLOR_RGBA;
+
+struct DECLSPEC_DRECORD TD3D11_VIDEO_COLOR_YCbCrA
+{
+public:
+	float Y;
+	float Cb;
+	float Cr;
+	float A;
+};
+
+
+typedef TD3D11_VIDEO_COLOR_YCbCrA *PD3D11_VIDEO_COLOR_YCbCrA;
+
+struct DECLSPEC_DRECORD TD3D11_VIDEO_COLOR
+{
+	
+public:
+	union
+	{
+		struct 
+		{
+			TD3D11_VIDEO_COLOR_RGBA RGBA;
+		};
+		struct 
+		{
+			TD3D11_VIDEO_COLOR_YCbCrA YCbCr;
+		};
+		
+	};
+};
+
+
+typedef TD3D11_VIDEO_COLOR *PD3D11_VIDEO_COLOR;
+
+enum DECLSPEC_DENUM TD3D11_VIDEO_PROCESSOR_NOMINAL_RANGE : unsigned int { D3D11_VIDEO_PROCESSOR_NOMINAL_RANGE_UNDEFINED, D3D11_VIDEO_PROCESSOR_NOMINAL_RANGE_16_235, D3D11_VIDEO_PROCESSOR_NOMINAL_RANGE_0_255 };
+
+typedef unsigned TD3D11_VIDEO_PROCESSOR_COLOR_SPACE;
+
+typedef unsigned *PD3D11_VIDEO_PROCESSOR_COLOR_SPACE;
+
+enum DECLSPEC_DENUM TD3D11_VIDEO_PROCESSOR_ALPHA_FILL_MODE : unsigned int { D3D11_VIDEO_PROCESSOR_ALPHA_FILL_MODE_OPAQUE, D3D11_VIDEO_PROCESSOR_ALPHA_FILL_MODE_BACKGROUND, D3D11_VIDEO_PROCESSOR_ALPHA_FILL_MODE_DESTINATION, D3D11_VIDEO_PROCESSOR_ALPHA_FILL_MODE_SOURCE_STREAM };
+
+enum DECLSPEC_DENUM TD3D11_VIDEO_PROCESSOR_OUTPUT_RATE : unsigned int { D3D11_VIDEO_PROCESSOR_OUTPUT_RATE_NORMAL, D3D11_VIDEO_PROCESSOR_OUTPUT_RATE_HALF, D3D11_VIDEO_PROCESSOR_OUTPUT_RATE_CUSTOM };
+
+enum DECLSPEC_DENUM TD3D11_VIDEO_PROCESSOR_STEREO_FORMAT : unsigned int { D3D11_VIDEO_PROCESSOR_STEREO_FORMAT_MONO, D3D11_VIDEO_PROCESSOR_STEREO_FORMAT_HORIZONTAL, D3D11_VIDEO_PROCESSOR_STEREO_FORMAT_VERTICAL, D3D11_VIDEO_PROCESSOR_STEREO_FORMAT_SEPARATE, D3D11_VIDEO_PROCESSOR_STEREO_FORMAT_MONO_OFFSET, D3D11_VIDEO_PROCESSOR_STEREO_FORMAT_ROW_INTERLEAVED, D3D11_VIDEO_PROCESSOR_STEREO_FORMAT_COLUMN_INTERLEAVED, D3D11_VIDEO_PROCESSOR_STEREO_FORMAT_CHECKERBOARD };
+
+enum DECLSPEC_DENUM TD3D11_VIDEO_PROCESSOR_STEREO_FLIP_MODE : unsigned int { D3D11_VIDEO_PROCESSOR_STEREO_FLIP_NONE, D3D11_VIDEO_PROCESSOR_STEREO_FLIP_FRAME0, D3D11_VIDEO_PROCESSOR_STEREO_FLIP_FRAME1 };
+
+enum DECLSPEC_DENUM TD3D11_VIDEO_PROCESSOR_ROTATION : unsigned int { D3D11_VIDEO_PROCESSOR_ROTATION_IDENTITY, D3D11_VIDEO_PROCESSOR_ROTATION_90, D3D11_VIDEO_PROCESSOR_ROTATION_180, D3D11_VIDEO_PROCESSOR_ROTATION_270 };
+
+typedef _di_ID3D11VideoProcessorInputView *PID3D11VideoProcessorInputView;
+
+struct DECLSPEC_DRECORD TD3D11_VIDEO_PROCESSOR_STREAM
+{
+public:
+	System::LongBool Enable;
+	unsigned OutputIndex;
+	unsigned InputFrameOrField;
+	unsigned PastFrames;
+	unsigned FutureFrames;
+	_di_ID3D11VideoProcessorInputView *ppPastSurfaces;
+	_di_ID3D11VideoProcessorInputView pInputSurface;
+	_di_ID3D11VideoProcessorInputView *ppFutureSurfaces;
+	_di_ID3D11VideoProcessorInputView *ppPastSurfacesRight;
+	_di_ID3D11VideoProcessorInputView pInputSurfaceRight;
+	_di_ID3D11VideoProcessorInputView *ppFutureSurfacesRight;
+};
+
+
+typedef TD3D11_VIDEO_PROCESSOR_STREAM *PD3D11_VIDEO_PROCESSOR_STREAM;
+
+__interface  INTERFACE_UUID("{1D7B0652-185F-41C6-85CE-0C5BE3D4AE6C}") ID3D11VideoProcessor  : public ID3D11DeviceChild 
+{
+	virtual void __stdcall GetContentDesc(/* out */ TD3D11_VIDEO_PROCESSOR_CONTENT_DESC &pDesc) = 0 ;
+	virtual void __stdcall GetRateConversionCaps(/* out */ TD3D11_VIDEO_PROCESSOR_RATE_CONVERSION_CAPS &pCaps) = 0 ;
+};
+
+struct DECLSPEC_DRECORD TD3D11_OMAC
+{
+public:
+	System::StaticArray<System::Byte, 16> Omac;
+};
+
+
+enum DECLSPEC_DENUM TD3D11_AUTHENTICATED_CHANNEL_TYPE : unsigned int { D3D11_AUTHENTICATED_CHANNEL_D3D11 = 1, D3D11_AUTHENTICATED_CHANNEL_DRIVER_SOFTWARE, D3D11_AUTHENTICATED_CHANNEL_DRIVER_HARDWARE };
+
+__interface  INTERFACE_UUID("{3015A308-DCBD-47AA-A747-192486D14D4A}") ID3D11AuthenticatedChannel  : public ID3D11DeviceChild 
+{
+	virtual HRESULT __stdcall GetCertificateSize(/* out */ unsigned &pCertificateSize) = 0 ;
+	virtual HRESULT __stdcall GetCertificate(unsigned CertificateSize, /* out */ System::PByte &pCertificate) = 0 ;
+	virtual void __stdcall GetChannelHandle(/* out */ NativeUInt &pChannelHandle) = 0 ;
+};
+
+struct DECLSPEC_DRECORD TD3D11_AUTHENTICATED_QUERY_INPUT
+{
+public:
+	GUID QueryType;
+	NativeUInt hChannel;
+	unsigned SequenceNumber;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_AUTHENTICATED_QUERY_OUTPUT
+{
+public:
+	TD3D11_OMAC omac;
+	GUID QueryType;
+	NativeUInt hChannel;
+	unsigned SequenceNumber;
+	HRESULT ReturnCode;
+};
+
+
+typedef unsigned TD3D11_AUTHENTICATED_PROTECTION_FLAGS_FLAGS;
+
+struct DECLSPEC_DRECORD TD3D11_AUTHENTICATED_PROTECTION_FLAGS
+{
+public:
+	unsigned Flags;
+	unsigned Value;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_AUTHENTICATED_QUERY_PROTECTION_OUTPUT
+{
+public:
+	TD3D11_AUTHENTICATED_QUERY_OUTPUT Output;
+	TD3D11_AUTHENTICATED_PROTECTION_FLAGS ProtectionFlags;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_AUTHENTICATED_QUERY_CHANNEL_TYPE_OUTPUT
+{
+public:
+	TD3D11_AUTHENTICATED_QUERY_OUTPUT Output;
+	TD3D11_AUTHENTICATED_CHANNEL_TYPE ChannelType;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_AUTHENTICATED_QUERY_DEVICE_HANDLE_OUTPUT
+{
+public:
+	TD3D11_AUTHENTICATED_QUERY_OUTPUT Output;
+	NativeUInt DeviceHandle;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_AUTHENTICATED_QUERY_CRYPTO_SESSION_INPUT
+{
+public:
+	TD3D11_AUTHENTICATED_QUERY_INPUT Input;
+	NativeUInt DecoderHandle;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_AUTHENTICATED_QUERY_CRYPTO_SESSION_OUTPUT
+{
+public:
+	TD3D11_AUTHENTICATED_QUERY_OUTPUT Output;
+	NativeUInt DecoderHandle;
+	NativeUInt CryptoSessionHandle;
+	NativeUInt DeviceHandle;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_AUTHENTICATED_QUERY_RESTRICTED_SHARED_RESOURCE_PROCESS_COUNT_OUTPUT
+{
+public:
+	TD3D11_AUTHENTICATED_QUERY_OUTPUT Output;
+	unsigned RestrictedSharedResourceProcessCount;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_AUTHENTICATED_QUERY_RESTRICTED_SHARED_RESOURCE_PROCESS_INPUT
+{
+public:
+	TD3D11_AUTHENTICATED_QUERY_INPUT Input;
+	unsigned ProcessIndex;
+};
+
+
+enum DECLSPEC_DENUM TD3D11_AUTHENTICATED_PROCESS_IDENTIFIER_TYPE : unsigned int { D3D11_PROCESSIDTYPE_UNKNOWN, D3D11_PROCESSIDTYPE_DWM, D3D11_PROCESSIDTYPE_HANDLE };
+
+struct DECLSPEC_DRECORD TD3D11_AUTHENTICATED_QUERY_RESTRICTED_SHARED_RESOURCE_PROCESS_OUTPUT
+{
+public:
+	TD3D11_AUTHENTICATED_QUERY_OUTPUT Output;
+	unsigned ProcessIndex;
+	TD3D11_AUTHENTICATED_PROCESS_IDENTIFIER_TYPE ProcessIdentifier;
+	NativeUInt ProcessHandle;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_AUTHENTICATED_QUERY_UNRESTRICTED_PROTECTED_SHARED_RESOURCE_COUNT_OUTPUT
+{
+public:
+	TD3D11_AUTHENTICATED_QUERY_OUTPUT Output;
+	unsigned UnrestrictedProtectedSharedResourceCount;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_AUTHENTICATED_QUERY_OUTPUT_ID_COUNT_INPUT
+{
+public:
+	TD3D11_AUTHENTICATED_QUERY_INPUT Input;
+	NativeUInt DeviceHandle;
+	NativeUInt CryptoSessionHandle;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_AUTHENTICATED_QUERY_OUTPUT_ID_COUNT_OUTPUT
+{
+public:
+	TD3D11_AUTHENTICATED_QUERY_OUTPUT Output;
+	NativeUInt DeviceHandle;
+	NativeUInt CryptoSessionHandle;
+	unsigned OutputIDCount;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_AUTHENTICATED_QUERY_OUTPUT_ID_INPUT
+{
+public:
+	TD3D11_AUTHENTICATED_QUERY_INPUT Input;
+	NativeUInt DeviceHandle;
+	NativeUInt CryptoSessionHandle;
+	unsigned OutputIDIndex;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_AUTHENTICATED_QUERY_OUTPUT_ID_OUTPUT
+{
+public:
+	TD3D11_AUTHENTICATED_QUERY_OUTPUT Output;
+	NativeUInt DeviceHandle;
+	NativeUInt CryptoSessionHandle;
+	unsigned OutputIDIndex;
+	unsigned __int64 OutputID;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_AUTHENTICATED_QUERY_ACESSIBILITY_OUTPUT
+{
+public:
+	TD3D11_AUTHENTICATED_QUERY_OUTPUT Output;
+	unsigned BusType;
+	System::LongBool AccessibleInContiguousBlocks;
+	System::LongBool AccessibleInNonContiguousBlocks;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_AUTHENTICATED_QUERY_ACCESSIBILITY_ENCRYPTION_GUID_COUNT_OUTPUT
+{
+public:
+	TD3D11_AUTHENTICATED_QUERY_OUTPUT Output;
+	unsigned EncryptionGuidCount;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_AUTHENTICATED_QUERY_ACCESSIBILITY_ENCRYPTION_GUID_INPUT
+{
+public:
+	TD3D11_AUTHENTICATED_QUERY_INPUT Input;
+	unsigned EncryptionGuidIndex;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_AUTHENTICATED_QUERY_ACCESSIBILITY_ENCRYPTION_GUID_OUTPUT
+{
+public:
+	TD3D11_AUTHENTICATED_QUERY_OUTPUT Output;
+	unsigned EncryptionGuidIndex;
+	GUID EncryptionGuid;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_AUTHENTICATED_QUERY_CURRENT_ACCESSIBILITY_ENCRYPTION_OUTPUT
+{
+public:
+	TD3D11_AUTHENTICATED_QUERY_OUTPUT Output;
+	GUID EncryptionGuid;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_AUTHENTICATED_CONFIGURE_INPUT
+{
+public:
+	TD3D11_OMAC omac;
+	GUID ConfigureType;
+	NativeUInt hChannel;
+	unsigned SequenceNumber;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_AUTHENTICATED_CONFIGURE_OUTPUT
+{
+public:
+	TD3D11_OMAC omac;
+	GUID ConfigureType;
+	NativeUInt hChannel;
+	unsigned SequenceNumber;
+	HRESULT ReturnCode;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_AUTHENTICATED_CONFIGURE_INITIALIZE_INPUT
+{
+public:
+	TD3D11_AUTHENTICATED_CONFIGURE_INPUT Parameters;
+	unsigned StartSequenceQuery;
+	unsigned StartSequenceConfigure;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_AUTHENTICATED_CONFIGURE_PROTECTION_INPUT
+{
+public:
+	TD3D11_AUTHENTICATED_CONFIGURE_INPUT Parameters;
+	TD3D11_AUTHENTICATED_PROTECTION_FLAGS Protections;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_AUTHENTICATED_CONFIGURE_CRYPTO_SESSION_INPUT
+{
+public:
+	TD3D11_AUTHENTICATED_CONFIGURE_INPUT Parameters;
+	NativeUInt DecoderHandle;
+	NativeUInt CryptoSessionHandle;
+	NativeUInt DeviceHandle;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_AUTHENTICATED_CONFIGURE_SHARED_RESOURCE_INPUT
+{
+public:
+	TD3D11_AUTHENTICATED_CONFIGURE_INPUT Parameters;
+	TD3D11_AUTHENTICATED_PROCESS_IDENTIFIER_TYPE ProcessType;
+	NativeUInt ProcessHandle;
+	System::LongBool AllowAccess;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_AUTHENTICATED_CONFIGURE_ACCESSIBLE_ENCRYPTION_INPUT
+{
+public:
+	TD3D11_AUTHENTICATED_CONFIGURE_INPUT Parameters;
+	GUID EncryptionGuid;
+};
+
+
+__interface  INTERFACE_UUID("{9B32F9AD-BDCC-40A6-A39D-D5C865845720}") ID3D11CryptoSession  : public ID3D11DeviceChild 
+{
+	virtual void __stdcall GetCryptoType(/* out */ GUID &pCryptoType) = 0 ;
+	virtual void __stdcall GetDecoderProfile(/* out */ GUID &pDecoderProfile) = 0 ;
+	virtual HRESULT __stdcall GetCertificateSize(/* out */ unsigned &pCertificateSize) = 0 ;
+	virtual HRESULT __stdcall GetCertificate(unsigned CertificateSize, /* out */ System::PByte &pCertificate) = 0 ;
+	virtual void __stdcall GetCryptoSessionHandle(/* out */ NativeUInt &pCryptoSessionHandle) = 0 ;
+};
+
+enum DECLSPEC_DENUM TD3D11_VDOV_DIMENSION : unsigned int { D3D11_VDOV_DIMENSION_UNKNOWN, D3D11_VDOV_DIMENSION_TEXTURE2D };
+
+struct DECLSPEC_DRECORD TD3D11_TEX2D_VDOV
+{
+public:
+	unsigned ArraySlice;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_VIDEO_DECODER_OUTPUT_VIEW_DESC
+{
+public:
+	GUID DecodeProfile;
+	TD3D11_VDOV_DIMENSION ViewDimension;
+	
+public:
+	union
+	{
+		struct 
+		{
+			TD3D11_TEX2D_VDOV Texture2D;
+		};
+		
+	};
+};
+
+
+typedef TD3D11_VIDEO_DECODER_OUTPUT_VIEW_DESC *PD3D11_VIDEO_DECODER_OUTPUT_VIEW_DESC;
+
+__interface  INTERFACE_UUID("{C2931AEA-2A85-4F20-860F-FBA1FD256E18}") ID3D11VideoDecoderOutputView  : public ID3D11View 
+{
+	virtual void __stdcall GetDesc(/* out */ TD3D11_VIDEO_DECODER_OUTPUT_VIEW_DESC &pDesc) = 0 ;
+};
+
+enum DECLSPEC_DENUM TD3D11_VPIV_DIMENSION : unsigned int { D3D11_VPIV_DIMENSION_UNKNOWN, D3D11_VPIV_DIMENSION_TEXTURE2D };
+
+struct DECLSPEC_DRECORD TD3D11_TEX2D_VPIV
+{
+public:
+	unsigned MipSlice;
+	unsigned ArraySlice;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_VIDEO_PROCESSOR_INPUT_VIEW_DESC
+{
+public:
+	unsigned FourCC;
+	TD3D11_VPIV_DIMENSION ViewDimension;
+	
+public:
+	union
+	{
+		struct 
+		{
+			TD3D11_TEX2D_VPIV Texture2D;
+		};
+		
+	};
+};
+
+
+typedef TD3D11_VIDEO_PROCESSOR_INPUT_VIEW_DESC *PD3D11_VIDEO_PROCESSOR_INPUT_VIEW_DESC;
+
+__interface  INTERFACE_UUID("{11EC5A5F-51DC-4945-AB34-6E8C21300EA5}") ID3D11VideoProcessorInputView  : public ID3D11View 
+{
+	virtual void __stdcall GetDesc(/* out */ TD3D11_VIDEO_PROCESSOR_INPUT_VIEW_DESC &pDesc) = 0 ;
+};
+
+enum DECLSPEC_DENUM TD3D11_VPOV_DIMENSION : unsigned int { D3D11_VPOV_DIMENSION_UNKNOWN, D3D11_VPOV_DIMENSION_TEXTURE2D, D3D11_VPOV_DIMENSION_TEXTURE2DARRAY };
+
+struct DECLSPEC_DRECORD TD3D11_TEX2D_VPOV
+{
+public:
+	unsigned MipSlice;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_TEX2D_ARRAY_VPOV
+{
+public:
+	unsigned MipSlice;
+	unsigned FirstArraySlice;
+	unsigned ArraySize;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_VIDEO_PROCESSOR_OUTPUT_VIEW_DESC
+{
+public:
+	TD3D11_VPOV_DIMENSION ViewDimension;
+	
+public:
+	union
+	{
+		struct 
+		{
+			TD3D11_TEX2D_ARRAY_VPOV Texture2DArray;
+		};
+		struct 
+		{
+			TD3D11_TEX2D_VPOV Texture2D;
+		};
+		
+	};
+};
+
+
+typedef TD3D11_VIDEO_PROCESSOR_OUTPUT_VIEW_DESC *PD3D11_VIDEO_PROCESSOR_OUTPUT_VIEW_DESC;
+
+__interface  INTERFACE_UUID("{A048285E-25A9-4527-BD93-D68B68C44254}") ID3D11VideoProcessorOutputView  : public ID3D11View 
+{
+	virtual void __stdcall GetDesc(/* out */ TD3D11_VIDEO_PROCESSOR_OUTPUT_VIEW_DESC &pDesc) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{61F21C45-3C0E-4A74-9CEA-67100D9AD5E4}") ID3D11VideoContext  : public ID3D11DeviceChild 
+{
+	virtual HRESULT __stdcall GetDecoderBuffer(_di_ID3D11VideoDecoder pDecoder, TD3D11_VIDEO_DECODER_BUFFER_TYPE _Type, /* out */ unsigned &pBufferSize, void * ppBuffer) = 0 ;
+	virtual HRESULT __stdcall ReleaseDecoderBuffer(_di_ID3D11VideoDecoder pDecoder, TD3D11_VIDEO_DECODER_BUFFER_TYPE _Type) = 0 ;
+	virtual HRESULT __stdcall DecoderBeginFrame(_di_ID3D11VideoDecoder pDecoder, _di_ID3D11VideoDecoderOutputView pView, unsigned ContentKeySize, void * pContentKey) = 0 ;
+	virtual HRESULT __stdcall DecoderEndFrame(_di_ID3D11VideoDecoder pDecoder) = 0 ;
+	virtual HRESULT __stdcall SubmitDecoderBuffers(_di_ID3D11VideoDecoder pDecoder, unsigned NumBuffers, PD3D11_VIDEO_DECODER_BUFFER_DESC pBufferDesc) = 0 ;
+	virtual HRESULT __stdcall DecoderExtension(_di_ID3D11VideoDecoder pDecoder, PD3D11_VIDEO_DECODER_EXTENSION pExtensionData) = 0 ;
+	virtual void __stdcall VideoProcessorSetOutputTargetRect(_di_ID3D11VideoProcessor pVideoProcessor, System::LongBool Enable, System::Types::PRect pRect) = 0 ;
+	virtual void __stdcall VideoProcessorSetOutputBackgroundColor(_di_ID3D11VideoProcessor pVideoProcessor, System::LongBool YCbCr, PD3D11_VIDEO_COLOR pColor) = 0 ;
+	virtual void __stdcall VideoProcessorSetOutputColorSpace(_di_ID3D11VideoProcessor pVideoProcessor, PD3D11_VIDEO_PROCESSOR_COLOR_SPACE pColorSpace) = 0 ;
+	virtual void __stdcall VideoProcessorSetOutputAlphaFillMode(_di_ID3D11VideoProcessor pVideoProcessor, TD3D11_VIDEO_PROCESSOR_ALPHA_FILL_MODE AlphaFillMode, unsigned StreamIndex) = 0 ;
+	virtual void __stdcall VideoProcessorSetOutputConstriction(_di_ID3D11VideoProcessor pVideoProcessor, System::LongBool Enable, System::Types::TSize Size) = 0 ;
+	virtual void __stdcall VideoProcessorSetOutputStereoMode(_di_ID3D11VideoProcessor pVideoProcessor, System::LongBool Enable) = 0 ;
+	virtual HRESULT __stdcall VideoProcessorSetOutputExtension(_di_ID3D11VideoProcessor pVideoProcessor, System::PGUID pExtensionGuid, unsigned DataSize, void * pData) = 0 ;
+	virtual void __stdcall VideoProcessorGetOutputTargetRect(_di_ID3D11VideoProcessor pVideoProcessor, /* out */ System::LongBool &Enabled, /* out */ System::Types::TRect &pRect) = 0 ;
+	virtual void __stdcall VideoProcessorGetOutputBackgroundColor(_di_ID3D11VideoProcessor pVideoProcessor, /* out */ System::LongBool &pYCbCr, /* out */ TD3D11_VIDEO_COLOR &pColor) = 0 ;
+	virtual void __stdcall VideoProcessorGetOutputColorSpace(_di_ID3D11VideoProcessor pVideoProcessor, /* out */ unsigned &pColorSpace) = 0 ;
+	virtual void __stdcall VideoProcessorGetOutputAlphaFillMode(_di_ID3D11VideoProcessor pVideoProcessor, /* out */ TD3D11_VIDEO_PROCESSOR_ALPHA_FILL_MODE &pAlphaFillMode, /* out */ unsigned &pStreamIndex) = 0 ;
+	virtual void __stdcall VideoProcessorGetOutputConstriction(_di_ID3D11VideoProcessor pVideoProcessor, /* out */ System::LongBool &pEnabled, /* out */ System::Types::TSize &pSize) = 0 ;
+	virtual void __stdcall VideoProcessorGetOutputStereoMode(_di_ID3D11VideoProcessor pVideoProcessor, /* out */ System::LongBool &pEnabled) = 0 ;
+	virtual HRESULT __stdcall VideoProcessorGetOutputExtension(_di_ID3D11VideoProcessor pVideoProcessor, System::PGUID pExtensionGuid, unsigned DataSize, /* out */ void * &pData) = 0 ;
+	virtual void __stdcall VideoProcessorSetStreamFrameFormat(_di_ID3D11VideoProcessor pVideoProcessor, unsigned StreamIndex, TD3D11_VIDEO_FRAME_FORMAT FrameFormat) = 0 ;
+	virtual void __stdcall VideoProcessorSetStreamColorSpace(_di_ID3D11VideoProcessor pVideoProcessor, unsigned StreamIndex, PD3D11_VIDEO_PROCESSOR_COLOR_SPACE pColorSpace) = 0 ;
+	virtual void __stdcall VideoProcessorSetStreamOutputRate(_di_ID3D11VideoProcessor pVideoProcessor, unsigned StreamIndex, TD3D11_VIDEO_PROCESSOR_OUTPUT_RATE OutputRate, System::LongBool RepeatFrame, PDXGI_RATIONAL pCustomRate) = 0 ;
+	virtual void __stdcall VideoProcessorSetStreamSourceRect(_di_ID3D11VideoProcessor pVideoProcessor, unsigned StreamIndex, System::LongBool Enable, System::Types::PRect pRect) = 0 ;
+	virtual void __stdcall VideoProcessorSetStreamDestRect(_di_ID3D11VideoProcessor pVideoProcessor, unsigned StreamIndex, System::LongBool Enable, System::Types::PRect pRect) = 0 ;
+	virtual void __stdcall VideoProcessorSetStreamAlpha(_di_ID3D11VideoProcessor pVideoProcessor, unsigned StreamIndex, System::LongBool Enable, float Alpha) = 0 ;
+	virtual void __stdcall VideoProcessorSetStreamPalette(_di_ID3D11VideoProcessor pVideoProcessor, unsigned StreamIndex, unsigned Count, PUINT pEntries) = 0 ;
+	virtual void __stdcall VideoProcessorSetStreamPixelAspectRatio(_di_ID3D11VideoProcessor pVideoProcessor, unsigned StreamIndex, System::LongBool Enable, PDXGI_RATIONAL pSourceAspectRatio, PDXGI_RATIONAL pDestinationAspectRatio) = 0 ;
+	virtual void __stdcall VideoProcessorSetStreamLumaKey(_di_ID3D11VideoProcessor pVideoProcessor, unsigned StreamIndex, System::LongBool Enable, float Lower, float Upper) = 0 ;
+	virtual void __stdcall VideoProcessorSetStreamStereoFormat(_di_ID3D11VideoProcessor pVideoProcessor, unsigned StreamIndex, System::LongBool Enable, TD3D11_VIDEO_PROCESSOR_STEREO_FORMAT Format, System::LongBool LeftViewFrame0, System::LongBool BaseViewFrame0, TD3D11_VIDEO_PROCESSOR_STEREO_FLIP_MODE FlipMode, int MonoOffset) = 0 ;
+	virtual void __stdcall VideoProcessorSetStreamAutoProcessingMode(_di_ID3D11VideoProcessor pVideoProcessor, unsigned StreamIndex, System::LongBool Enable) = 0 ;
+	virtual void __stdcall VideoProcessorSetStreamFilter(_di_ID3D11VideoProcessor pVideoProcessor, unsigned StreamIndex, TD3D11_VIDEO_PROCESSOR_FILTER Filter, System::LongBool Enable, int Level) = 0 ;
+	virtual HRESULT __stdcall VideoProcessorSetStreamExtension(_di_ID3D11VideoProcessor pVideoProcessor, unsigned StreamIndex, System::PGUID pExtensionGuid, unsigned DataSize, void * pData) = 0 ;
+	virtual void __stdcall VideoProcessorGetStreamFrameFormat(_di_ID3D11VideoProcessor pVideoProcessor, unsigned StreamIndex, /* out */ TD3D11_VIDEO_FRAME_FORMAT &pFrameFormat) = 0 ;
+	virtual void __stdcall VideoProcessorGetStreamColorSpace(_di_ID3D11VideoProcessor pVideoProcessor, unsigned StreamIndex, /* out */ unsigned &pColorSpace) = 0 ;
+	virtual void __stdcall VideoProcessorGetStreamOutputRate(_di_ID3D11VideoProcessor pVideoProcessor, unsigned StreamIndex, /* out */ TD3D11_VIDEO_PROCESSOR_OUTPUT_RATE &pOutputRate, /* out */ System::LongBool &pRepeatFrame, /* out */ TDXGI_RATIONAL &pCustomRate) = 0 ;
+	virtual void __stdcall VideoProcessorGetStreamSourceRect(_di_ID3D11VideoProcessor pVideoProcessor, unsigned StreamIndex, /* out */ System::LongBool &pEnabled, /* out */ System::Types::TRect &pRect) = 0 ;
+	virtual void __stdcall VideoProcessorGetStreamDestRect(_di_ID3D11VideoProcessor pVideoProcessor, unsigned StreamIndex, /* out */ System::LongBool &pEnabled, /* out */ System::Types::TRect &pRect) = 0 ;
+	virtual void __stdcall VideoProcessorGetStreamAlpha(_di_ID3D11VideoProcessor pVideoProcessor, unsigned StreamIndex, /* out */ System::LongBool &pEnabled, /* out */ float &pAlpha) = 0 ;
+	virtual void __stdcall VideoProcessorGetStreamPalette(_di_ID3D11VideoProcessor pVideoProcessor, unsigned StreamIndex, unsigned Count, /* out */ PUINT &pEntries) = 0 ;
+	virtual void __stdcall VideoProcessorGetStreamPixelAspectRatio(_di_ID3D11VideoProcessor pVideoProcessor, unsigned StreamIndex, /* out */ System::LongBool &pEnabled, /* out */ TDXGI_RATIONAL &pSourceAspectRatio, /* out */ TDXGI_RATIONAL &pDestinationAspectRatio) = 0 ;
+	virtual void __stdcall VideoProcessorGetStreamLumaKey(_di_ID3D11VideoProcessor pVideoProcessor, unsigned StreamIndex, /* out */ System::LongBool &pEnabled, /* out */ float &pLower, /* out */ float &pUpper) = 0 ;
+	virtual void __stdcall VideoProcessorGetStreamStereoFormat(_di_ID3D11VideoProcessor pVideoProcessor, unsigned StreamIndex, /* out */ System::LongBool &pEnable, /* out */ TD3D11_VIDEO_PROCESSOR_STEREO_FORMAT &pFormat, /* out */ System::LongBool &pLeftViewFrame0, /* out */ System::LongBool &pBaseViewFrame0, /* out */ TD3D11_VIDEO_PROCESSOR_STEREO_FLIP_MODE &pFlipMode, /* out */ int &MonoOffset) = 0 ;
+	virtual void __stdcall VideoProcessorGetStreamAutoProcessingMode(_di_ID3D11VideoProcessor pVideoProcessor, unsigned StreamIndex, /* out */ System::LongBool &pEnabled) = 0 ;
+	virtual void __stdcall VideoProcessorGetStreamFilter(_di_ID3D11VideoProcessor pVideoProcessor, unsigned StreamIndex, TD3D11_VIDEO_PROCESSOR_FILTER Filter, /* out */ System::LongBool &pEnabled, /* out */ int &pLevel) = 0 ;
+	virtual HRESULT __stdcall VideoProcessorGetStreamExtension(_di_ID3D11VideoProcessor pVideoProcessor, unsigned StreamIndex, System::PGUID pExtensionGuid, unsigned DataSize, void * pData) = 0 ;
+	virtual HRESULT __stdcall VideoProcessorBlt(_di_ID3D11VideoProcessor pVideoProcessor, _di_ID3D11VideoProcessorOutputView pView, unsigned OutputFrame, unsigned StreamCount, PD3D11_VIDEO_PROCESSOR_STREAM pStreams) = 0 ;
+	virtual HRESULT __stdcall NegotiateCryptoSessionKeyExchange(_di_ID3D11CryptoSession pCryptoSession, unsigned DataSize, void * &pData) = 0 ;
+	virtual void __stdcall EncryptionBlt(_di_ID3D11CryptoSession pCryptoSession, _di_ID3D11Texture2D pSrcSurface, _di_ID3D11Texture2D pDstSurface, unsigned IVSize, void * &pIV) = 0 ;
+	virtual void __stdcall DecryptionBlt(_di_ID3D11CryptoSession pCryptoSession, _di_ID3D11Texture2D pSrcSurface, _di_ID3D11Texture2D pDstSurface, PD3D11_ENCRYPTED_BLOCK_INFO pEncryptedBlockInfo, unsigned ContentKeySize, void * pContentKey, unsigned IVSize, void * &pIV) = 0 ;
+	virtual void __stdcall StartSessionKeyRefresh(_di_ID3D11CryptoSession pCryptoSession, unsigned RandomNumberSize, /* out */ void * &pRandomNumber) = 0 ;
+	virtual void __stdcall FinishSessionKeyRefresh(_di_ID3D11CryptoSession pCryptoSession) = 0 ;
+	virtual HRESULT __stdcall GetEncryptionBltKey(_di_ID3D11CryptoSession pCryptoSession, unsigned KeySize, /* out */ void * &pReadbackKey) = 0 ;
+	virtual HRESULT __stdcall NegotiateAuthenticatedChannelKeyExchange(_di_ID3D11AuthenticatedChannel pChannel, unsigned DataSize, void * &pData) = 0 ;
+	virtual HRESULT __stdcall QueryAuthenticatedChannel(_di_ID3D11AuthenticatedChannel pChannel, unsigned InputSize, void * pInput, unsigned OutputSize, /* out */ void * &pOutput) = 0 ;
+	virtual HRESULT __stdcall ConfigureAuthenticatedChannel(_di_ID3D11AuthenticatedChannel pChannel, unsigned InputSize, void * pInput, /* out */ TD3D11_AUTHENTICATED_CONFIGURE_OUTPUT &pOutput) = 0 ;
+	virtual void __stdcall VideoProcessorSetStreamRotation(_di_ID3D11VideoProcessor pVideoProcessor, unsigned StreamIndex, System::LongBool Enable, TD3D11_VIDEO_PROCESSOR_ROTATION Rotation) = 0 ;
+	virtual void __stdcall VideoProcessorGetStreamRotation(_di_ID3D11VideoProcessor pVideoProcessor, unsigned StreamIndex, /* out */ System::LongBool &pEnable, /* out */ TD3D11_VIDEO_PROCESSOR_ROTATION &pRotation) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{10EC4D5B-975A-4689-B9E4-D0AAC30FE333}") ID3D11VideoDevice  : public System::IInterface 
+{
+	virtual HRESULT __stdcall CreateVideoDecoder(PD3D11_VIDEO_DECODER_DESC pVideoDesc, PD3D11_VIDEO_DECODER_CONFIG pConfig, /* out */ _di_ID3D11VideoDecoder &ppDecoder) = 0 ;
+	virtual HRESULT __stdcall CreateVideoProcessor(_di_ID3D11VideoProcessorEnumerator pEnum, unsigned RateConversionIndex, /* out */ _di_ID3D11VideoProcessor &ppVideoProcessor) = 0 ;
+	virtual HRESULT __stdcall CreateAuthenticatedChannel(TD3D11_AUTHENTICATED_CHANNEL_TYPE ChannelType, /* out */ _di_ID3D11AuthenticatedChannel &ppAuthenticatedChannel) = 0 ;
+	virtual HRESULT __stdcall CreateCryptoSession(System::PGUID pCryptoType, System::PGUID pDecoderProfile, System::PGUID pKeyExchangeType, /* out */ _di_ID3D11CryptoSession &ppCryptoSession) = 0 ;
+	virtual HRESULT __stdcall CreateVideoDecoderOutputView(_di_ID3D11Resource pResource, PD3D11_VIDEO_DECODER_OUTPUT_VIEW_DESC pDesc, /* out */ _di_ID3D11VideoDecoderOutputView &ppVDOVView) = 0 ;
+	virtual HRESULT __stdcall CreateVideoProcessorInputView(_di_ID3D11Resource pResource, _di_ID3D11VideoProcessorEnumerator pEnum, PD3D11_VIDEO_PROCESSOR_INPUT_VIEW_DESC pDesc, /* out */ _di_ID3D11VideoProcessorInputView &ppVPIView) = 0 ;
+	virtual HRESULT __stdcall CreateVideoProcessorOutputView(_di_ID3D11Resource pResource, _di_ID3D11VideoProcessorEnumerator pEnum, PD3D11_VIDEO_PROCESSOR_OUTPUT_VIEW_DESC pDesc, /* out */ _di_ID3D11VideoProcessorOutputView &ppVPOView) = 0 ;
+	virtual HRESULT __stdcall CreateVideoProcessorEnumerator(PD3D11_VIDEO_PROCESSOR_CONTENT_DESC pDesc, /* out */ _di_ID3D11VideoProcessorEnumerator &ppEnum) = 0 ;
+	virtual unsigned __stdcall GetVideoDecoderProfileCount() = 0 ;
+	virtual HRESULT __stdcall GetVideoDecoderProfile(unsigned Index, /* out */ GUID &pDecoderProfile) = 0 ;
+	virtual HRESULT __stdcall CheckVideoDecoderFormat(System::PGUID pDecoderProfile, unsigned Format, /* out */ System::LongBool &pSupported) = 0 ;
+	virtual HRESULT __stdcall GetVideoDecoderConfigCount(PD3D11_VIDEO_DECODER_DESC pDesc, /* out */ unsigned &pCount) = 0 ;
+	virtual HRESULT __stdcall GetVideoDecoderConfig(PD3D11_VIDEO_DECODER_DESC pDesc, unsigned Index, /* out */ TD3D11_VIDEO_DECODER_CONFIG &pConfig) = 0 ;
+	virtual HRESULT __stdcall GetContentProtectionCaps(System::PGUID pCryptoType, System::PGUID pDecoderProfile, /* out */ TD3D11_VIDEO_CONTENT_PROTECTION_CAPS &pCaps) = 0 ;
+	virtual HRESULT __stdcall CheckCryptoKeyExchange(System::PGUID pCryptoType, System::PGUID pDecoderProfile, unsigned Index, /* out */ GUID &pKeyExchangeType) = 0 ;
+	virtual HRESULT __stdcall SetPrivateData(GUID guid, unsigned DataSize, void * pData) = 0 ;
+	virtual HRESULT __stdcall SetPrivateDataInterface(GUID GUID, System::_di_IInterface pData) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{DB6F6DDB-AC77-4E88-8253-819DF9BBF140}") ID3D11Device  : public System::IInterface 
+{
+	virtual HRESULT __stdcall CreateBuffer(const TD3D11_BUFFER_DESC &pDesc, PD3D11_SUBRESOURCE_DATA pInitialData, /* out */ _di_ID3D11Buffer &ppBuffer) = 0 ;
+	virtual HRESULT __stdcall CreateTexture1D(PD3D11_TEXTURE1D_DESC pDesc, PD3D11_SUBRESOURCE_DATA pInitialData, /* out */ _di_ID3D11Texture1D &ppTexture1D) = 0 ;
+	virtual HRESULT __stdcall CreateTexture2D(const TD3D11_TEXTURE2D_DESC &pDesc, PD3D11_SUBRESOURCE_DATA pInitialData, /* out */ _di_ID3D11Texture2D &ppTexture2D) = 0 ;
+	virtual HRESULT __stdcall CreateTexture3D(PD3D11_TEXTURE3D_DESC pDesc, PD3D11_SUBRESOURCE_DATA pInitialData, /* out */ _di_ID3D11Texture3D &ppTexture3D) = 0 ;
+	virtual HRESULT __stdcall CreateShaderResourceView(_di_ID3D11Resource pResource, PD3D11_SHADER_RESOURCE_VIEW_DESC pDesc, /* out */ _di_ID3D11ShaderResourceView &ppSRView) = 0 ;
+	virtual HRESULT __stdcall CreateUnorderedAccessView(_di_ID3D11Resource pResource, PD3D11_UNORDERED_ACCESS_VIEW_DESC pDesc, /* out */ _di_ID3D11UnorderedAccessView &ppUAView) = 0 ;
+	virtual HRESULT __stdcall CreateRenderTargetView(_di_ID3D11Resource pResource, PD3D11_RENDER_TARGET_VIEW_DESC pDesc, /* out */ _di_ID3D11RenderTargetView &ppRTView) = 0 ;
+	virtual HRESULT __stdcall CreateDepthStencilView(_di_ID3D11Resource pResource, PD3D11_DEPTH_STENCIL_VIEW_DESC pDesc, /* out */ _di_ID3D11DepthStencilView &ppDepthStencilView) = 0 ;
+	virtual HRESULT __stdcall CreateInputLayout(PD3D11_INPUT_ELEMENT_DESC pInputElementDescs, unsigned NumElements, void * pShaderBytecodeWithInputSignature, NativeUInt BytecodeLength, /* out */ _di_ID3D11InputLayout &ppInputLayout) = 0 ;
+	virtual HRESULT __stdcall CreateVertexShader(void * pShaderBytecode, NativeUInt BytecodeLength, _di_ID3D11ClassLinkage pClassLinkage, /* out */ _di_ID3D11VertexShader &ppVertexShader) = 0 ;
+	virtual HRESULT __stdcall CreateGeometryShader(void * pShaderBytecode, NativeUInt BytecodeLength, _di_ID3D11ClassLinkage pClassLinkage, /* out */ _di_ID3D11GeometryShader &ppGeometryShader) = 0 ;
+	virtual HRESULT __stdcall CreateGeometryShaderWithStreamOutput(void * pShaderBytecode, NativeUInt BytecodeLength, PD3D11_SO_DECLARATION_ENTRY pSODeclaration, unsigned NumEntries, PUINT pBufferStrides, unsigned NumStrides, unsigned RasterizedStream, _di_ID3D11ClassLinkage pClassLinkage, /* out */ _di_ID3D11GeometryShader &ppGeometryShader) = 0 ;
+	virtual HRESULT __stdcall CreatePixelShader(void * pShaderBytecode, NativeUInt BytecodeLength, _di_ID3D11ClassLinkage pClassLinkage, /* out */ _di_ID3D11PixelShader &ppPixelShader) = 0 ;
+	virtual HRESULT __stdcall CreateHullShader(void * pShaderBytecode, NativeUInt BytecodeLength, _di_ID3D11ClassLinkage pClassLinkage, /* out */ _di_ID3D11HullShader &ppHullShader) = 0 ;
+	virtual HRESULT __stdcall CreateDomainShader(void * pShaderBytecode, NativeUInt BytecodeLength, _di_ID3D11ClassLinkage pClassLinkage, /* out */ _di_ID3D11DomainShader &ppDomainShader) = 0 ;
+	virtual HRESULT __stdcall CreateComputeShader(void * pShaderBytecode, NativeUInt BytecodeLength, _di_ID3D11ClassLinkage pClassLinkage, /* out */ _di_ID3D11ComputeShader &ppComputeShader) = 0 ;
+	virtual HRESULT __stdcall CreateClassLinkage(/* out */ _di_ID3D11ClassLinkage &ppLinkage) = 0 ;
+	virtual HRESULT __stdcall CreateBlendState(const TD3D11_BLEND_DESC &pBlendStateDesc, /* out */ _di_ID3D11BlendState &ppBlendState) = 0 ;
+	virtual HRESULT __stdcall CreateDepthStencilState(const TD3D11_DEPTH_STENCIL_DESC &pDepthStencilDesc, /* out */ _di_ID3D11DepthStencilState &ppDepthStencilState) = 0 ;
+	virtual HRESULT __stdcall CreateRasterizerState(const TD3D11_RASTERIZER_DESC &pRasterizerDesc, /* out */ _di_ID3D11RasterizerState &ppRasterizerState) = 0 ;
+	virtual HRESULT __stdcall CreateSamplerState(const TD3D11_SAMPLER_DESC &pSamplerDesc, /* out */ _di_ID3D11SamplerState &ppSamplerState) = 0 ;
+	virtual HRESULT __stdcall CreateQuery(PD3D11_QUERY_DESC pQueryDesc, /* out */ _di_ID3D11Query &ppQuery) = 0 ;
+	virtual HRESULT __stdcall CreatePredicate(PD3D11_QUERY_DESC pPredicateDesc, /* out */ _di_ID3D11Predicate &ppPredicate) = 0 ;
+	virtual HRESULT __stdcall CreateCounter(PD3D11_COUNTER_DESC pCounterDesc, /* out */ _di_ID3D11Counter &ppCounter) = 0 ;
+	virtual HRESULT __stdcall CreateDeferredContext(unsigned ContextFlags, /* out */ _di_ID3D11DeviceContext &ppDeferredContext) = 0 ;
+	virtual HRESULT __stdcall OpenSharedResource(NativeUInt hResource, const GUID &ReturnedInterface, /* out */ void *ppResource) = 0 ;
+	virtual HRESULT __stdcall CheckFormatSupport(unsigned Format, /* out */ unsigned &pFormatSupport) = 0 ;
+	virtual HRESULT __stdcall CheckMultisampleQualityLevels(unsigned Format, unsigned SampleCount, /* out */ unsigned &pNumQualityLevels) = 0 ;
+	virtual void __stdcall CheckCounterInfo(/* out */ TD3D11_COUNTER_INFO &pCounterInfo) = 0 ;
+	virtual HRESULT __stdcall CheckCounter(PD3D11_COUNTER_DESC pDesc, /* out */ TD3D11_COUNTER_TYPE &pType, /* out */ unsigned &pActiveCounters, /* out */ char * &szName, unsigned &pNameLength, /* out */ char * &szUnits, unsigned &pUnitsLength, /* out */ char * &szDescription, unsigned &pDescriptionLength) = 0 ;
+	virtual HRESULT __stdcall CheckFeatureSupport(TD3D11_FEATURE Feature, /* out */ void * &pFeatureSupportData, unsigned FeatureSupportDataSize) = 0 ;
+	virtual HRESULT __stdcall GetPrivateData(GUID guid, unsigned &pDataSize, /* out */ void * &pData) = 0 ;
+	virtual HRESULT __stdcall SetPrivateData(GUID guid, unsigned DataSize, void * pData) = 0 ;
+	virtual HRESULT __stdcall SetPrivateDataInterface(GUID guid, System::_di_IInterface pData) = 0 ;
+	virtual unsigned __stdcall GetFeatureLevel() = 0 ;
+	virtual unsigned __stdcall GetCreationFlags() = 0 ;
+	virtual HRESULT __stdcall GetDeviceRemovedReason() = 0 ;
+	virtual void __stdcall GetImmediateContext(/* out */ _di_ID3D11DeviceContext &ppImmediateContext) = 0 ;
+	virtual HRESULT __stdcall SetExceptionMode(unsigned RaiseFlags) = 0 ;
+	virtual unsigned __stdcall GetExceptionMode() = 0 ;
+};
+
+enum DECLSPEC_DENUM TD3D11_CREATE_DEVICE_FLAG : unsigned int { D3D11_CREATE_DEVICE_SINGLETHREADED = 0x1, D3D11_CREATE_DEVICE_DEBUG, D3D11_CREATE_DEVICE_SWITCH_TO_REF = 0x4, D3D11_CREATE_DEVICE_PREVENT_INTERNAL_THREADING_OPTIMIZATIONS = 0x8, D3D11_CREATE_DEVICE_BGRA_SUPPORT = 0x20, D3D11_CREATE_DEVICE_DEBUGGABLE = 0x40, D3D11_CREATE_DEVICE_PREVENT_ALTERING_LAYER_SETTINGS_FROM_REGISTRY = 0x80, D3D11_CREATE_DEVICE_DISABLE_GPU_TIMEOUT = 0x100, D3D11_CREATE_DEVICE_VIDEO_SUPPORT = 0x800 };
+
+enum DECLSPEC_DENUM TD3D11_SHADER_VERSION_TYPE : unsigned int { D3D11_SHVER_PIXEL_SHADER, D3D11_SHVER_VERTEX_SHADER, D3D11_SHVER_GEOMETRY_SHADER, D3D11_SHVER_HULL_SHADER, D3D11_SHVER_DOMAIN_SHADER, D3D11_SHVER_COMPUTE_SHADER, D3D11_SHVER_RESERVED0 = 65520 };
+
+typedef TD3D11_SHADER_VERSION_TYPE *PD3D11_SHADER_VERSION_TYPE;
+
+typedef unsigned TD3D11_RESOURCE_RETURN_TYPE;
+
+typedef unsigned TD3D11_CBUFFER_TYPE;
+
+struct DECLSPEC_DRECORD TD3D11_SIGNATURE_PARAMETER_DESC
+{
+public:
+	char *SemanticName;
+	unsigned SemanticIndex;
+	unsigned _Register;
+	unsigned SystemValueType;
+	unsigned ComponentType;
+	System::Byte Mask;
+	System::Byte ReadWriteMask;
+	unsigned Stream;
+	unsigned MinPrecision;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_SHADER_BUFFER_DESC
+{
+public:
+	char *Name;
+	unsigned _Type;
+	unsigned Variables;
+	unsigned Size;
+	unsigned uFlags;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_SHADER_VARIABLE_DESC
+{
+public:
+	char *Name;
+	unsigned StartOffset;
+	unsigned Size;
+	unsigned uFlags;
+	void *DefaultValue;
+	unsigned StartTexture;
+	unsigned TextureSize;
+	unsigned StartSampler;
+	unsigned SamplerSize;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_SHADER_TYPE_DESC
+{
+public:
+	unsigned _Class;
+	unsigned _Type;
+	unsigned Rows;
+	unsigned Columns;
+	unsigned Elements;
+	unsigned Members;
+	unsigned Offset;
+	char *Name;
+};
+
+
+typedef unsigned TD3D11_TESSELLATOR_DOMAIN;
+
+typedef unsigned TD3D11_TESSELLATOR_PARTITIONING;
+
+typedef unsigned TD3D11_TESSELLATOR_OUTPUT_PRIMITIVE;
+
+struct DECLSPEC_DRECORD TD3D11_SHADER_DESC
+{
+public:
+	unsigned Version;
+	char *Creator;
+	unsigned Flags;
+	unsigned ConstantBuffers;
+	unsigned BoundResources;
+	unsigned InputParameters;
+	unsigned OutputParameters;
+	unsigned InstructionCount;
+	unsigned TempRegisterCount;
+	unsigned TempArrayCount;
+	unsigned DefCount;
+	unsigned DclCount;
+	unsigned TextureNormalInstructions;
+	unsigned TextureLoadInstructions;
+	unsigned TextureCompInstructions;
+	unsigned TextureBiasInstructions;
+	unsigned TextureGradientInstructions;
+	unsigned FloatInstructionCount;
+	unsigned IntInstructionCount;
+	unsigned UintInstructionCount;
+	unsigned StaticFlowControlCount;
+	unsigned DynamicFlowControlCount;
+	unsigned MacroInstructionCount;
+	unsigned ArrayInstructionCount;
+	unsigned CutInstructionCount;
+	unsigned EmitInstructionCount;
+	unsigned GSOutputTopology;
+	unsigned GSMaxOutputVertexCount;
+	unsigned InputPrimitive;
+	unsigned PatchConstantParameters;
+	unsigned cGSInstanceCount;
+	unsigned cControlPoints;
+	unsigned HSOutputPrimitive;
+	unsigned HSPartitioning;
+	unsigned TessellatorDomain;
+	unsigned cBarrierInstructions;
+	unsigned cInterlockedInstructions;
+	unsigned cTextureStoreInstructions;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_SHADER_INPUT_BIND_DESC
+{
+public:
+	char *Name;
+	unsigned _Type;
+	unsigned BindPoint;
+	unsigned BindCount;
+	unsigned uFlags;
+	unsigned ReturnType;
+	unsigned Dimension;
+	unsigned NumSamples;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_LIBRARY_DESC
+{
+public:
+	char *Creator;
+	unsigned Flags;
+	unsigned FunctionCount;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_FUNCTION_DESC
+{
+public:
+	unsigned Version;
+	char *Creator;
+	unsigned Flags;
+	unsigned ConstantBuffers;
+	unsigned BoundResources;
+	unsigned InstructionCount;
+	unsigned TempRegisterCount;
+	unsigned TempArrayCount;
+	unsigned DefCount;
+	unsigned DclCount;
+	unsigned TextureNormalInstructions;
+	unsigned TextureLoadInstructions;
+	unsigned TextureCompInstructions;
+	unsigned TextureBiasInstructions;
+	unsigned TextureGradientInstructions;
+	unsigned FloatInstructionCount;
+	unsigned IntInstructionCount;
+	unsigned UINTInstructionCount;
+	unsigned StaticFlowControlCount;
+	unsigned DynamicFlowControlCount;
+	unsigned MacroInstructionCount;
+	unsigned ArrayInstructionCount;
+	unsigned MovInstructionCount;
+	unsigned MovcInstructionCount;
+	unsigned ConversionInstructionCount;
+	unsigned BitwiseInstructionCount;
+	unsigned MinFeatureLevel;
+	unsigned __int64 RequiredFeatureFlags;
+	char *Name;
+	int FunctionParameterCount;
+	System::LongBool HasReturn;
+	System::LongBool Has10Level9VertexShader;
+	System::LongBool Has10Level9PixelShader;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_PARAMETER_DESC
+{
+public:
+	char *Name;
+	char *SemanticName;
+	unsigned _Type;
+	unsigned _Class;
+	unsigned Rows;
+	unsigned Columns;
+	unsigned InterpolationMode;
+	unsigned Flags;
+	unsigned FirstInRegister;
+	unsigned FirstInComponent;
+	unsigned FirstOutRegister;
+	unsigned FirstOutComponent;
+};
+
+
+typedef TD3D11_PARAMETER_DESC *PD3D11_PARAMETER_DESC;
+
+#pragma pack(push,4)
+class PASCALIMPLEMENTATION ID3D11ShaderReflectionType : public System::TObject
+{
+	typedef System::TObject inherited;
+	
+public:
+	virtual HRESULT __stdcall GetDesc(/* out */ TD3D11_SHADER_TYPE_DESC &pDesc) = 0 ;
+	virtual ID3D11ShaderReflectionType* __stdcall GetMemberTypeByIndex(unsigned Index) = 0 ;
+	virtual ID3D11ShaderReflectionType* __stdcall GetMemberTypeByName(char * Name) = 0 ;
+	virtual char * __stdcall GetMemberTypeName(unsigned Index) = 0 ;
+	virtual HRESULT __stdcall IsEqual(ID3D11ShaderReflectionType* pType) = 0 ;
+	virtual ID3D11ShaderReflectionType* __stdcall GetSubType() = 0 ;
+	virtual ID3D11ShaderReflectionType* __stdcall GetBaseClass() = 0 ;
+	virtual unsigned __stdcall GetNumInterfaces() = 0 ;
+	virtual ID3D11ShaderReflectionType* __stdcall GetInterfaceByIndex(unsigned uIndex) = 0 ;
+	virtual HRESULT __stdcall IsOfType(ID3D11ShaderReflectionType* pType) = 0 ;
+	virtual HRESULT __stdcall ImplementsInterface(ID3D11ShaderReflectionType* pBase) = 0 ;
+public:
+	/* TObject.Create */ inline __fastcall ID3D11ShaderReflectionType() : System::TObject() { }
+	/* TObject.Destroy */ inline __fastcall virtual ~ID3D11ShaderReflectionType() { }
+	
+};
+
+#pragma pack(pop)
+
+#pragma pack(push,4)
+class PASCALIMPLEMENTATION ID3D11ShaderReflectionVariable : public System::TObject
+{
+	typedef System::TObject inherited;
+	
+public:
+	virtual HRESULT __stdcall GetDesc(/* out */ TD3D11_SHADER_VARIABLE_DESC &pDesc) = 0 ;
+	virtual ID3D11ShaderReflectionType* __stdcall GetType() = 0 ;
+	virtual ID3D11ShaderReflectionConstantBuffer* __stdcall GetBuffer() = 0 ;
+	virtual unsigned __stdcall GetInterfaceSlot(unsigned uArrayIndex) = 0 ;
+public:
+	/* TObject.Create */ inline __fastcall ID3D11ShaderReflectionVariable() : System::TObject() { }
+	/* TObject.Destroy */ inline __fastcall virtual ~ID3D11ShaderReflectionVariable() { }
+	
+};
+
+#pragma pack(pop)
+
+#pragma pack(push,4)
+class PASCALIMPLEMENTATION ID3D11ShaderReflectionConstantBuffer : public System::TObject
+{
+	typedef System::TObject inherited;
+	
+public:
+	virtual HRESULT __stdcall GetDesc(TD3D11_SHADER_BUFFER_DESC pDesc) = 0 ;
+	virtual ID3D11ShaderReflectionVariable* __stdcall GetVariableByIndex(unsigned Index) = 0 ;
+	virtual ID3D11ShaderReflectionVariable* __stdcall GetVariableByName(char * Name) = 0 ;
+public:
+	/* TObject.Create */ inline __fastcall ID3D11ShaderReflectionConstantBuffer() : System::TObject() { }
+	/* TObject.Destroy */ inline __fastcall virtual ~ID3D11ShaderReflectionConstantBuffer() { }
+	
+};
+
+#pragma pack(pop)
+
+#pragma pack(push,4)
+class PASCALIMPLEMENTATION ID3D11FunctionParameterReflection : public System::TObject
+{
+	typedef System::TObject inherited;
+	
+public:
+	virtual HRESULT __stdcall GetDesc(/* out */ TD3D11_PARAMETER_DESC &pDesc) = 0 ;
+public:
+	/* TObject.Create */ inline __fastcall ID3D11FunctionParameterReflection() : System::TObject() { }
+	/* TObject.Destroy */ inline __fastcall virtual ~ID3D11FunctionParameterReflection() { }
+	
+};
+
+#pragma pack(pop)
+
+#pragma pack(push,4)
+class PASCALIMPLEMENTATION ID3D11FunctionReflection : public System::TObject
+{
+	typedef System::TObject inherited;
+	
+public:
+	virtual HRESULT __stdcall GetDesc(/* out */ TD3D11_FUNCTION_DESC &pDesc) = 0 ;
+	virtual ID3D11ShaderReflectionConstantBuffer* __stdcall GetConstantBufferByIndex(unsigned BufferIndex) = 0 ;
+	virtual ID3D11ShaderReflectionConstantBuffer* __stdcall GetConstantBufferByName(char * Name) = 0 ;
+	virtual HRESULT __stdcall GetResourceBindingDesc(unsigned ResourceIndex, /* out */ TD3D11_SHADER_INPUT_BIND_DESC &pDesc) = 0 ;
+	virtual ID3D11ShaderReflectionVariable* __stdcall GetVariableByName(char * Name) = 0 ;
+	virtual HRESULT __stdcall GetResourceBindingDescByName(char * Name, /* out */ TD3D11_SHADER_INPUT_BIND_DESC &pDesc) = 0 ;
+	virtual ID3D11FunctionParameterReflection* __stdcall GetFunctionParameter(int ParameterIndex) = 0 ;
+public:
+	/* TObject.Create */ inline __fastcall ID3D11FunctionReflection() : System::TObject() { }
+	/* TObject.Destroy */ inline __fastcall virtual ~ID3D11FunctionReflection() { }
+	
+};
+
+#pragma pack(pop)
+
+__interface  INTERFACE_UUID("{8D536CA1-0CCA-4956-A837-786963755584}") ID3D11ShaderReflection  : public System::IInterface 
+{
+	virtual HRESULT __stdcall GetDesc(/* out */ TD3D11_SHADER_DESC &pDesc) = 0 ;
+	virtual ID3D11ShaderReflectionConstantBuffer* __stdcall GetConstantBufferByIndex(unsigned Index) = 0 ;
+	virtual ID3D11ShaderReflectionConstantBuffer* __stdcall GetConstantBufferByName(char * Name) = 0 ;
+	virtual HRESULT __stdcall GetResourceBindingDesc(unsigned ResourceIndex, /* out */ TD3D11_SHADER_INPUT_BIND_DESC &pDesc) = 0 ;
+	virtual HRESULT __stdcall GetInputParameterDesc(unsigned ParameterIndex, /* out */ TD3D11_SIGNATURE_PARAMETER_DESC &pDesc) = 0 ;
+	virtual HRESULT __stdcall GetOutputParameterDesc(unsigned ParameterIndex, /* out */ TD3D11_SIGNATURE_PARAMETER_DESC &pDesc) = 0 ;
+	virtual HRESULT __stdcall GetPatchConstantParameterDesc(unsigned ParameterIndex, /* out */ TD3D11_SIGNATURE_PARAMETER_DESC &pDesc) = 0 ;
+	virtual ID3D11ShaderReflectionVariable* __stdcall GetVariableByName(char * Name) = 0 ;
+	virtual HRESULT __stdcall GetResourceBindingDescByName(char * Name, /* out */ TD3D11_SHADER_INPUT_BIND_DESC &pDesc) = 0 ;
+	virtual unsigned __stdcall GetMovInstructionCount() = 0 ;
+	virtual unsigned __stdcall GetMovcInstructionCount() = 0 ;
+	virtual unsigned __stdcall GetConversionInstructionCount() = 0 ;
+	virtual unsigned __stdcall GetBitwiseInstructionCount() = 0 ;
+	virtual unsigned __stdcall GetGSInputPrimitive() = 0 ;
+	virtual System::LongBool __stdcall IsSampleFrequencyShader() = 0 ;
+	virtual unsigned __stdcall GetNumInterfaceSlots() = 0 ;
+	virtual HRESULT __stdcall GetMinFeatureLevel(/* out */ unsigned &pLevel) = 0 ;
+	virtual unsigned __stdcall GetThreadGroupSize(/* out */ unsigned &pSizeX, /* out */ unsigned &pSizeY, /* out */ unsigned &pSizeZ) = 0 ;
+	virtual unsigned __int64 __stdcall GetRequiresFlags() = 0 ;
+};
+
+__interface  INTERFACE_UUID("{54384F1B-5B3E-4BB7-AE01-60BA3097CBB6}") ID3D11LibraryReflection  : public System::IInterface 
+{
+	virtual HRESULT __stdcall GetDesc(/* out */ TD3D11_LIBRARY_DESC &pDesc) = 0 ;
+	virtual ID3D11FunctionReflection* __stdcall GetFunctionByIndex(int FunctionIndex) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{CAC701EE-80FC-4122-8242-10B39C8CEC34}") ID3D11Module  : public System::IInterface 
+{
+	virtual HRESULT __stdcall CreateInstance(char * pNamespace, /* out */ _di_ID3D11ModuleInstance &ppModuleInstance) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{469E07F7-045A-48D5-AA12-68A478CDF75D}") ID3D11ModuleInstance  : public System::IInterface 
+{
+	virtual HRESULT __stdcall BindConstantBuffer(unsigned uSrcSlot, unsigned uDstSlot, unsigned cbDstOffset) = 0 ;
+	virtual HRESULT __stdcall BindConstantBufferByName(char * pName, unsigned uDstSlot, unsigned cbDstOffset) = 0 ;
+	virtual HRESULT __stdcall BindResource(unsigned uSrcSlot, unsigned uDstSlot, unsigned uCount) = 0 ;
+	virtual HRESULT __stdcall BindResourceByName(char * pName, unsigned uDstSlot, unsigned uCount) = 0 ;
+	virtual HRESULT __stdcall BindSampler(unsigned uSrcSlot, unsigned uDstSlot, unsigned uCount) = 0 ;
+	virtual HRESULT __stdcall BindSamplerByName(char * pName, unsigned uDstSlot, unsigned uCount) = 0 ;
+	virtual HRESULT __stdcall BindUnorderedAccessView(unsigned uSrcSlot, unsigned uDstSlot, unsigned uCount) = 0 ;
+	virtual HRESULT __stdcall BindUnorderedAccessViewByName(char * pName, unsigned uDstSlot, unsigned uCount) = 0 ;
+	virtual HRESULT __stdcall BindResourceAsUnorderedAccessView(unsigned uSrcSrvSlot, unsigned uDstUavSlot, unsigned uCount) = 0 ;
+	virtual HRESULT __stdcall BindResourceAsUnorderedAccessViewByName(char * pSrvName, unsigned uDstUavSlot, unsigned uCount) = 0 ;
+};
+
+enum DECLSPEC_DENUM TD3D11_SHADER_TYPE : unsigned int { D3D11_VERTEX_SHADER = 1, D3D11_HULL_SHADER, D3D11_DOMAIN_SHADER, D3D11_GEOMETRY_SHADER, D3D11_PIXEL_SHADER, D3D11_COMPUTE_SHADER };
+
+typedef System::Byte TD3D11_TRACE_COMPONENT_MASK;
+
+struct DECLSPEC_DRECORD TD3D11_VERTEX_SHADER_TRACE_DESC
+{
+public:
+	unsigned __int64 Invocation;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_HULL_SHADER_TRACE_DESC
+{
+public:
+	unsigned __int64 Invocation;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_DOMAIN_SHADER_TRACE_DESC
+{
+public:
+	unsigned __int64 Invocation;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_GEOMETRY_SHADER_TRACE_DESC
+{
+public:
+	unsigned __int64 Invocation;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_PIXEL_SHADER_TRACE_DESC
+{
+public:
+	unsigned __int64 Invocation;
+	int X;
+	int Y;
+	unsigned __int64 SampleMask;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_COMPUTE_SHADER_TRACE_DESC
+{
+public:
+	unsigned __int64 Invocation;
+	System::StaticArray<unsigned, 3> ThreadIDInGroup;
+	System::StaticArray<unsigned, 3> ThreadGroupID;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_SHADER_TRACE_DESC
+{
+public:
+	TD3D11_SHADER_TYPE _Type;
+	unsigned Flags;
+	
+public:
+	union
+	{
+		struct 
+		{
+			TD3D11_COMPUTE_SHADER_TRACE_DESC ComputeShaderTraceDesc;
+		};
+		struct 
+		{
+			TD3D11_PIXEL_SHADER_TRACE_DESC PixelShaderTraceDesc;
+		};
+		struct 
+		{
+			TD3D11_GEOMETRY_SHADER_TRACE_DESC GeometryShaderTraceDesc;
+		};
+		struct 
+		{
+			TD3D11_DOMAIN_SHADER_TRACE_DESC DomainShaderTraceDesc;
+		};
+		struct 
+		{
+			TD3D11_HULL_SHADER_TRACE_DESC HullShaderTraceDesc;
+		};
+		struct 
+		{
+			TD3D11_VERTEX_SHADER_TRACE_DESC VertexShaderTraceDesc;
+		};
+		
+	};
+};
+
+
+typedef TD3D11_SHADER_TRACE_DESC *PD3D11_SHADER_TRACE_DESC;
+
+enum DECLSPEC_DENUM TD3D11_TRACE_GS_INPUT_PRIMITIVE : unsigned int { D3D11_TRACE_GS_INPUT_PRIMITIVE_UNDEFINED, D3D11_TRACE_GS_INPUT_PRIMITIVE_POINT, D3D11_TRACE_GS_INPUT_PRIMITIVE_LINE, D3D11_TRACE_GS_INPUT_PRIMITIVE_TRIANGLE, D3D11_TRACE_GS_INPUT_PRIMITIVE_LINE_ADJ = 6, D3D11_TRACE_GS_INPUT_PRIMITIVE_TRIANGLE_ADJ };
+
+struct DECLSPEC_DRECORD TD3D11_TRACE_STATS
+{
+public:
+	TD3D11_SHADER_TRACE_DESC TraceDesc;
+	System::Byte NumInvocationsInStamp;
+	System::Byte TargetStampIndex;
+	unsigned NumTraceSteps;
+	System::StaticArray<System::Byte, 32> InputMask;
+	System::StaticArray<System::Byte, 32> OutputMask;
+	System::Word NumTemps;
+	System::Word MaxIndexableTempIndex;
+	System::StaticArray<System::Word, 4096> IndexableTempSize;
+	System::Word ImmediateConstantBufferSize;
+	System::StaticArray<System::StaticArray<unsigned, 2>, 4> PixelPosition;
+	System::StaticArray<unsigned __int64, 4> PixelCoverageMask;
+	System::StaticArray<unsigned __int64, 4> PixelDiscardedMask;
+	System::StaticArray<unsigned __int64, 4> PixelCoverageMaskAfterShader;
+	System::StaticArray<unsigned __int64, 4> PixelCoverageMaskAfterA2CSampleMask;
+	System::StaticArray<unsigned __int64, 4> PixelCoverageMaskAfterA2CSampleMaskDepth;
+	System::StaticArray<unsigned __int64, 4> PixelCoverageMaskAfterA2CSampleMaskDepthStencil;
+	System::LongBool PSOutputsDepth;
+	System::LongBool PSOutputsMask;
+	TD3D11_TRACE_GS_INPUT_PRIMITIVE GSInputPrimitive;
+	System::LongBool GSInputsPrimitiveID;
+	System::StaticArray<System::Byte, 32> HSOutputPatchConstantMask;
+	System::StaticArray<System::Byte, 32> DSInputPatchConstantMask;
+};
+
+
+struct DECLSPEC_DRECORD TD3D11_TRACE_VALUE
+{
+public:
+	System::StaticArray<unsigned, 4> Bits;
+	System::Byte ValidMask;
+};
+
+
+enum DECLSPEC_DENUM TD3D11_TRACE_REGISTER_TYPE : unsigned int { D3D11_TRACE_OUTPUT_NULL_REGISTER, D3D11_TRACE_INPUT_REGISTER, D3D11_TRACE_INPUT_PRIMITIVE_ID_REGISTER, D3D11_TRACE_IMMEDIATE_CONSTANT_BUFFER, D3D11_TRACE_TEMP_REGISTER, D3D11_TRACE_INDEXABLE_TEMP_REGISTER, D3D11_TRACE_OUTPUT_REGISTER, D3D11_TRACE_OUTPUT_DEPTH_REGISTER, D3D11_TRACE_CONSTANT_BUFFER, D3D11_TRACE_IMMEDIATE32, D3D11_TRACE_SAMPLER, D3D11_TRACE_RESOURCE, D3D11_TRACE_RASTERIZER, D3D11_TRACE_OUTPUT_COVERAGE_MASK, D3D11_TRACE_STREAM, D3D11_TRACE_THIS_POINTER, D3D11_TRACE_OUTPUT_CONTROL_POINT_ID_REGISTER, D3D11_TRACE_INPUT_FORK_INSTANCE_ID_REGISTER, D3D11_TRACE_INPUT_JOIN_INSTANCE_ID_REGISTER, D3D11_TRACE_INPUT_CONTROL_POINT_REGISTER, D3D11_TRACE_OUTPUT_CONTROL_POINT_REGISTER, 
+	D3D11_TRACE_INPUT_PATCH_CONSTANT_REGISTER, D3D11_TRACE_INPUT_DOMAIN_POINT_REGISTER, D3D11_TRACE_UNORDERED_ACCESS_VIEW, D3D11_TRACE_THREAD_GROUP_SHARED_MEMORY, D3D11_TRACE_INPUT_THREAD_ID_REGISTER, D3D11_TRACE_INPUT_THREAD_GROUP_ID_REGISTER, D3D11_TRACE_INPUT_THREAD_ID_IN_GROUP_REGISTER, D3D11_TRACE_INPUT_COVERAGE_MASK_REGISTER, D3D11_TRACE_INPUT_THREAD_ID_IN_GROUP_FLATTENED_REGISTER, D3D11_TRACE_INPUT_GS_INSTANCE_ID_REGISTER, D3D11_TRACE_OUTPUT_DEPTH_GREATER_EQUAL_REGISTER, D3D11_TRACE_OUTPUT_DEPTH_LESS_EQUAL_REGISTER, D3D11_TRACE_IMMEDIATE64, D3D11_TRACE_INPUT_CYCLE_COUNTER_REGISTER, D3D11_TRACE_INTERFACE_POINTER };
+
+struct DECLSPEC_DRECORD TD3D11_TRACE_REGISTER
+{
+public:
+	TD3D11_TRACE_REGISTER_TYPE RegType;
+	System::Word Index1D;
+	System::Word Index2D;
+	System::Byte OperandIndex;
+	System::Byte Flags;
+};
+
+
+typedef TD3D11_TRACE_REGISTER *PD3D11_TRACE_REGISTER;
+
+typedef System::Word TD3D11_TRACE_MISC_OPERATIONS_MASK;
+
+struct DECLSPEC_DRECORD TD3D11_TRACE_STEP
+{
+public:
+	unsigned ID;
+	System::LongBool InstructionActive;
+	System::Byte NumRegistersWritten;
+	System::Byte NumRegistersRead;
+	System::Word MiscOperations;
+	unsigned OpcodeType;
+	unsigned __int64 CurrentGlobalCycle;
+};
+
+
+__interface  INTERFACE_UUID("{36B013E6-2811-4845-BAA7-D623FE0DF104}") ID3D11ShaderTrace  : public System::IInterface 
+{
+	virtual HRESULT __stdcall TraceReady(/* out */ unsigned __int64 &pTestCount) = 0 ;
+	virtual void __stdcall ResetTrace() = 0 ;
+	virtual HRESULT __stdcall GetTraceStats(/* out */ TD3D11_TRACE_STATS &pTraceStats) = 0 ;
+	virtual HRESULT __stdcall PSSelectStamp(unsigned stampIndex) = 0 ;
+	virtual HRESULT __stdcall GetInitialRegisterContents(PD3D11_TRACE_REGISTER pRegister, /* out */ TD3D11_TRACE_VALUE &pValue) = 0 ;
+	virtual HRESULT __stdcall GetStep(unsigned stepIndex, /* out */ TD3D11_TRACE_STEP &pTraceStep) = 0 ;
+	virtual HRESULT __stdcall GetWrittenRegister(unsigned stepIndex, unsigned writtenRegisterIndex, /* out */ TD3D11_TRACE_REGISTER &pRegister, /* out */ TD3D11_TRACE_VALUE &pValue) = 0 ;
+	virtual HRESULT __stdcall GetReadRegister(unsigned stepIndex, unsigned readRegisterIndex, /* out */ TD3D11_TRACE_REGISTER &pRegister, /* out */ TD3D11_TRACE_VALUE &pValue) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{1FBAD429-66AB-41CC-9617-667AC10E4459}") ID3D11ShaderTraceFactory  : public System::IInterface 
+{
+	virtual HRESULT __stdcall CreateShaderTrace(System::_di_IInterface pShader, PD3D11_SHADER_TRACE_DESC pTraceDesc, /* out */ _di_ID3D11ShaderTrace &ppShaderTrace) = 0 ;
+};
+
+enum DECLSPEC_DENUM TD3D11_RLDO_FLAGS : unsigned int { D3D11_RLDO_SUMMARY = 0x1, D3D11_RLDO_DETAIL, D3D11_RLDO_IGNORE_INTERNAL = 0x4 };
+
+__interface  INTERFACE_UUID("{79CF2233-7536-4948-9D36-1E4692DC5760}") ID3D11Debug  : public System::IInterface 
+{
+	virtual HRESULT __stdcall SetFeatureMask(unsigned Mask) = 0 ;
+	virtual unsigned __stdcall GetFeatureMask() = 0 ;
+	virtual HRESULT __stdcall SetPresentPerRenderOpDelay(unsigned Milliseconds) = 0 ;
+	virtual unsigned __stdcall GetPresentPerRenderOpDelay() = 0 ;
+	virtual HRESULT __stdcall SetSwapChain(_di_IDXGISwapChain pSwapChain) = 0 ;
+	virtual HRESULT __stdcall GetSwapChain(/* out */ _di_IDXGISwapChain &ppSwapChain) = 0 ;
+	virtual HRESULT __stdcall ValidateContext(_di_ID3D11DeviceContext pContext) = 0 ;
+	virtual HRESULT __stdcall ReportLiveDeviceObjects(TD3D11_RLDO_FLAGS Flags) = 0 ;
+	virtual HRESULT __stdcall ValidateContextForDispatch(_di_ID3D11DeviceContext pContext) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{1EF337E3-58E7-4F83-A692-DB221F5ED47E}") ID3D11SwitchToRef  : public System::IInterface 
+{
+	virtual System::LongBool __stdcall SetUseRef(System::LongBool UseRef) = 0 ;
+	virtual System::LongBool __stdcall GetUseRef() = 0 ;
+};
+
+enum DECLSPEC_DENUM TD3D11_SHADER_TRACKING_RESOURCE_TYPE : unsigned int { D3D11_SHADER_TRACKING_RESOURCE_TYPE_NONE, D3D11_SHADER_TRACKING_RESOURCE_TYPE_UAV_DEVICEMEMORY, D3D11_SHADER_TRACKING_RESOURCE_TYPE_NON_UAV_DEVICEMEMORY, D3D11_SHADER_TRACKING_RESOURCE_TYPE_ALL_DEVICEMEMORY, D3D11_SHADER_TRACKING_RESOURCE_TYPE_GROUPSHARED_MEMORY, D3D11_SHADER_TRACKING_RESOURCE_TYPE_ALL_SHARED_MEMORY, D3D11_SHADER_TRACKING_RESOURCE_TYPE_GROUPSHARED_NON_UAV, D3D11_SHADER_TRACKING_RESOURCE_TYPE_ALL };
+
+enum DECLSPEC_DENUM TD3D11_SHADER_TRACKING_OPTION : unsigned int { D3D11_SHADER_TRACKING_OPTION_IGNORE, D3D11_SHADER_TRACKING_OPTION_TRACK_UNINITIALIZED, D3D11_SHADER_TRACKING_OPTION_TRACK_RAW, D3D11_SHADER_TRACKING_OPTION_TRACK_WAR = 4, D3D11_SHADER_TRACKING_OPTION_TRACK_WAW = 8, D3D11_SHADER_TRACKING_OPTION_ALLOW_SAME = 16, D3D11_SHADER_TRACKING_OPTION_TRACK_ATOMIC_CONSISTENCY = 32, D3D11_SHADER_TRACKING_OPTION_TRACK_RAW_ACROSS_THREADGROUPS = 64, D3D11_SHADER_TRACKING_OPTION_TRACK_WAR_ACROSS_THREADGROUPS = 128, D3D11_SHADER_TRACKING_OPTION_TRACK_WAW_ACROSS_THREADGROUPS = 256, D3D11_SHADER_TRACKING_OPTION_TRACK_ATOMIC_CONSISTENCY_ACROSS_THREADGROUPS = 512, D3D11_SHADER_TRACKING_OPTION_UAV_SPECIFIC_FLAGS = 960, D3D11_SHADER_TRACKING_OPTION_ALL_HAZARDS = 1006, 
+	D3D11_SHADER_TRACKING_OPTION_ALL_HAZARDS_ALLOWING_SAME = 1022, D3D11_SHADER_TRACKING_OPTION_ALL_OPTIONS };
+
+__interface  INTERFACE_UUID("{1911C771-1587-413E-A7E0-FB26C3DE0268}") ID3D11TracingDevice  : public System::IInterface 
+{
+	virtual HRESULT __stdcall SetShaderTrackingOptionsByType(unsigned ResourceTypeFlags, unsigned Options) = 0 ;
+	virtual HRESULT __stdcall SetShaderTrackingOptions(System::_di_IInterface pShader, unsigned Options) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{193DACDF-0DB2-4C05-A55C-EF06CAC56FD9}") ID3D11RefTrackingOptions  : public System::IInterface 
+{
+	virtual HRESULT __stdcall SetTrackingOptions(unsigned uOptions) = 0 ;
+};
+
+__interface  INTERFACE_UUID("{03916615-C644-418C-9BF4-75DB5BE63CA0}") ID3D11RefDefaultTrackingOptions  : public System::IInterface 
+{
+	virtual HRESULT __stdcall SetTrackingOptions(unsigned ResourceTypeFlags, unsigned Options) = 0 ;
+};
+
+enum DECLSPEC_DENUM TD3D11_MESSAGE_CATEGORY : unsigned int { D3D11_MESSAGE_CATEGORY_APPLICATION_DEFINED, D3D11_MESSAGE_CATEGORY_MISCELLANEOUS, D3D11_MESSAGE_CATEGORY_INITIALIZATION, D3D11_MESSAGE_CATEGORY_CLEANUP, D3D11_MESSAGE_CATEGORY_COMPILATION, D3D11_MESSAGE_CATEGORY_STATE_CREATION, D3D11_MESSAGE_CATEGORY_STATE_SETTING, D3D11_MESSAGE_CATEGORY_STATE_GETTING, D3D11_MESSAGE_CATEGORY_RESOURCE_MANIPULATION, D3D11_MESSAGE_CATEGORY_EXECUTION, D3D11_MESSAGE_CATEGORY_SHADER };
+
+typedef TD3D11_MESSAGE_CATEGORY *PD3D11_MESSAGE_CATEGORY;
+
+enum DECLSPEC_DENUM TD3D11_MESSAGE_SEVERITY : unsigned int { D3D11_MESSAGE_SEVERITY_CORRUPTION, D3D11_MESSAGE_SEVERITY_ERROR, D3D11_MESSAGE_SEVERITY_WARNING, D3D11_MESSAGE_SEVERITY_INFO, D3D11_MESSAGE_SEVERITY_MESSAGE };
+
+typedef TD3D11_MESSAGE_SEVERITY *PD3D11_MESSAGE_SEVERITY;
+
+enum DECLSPEC_DENUM TD3D11_MESSAGE_ID : unsigned int { D3D11_MESSAGE_ID_UNKNOWN, D3D11_MESSAGE_ID_DEVICE_IASETVERTEXBUFFERS_HAZARD, D3D11_MESSAGE_ID_DEVICE_IASETINDEXBUFFER_HAZARD, D3D11_MESSAGE_ID_DEVICE_VSSETSHADERRESOURCES_HAZARD, D3D11_MESSAGE_ID_DEVICE_VSSETCONSTANTBUFFERS_HAZARD, D3D11_MESSAGE_ID_DEVICE_GSSETSHADERRESOURCES_HAZARD, D3D11_MESSAGE_ID_DEVICE_GSSETCONSTANTBUFFERS_HAZARD, D3D11_MESSAGE_ID_DEVICE_PSSETSHADERRESOURCES_HAZARD, D3D11_MESSAGE_ID_DEVICE_PSSETCONSTANTBUFFERS_HAZARD, D3D11_MESSAGE_ID_DEVICE_OMSETRENDERTARGETS_HAZARD, D3D11_MESSAGE_ID_DEVICE_SOSETTARGETS_HAZARD, D3D11_MESSAGE_ID_STRING_FROM_APPLICATION, D3D11_MESSAGE_ID_CORRUPTED_THIS, D3D11_MESSAGE_ID_CORRUPTED_PARAMETER1, D3D11_MESSAGE_ID_CORRUPTED_PARAMETER2, 
+	D3D11_MESSAGE_ID_CORRUPTED_PARAMETER3, D3D11_MESSAGE_ID_CORRUPTED_PARAMETER4, D3D11_MESSAGE_ID_CORRUPTED_PARAMETER5, D3D11_MESSAGE_ID_CORRUPTED_PARAMETER6, D3D11_MESSAGE_ID_CORRUPTED_PARAMETER7, D3D11_MESSAGE_ID_CORRUPTED_PARAMETER8, D3D11_MESSAGE_ID_CORRUPTED_PARAMETER9, D3D11_MESSAGE_ID_CORRUPTED_PARAMETER10, D3D11_MESSAGE_ID_CORRUPTED_PARAMETER11, D3D11_MESSAGE_ID_CORRUPTED_PARAMETER12, D3D11_MESSAGE_ID_CORRUPTED_PARAMETER13, D3D11_MESSAGE_ID_CORRUPTED_PARAMETER14, D3D11_MESSAGE_ID_CORRUPTED_PARAMETER15, D3D11_MESSAGE_ID_CORRUPTED_MULTITHREADING, D3D11_MESSAGE_ID_MESSAGE_REPORTING_OUTOFMEMORY, D3D11_MESSAGE_ID_IASETINPUTLAYOUT_UNBINDDELETINGOBJECT, D3D11_MESSAGE_ID_IASETVERTEXBUFFERS_UNBINDDELETINGOBJECT, 
+	D3D11_MESSAGE_ID_IASETINDEXBUFFER_UNBINDDELETINGOBJECT, D3D11_MESSAGE_ID_VSSETSHADER_UNBINDDELETINGOBJECT, D3D11_MESSAGE_ID_VSSETSHADERRESOURCES_UNBINDDELETINGOBJECT, D3D11_MESSAGE_ID_VSSETCONSTANTBUFFERS_UNBINDDELETINGOBJECT, D3D11_MESSAGE_ID_VSSETSAMPLERS_UNBINDDELETINGOBJECT, D3D11_MESSAGE_ID_GSSETSHADER_UNBINDDELETINGOBJECT, D3D11_MESSAGE_ID_GSSETSHADERRESOURCES_UNBINDDELETINGOBJECT, D3D11_MESSAGE_ID_GSSETCONSTANTBUFFERS_UNBINDDELETINGOBJECT, D3D11_MESSAGE_ID_GSSETSAMPLERS_UNBINDDELETINGOBJECT, D3D11_MESSAGE_ID_SOSETTARGETS_UNBINDDELETINGOBJECT, D3D11_MESSAGE_ID_PSSETSHADER_UNBINDDELETINGOBJECT, D3D11_MESSAGE_ID_PSSETSHADERRESOURCES_UNBINDDELETINGOBJECT, D3D11_MESSAGE_ID_PSSETCONSTANTBUFFERS_UNBINDDELETINGOBJECT, 
+	D3D11_MESSAGE_ID_PSSETSAMPLERS_UNBINDDELETINGOBJECT, D3D11_MESSAGE_ID_RSSETSTATE_UNBINDDELETINGOBJECT, D3D11_MESSAGE_ID_OMSETBLENDSTATE_UNBINDDELETINGOBJECT, D3D11_MESSAGE_ID_OMSETDEPTHSTENCILSTATE_UNBINDDELETINGOBJECT, D3D11_MESSAGE_ID_OMSETRENDERTARGETS_UNBINDDELETINGOBJECT, D3D11_MESSAGE_ID_SETPREDICATION_UNBINDDELETINGOBJECT, D3D11_MESSAGE_ID_GETPRIVATEDATA_MOREDATA, D3D11_MESSAGE_ID_SETPRIVATEDATA_INVALIDFREEDATA, D3D11_MESSAGE_ID_SETPRIVATEDATA_INVALIDIUNKNOWN, D3D11_MESSAGE_ID_SETPRIVATEDATA_INVALIDFLAGS, D3D11_MESSAGE_ID_SETPRIVATEDATA_CHANGINGPARAMS, D3D11_MESSAGE_ID_SETPRIVATEDATA_OUTOFMEMORY, D3D11_MESSAGE_ID_CREATEBUFFER_UNRECOGNIZEDFORMAT, D3D11_MESSAGE_ID_CREATEBUFFER_INVALIDSAMPLES, D3D11_MESSAGE_ID_CREATEBUFFER_UNRECOGNIZEDUSAGE, 
+	D3D11_MESSAGE_ID_CREATEBUFFER_UNRECOGNIZEDBINDFLAGS, D3D11_MESSAGE_ID_CREATEBUFFER_UNRECOGNIZEDCPUACCESSFLAGS, D3D11_MESSAGE_ID_CREATEBUFFER_UNRECOGNIZEDMISCFLAGS, D3D11_MESSAGE_ID_CREATEBUFFER_INVALIDCPUACCESSFLAGS, D3D11_MESSAGE_ID_CREATEBUFFER_INVALIDBINDFLAGS, D3D11_MESSAGE_ID_CREATEBUFFER_INVALIDINITIALDATA, D3D11_MESSAGE_ID_CREATEBUFFER_INVALIDDIMENSIONS, D3D11_MESSAGE_ID_CREATEBUFFER_INVALIDMIPLEVELS, D3D11_MESSAGE_ID_CREATEBUFFER_INVALIDMISCFLAGS, D3D11_MESSAGE_ID_CREATEBUFFER_INVALIDARG_RETURN, D3D11_MESSAGE_ID_CREATEBUFFER_OUTOFMEMORY_RETURN, D3D11_MESSAGE_ID_CREATEBUFFER_NULLDESC, D3D11_MESSAGE_ID_CREATEBUFFER_INVALIDCONSTANTBUFFERBINDINGS, D3D11_MESSAGE_ID_CREATEBUFFER_LARGEALLOCATION, D3D11_MESSAGE_ID_CREATETEXTURE1D_UNRECOGNIZEDFORMAT, 
+	D3D11_MESSAGE_ID_CREATETEXTURE1D_UNSUPPORTEDFORMAT, D3D11_MESSAGE_ID_CREATETEXTURE1D_INVALIDSAMPLES, D3D11_MESSAGE_ID_CREATETEXTURE1D_UNRECOGNIZEDUSAGE, D3D11_MESSAGE_ID_CREATETEXTURE1D_UNRECOGNIZEDBINDFLAGS, D3D11_MESSAGE_ID_CREATETEXTURE1D_UNRECOGNIZEDCPUACCESSFLAGS, D3D11_MESSAGE_ID_CREATETEXTURE1D_UNRECOGNIZEDMISCFLAGS, D3D11_MESSAGE_ID_CREATETEXTURE1D_INVALIDCPUACCESSFLAGS, D3D11_MESSAGE_ID_CREATETEXTURE1D_INVALIDBINDFLAGS, D3D11_MESSAGE_ID_CREATETEXTURE1D_INVALIDINITIALDATA, D3D11_MESSAGE_ID_CREATETEXTURE1D_INVALIDDIMENSIONS, D3D11_MESSAGE_ID_CREATETEXTURE1D_INVALIDMIPLEVELS, D3D11_MESSAGE_ID_CREATETEXTURE1D_INVALIDMISCFLAGS, D3D11_MESSAGE_ID_CREATETEXTURE1D_INVALIDARG_RETURN, D3D11_MESSAGE_ID_CREATETEXTURE1D_OUTOFMEMORY_RETURN, 
+	D3D11_MESSAGE_ID_CREATETEXTURE1D_NULLDESC, D3D11_MESSAGE_ID_CREATETEXTURE1D_LARGEALLOCATION, D3D11_MESSAGE_ID_CREATETEXTURE2D_UNRECOGNIZEDFORMAT, D3D11_MESSAGE_ID_CREATETEXTURE2D_UNSUPPORTEDFORMAT, D3D11_MESSAGE_ID_CREATETEXTURE2D_INVALIDSAMPLES, D3D11_MESSAGE_ID_CREATETEXTURE2D_UNRECOGNIZEDUSAGE, D3D11_MESSAGE_ID_CREATETEXTURE2D_UNRECOGNIZEDBINDFLAGS, D3D11_MESSAGE_ID_CREATETEXTURE2D_UNRECOGNIZEDCPUACCESSFLAGS, D3D11_MESSAGE_ID_CREATETEXTURE2D_UNRECOGNIZEDMISCFLAGS, D3D11_MESSAGE_ID_CREATETEXTURE2D_INVALIDCPUACCESSFLAGS, D3D11_MESSAGE_ID_CREATETEXTURE2D_INVALIDBINDFLAGS, D3D11_MESSAGE_ID_CREATETEXTURE2D_INVALIDINITIALDATA, D3D11_MESSAGE_ID_CREATETEXTURE2D_INVALIDDIMENSIONS, D3D11_MESSAGE_ID_CREATETEXTURE2D_INVALIDMIPLEVELS, 
+	D3D11_MESSAGE_ID_CREATETEXTURE2D_INVALIDMISCFLAGS, D3D11_MESSAGE_ID_CREATETEXTURE2D_INVALIDARG_RETURN, D3D11_MESSAGE_ID_CREATETEXTURE2D_OUTOFMEMORY_RETURN, D3D11_MESSAGE_ID_CREATETEXTURE2D_NULLDESC, D3D11_MESSAGE_ID_CREATETEXTURE2D_LARGEALLOCATION, D3D11_MESSAGE_ID_CREATETEXTURE3D_UNRECOGNIZEDFORMAT, D3D11_MESSAGE_ID_CREATETEXTURE3D_UNSUPPORTEDFORMAT, D3D11_MESSAGE_ID_CREATETEXTURE3D_INVALIDSAMPLES, D3D11_MESSAGE_ID_CREATETEXTURE3D_UNRECOGNIZEDUSAGE, D3D11_MESSAGE_ID_CREATETEXTURE3D_UNRECOGNIZEDBINDFLAGS, D3D11_MESSAGE_ID_CREATETEXTURE3D_UNRECOGNIZEDCPUACCESSFLAGS, D3D11_MESSAGE_ID_CREATETEXTURE3D_UNRECOGNIZEDMISCFLAGS, D3D11_MESSAGE_ID_CREATETEXTURE3D_INVALIDCPUACCESSFLAGS, D3D11_MESSAGE_ID_CREATETEXTURE3D_INVALIDBINDFLAGS, 
+	D3D11_MESSAGE_ID_CREATETEXTURE3D_INVALIDINITIALDATA, D3D11_MESSAGE_ID_CREATETEXTURE3D_INVALIDDIMENSIONS, D3D11_MESSAGE_ID_CREATETEXTURE3D_INVALIDMIPLEVELS, D3D11_MESSAGE_ID_CREATETEXTURE3D_INVALIDMISCFLAGS, D3D11_MESSAGE_ID_CREATETEXTURE3D_INVALIDARG_RETURN, D3D11_MESSAGE_ID_CREATETEXTURE3D_OUTOFMEMORY_RETURN, D3D11_MESSAGE_ID_CREATETEXTURE3D_NULLDESC, D3D11_MESSAGE_ID_CREATETEXTURE3D_LARGEALLOCATION, D3D11_MESSAGE_ID_CREATESHADERRESOURCEVIEW_UNRECOGNIZEDFORMAT, D3D11_MESSAGE_ID_CREATESHADERRESOURCEVIEW_INVALIDDESC, D3D11_MESSAGE_ID_CREATESHADERRESOURCEVIEW_INVALIDFORMAT, D3D11_MESSAGE_ID_CREATESHADERRESOURCEVIEW_INVALIDDIMENSIONS, D3D11_MESSAGE_ID_CREATESHADERRESOURCEVIEW_INVALIDRESOURCE, D3D11_MESSAGE_ID_CREATESHADERRESOURCEVIEW_TOOMANYOBJECTS, 
+	D3D11_MESSAGE_ID_CREATESHADERRESOURCEVIEW_INVALIDARG_RETURN, D3D11_MESSAGE_ID_CREATESHADERRESOURCEVIEW_OUTOFMEMORY_RETURN, D3D11_MESSAGE_ID_CREATERENDERTARGETVIEW_UNRECOGNIZEDFORMAT, D3D11_MESSAGE_ID_CREATERENDERTARGETVIEW_UNSUPPORTEDFORMAT, D3D11_MESSAGE_ID_CREATERENDERTARGETVIEW_INVALIDDESC, D3D11_MESSAGE_ID_CREATERENDERTARGETVIEW_INVALIDFORMAT, D3D11_MESSAGE_ID_CREATERENDERTARGETVIEW_INVALIDDIMENSIONS, D3D11_MESSAGE_ID_CREATERENDERTARGETVIEW_INVALIDRESOURCE, D3D11_MESSAGE_ID_CREATERENDERTARGETVIEW_TOOMANYOBJECTS, D3D11_MESSAGE_ID_CREATERENDERTARGETVIEW_INVALIDARG_RETURN, D3D11_MESSAGE_ID_CREATERENDERTARGETVIEW_OUTOFMEMORY_RETURN, D3D11_MESSAGE_ID_CREATEDEPTHSTENCILVIEW_UNRECOGNIZEDFORMAT, D3D11_MESSAGE_ID_CREATEDEPTHSTENCILVIEW_INVALIDDESC, 
+	D3D11_MESSAGE_ID_CREATEDEPTHSTENCILVIEW_INVALIDFORMAT, D3D11_MESSAGE_ID_CREATEDEPTHSTENCILVIEW_INVALIDDIMENSIONS, D3D11_MESSAGE_ID_CREATEDEPTHSTENCILVIEW_INVALIDRESOURCE, D3D11_MESSAGE_ID_CREATEDEPTHSTENCILVIEW_TOOMANYOBJECTS, D3D11_MESSAGE_ID_CREATEDEPTHSTENCILVIEW_INVALIDARG_RETURN, D3D11_MESSAGE_ID_CREATEDEPTHSTENCILVIEW_OUTOFMEMORY_RETURN, D3D11_MESSAGE_ID_CREATEINPUTLAYOUT_OUTOFMEMORY, D3D11_MESSAGE_ID_CREATEINPUTLAYOUT_TOOMANYELEMENTS, D3D11_MESSAGE_ID_CREATEINPUTLAYOUT_INVALIDFORMAT, D3D11_MESSAGE_ID_CREATEINPUTLAYOUT_INCOMPATIBLEFORMAT, D3D11_MESSAGE_ID_CREATEINPUTLAYOUT_INVALIDSLOT, D3D11_MESSAGE_ID_CREATEINPUTLAYOUT_INVALIDINPUTSLOTCLASS, D3D11_MESSAGE_ID_CREATEINPUTLAYOUT_STEPRATESLOTCLASSMISMATCH, 
+	D3D11_MESSAGE_ID_CREATEINPUTLAYOUT_INVALIDSLOTCLASSCHANGE, D3D11_MESSAGE_ID_CREATEINPUTLAYOUT_INVALIDSTEPRATECHANGE, D3D11_MESSAGE_ID_CREATEINPUTLAYOUT_INVALIDALIGNMENT, D3D11_MESSAGE_ID_CREATEINPUTLAYOUT_DUPLICATESEMANTIC, D3D11_MESSAGE_ID_CREATEINPUTLAYOUT_UNPARSEABLEINPUTSIGNATURE, D3D11_MESSAGE_ID_CREATEINPUTLAYOUT_NULLSEMANTIC, D3D11_MESSAGE_ID_CREATEINPUTLAYOUT_MISSINGELEMENT, D3D11_MESSAGE_ID_CREATEINPUTLAYOUT_NULLDESC, D3D11_MESSAGE_ID_CREATEVERTEXSHADER_OUTOFMEMORY, D3D11_MESSAGE_ID_CREATEVERTEXSHADER_INVALIDSHADERBYTECODE, D3D11_MESSAGE_ID_CREATEVERTEXSHADER_INVALIDSHADERTYPE, D3D11_MESSAGE_ID_CREATEGEOMETRYSHADER_OUTOFMEMORY, D3D11_MESSAGE_ID_CREATEGEOMETRYSHADER_INVALIDSHADERBYTECODE, D3D11_MESSAGE_ID_CREATEGEOMETRYSHADER_INVALIDSHADERTYPE, 
+	D3D11_MESSAGE_ID_CREATEGEOMETRYSHADERWITHSTREAMOUTPUT_OUTOFMEMORY, D3D11_MESSAGE_ID_CREATEGEOMETRYSHADERWITHSTREAMOUTPUT_INVALIDSHADERBYTECODE, D3D11_MESSAGE_ID_CREATEGEOMETRYSHADERWITHSTREAMOUTPUT_INVALIDSHADERTYPE, D3D11_MESSAGE_ID_CREATEGEOMETRYSHADERWITHSTREAMOUTPUT_INVALIDNUMENTRIES, D3D11_MESSAGE_ID_CREATEGEOMETRYSHADERWITHSTREAMOUTPUT_OUTPUTSTREAMSTRIDEUNUSED, D3D11_MESSAGE_ID_CREATEGEOMETRYSHADERWITHSTREAMOUTPUT_UNEXPECTEDDECL, D3D11_MESSAGE_ID_CREATEGEOMETRYSHADERWITHSTREAMOUTPUT_EXPECTEDDECL, D3D11_MESSAGE_ID_CREATEGEOMETRYSHADERWITHSTREAMOUTPUT_OUTPUTSLOT0EXPECTED, D3D11_MESSAGE_ID_CREATEGEOMETRYSHADERWITHSTREAMOUTPUT_INVALIDOUTPUTSLOT, D3D11_MESSAGE_ID_CREATEGEOMETRYSHADERWITHSTREAMOUTPUT_ONLYONEELEMENTPERSLOT, 
+	D3D11_MESSAGE_ID_CREATEGEOMETRYSHADERWITHSTREAMOUTPUT_INVALIDCOMPONENTCOUNT, D3D11_MESSAGE_ID_CREATEGEOMETRYSHADERWITHSTREAMOUTPUT_INVALIDSTARTCOMPONENTANDCOMPONENTCOUNT, D3D11_MESSAGE_ID_CREATEGEOMETRYSHADERWITHSTREAMOUTPUT_INVALIDGAPDEFINITION, D3D11_MESSAGE_ID_CREATEGEOMETRYSHADERWITHSTREAMOUTPUT_REPEATEDOUTPUT, D3D11_MESSAGE_ID_CREATEGEOMETRYSHADERWITHSTREAMOUTPUT_INVALIDOUTPUTSTREAMSTRIDE, D3D11_MESSAGE_ID_CREATEGEOMETRYSHADERWITHSTREAMOUTPUT_MISSINGSEMANTIC, D3D11_MESSAGE_ID_CREATEGEOMETRYSHADERWITHSTREAMOUTPUT_MASKMISMATCH, D3D11_MESSAGE_ID_CREATEGEOMETRYSHADERWITHSTREAMOUTPUT_CANTHAVEONLYGAPS, D3D11_MESSAGE_ID_CREATEGEOMETRYSHADERWITHSTREAMOUTPUT_DECLTOOCOMPLEX, D3D11_MESSAGE_ID_CREATEGEOMETRYSHADERWITHSTREAMOUTPUT_MISSINGOUTPUTSIGNATURE, 
+	D3D11_MESSAGE_ID_CREATEPIXELSHADER_OUTOFMEMORY, D3D11_MESSAGE_ID_CREATEPIXELSHADER_INVALIDSHADERBYTECODE, D3D11_MESSAGE_ID_CREATEPIXELSHADER_INVALIDSHADERTYPE, D3D11_MESSAGE_ID_CREATERASTERIZERSTATE_INVALIDFILLMODE, D3D11_MESSAGE_ID_CREATERASTERIZERSTATE_INVALIDCULLMODE, D3D11_MESSAGE_ID_CREATERASTERIZERSTATE_INVALIDDEPTHBIASCLAMP, D3D11_MESSAGE_ID_CREATERASTERIZERSTATE_INVALIDSLOPESCALEDDEPTHBIAS, D3D11_MESSAGE_ID_CREATERASTERIZERSTATE_TOOMANYOBJECTS, D3D11_MESSAGE_ID_CREATERASTERIZERSTATE_NULLDESC, D3D11_MESSAGE_ID_CREATEDEPTHSTENCILSTATE_INVALIDDEPTHWRITEMASK, D3D11_MESSAGE_ID_CREATEDEPTHSTENCILSTATE_INVALIDDEPTHFUNC, D3D11_MESSAGE_ID_CREATEDEPTHSTENCILSTATE_INVALIDFRONTFACESTENCILFAILOP, 
+	D3D11_MESSAGE_ID_CREATEDEPTHSTENCILSTATE_INVALIDFRONTFACESTENCILZFAILOP, D3D11_MESSAGE_ID_CREATEDEPTHSTENCILSTATE_INVALIDFRONTFACESTENCILPASSOP, D3D11_MESSAGE_ID_CREATEDEPTHSTENCILSTATE_INVALIDFRONTFACESTENCILFUNC, D3D11_MESSAGE_ID_CREATEDEPTHSTENCILSTATE_INVALIDBACKFACESTENCILFAILOP, D3D11_MESSAGE_ID_CREATEDEPTHSTENCILSTATE_INVALIDBACKFACESTENCILZFAILOP, D3D11_MESSAGE_ID_CREATEDEPTHSTENCILSTATE_INVALIDBACKFACESTENCILPASSOP, D3D11_MESSAGE_ID_CREATEDEPTHSTENCILSTATE_INVALIDBACKFACESTENCILFUNC, D3D11_MESSAGE_ID_CREATEDEPTHSTENCILSTATE_TOOMANYOBJECTS, D3D11_MESSAGE_ID_CREATEDEPTHSTENCILSTATE_NULLDESC, D3D11_MESSAGE_ID_CREATEBLENDSTATE_INVALIDSRCBLEND, D3D11_MESSAGE_ID_CREATEBLENDSTATE_INVALIDDESTBLEND, D3D11_MESSAGE_ID_CREATEBLENDSTATE_INVALIDBLENDOP, 
+	D3D11_MESSAGE_ID_CREATEBLENDSTATE_INVALIDSRCBLENDALPHA, D3D11_MESSAGE_ID_CREATEBLENDSTATE_INVALIDDESTBLENDALPHA, D3D11_MESSAGE_ID_CREATEBLENDSTATE_INVALIDBLENDOPALPHA, D3D11_MESSAGE_ID_CREATEBLENDSTATE_INVALIDRENDERTARGETWRITEMASK, D3D11_MESSAGE_ID_CREATEBLENDSTATE_TOOMANYOBJECTS, D3D11_MESSAGE_ID_CREATEBLENDSTATE_NULLDESC, D3D11_MESSAGE_ID_CREATESAMPLERSTATE_INVALIDFILTER, D3D11_MESSAGE_ID_CREATESAMPLERSTATE_INVALIDADDRESSU, D3D11_MESSAGE_ID_CREATESAMPLERSTATE_INVALIDADDRESSV, D3D11_MESSAGE_ID_CREATESAMPLERSTATE_INVALIDADDRESSW, D3D11_MESSAGE_ID_CREATESAMPLERSTATE_INVALIDMIPLODBIAS, D3D11_MESSAGE_ID_CREATESAMPLERSTATE_INVALIDMAXANISOTROPY, D3D11_MESSAGE_ID_CREATESAMPLERSTATE_INVALIDCOMPARISONFUNC, D3D11_MESSAGE_ID_CREATESAMPLERSTATE_INVALIDMINLOD, 
+	D3D11_MESSAGE_ID_CREATESAMPLERSTATE_INVALIDMAXLOD, D3D11_MESSAGE_ID_CREATESAMPLERSTATE_TOOMANYOBJECTS, D3D11_MESSAGE_ID_CREATESAMPLERSTATE_NULLDESC, D3D11_MESSAGE_ID_CREATEQUERYORPREDICATE_INVALIDQUERY, D3D11_MESSAGE_ID_CREATEQUERYORPREDICATE_INVALIDMISCFLAGS, D3D11_MESSAGE_ID_CREATEQUERYORPREDICATE_UNEXPECTEDMISCFLAG, D3D11_MESSAGE_ID_CREATEQUERYORPREDICATE_NULLDESC, D3D11_MESSAGE_ID_DEVICE_IASETPRIMITIVETOPOLOGY_TOPOLOGY_UNRECOGNIZED, D3D11_MESSAGE_ID_DEVICE_IASETPRIMITIVETOPOLOGY_TOPOLOGY_UNDEFINED, D3D11_MESSAGE_ID_IASETVERTEXBUFFERS_INVALIDBUFFER, D3D11_MESSAGE_ID_DEVICE_IASETVERTEXBUFFERS_OFFSET_TOO_LARGE, D3D11_MESSAGE_ID_DEVICE_IASETVERTEXBUFFERS_BUFFERS_EMPTY, D3D11_MESSAGE_ID_IASETINDEXBUFFER_INVALIDBUFFER, 
+	D3D11_MESSAGE_ID_DEVICE_IASETINDEXBUFFER_FORMAT_INVALID, D3D11_MESSAGE_ID_DEVICE_IASETINDEXBUFFER_OFFSET_TOO_LARGE, D3D11_MESSAGE_ID_DEVICE_IASETINDEXBUFFER_OFFSET_UNALIGNED, D3D11_MESSAGE_ID_DEVICE_VSSETSHADERRESOURCES_VIEWS_EMPTY, D3D11_MESSAGE_ID_VSSETCONSTANTBUFFERS_INVALIDBUFFER, D3D11_MESSAGE_ID_DEVICE_VSSETCONSTANTBUFFERS_BUFFERS_EMPTY, D3D11_MESSAGE_ID_DEVICE_VSSETSAMPLERS_SAMPLERS_EMPTY, D3D11_MESSAGE_ID_DEVICE_GSSETSHADERRESOURCES_VIEWS_EMPTY, D3D11_MESSAGE_ID_GSSETCONSTANTBUFFERS_INVALIDBUFFER, D3D11_MESSAGE_ID_DEVICE_GSSETCONSTANTBUFFERS_BUFFERS_EMPTY, D3D11_MESSAGE_ID_DEVICE_GSSETSAMPLERS_SAMPLERS_EMPTY, D3D11_MESSAGE_ID_SOSETTARGETS_INVALIDBUFFER, D3D11_MESSAGE_ID_DEVICE_SOSETTARGETS_OFFSET_UNALIGNED, 
+	D3D11_MESSAGE_ID_DEVICE_PSSETSHADERRESOURCES_VIEWS_EMPTY, D3D11_MESSAGE_ID_PSSETCONSTANTBUFFERS_INVALIDBUFFER, D3D11_MESSAGE_ID_DEVICE_PSSETCONSTANTBUFFERS_BUFFERS_EMPTY, D3D11_MESSAGE_ID_DEVICE_PSSETSAMPLERS_SAMPLERS_EMPTY, D3D11_MESSAGE_ID_DEVICE_RSSETVIEWPORTS_INVALIDVIEWPORT, D3D11_MESSAGE_ID_DEVICE_RSSETSCISSORRECTS_INVALIDSCISSOR, D3D11_MESSAGE_ID_CLEARRENDERTARGETVIEW_DENORMFLUSH, D3D11_MESSAGE_ID_CLEARDEPTHSTENCILVIEW_DENORMFLUSH, D3D11_MESSAGE_ID_CLEARDEPTHSTENCILVIEW_INVALID, D3D11_MESSAGE_ID_DEVICE_IAGETVERTEXBUFFERS_BUFFERS_EMPTY, D3D11_MESSAGE_ID_DEVICE_VSGETSHADERRESOURCES_VIEWS_EMPTY, D3D11_MESSAGE_ID_DEVICE_VSGETCONSTANTBUFFERS_BUFFERS_EMPTY, D3D11_MESSAGE_ID_DEVICE_VSGETSAMPLERS_SAMPLERS_EMPTY, 
+	D3D11_MESSAGE_ID_DEVICE_GSGETSHADERRESOURCES_VIEWS_EMPTY, D3D11_MESSAGE_ID_DEVICE_GSGETCONSTANTBUFFERS_BUFFERS_EMPTY, D3D11_MESSAGE_ID_DEVICE_GSGETSAMPLERS_SAMPLERS_EMPTY, D3D11_MESSAGE_ID_DEVICE_SOGETTARGETS_BUFFERS_EMPTY, D3D11_MESSAGE_ID_DEVICE_PSGETSHADERRESOURCES_VIEWS_EMPTY, D3D11_MESSAGE_ID_DEVICE_PSGETCONSTANTBUFFERS_BUFFERS_EMPTY, D3D11_MESSAGE_ID_DEVICE_PSGETSAMPLERS_SAMPLERS_EMPTY, D3D11_MESSAGE_ID_DEVICE_RSGETVIEWPORTS_VIEWPORTS_EMPTY, D3D11_MESSAGE_ID_DEVICE_RSGETSCISSORRECTS_RECTS_EMPTY, D3D11_MESSAGE_ID_DEVICE_GENERATEMIPS_RESOURCE_INVALID, D3D11_MESSAGE_ID_COPYSUBRESOURCEREGION_INVALIDDESTINATIONSUBRESOURCE, D3D11_MESSAGE_ID_COPYSUBRESOURCEREGION_INVALIDSOURCESUBRESOURCE, D3D11_MESSAGE_ID_COPYSUBRESOURCEREGION_INVALIDSOURCEBOX, 
+	D3D11_MESSAGE_ID_COPYSUBRESOURCEREGION_INVALIDSOURCE, D3D11_MESSAGE_ID_COPYSUBRESOURCEREGION_INVALIDDESTINATIONSTATE, D3D11_MESSAGE_ID_COPYSUBRESOURCEREGION_INVALIDSOURCESTATE, D3D11_MESSAGE_ID_COPYRESOURCE_INVALIDSOURCE, D3D11_MESSAGE_ID_COPYRESOURCE_INVALIDDESTINATIONSTATE, D3D11_MESSAGE_ID_COPYRESOURCE_INVALIDSOURCESTATE, D3D11_MESSAGE_ID_UPDATESUBRESOURCE_INVALIDDESTINATIONSUBRESOURCE, D3D11_MESSAGE_ID_UPDATESUBRESOURCE_INVALIDDESTINATIONBOX, D3D11_MESSAGE_ID_UPDATESUBRESOURCE_INVALIDDESTINATIONSTATE, D3D11_MESSAGE_ID_DEVICE_RESOLVESUBRESOURCE_DESTINATION_INVALID, D3D11_MESSAGE_ID_DEVICE_RESOLVESUBRESOURCE_DESTINATION_SUBRESOURCE_INVALID, D3D11_MESSAGE_ID_DEVICE_RESOLVESUBRESOURCE_SOURCE_INVALID, 
+	D3D11_MESSAGE_ID_DEVICE_RESOLVESUBRESOURCE_SOURCE_SUBRESOURCE_INVALID, D3D11_MESSAGE_ID_DEVICE_RESOLVESUBRESOURCE_FORMAT_INVALID, D3D11_MESSAGE_ID_BUFFER_MAP_INVALIDMAPTYPE, D3D11_MESSAGE_ID_BUFFER_MAP_INVALIDFLAGS, D3D11_MESSAGE_ID_BUFFER_MAP_ALREADYMAPPED, D3D11_MESSAGE_ID_BUFFER_MAP_DEVICEREMOVED_RETURN, D3D11_MESSAGE_ID_BUFFER_UNMAP_NOTMAPPED, D3D11_MESSAGE_ID_TEXTURE1D_MAP_INVALIDMAPTYPE, D3D11_MESSAGE_ID_TEXTURE1D_MAP_INVALIDSUBRESOURCE, D3D11_MESSAGE_ID_TEXTURE1D_MAP_INVALIDFLAGS, D3D11_MESSAGE_ID_TEXTURE1D_MAP_ALREADYMAPPED, D3D11_MESSAGE_ID_TEXTURE1D_MAP_DEVICEREMOVED_RETURN, D3D11_MESSAGE_ID_TEXTURE1D_UNMAP_INVALIDSUBRESOURCE, D3D11_MESSAGE_ID_TEXTURE1D_UNMAP_NOTMAPPED, D3D11_MESSAGE_ID_TEXTURE2D_MAP_INVALIDMAPTYPE, 
+	D3D11_MESSAGE_ID_TEXTURE2D_MAP_INVALIDSUBRESOURCE, D3D11_MESSAGE_ID_TEXTURE2D_MAP_INVALIDFLAGS, D3D11_MESSAGE_ID_TEXTURE2D_MAP_ALREADYMAPPED, D3D11_MESSAGE_ID_TEXTURE2D_MAP_DEVICEREMOVED_RETURN, D3D11_MESSAGE_ID_TEXTURE2D_UNMAP_INVALIDSUBRESOURCE, D3D11_MESSAGE_ID_TEXTURE2D_UNMAP_NOTMAPPED, D3D11_MESSAGE_ID_TEXTURE3D_MAP_INVALIDMAPTYPE, D3D11_MESSAGE_ID_TEXTURE3D_MAP_INVALIDSUBRESOURCE, D3D11_MESSAGE_ID_TEXTURE3D_MAP_INVALIDFLAGS, D3D11_MESSAGE_ID_TEXTURE3D_MAP_ALREADYMAPPED, D3D11_MESSAGE_ID_TEXTURE3D_MAP_DEVICEREMOVED_RETURN, D3D11_MESSAGE_ID_TEXTURE3D_UNMAP_INVALIDSUBRESOURCE, D3D11_MESSAGE_ID_TEXTURE3D_UNMAP_NOTMAPPED, D3D11_MESSAGE_ID_CHECKFORMATSUPPORT_FORMAT_DEPRECATED, D3D11_MESSAGE_ID_CHECKMULTISAMPLEQUALITYLEVELS_FORMAT_DEPRECATED, 
+	D3D11_MESSAGE_ID_SETEXCEPTIONMODE_UNRECOGNIZEDFLAGS, D3D11_MESSAGE_ID_SETEXCEPTIONMODE_INVALIDARG_RETURN, D3D11_MESSAGE_ID_SETEXCEPTIONMODE_DEVICEREMOVED_RETURN, D3D11_MESSAGE_ID_REF_SIMULATING_INFINITELY_FAST_HARDWARE, D3D11_MESSAGE_ID_REF_THREADING_MODE, D3D11_MESSAGE_ID_REF_UMDRIVER_EXCEPTION, D3D11_MESSAGE_ID_REF_KMDRIVER_EXCEPTION, D3D11_MESSAGE_ID_REF_HARDWARE_EXCEPTION, D3D11_MESSAGE_ID_REF_ACCESSING_INDEXABLE_TEMP_OUT_OF_RANGE, D3D11_MESSAGE_ID_REF_PROBLEM_PARSING_SHADER, D3D11_MESSAGE_ID_REF_OUT_OF_MEMORY, D3D11_MESSAGE_ID_REF_INFO, D3D11_MESSAGE_ID_DEVICE_DRAW_VERTEXPOS_OVERFLOW, D3D11_MESSAGE_ID_DEVICE_DRAWINDEXED_INDEXPOS_OVERFLOW, D3D11_MESSAGE_ID_DEVICE_DRAWINSTANCED_VERTEXPOS_OVERFLOW, 
+	D3D11_MESSAGE_ID_DEVICE_DRAWINSTANCED_INSTANCEPOS_OVERFLOW, D3D11_MESSAGE_ID_DEVICE_DRAWINDEXEDINSTANCED_INSTANCEPOS_OVERFLOW, D3D11_MESSAGE_ID_DEVICE_DRAWINDEXEDINSTANCED_INDEXPOS_OVERFLOW, D3D11_MESSAGE_ID_DEVICE_DRAW_VERTEX_SHADER_NOT_SET, D3D11_MESSAGE_ID_DEVICE_SHADER_LINKAGE_SEMANTICNAME_NOT_FOUND, D3D11_MESSAGE_ID_DEVICE_SHADER_LINKAGE_REGISTERINDEX, D3D11_MESSAGE_ID_DEVICE_SHADER_LINKAGE_COMPONENTTYPE, D3D11_MESSAGE_ID_DEVICE_SHADER_LINKAGE_REGISTERMASK, D3D11_MESSAGE_ID_DEVICE_SHADER_LINKAGE_SYSTEMVALUE, D3D11_MESSAGE_ID_DEVICE_SHADER_LINKAGE_NEVERWRITTEN_ALWAYSREADS, D3D11_MESSAGE_ID_DEVICE_DRAW_VERTEX_BUFFER_NOT_SET, D3D11_MESSAGE_ID_DEVICE_DRAW_INPUTLAYOUT_NOT_SET, D3D11_MESSAGE_ID_DEVICE_DRAW_CONSTANT_BUFFER_NOT_SET, 
+	D3D11_MESSAGE_ID_DEVICE_DRAW_CONSTANT_BUFFER_TOO_SMALL, D3D11_MESSAGE_ID_DEVICE_DRAW_SAMPLER_NOT_SET, D3D11_MESSAGE_ID_DEVICE_DRAW_SHADERRESOURCEVIEW_NOT_SET, D3D11_MESSAGE_ID_DEVICE_DRAW_VIEW_DIMENSION_MISMATCH, D3D11_MESSAGE_ID_DEVICE_DRAW_VERTEX_BUFFER_STRIDE_TOO_SMALL, D3D11_MESSAGE_ID_DEVICE_DRAW_VERTEX_BUFFER_TOO_SMALL, D3D11_MESSAGE_ID_DEVICE_DRAW_INDEX_BUFFER_NOT_SET, D3D11_MESSAGE_ID_DEVICE_DRAW_INDEX_BUFFER_FORMAT_INVALID, D3D11_MESSAGE_ID_DEVICE_DRAW_INDEX_BUFFER_TOO_SMALL, D3D11_MESSAGE_ID_DEVICE_DRAW_GS_INPUT_PRIMITIVE_MISMATCH, D3D11_MESSAGE_ID_DEVICE_DRAW_RESOURCE_RETURN_TYPE_MISMATCH, D3D11_MESSAGE_ID_DEVICE_DRAW_POSITION_NOT_PRESENT, D3D11_MESSAGE_ID_DEVICE_DRAW_OUTPUT_STREAM_NOT_SET, D3D11_MESSAGE_ID_DEVICE_DRAW_BOUND_RESOURCE_MAPPED, 
+	D3D11_MESSAGE_ID_DEVICE_DRAW_INVALID_PRIMITIVETOPOLOGY, D3D11_MESSAGE_ID_DEVICE_DRAW_VERTEX_OFFSET_UNALIGNED, D3D11_MESSAGE_ID_DEVICE_DRAW_VERTEX_STRIDE_UNALIGNED, D3D11_MESSAGE_ID_DEVICE_DRAW_INDEX_OFFSET_UNALIGNED, D3D11_MESSAGE_ID_DEVICE_DRAW_OUTPUT_STREAM_OFFSET_UNALIGNED, D3D11_MESSAGE_ID_DEVICE_DRAW_RESOURCE_FORMAT_LD_UNSUPPORTED, D3D11_MESSAGE_ID_DEVICE_DRAW_RESOURCE_FORMAT_SAMPLE_UNSUPPORTED, D3D11_MESSAGE_ID_DEVICE_DRAW_RESOURCE_FORMAT_SAMPLE_C_UNSUPPORTED, D3D11_MESSAGE_ID_DEVICE_DRAW_RESOURCE_MULTISAMPLE_UNSUPPORTED, D3D11_MESSAGE_ID_DEVICE_DRAW_SO_TARGETS_BOUND_WITHOUT_SOURCE, D3D11_MESSAGE_ID_DEVICE_DRAW_SO_STRIDE_LARGER_THAN_BUFFER, D3D11_MESSAGE_ID_DEVICE_DRAW_OM_RENDER_TARGET_DOES_NOT_SUPPORT_BLENDING, 
+	D3D11_MESSAGE_ID_DEVICE_DRAW_OM_DUAL_SOURCE_BLENDING_CAN_ONLY_HAVE_RENDER_TARGET_0, D3D11_MESSAGE_ID_DEVICE_REMOVAL_PROCESS_AT_FAULT, D3D11_MESSAGE_ID_DEVICE_REMOVAL_PROCESS_POSSIBLY_AT_FAULT, D3D11_MESSAGE_ID_DEVICE_REMOVAL_PROCESS_NOT_AT_FAULT, D3D11_MESSAGE_ID_DEVICE_OPEN_SHARED_RESOURCE_INVALIDARG_RETURN, D3D11_MESSAGE_ID_DEVICE_OPEN_SHARED_RESOURCE_OUTOFMEMORY_RETURN, D3D11_MESSAGE_ID_DEVICE_OPEN_SHARED_RESOURCE_BADINTERFACE_RETURN, D3D11_MESSAGE_ID_DEVICE_DRAW_VIEWPORT_NOT_SET, D3D11_MESSAGE_ID_CREATEINPUTLAYOUT_TRAILING_DIGIT_IN_SEMANTIC, D3D11_MESSAGE_ID_CREATEGEOMETRYSHADERWITHSTREAMOUTPUT_TRAILING_DIGIT_IN_SEMANTIC, D3D11_MESSAGE_ID_DEVICE_RSSETVIEWPORTS_DENORMFLUSH, D3D11_MESSAGE_ID_OMSETRENDERTARGETS_INVALIDVIEW, 
+	D3D11_MESSAGE_ID_DEVICE_SETTEXTFILTERSIZE_INVALIDDIMENSIONS, D3D11_MESSAGE_ID_DEVICE_DRAW_SAMPLER_MISMATCH, D3D11_MESSAGE_ID_CREATEINPUTLAYOUT_TYPE_MISMATCH, D3D11_MESSAGE_ID_BLENDSTATE_GETDESC_LEGACY, D3D11_MESSAGE_ID_SHADERRESOURCEVIEW_GETDESC_LEGACY, D3D11_MESSAGE_ID_CREATEQUERY_OUTOFMEMORY_RETURN, D3D11_MESSAGE_ID_CREATEPREDICATE_OUTOFMEMORY_RETURN, D3D11_MESSAGE_ID_CREATECOUNTER_OUTOFRANGE_COUNTER, D3D11_MESSAGE_ID_CREATECOUNTER_SIMULTANEOUS_ACTIVE_COUNTERS_EXHAUSTED, D3D11_MESSAGE_ID_CREATECOUNTER_UNSUPPORTED_WELLKNOWN_COUNTER, D3D11_MESSAGE_ID_CREATECOUNTER_OUTOFMEMORY_RETURN, D3D11_MESSAGE_ID_CREATECOUNTER_NONEXCLUSIVE_RETURN, D3D11_MESSAGE_ID_CREATECOUNTER_NULLDESC, D3D11_MESSAGE_ID_CHECKCOUNTER_OUTOFRANGE_COUNTER, 
+	D3D11_MESSAGE_ID_CHECKCOUNTER_UNSUPPORTED_WELLKNOWN_COUNTER, D3D11_MESSAGE_ID_SETPREDICATION_INVALID_PREDICATE_STATE, D3D11_MESSAGE_ID_QUERY_BEGIN_UNSUPPORTED, D3D11_MESSAGE_ID_PREDICATE_BEGIN_DURING_PREDICATION, D3D11_MESSAGE_ID_QUERY_BEGIN_DUPLICATE, D3D11_MESSAGE_ID_QUERY_BEGIN_ABANDONING_PREVIOUS_RESULTS, D3D11_MESSAGE_ID_PREDICATE_END_DURING_PREDICATION, D3D11_MESSAGE_ID_QUERY_END_ABANDONING_PREVIOUS_RESULTS, D3D11_MESSAGE_ID_QUERY_END_WITHOUT_BEGIN, D3D11_MESSAGE_ID_QUERY_GETDATA_INVALID_DATASIZE, D3D11_MESSAGE_ID_QUERY_GETDATA_INVALID_FLAGS, D3D11_MESSAGE_ID_QUERY_GETDATA_INVALID_CALL, D3D11_MESSAGE_ID_DEVICE_DRAW_PS_OUTPUT_TYPE_MISMATCH, D3D11_MESSAGE_ID_DEVICE_DRAW_RESOURCE_FORMAT_GATHER_UNSUPPORTED, 
+	D3D11_MESSAGE_ID_DEVICE_DRAW_INVALID_USE_OF_CENTER_MULTISAMPLE_PATTERN, D3D11_MESSAGE_ID_DEVICE_IASETVERTEXBUFFERS_STRIDE_TOO_LARGE, D3D11_MESSAGE_ID_DEVICE_IASETVERTEXBUFFERS_INVALIDRANGE, D3D11_MESSAGE_ID_CREATEINPUTLAYOUT_EMPTY_LAYOUT, D3D11_MESSAGE_ID_DEVICE_DRAW_RESOURCE_SAMPLE_COUNT_MISMATCH, D3D11_MESSAGE_ID_LIVE_OBJECT_SUMMARY, D3D11_MESSAGE_ID_LIVE_BUFFER, D3D11_MESSAGE_ID_LIVE_TEXTURE1D, D3D11_MESSAGE_ID_LIVE_TEXTURE2D, D3D11_MESSAGE_ID_LIVE_TEXTURE3D, D3D11_MESSAGE_ID_LIVE_SHADERRESOURCEVIEW, D3D11_MESSAGE_ID_LIVE_RENDERTARGETVIEW, D3D11_MESSAGE_ID_LIVE_DEPTHSTENCILVIEW, D3D11_MESSAGE_ID_LIVE_VERTEXSHADER, D3D11_MESSAGE_ID_LIVE_GEOMETRYSHADER, D3D11_MESSAGE_ID_LIVE_PIXELSHADER, D3D11_MESSAGE_ID_LIVE_INPUTLAYOUT, D3D11_MESSAGE_ID_LIVE_SAMPLER, 
+	D3D11_MESSAGE_ID_LIVE_BLENDSTATE, D3D11_MESSAGE_ID_LIVE_DEPTHSTENCILSTATE, D3D11_MESSAGE_ID_LIVE_RASTERIZERSTATE, D3D11_MESSAGE_ID_LIVE_QUERY, D3D11_MESSAGE_ID_LIVE_PREDICATE, D3D11_MESSAGE_ID_LIVE_COUNTER, D3D11_MESSAGE_ID_LIVE_DEVICE, D3D11_MESSAGE_ID_LIVE_SWAPCHAIN, D3D11_MESSAGE_ID_D3D10_MESSAGES_END, D3D11_MESSAGE_ID_D3D10L9_MESSAGES_START = 1048576, D3D11_MESSAGE_ID_CREATEDEPTHSTENCILSTATE_STENCIL_NO_TWO_SIDED, D3D11_MESSAGE_ID_CREATERASTERIZERSTATE_DepthBiasClamp_NOT_SUPPORTED, D3D11_MESSAGE_ID_CREATESAMPLERSTATE_NO_COMPARISON_SUPPORT, D3D11_MESSAGE_ID_CREATESAMPLERSTATE_EXCESSIVE_ANISOTROPY, D3D11_MESSAGE_ID_CREATESAMPLERSTATE_BORDER_OUT_OF_RANGE, D3D11_MESSAGE_ID_VSSETSAMPLERS_NOT_SUPPORTED, D3D11_MESSAGE_ID_VSSETSAMPLERS_TOO_MANY_SAMPLERS, 
+	D3D11_MESSAGE_ID_PSSETSAMPLERS_TOO_MANY_SAMPLERS, D3D11_MESSAGE_ID_CREATERESOURCE_NO_ARRAYS, D3D11_MESSAGE_ID_CREATERESOURCE_NO_VB_AND_IB_BIND, D3D11_MESSAGE_ID_CREATERESOURCE_NO_TEXTURE_1D, D3D11_MESSAGE_ID_CREATERESOURCE_DIMENSION_OUT_OF_RANGE, D3D11_MESSAGE_ID_CREATERESOURCE_NOT_BINDABLE_AS_SHADER_RESOURCE, D3D11_MESSAGE_ID_OMSETRENDERTARGETS_TOO_MANY_RENDER_TARGETS, D3D11_MESSAGE_ID_OMSETRENDERTARGETS_NO_DIFFERING_BIT_DEPTHS, D3D11_MESSAGE_ID_IASETVERTEXBUFFERS_BAD_BUFFER_INDEX, D3D11_MESSAGE_ID_DEVICE_RSSETVIEWPORTS_TOO_MANY_VIEWPORTS, D3D11_MESSAGE_ID_DEVICE_IASETPRIMITIVETOPOLOGY_ADJACENCY_UNSUPPORTED, D3D11_MESSAGE_ID_DEVICE_RSSETSCISSORRECTS_TOO_MANY_SCISSORS, D3D11_MESSAGE_ID_COPYRESOURCE_ONLY_TEXTURE_2D_WITHIN_GPU_MEMORY, 
+	D3D11_MESSAGE_ID_COPYRESOURCE_NO_TEXTURE_3D_READBACK, D3D11_MESSAGE_ID_COPYRESOURCE_NO_TEXTURE_ONLY_READBACK, D3D11_MESSAGE_ID_CREATEINPUTLAYOUT_UNSUPPORTED_FORMAT, D3D11_MESSAGE_ID_CREATEBLENDSTATE_NO_ALPHA_TO_COVERAGE, D3D11_MESSAGE_ID_CREATERASTERIZERSTATE_DepthClipEnable_MUST_BE_TRUE, D3D11_MESSAGE_ID_DRAWINDEXED_STARTINDEXLOCATION_MUST_BE_POSITIVE, D3D11_MESSAGE_ID_CREATESHADERRESOURCEVIEW_MUST_USE_LOWEST_LOD, D3D11_MESSAGE_ID_CREATESAMPLERSTATE_MINLOD_MUST_NOT_BE_FRACTIONAL, D3D11_MESSAGE_ID_CREATESAMPLERSTATE_MAXLOD_MUST_BE_FLT_MAX, D3D11_MESSAGE_ID_CREATESHADERRESOURCEVIEW_FIRSTARRAYSLICE_MUST_BE_ZERO, D3D11_MESSAGE_ID_CREATESHADERRESOURCEVIEW_CUBES_MUST_HAVE_6_SIDES, D3D11_MESSAGE_ID_CREATERESOURCE_NOT_BINDABLE_AS_RENDER_TARGET, 
+	D3D11_MESSAGE_ID_CREATERESOURCE_NO_DWORD_INDEX_BUFFER, D3D11_MESSAGE_ID_CREATERESOURCE_MSAA_PRECLUDES_SHADER_RESOURCE, D3D11_MESSAGE_ID_CREATERESOURCE_PRESENTATION_PRECLUDES_SHADER_RESOURCE, D3D11_MESSAGE_ID_CREATEBLENDSTATE_NO_INDEPENDENT_BLEND_ENABLE, D3D11_MESSAGE_ID_CREATEBLENDSTATE_NO_INDEPENDENT_WRITE_MASKS, D3D11_MESSAGE_ID_CREATERESOURCE_NO_STREAM_OUT, D3D11_MESSAGE_ID_CREATERESOURCE_ONLY_VB_IB_FOR_BUFFERS, D3D11_MESSAGE_ID_CREATERESOURCE_NO_AUTOGEN_FOR_VOLUMES, D3D11_MESSAGE_ID_CREATERESOURCE_DXGI_FORMAT_R8G8B8A8_CANNOT_BE_SHARED, D3D11_MESSAGE_ID_VSSHADERRESOURCES_NOT_SUPPORTED, D3D11_MESSAGE_ID_GEOMETRY_SHADER_NOT_SUPPORTED, D3D11_MESSAGE_ID_STREAM_OUT_NOT_SUPPORTED, D3D11_MESSAGE_ID_TEXT_FILTER_NOT_SUPPORTED, 
+	D3D11_MESSAGE_ID_CREATEBLENDSTATE_NO_SEPARATE_ALPHA_BLEND, D3D11_MESSAGE_ID_CREATEBLENDSTATE_NO_MRT_BLEND, D3D11_MESSAGE_ID_CREATEBLENDSTATE_OPERATION_NOT_SUPPORTED, D3D11_MESSAGE_ID_CREATESAMPLERSTATE_NO_MIRRORONCE, D3D11_MESSAGE_ID_DRAWINSTANCED_NOT_SUPPORTED, D3D11_MESSAGE_ID_DRAWINDEXEDINSTANCED_NOT_SUPPORTED_BELOW_9_3, D3D11_MESSAGE_ID_DRAWINDEXED_POINTLIST_UNSUPPORTED, D3D11_MESSAGE_ID_SETBLENDSTATE_SAMPLE_MASK_CANNOT_BE_ZERO, D3D11_MESSAGE_ID_CREATERESOURCE_DIMENSION_EXCEEDS_FEATURE_LEVEL_DEFINITION, D3D11_MESSAGE_ID_CREATERESOURCE_ONLY_SINGLE_MIP_LEVEL_DEPTH_STENCIL_SUPPORTED, D3D11_MESSAGE_ID_DEVICE_RSSETSCISSORRECTS_NEGATIVESCISSOR, D3D11_MESSAGE_ID_SLOT_ZERO_MUST_BE_D3D10_INPUT_PER_VERTEX_DATA, D3D11_MESSAGE_ID_CREATERESOURCE_NON_POW_2_MIPMAP, 
+	D3D11_MESSAGE_ID_CREATESAMPLERSTATE_BORDER_NOT_SUPPORTED, D3D11_MESSAGE_ID_OMSETRENDERTARGETS_NO_SRGB_MRT, D3D11_MESSAGE_ID_COPYRESOURCE_NO_3D_MISMATCHED_UPDATES, D3D11_MESSAGE_ID_D3D10L9_MESSAGES_END, D3D11_MESSAGE_ID_D3D11_MESSAGES_START = 2097152, D3D11_MESSAGE_ID_CREATEDEPTHSTENCILVIEW_INVALIDFLAGS, D3D11_MESSAGE_ID_CREATEVERTEXSHADER_INVALIDCLASSLINKAGE, D3D11_MESSAGE_ID_CREATEGEOMETRYSHADER_INVALIDCLASSLINKAGE, D3D11_MESSAGE_ID_CREATEGEOMETRYSHADERWITHSTREAMOUTPUT_INVALIDNUMSTREAMS, D3D11_MESSAGE_ID_CREATEGEOMETRYSHADERWITHSTREAMOUTPUT_INVALIDSTREAMTORASTERIZER, D3D11_MESSAGE_ID_CREATEGEOMETRYSHADERWITHSTREAMOUTPUT_UNEXPECTEDSTREAMS, D3D11_MESSAGE_ID_CREATEGEOMETRYSHADERWITHSTREAMOUTPUT_INVALIDCLASSLINKAGE, 
+	D3D11_MESSAGE_ID_CREATEPIXELSHADER_INVALIDCLASSLINKAGE, D3D11_MESSAGE_ID_CREATEDEFERREDCONTEXT_INVALID_COMMANDLISTFLAGS, D3D11_MESSAGE_ID_CREATEDEFERREDCONTEXT_SINGLETHREADED, D3D11_MESSAGE_ID_CREATEDEFERREDCONTEXT_INVALIDARG_RETURN, D3D11_MESSAGE_ID_CREATEDEFERREDCONTEXT_INVALID_CALL_RETURN, D3D11_MESSAGE_ID_CREATEDEFERREDCONTEXT_OUTOFMEMORY_RETURN, D3D11_MESSAGE_ID_FINISHDISPLAYLIST_ONIMMEDIATECONTEXT, D3D11_MESSAGE_ID_FINISHDISPLAYLIST_OUTOFMEMORY_RETURN, D3D11_MESSAGE_ID_FINISHDISPLAYLIST_INVALID_CALL_RETURN, D3D11_MESSAGE_ID_CREATEGEOMETRYSHADERWITHSTREAMOUTPUT_INVALIDSTREAM, D3D11_MESSAGE_ID_CREATEGEOMETRYSHADERWITHSTREAMOUTPUT_UNEXPECTEDENTRIES, D3D11_MESSAGE_ID_CREATEGEOMETRYSHADERWITHSTREAMOUTPUT_UNEXPECTEDSTRIDES, 
+	D3D11_MESSAGE_ID_CREATEGEOMETRYSHADERWITHSTREAMOUTPUT_INVALIDNUMSTRIDES, D3D11_MESSAGE_ID_DEVICE_HSSETSHADERRESOURCES_HAZARD, D3D11_MESSAGE_ID_DEVICE_HSSETCONSTANTBUFFERS_HAZARD, D3D11_MESSAGE_ID_HSSETSHADERRESOURCES_UNBINDDELETINGOBJECT, D3D11_MESSAGE_ID_HSSETCONSTANTBUFFERS_UNBINDDELETINGOBJECT, D3D11_MESSAGE_ID_CREATEHULLSHADER_INVALIDCALL, D3D11_MESSAGE_ID_CREATEHULLSHADER_OUTOFMEMORY, D3D11_MESSAGE_ID_CREATEHULLSHADER_INVALIDSHADERBYTECODE, D3D11_MESSAGE_ID_CREATEHULLSHADER_INVALIDSHADERTYPE, D3D11_MESSAGE_ID_CREATEHULLSHADER_INVALIDCLASSLINKAGE, D3D11_MESSAGE_ID_DEVICE_HSSETSHADERRESOURCES_VIEWS_EMPTY, D3D11_MESSAGE_ID_HSSETCONSTANTBUFFERS_INVALIDBUFFER, D3D11_MESSAGE_ID_DEVICE_HSSETCONSTANTBUFFERS_BUFFERS_EMPTY, 
+	D3D11_MESSAGE_ID_DEVICE_HSSETSAMPLERS_SAMPLERS_EMPTY, D3D11_MESSAGE_ID_DEVICE_HSGETSHADERRESOURCES_VIEWS_EMPTY, D3D11_MESSAGE_ID_DEVICE_HSGETCONSTANTBUFFERS_BUFFERS_EMPTY, D3D11_MESSAGE_ID_DEVICE_HSGETSAMPLERS_SAMPLERS_EMPTY, D3D11_MESSAGE_ID_DEVICE_DSSETSHADERRESOURCES_HAZARD, D3D11_MESSAGE_ID_DEVICE_DSSETCONSTANTBUFFERS_HAZARD, D3D11_MESSAGE_ID_DSSETSHADERRESOURCES_UNBINDDELETINGOBJECT, D3D11_MESSAGE_ID_DSSETCONSTANTBUFFERS_UNBINDDELETINGOBJECT, D3D11_MESSAGE_ID_CREATEDOMAINSHADER_INVALIDCALL, D3D11_MESSAGE_ID_CREATEDOMAINSHADER_OUTOFMEMORY, D3D11_MESSAGE_ID_CREATEDOMAINSHADER_INVALIDSHADERBYTECODE, D3D11_MESSAGE_ID_CREATEDOMAINSHADER_INVALIDSHADERTYPE, D3D11_MESSAGE_ID_CREATEDOMAINSHADER_INVALIDCLASSLINKAGE, 
+	D3D11_MESSAGE_ID_DEVICE_DSSETSHADERRESOURCES_VIEWS_EMPTY, D3D11_MESSAGE_ID_DSSETCONSTANTBUFFERS_INVALIDBUFFER, D3D11_MESSAGE_ID_DEVICE_DSSETCONSTANTBUFFERS_BUFFERS_EMPTY, D3D11_MESSAGE_ID_DEVICE_DSSETSAMPLERS_SAMPLERS_EMPTY, D3D11_MESSAGE_ID_DEVICE_DSGETSHADERRESOURCES_VIEWS_EMPTY, D3D11_MESSAGE_ID_DEVICE_DSGETCONSTANTBUFFERS_BUFFERS_EMPTY, D3D11_MESSAGE_ID_DEVICE_DSGETSAMPLERS_SAMPLERS_EMPTY, D3D11_MESSAGE_ID_DEVICE_DRAW_HS_XOR_DS_MISMATCH, D3D11_MESSAGE_ID_DEFERRED_CONTEXT_REMOVAL_PROCESS_AT_FAULT, D3D11_MESSAGE_ID_DEVICE_DRAWINDIRECT_INVALID_ARG_BUFFER, D3D11_MESSAGE_ID_DEVICE_DRAWINDIRECT_OFFSET_UNALIGNED, D3D11_MESSAGE_ID_DEVICE_DRAWINDIRECT_OFFSET_OVERFLOW, D3D11_MESSAGE_ID_RESOURCE_MAP_INVALIDMAPTYPE, D3D11_MESSAGE_ID_RESOURCE_MAP_INVALIDSUBRESOURCE, 
+	D3D11_MESSAGE_ID_RESOURCE_MAP_INVALIDFLAGS, D3D11_MESSAGE_ID_RESOURCE_MAP_ALREADYMAPPED, D3D11_MESSAGE_ID_RESOURCE_MAP_DEVICEREMOVED_RETURN, D3D11_MESSAGE_ID_RESOURCE_MAP_OUTOFMEMORY_RETURN, D3D11_MESSAGE_ID_RESOURCE_MAP_WITHOUT_INITIAL_DISCARD, D3D11_MESSAGE_ID_RESOURCE_UNMAP_INVALIDSUBRESOURCE, D3D11_MESSAGE_ID_RESOURCE_UNMAP_NOTMAPPED, D3D11_MESSAGE_ID_DEVICE_DRAW_RASTERIZING_CONTROL_POINTS, D3D11_MESSAGE_ID_DEVICE_IASETPRIMITIVETOPOLOGY_TOPOLOGY_UNSUPPORTED, D3D11_MESSAGE_ID_DEVICE_DRAW_HS_DS_SIGNATURE_MISMATCH, D3D11_MESSAGE_ID_DEVICE_DRAW_HULL_SHADER_INPUT_TOPOLOGY_MISMATCH, D3D11_MESSAGE_ID_DEVICE_DRAW_HS_DS_CONTROL_POINT_COUNT_MISMATCH, D3D11_MESSAGE_ID_DEVICE_DRAW_HS_DS_TESSELLATOR_DOMAIN_MISMATCH, D3D11_MESSAGE_ID_CREATE_CONTEXT, 
+	D3D11_MESSAGE_ID_LIVE_CONTEXT, D3D11_MESSAGE_ID_DESTROY_CONTEXT, D3D11_MESSAGE_ID_CREATE_BUFFER, D3D11_MESSAGE_ID_LIVE_BUFFER_WIN7, D3D11_MESSAGE_ID_DESTROY_BUFFER, D3D11_MESSAGE_ID_CREATE_TEXTURE1D, D3D11_MESSAGE_ID_LIVE_TEXTURE1D_WIN7, D3D11_MESSAGE_ID_DESTROY_TEXTURE1D, D3D11_MESSAGE_ID_CREATE_TEXTURE2D, D3D11_MESSAGE_ID_LIVE_TEXTURE2D_WIN7, D3D11_MESSAGE_ID_DESTROY_TEXTURE2D, D3D11_MESSAGE_ID_CREATE_TEXTURE3D, D3D11_MESSAGE_ID_LIVE_TEXTURE3D_WIN7, D3D11_MESSAGE_ID_DESTROY_TEXTURE3D, D3D11_MESSAGE_ID_CREATE_SHADERRESOURCEVIEW, D3D11_MESSAGE_ID_LIVE_SHADERRESOURCEVIEW_WIN7, D3D11_MESSAGE_ID_DESTROY_SHADERRESOURCEVIEW, D3D11_MESSAGE_ID_CREATE_RENDERTARGETVIEW, D3D11_MESSAGE_ID_LIVE_RENDERTARGETVIEW_WIN7, D3D11_MESSAGE_ID_DESTROY_RENDERTARGETVIEW, 
+	D3D11_MESSAGE_ID_CREATE_DEPTHSTENCILVIEW, D3D11_MESSAGE_ID_LIVE_DEPTHSTENCILVIEW_WIN7, D3D11_MESSAGE_ID_DESTROY_DEPTHSTENCILVIEW, D3D11_MESSAGE_ID_CREATE_VERTEXSHADER, D3D11_MESSAGE_ID_LIVE_VERTEXSHADER_WIN7, D3D11_MESSAGE_ID_DESTROY_VERTEXSHADER, D3D11_MESSAGE_ID_CREATE_HULLSHADER, D3D11_MESSAGE_ID_LIVE_HULLSHADER, D3D11_MESSAGE_ID_DESTROY_HULLSHADER, D3D11_MESSAGE_ID_CREATE_DOMAINSHADER, D3D11_MESSAGE_ID_LIVE_DOMAINSHADER, D3D11_MESSAGE_ID_DESTROY_DOMAINSHADER, D3D11_MESSAGE_ID_CREATE_GEOMETRYSHADER, D3D11_MESSAGE_ID_LIVE_GEOMETRYSHADER_WIN7, D3D11_MESSAGE_ID_DESTROY_GEOMETRYSHADER, D3D11_MESSAGE_ID_CREATE_PIXELSHADER, D3D11_MESSAGE_ID_LIVE_PIXELSHADER_WIN7, D3D11_MESSAGE_ID_DESTROY_PIXELSHADER, D3D11_MESSAGE_ID_CREATE_INPUTLAYOUT, 
+	D3D11_MESSAGE_ID_LIVE_INPUTLAYOUT_WIN7, D3D11_MESSAGE_ID_DESTROY_INPUTLAYOUT, D3D11_MESSAGE_ID_CREATE_SAMPLER, D3D11_MESSAGE_ID_LIVE_SAMPLER_WIN7, D3D11_MESSAGE_ID_DESTROY_SAMPLER, D3D11_MESSAGE_ID_CREATE_BLENDSTATE, D3D11_MESSAGE_ID_LIVE_BLENDSTATE_WIN7, D3D11_MESSAGE_ID_DESTROY_BLENDSTATE, D3D11_MESSAGE_ID_CREATE_DEPTHSTENCILSTATE, D3D11_MESSAGE_ID_LIVE_DEPTHSTENCILSTATE_WIN7, D3D11_MESSAGE_ID_DESTROY_DEPTHSTENCILSTATE, D3D11_MESSAGE_ID_CREATE_RASTERIZERSTATE, D3D11_MESSAGE_ID_LIVE_RASTERIZERSTATE_WIN7, D3D11_MESSAGE_ID_DESTROY_RASTERIZERSTATE, D3D11_MESSAGE_ID_CREATE_QUERY, D3D11_MESSAGE_ID_LIVE_QUERY_WIN7, D3D11_MESSAGE_ID_DESTROY_QUERY, D3D11_MESSAGE_ID_CREATE_PREDICATE, D3D11_MESSAGE_ID_LIVE_PREDICATE_WIN7, D3D11_MESSAGE_ID_DESTROY_PREDICATE, 
+	D3D11_MESSAGE_ID_CREATE_COUNTER, D3D11_MESSAGE_ID_DESTROY_COUNTER, D3D11_MESSAGE_ID_CREATE_COMMANDLIST, D3D11_MESSAGE_ID_LIVE_COMMANDLIST, D3D11_MESSAGE_ID_DESTROY_COMMANDLIST, D3D11_MESSAGE_ID_CREATE_CLASSINSTANCE, D3D11_MESSAGE_ID_LIVE_CLASSINSTANCE, D3D11_MESSAGE_ID_DESTROY_CLASSINSTANCE, D3D11_MESSAGE_ID_CREATE_CLASSLINKAGE, D3D11_MESSAGE_ID_LIVE_CLASSLINKAGE, D3D11_MESSAGE_ID_DESTROY_CLASSLINKAGE, D3D11_MESSAGE_ID_LIVE_DEVICE_WIN7, D3D11_MESSAGE_ID_LIVE_OBJECT_SUMMARY_WIN7, D3D11_MESSAGE_ID_CREATE_COMPUTESHADER, D3D11_MESSAGE_ID_LIVE_COMPUTESHADER, D3D11_MESSAGE_ID_DESTROY_COMPUTESHADER, D3D11_MESSAGE_ID_CREATE_UNORDEREDACCESSVIEW, D3D11_MESSAGE_ID_LIVE_UNORDEREDACCESSVIEW, D3D11_MESSAGE_ID_DESTROY_UNORDEREDACCESSVIEW, 
+	D3D11_MESSAGE_ID_DEVICE_SETSHADER_INTERFACES_FEATURELEVEL, D3D11_MESSAGE_ID_DEVICE_SETSHADER_INTERFACE_COUNT_MISMATCH, D3D11_MESSAGE_ID_DEVICE_SETSHADER_INVALID_INSTANCE, D3D11_MESSAGE_ID_DEVICE_SETSHADER_INVALID_INSTANCE_INDEX, D3D11_MESSAGE_ID_DEVICE_SETSHADER_INVALID_INSTANCE_TYPE, D3D11_MESSAGE_ID_DEVICE_SETSHADER_INVALID_INSTANCE_DATA, D3D11_MESSAGE_ID_DEVICE_SETSHADER_UNBOUND_INSTANCE_DATA, D3D11_MESSAGE_ID_DEVICE_SETSHADER_INSTANCE_DATA_BINDINGS, D3D11_MESSAGE_ID_DEVICE_CREATESHADER_CLASSLINKAGE_FULL, D3D11_MESSAGE_ID_DEVICE_CHECKFEATURESUPPORT_UNRECOGNIZED_FEATURE, D3D11_MESSAGE_ID_DEVICE_CHECKFEATURESUPPORT_MISMATCHED_DATA_SIZE, D3D11_MESSAGE_ID_DEVICE_CHECKFEATURESUPPORT_INVALIDARG_RETURN, D3D11_MESSAGE_ID_DEVICE_CSSETSHADERRESOURCES_HAZARD, 
+	D3D11_MESSAGE_ID_DEVICE_CSSETCONSTANTBUFFERS_HAZARD, D3D11_MESSAGE_ID_CSSETSHADERRESOURCES_UNBINDDELETINGOBJECT, D3D11_MESSAGE_ID_CSSETCONSTANTBUFFERS_UNBINDDELETINGOBJECT, D3D11_MESSAGE_ID_CREATECOMPUTESHADER_INVALIDCALL, D3D11_MESSAGE_ID_CREATECOMPUTESHADER_OUTOFMEMORY, D3D11_MESSAGE_ID_CREATECOMPUTESHADER_INVALIDSHADERBYTECODE, D3D11_MESSAGE_ID_CREATECOMPUTESHADER_INVALIDSHADERTYPE, D3D11_MESSAGE_ID_CREATECOMPUTESHADER_INVALIDCLASSLINKAGE, D3D11_MESSAGE_ID_DEVICE_CSSETSHADERRESOURCES_VIEWS_EMPTY, D3D11_MESSAGE_ID_CSSETCONSTANTBUFFERS_INVALIDBUFFER, D3D11_MESSAGE_ID_DEVICE_CSSETCONSTANTBUFFERS_BUFFERS_EMPTY, D3D11_MESSAGE_ID_DEVICE_CSSETSAMPLERS_SAMPLERS_EMPTY, D3D11_MESSAGE_ID_DEVICE_CSGETSHADERRESOURCES_VIEWS_EMPTY, 
+	D3D11_MESSAGE_ID_DEVICE_CSGETCONSTANTBUFFERS_BUFFERS_EMPTY, D3D11_MESSAGE_ID_DEVICE_CSGETSAMPLERS_SAMPLERS_EMPTY, D3D11_MESSAGE_ID_DEVICE_CREATEVERTEXSHADER_DOUBLEFLOATOPSNOTSUPPORTED, D3D11_MESSAGE_ID_DEVICE_CREATEHULLSHADER_DOUBLEFLOATOPSNOTSUPPORTED, D3D11_MESSAGE_ID_DEVICE_CREATEDOMAINSHADER_DOUBLEFLOATOPSNOTSUPPORTED, D3D11_MESSAGE_ID_DEVICE_CREATEGEOMETRYSHADER_DOUBLEFLOATOPSNOTSUPPORTED, D3D11_MESSAGE_ID_DEVICE_CREATEGEOMETRYSHADERWITHSTREAMOUTPUT_DOUBLEFLOATOPSNOTSUPPORTED, D3D11_MESSAGE_ID_DEVICE_CREATEPIXELSHADER_DOUBLEFLOATOPSNOTSUPPORTED, D3D11_MESSAGE_ID_DEVICE_CREATECOMPUTESHADER_DOUBLEFLOATOPSNOTSUPPORTED, D3D11_MESSAGE_ID_CREATEBUFFER_INVALIDSTRUCTURESTRIDE, D3D11_MESSAGE_ID_CREATESHADERRESOURCEVIEW_INVALIDFLAGS, 
+	D3D11_MESSAGE_ID_CREATEUNORDEREDACCESSVIEW_INVALIDRESOURCE, D3D11_MESSAGE_ID_CREATEUNORDEREDACCESSVIEW_INVALIDDESC, D3D11_MESSAGE_ID_CREATEUNORDEREDACCESSVIEW_INVALIDFORMAT, D3D11_MESSAGE_ID_CREATEUNORDEREDACCESSVIEW_INVALIDDIMENSIONS, D3D11_MESSAGE_ID_CREATEUNORDEREDACCESSVIEW_UNRECOGNIZEDFORMAT, D3D11_MESSAGE_ID_DEVICE_OMSETRENDERTARGETSANDUNORDEREDACCESSVIEWS_HAZARD, D3D11_MESSAGE_ID_DEVICE_OMSETRENDERTARGETSANDUNORDEREDACCESSVIEWS_OVERLAPPING_OLD_SLOTS, D3D11_MESSAGE_ID_DEVICE_OMSETRENDERTARGETSANDUNORDEREDACCESSVIEWS_NO_OP, D3D11_MESSAGE_ID_CSSETUNORDEREDACCESSVIEWS_UNBINDDELETINGOBJECT, D3D11_MESSAGE_ID_PSSETUNORDEREDACCESSVIEWS_UNBINDDELETINGOBJECT, D3D11_MESSAGE_ID_CREATEUNORDEREDACCESSVIEW_INVALIDARG_RETURN, 
+	D3D11_MESSAGE_ID_CREATEUNORDEREDACCESSVIEW_OUTOFMEMORY_RETURN, D3D11_MESSAGE_ID_CREATEUNORDEREDACCESSVIEW_TOOMANYOBJECTS, D3D11_MESSAGE_ID_DEVICE_CSSETUNORDEREDACCESSVIEWS_HAZARD, D3D11_MESSAGE_ID_CLEARUNORDEREDACCESSVIEW_DENORMFLUSH, D3D11_MESSAGE_ID_DEVICE_CSSETUNORDEREDACCESSS_VIEWS_EMPTY, D3D11_MESSAGE_ID_DEVICE_CSGETUNORDEREDACCESSS_VIEWS_EMPTY, D3D11_MESSAGE_ID_CREATEUNORDEREDACCESSVIEW_INVALIDFLAGS, D3D11_MESSAGE_ID_CREATESHADERRESESOURCEVIEW_TOOMANYOBJECTS, D3D11_MESSAGE_ID_DEVICE_DISPATCHINDIRECT_INVALID_ARG_BUFFER, D3D11_MESSAGE_ID_DEVICE_DISPATCHINDIRECT_OFFSET_UNALIGNED, D3D11_MESSAGE_ID_DEVICE_DISPATCHINDIRECT_OFFSET_OVERFLOW, D3D11_MESSAGE_ID_DEVICE_SETRESOURCEMINLOD_INVALIDCONTEXT, D3D11_MESSAGE_ID_DEVICE_SETRESOURCEMINLOD_INVALIDRESOURCE, 
+	D3D11_MESSAGE_ID_DEVICE_SETRESOURCEMINLOD_INVALIDMINLOD, D3D11_MESSAGE_ID_DEVICE_GETRESOURCEMINLOD_INVALIDCONTEXT, D3D11_MESSAGE_ID_DEVICE_GETRESOURCEMINLOD_INVALIDRESOURCE, D3D11_MESSAGE_ID_OMSETDEPTHSTENCIL_UNBINDDELETINGOBJECT, D3D11_MESSAGE_ID_CLEARDEPTHSTENCILVIEW_DEPTH_READONLY, D3D11_MESSAGE_ID_CLEARDEPTHSTENCILVIEW_STENCIL_READONLY, D3D11_MESSAGE_ID_CHECKFEATURESUPPORT_FORMAT_DEPRECATED, D3D11_MESSAGE_ID_DEVICE_UNORDEREDACCESSVIEW_RETURN_TYPE_MISMATCH, D3D11_MESSAGE_ID_DEVICE_UNORDEREDACCESSVIEW_NOT_SET, D3D11_MESSAGE_ID_DEVICE_DRAW_UNORDEREDACCESSVIEW_RENDERTARGETVIEW_OVERLAP, D3D11_MESSAGE_ID_DEVICE_UNORDEREDACCESSVIEW_DIMENSION_MISMATCH, D3D11_MESSAGE_ID_DEVICE_UNORDEREDACCESSVIEW_APPEND_UNSUPPORTED, 
+	D3D11_MESSAGE_ID_DEVICE_UNORDEREDACCESSVIEW_ATOMICS_UNSUPPORTED, D3D11_MESSAGE_ID_DEVICE_UNORDEREDACCESSVIEW_STRUCTURE_STRIDE_MISMATCH, D3D11_MESSAGE_ID_DEVICE_UNORDEREDACCESSVIEW_BUFFER_TYPE_MISMATCH, D3D11_MESSAGE_ID_DEVICE_UNORDEREDACCESSVIEW_RAW_UNSUPPORTED, D3D11_MESSAGE_ID_DEVICE_UNORDEREDACCESSVIEW_FORMAT_LD_UNSUPPORTED, D3D11_MESSAGE_ID_DEVICE_UNORDEREDACCESSVIEW_FORMAT_STORE_UNSUPPORTED, D3D11_MESSAGE_ID_DEVICE_UNORDEREDACCESSVIEW_ATOMIC_ADD_UNSUPPORTED, D3D11_MESSAGE_ID_DEVICE_UNORDEREDACCESSVIEW_ATOMIC_BITWISE_OPS_UNSUPPORTED, D3D11_MESSAGE_ID_DEVICE_UNORDEREDACCESSVIEW_ATOMIC_CMPSTORE_CMPEXCHANGE_UNSUPPORTED, D3D11_MESSAGE_ID_DEVICE_UNORDEREDACCESSVIEW_ATOMIC_EXCHANGE_UNSUPPORTED, 
+	D3D11_MESSAGE_ID_DEVICE_UNORDEREDACCESSVIEW_ATOMIC_SIGNED_MINMAX_UNSUPPORTED, D3D11_MESSAGE_ID_DEVICE_UNORDEREDACCESSVIEW_ATOMIC_UNSIGNED_MINMAX_UNSUPPORTED, D3D11_MESSAGE_ID_DEVICE_DISPATCH_BOUND_RESOURCE_MAPPED, D3D11_MESSAGE_ID_DEVICE_DISPATCH_THREADGROUPCOUNT_OVERFLOW, D3D11_MESSAGE_ID_DEVICE_DISPATCH_THREADGROUPCOUNT_ZERO, D3D11_MESSAGE_ID_DEVICE_SHADERRESOURCEVIEW_STRUCTURE_STRIDE_MISMATCH, D3D11_MESSAGE_ID_DEVICE_SHADERRESOURCEVIEW_BUFFER_TYPE_MISMATCH, D3D11_MESSAGE_ID_DEVICE_SHADERRESOURCEVIEW_RAW_UNSUPPORTED, D3D11_MESSAGE_ID_DEVICE_DISPATCH_UNSUPPORTED, D3D11_MESSAGE_ID_DEVICE_DISPATCHINDIRECT_UNSUPPORTED, D3D11_MESSAGE_ID_COPYSTRUCTURECOUNT_INVALIDOFFSET, D3D11_MESSAGE_ID_COPYSTRUCTURECOUNT_LARGEOFFSET, 
+	D3D11_MESSAGE_ID_COPYSTRUCTURECOUNT_INVALIDDESTINATIONSTATE, D3D11_MESSAGE_ID_COPYSTRUCTURECOUNT_INVALIDSOURCESTATE, D3D11_MESSAGE_ID_CHECKFORMATSUPPORT_FORMAT_NOT_SUPPORTED, D3D11_MESSAGE_ID_DEVICE_CSSETUNORDEREDACCESSVIEWS_INVALIDVIEW, D3D11_MESSAGE_ID_DEVICE_CSSETUNORDEREDACCESSVIEWS_INVALIDOFFSET, D3D11_MESSAGE_ID_DEVICE_CSSETUNORDEREDACCESSVIEWS_TOOMANYVIEWS, D3D11_MESSAGE_ID_CLEARUNORDEREDACCESSVIEWFLOAT_INVALIDFORMAT, D3D11_MESSAGE_ID_DEVICE_UNORDEREDACCESSVIEW_COUNTER_UNSUPPORTED, D3D11_MESSAGE_ID_REF_WARNING, D3D11_MESSAGE_ID_DEVICE_DRAW_PIXEL_SHADER_WITHOUT_RTV_OR_DSV, D3D11_MESSAGE_ID_SHADER_ABORT, D3D11_MESSAGE_ID_SHADER_MESSAGE, D3D11_MESSAGE_ID_SHADER_ERROR, D3D11_MESSAGE_ID_OFFERRESOURCES_INVALIDRESOURCE, 
+	D3D11_MESSAGE_ID_HSSETSAMPLERS_UNBINDDELETINGOBJECT, D3D11_MESSAGE_ID_DSSETSAMPLERS_UNBINDDELETINGOBJECT, D3D11_MESSAGE_ID_CSSETSAMPLERS_UNBINDDELETINGOBJECT, D3D11_MESSAGE_ID_HSSETSHADER_UNBINDDELETINGOBJECT, D3D11_MESSAGE_ID_DSSETSHADER_UNBINDDELETINGOBJECT, D3D11_MESSAGE_ID_CSSETSHADER_UNBINDDELETINGOBJECT, D3D11_MESSAGE_ID_ENQUEUESETEVENT_INVALIDARG_RETURN, D3D11_MESSAGE_ID_ENQUEUESETEVENT_OUTOFMEMORY_RETURN, D3D11_MESSAGE_ID_ENQUEUESETEVENT_ACCESSDENIED_RETURN, D3D11_MESSAGE_ID_DEVICE_OMSETRENDERTARGETSANDUNORDEREDACCESSVIEWS_NUMUAVS_INVALIDRANGE, D3D11_MESSAGE_ID_USE_OF_ZERO_REFCOUNT_OBJECT, D3D11_MESSAGE_ID_D3D11_MESSAGES_END, D3D11_MESSAGE_ID_D3D11_1_MESSAGES_START = 3145728, D3D11_MESSAGE_ID_CREATE_VIDEODECODER, 
+	D3D11_MESSAGE_ID_CREATE_VIDEOPROCESSORENUM, D3D11_MESSAGE_ID_CREATE_VIDEOPROCESSOR, D3D11_MESSAGE_ID_CREATE_DECODEROUTPUTVIEW, D3D11_MESSAGE_ID_CREATE_PROCESSORINPUTVIEW, D3D11_MESSAGE_ID_CREATE_PROCESSOROUTPUTVIEW, D3D11_MESSAGE_ID_CREATE_DEVICECONTEXTSTATE, D3D11_MESSAGE_ID_LIVE_VIDEODECODER, D3D11_MESSAGE_ID_LIVE_VIDEOPROCESSORENUM, D3D11_MESSAGE_ID_LIVE_VIDEOPROCESSOR, D3D11_MESSAGE_ID_LIVE_DECODEROUTPUTVIEW, D3D11_MESSAGE_ID_LIVE_PROCESSORINPUTVIEW, D3D11_MESSAGE_ID_LIVE_PROCESSOROUTPUTVIEW, D3D11_MESSAGE_ID_LIVE_DEVICECONTEXTSTATE, D3D11_MESSAGE_ID_DESTROY_VIDEODECODER, D3D11_MESSAGE_ID_DESTROY_VIDEOPROCESSORENUM, D3D11_MESSAGE_ID_DESTROY_VIDEOPROCESSOR, D3D11_MESSAGE_ID_DESTROY_DECODEROUTPUTVIEW, D3D11_MESSAGE_ID_DESTROY_PROCESSORINPUTVIEW, 
+	D3D11_MESSAGE_ID_DESTROY_PROCESSOROUTPUTVIEW, D3D11_MESSAGE_ID_DESTROY_DEVICECONTEXTSTATE, D3D11_MESSAGE_ID_CREATEDEVICECONTEXTSTATE_INVALIDFLAGS, D3D11_MESSAGE_ID_CREATEDEVICECONTEXTSTATE_INVALIDFEATURELEVEL, D3D11_MESSAGE_ID_CREATEDEVICECONTEXTSTATE_FEATURELEVELS_NOT_SUPPORTED, D3D11_MESSAGE_ID_CREATEDEVICECONTEXTSTATE_INVALIDREFIID, D3D11_MESSAGE_ID_DEVICE_DISCARDVIEW_INVALIDVIEW, D3D11_MESSAGE_ID_COPYSUBRESOURCEREGION1_INVALIDCOPYFLAGS, D3D11_MESSAGE_ID_UPDATESUBRESOURCE1_INVALIDCOPYFLAGS, D3D11_MESSAGE_ID_CREATERASTERIZERSTATE_INVALIDFORCEDSAMPLECOUNT, D3D11_MESSAGE_ID_CREATEVIDEODECODER_OUTOFMEMORY_RETURN, D3D11_MESSAGE_ID_CREATEVIDEODECODER_NULLPARAM, D3D11_MESSAGE_ID_CREATEVIDEODECODER_INVALIDFORMAT, 
+	D3D11_MESSAGE_ID_CREATEVIDEODECODER_ZEROWIDTHHEIGHT, D3D11_MESSAGE_ID_CREATEVIDEODECODER_DRIVER_INVALIDBUFFERSIZE, D3D11_MESSAGE_ID_CREATEVIDEODECODER_DRIVER_INVALIDBUFFERUSAGE, D3D11_MESSAGE_ID_GETVIDEODECODERPROFILECOUNT_OUTOFMEMORY, D3D11_MESSAGE_ID_GETVIDEODECODERPROFILE_NULLPARAM, D3D11_MESSAGE_ID_GETVIDEODECODERPROFILE_INVALIDINDEX, D3D11_MESSAGE_ID_GETVIDEODECODERPROFILE_OUTOFMEMORY_RETURN, D3D11_MESSAGE_ID_CHECKVIDEODECODERFORMAT_NULLPARAM, D3D11_MESSAGE_ID_CHECKVIDEODECODERFORMAT_OUTOFMEMORY_RETURN, D3D11_MESSAGE_ID_GETVIDEODECODERCONFIGCOUNT_NULLPARAM, D3D11_MESSAGE_ID_GETVIDEODECODERCONFIGCOUNT_OUTOFMEMORY_RETURN, D3D11_MESSAGE_ID_GETVIDEODECODERCONFIG_NULLPARAM, D3D11_MESSAGE_ID_GETVIDEODECODERCONFIG_INVALIDINDEX, 
+	D3D11_MESSAGE_ID_GETVIDEODECODERCONFIG_OUTOFMEMORY_RETURN, D3D11_MESSAGE_ID_GETDECODERCREATIONPARAMS_NULLPARAM, D3D11_MESSAGE_ID_GETDECODERDRIVERHANDLE_NULLPARAM, D3D11_MESSAGE_ID_GETDECODERBUFFER_NULLPARAM, D3D11_MESSAGE_ID_GETDECODERBUFFER_INVALIDBUFFER, D3D11_MESSAGE_ID_GETDECODERBUFFER_INVALIDTYPE, D3D11_MESSAGE_ID_GETDECODERBUFFER_LOCKED, D3D11_MESSAGE_ID_RELEASEDECODERBUFFER_NULLPARAM, D3D11_MESSAGE_ID_RELEASEDECODERBUFFER_INVALIDTYPE, D3D11_MESSAGE_ID_RELEASEDECODERBUFFER_NOTLOCKED, D3D11_MESSAGE_ID_DECODERBEGINFRAME_NULLPARAM, D3D11_MESSAGE_ID_DECODERBEGINFRAME_HAZARD, D3D11_MESSAGE_ID_DECODERENDFRAME_NULLPARAM, D3D11_MESSAGE_ID_SUBMITDECODERBUFFERS_NULLPARAM, D3D11_MESSAGE_ID_SUBMITDECODERBUFFERS_INVALIDTYPE, 
+	D3D11_MESSAGE_ID_DECODEREXTENSION_NULLPARAM, D3D11_MESSAGE_ID_DECODEREXTENSION_INVALIDRESOURCE, D3D11_MESSAGE_ID_CREATEVIDEOPROCESSORENUMERATOR_OUTOFMEMORY_RETURN, D3D11_MESSAGE_ID_CREATEVIDEOPROCESSORENUMERATOR_NULLPARAM, D3D11_MESSAGE_ID_CREATEVIDEOPROCESSORENUMERATOR_INVALIDFRAMEFORMAT, D3D11_MESSAGE_ID_CREATEVIDEOPROCESSORENUMERATOR_INVALIDUSAGE, D3D11_MESSAGE_ID_CREATEVIDEOPROCESSORENUMERATOR_INVALIDINPUTFRAMERATE, D3D11_MESSAGE_ID_CREATEVIDEOPROCESSORENUMERATOR_INVALIDOUTPUTFRAMERATE, D3D11_MESSAGE_ID_CREATEVIDEOPROCESSORENUMERATOR_INVALIDWIDTHHEIGHT, D3D11_MESSAGE_ID_GETVIDEOPROCESSORCONTENTDESC_NULLPARAM, D3D11_MESSAGE_ID_CHECKVIDEOPROCESSORFORMAT_NULLPARAM, D3D11_MESSAGE_ID_GETVIDEOPROCESSORCAPS_NULLPARAM, 
+	D3D11_MESSAGE_ID_GETVIDEOPROCESSORRATECONVERSIONCAPS_NULLPARAM, D3D11_MESSAGE_ID_GETVIDEOPROCESSORRATECONVERSIONCAPS_INVALIDINDEX, D3D11_MESSAGE_ID_GETVIDEOPROCESSORCUSTOMRATE_NULLPARAM, D3D11_MESSAGE_ID_GETVIDEOPROCESSORCUSTOMRATE_INVALIDINDEX, D3D11_MESSAGE_ID_GETVIDEOPROCESSORFILTERRANGE_NULLPARAM, D3D11_MESSAGE_ID_GETVIDEOPROCESSORFILTERRANGE_UNSUPPORTED, D3D11_MESSAGE_ID_CREATEVIDEOPROCESSOR_OUTOFMEMORY_RETURN, D3D11_MESSAGE_ID_CREATEVIDEOPROCESSOR_NULLPARAM, D3D11_MESSAGE_ID_VIDEOPROCESSORSETOUTPUTTARGETRECT_NULLPARAM, D3D11_MESSAGE_ID_VIDEOPROCESSORSETOUTPUTBACKGROUNDCOLOR_NULLPARAM, D3D11_MESSAGE_ID_VIDEOPROCESSORSETOUTPUTBACKGROUNDCOLOR_INVALIDALPHA, D3D11_MESSAGE_ID_VIDEOPROCESSORSETOUTPUTCOLORSPACE_NULLPARAM, 
+	D3D11_MESSAGE_ID_VIDEOPROCESSORSETOUTPUTALPHAFILLMODE_NULLPARAM, D3D11_MESSAGE_ID_VIDEOPROCESSORSETOUTPUTALPHAFILLMODE_UNSUPPORTED, D3D11_MESSAGE_ID_VIDEOPROCESSORSETOUTPUTALPHAFILLMODE_INVALIDSTREAM, D3D11_MESSAGE_ID_VIDEOPROCESSORSETOUTPUTALPHAFILLMODE_INVALIDFILLMODE, D3D11_MESSAGE_ID_VIDEOPROCESSORSETOUTPUTCONSTRICTION_NULLPARAM, D3D11_MESSAGE_ID_VIDEOPROCESSORSETOUTPUTSTEREOMODE_NULLPARAM, D3D11_MESSAGE_ID_VIDEOPROCESSORSETOUTPUTSTEREOMODE_UNSUPPORTED, D3D11_MESSAGE_ID_VIDEOPROCESSORSETOUTPUTEXTENSION_NULLPARAM, D3D11_MESSAGE_ID_VIDEOPROCESSORGETOUTPUTTARGETRECT_NULLPARAM, D3D11_MESSAGE_ID_VIDEOPROCESSORGETOUTPUTBACKGROUNDCOLOR_NULLPARAM, D3D11_MESSAGE_ID_VIDEOPROCESSORGETOUTPUTCOLORSPACE_NULLPARAM, 
+	D3D11_MESSAGE_ID_VIDEOPROCESSORGETOUTPUTALPHAFILLMODE_NULLPARAM, D3D11_MESSAGE_ID_VIDEOPROCESSORGETOUTPUTCONSTRICTION_NULLPARAM, D3D11_MESSAGE_ID_VIDEOPROCESSORSETOUTPUTCONSTRICTION_UNSUPPORTED, D3D11_MESSAGE_ID_VIDEOPROCESSORSETOUTPUTCONSTRICTION_INVALIDSIZE, D3D11_MESSAGE_ID_VIDEOPROCESSORGETOUTPUTSTEREOMODE_NULLPARAM, D3D11_MESSAGE_ID_VIDEOPROCESSORGETOUTPUTEXTENSION_NULLPARAM, D3D11_MESSAGE_ID_VIDEOPROCESSORSETSTREAMFRAMEFORMAT_NULLPARAM, D3D11_MESSAGE_ID_VIDEOPROCESSORSETSTREAMFRAMEFORMAT_INVALIDFORMAT, D3D11_MESSAGE_ID_VIDEOPROCESSORSETSTREAMFRAMEFORMAT_INVALIDSTREAM, D3D11_MESSAGE_ID_VIDEOPROCESSORSETSTREAMCOLORSPACE_NULLPARAM, D3D11_MESSAGE_ID_VIDEOPROCESSORSETSTREAMCOLORSPACE_INVALIDSTREAM, 
+	D3D11_MESSAGE_ID_VIDEOPROCESSORSETSTREAMOUTPUTRATE_NULLPARAM, D3D11_MESSAGE_ID_VIDEOPROCESSORSETSTREAMOUTPUTRATE_INVALIDRATE, D3D11_MESSAGE_ID_VIDEOPROCESSORSETSTREAMOUTPUTRATE_INVALIDFLAG, D3D11_MESSAGE_ID_VIDEOPROCESSORSETSTREAMOUTPUTRATE_INVALIDSTREAM, D3D11_MESSAGE_ID_VIDEOPROCESSORSETSTREAMSOURCERECT_NULLPARAM, D3D11_MESSAGE_ID_VIDEOPROCESSORSETSTREAMSOURCERECT_INVALIDSTREAM, D3D11_MESSAGE_ID_VIDEOPROCESSORSETSTREAMSOURCERECT_INVALIDRECT, D3D11_MESSAGE_ID_VIDEOPROCESSORSETSTREAMDESTRECT_NULLPARAM, D3D11_MESSAGE_ID_VIDEOPROCESSORSETSTREAMDESTRECT_INVALIDSTREAM, D3D11_MESSAGE_ID_VIDEOPROCESSORSETSTREAMDESTRECT_INVALIDRECT, D3D11_MESSAGE_ID_VIDEOPROCESSORSETSTREAMALPHA_NULLPARAM, D3D11_MESSAGE_ID_VIDEOPROCESSORSETSTREAMALPHA_INVALIDSTREAM, 
+	D3D11_MESSAGE_ID_VIDEOPROCESSORSETSTREAMALPHA_INVALIDALPHA, D3D11_MESSAGE_ID_VIDEOPROCESSORSETSTREAMPALETTE_NULLPARAM, D3D11_MESSAGE_ID_VIDEOPROCESSORSETSTREAMPALETTE_INVALIDSTREAM, D3D11_MESSAGE_ID_VIDEOPROCESSORSETSTREAMPALETTE_INVALIDCOUNT, D3D11_MESSAGE_ID_VIDEOPROCESSORSETSTREAMPALETTE_INVALIDALPHA, D3D11_MESSAGE_ID_VIDEOPROCESSORSETSTREAMPIXELASPECTRATIO_NULLPARAM, D3D11_MESSAGE_ID_VIDEOPROCESSORSETSTREAMPIXELASPECTRATIO_INVALIDSTREAM, D3D11_MESSAGE_ID_VIDEOPROCESSORSETSTREAMPIXELASPECTRATIO_INVALIDRATIO, D3D11_MESSAGE_ID_VIDEOPROCESSORSETSTREAMLUMAKEY_NULLPARAM, D3D11_MESSAGE_ID_VIDEOPROCESSORSETSTREAMLUMAKEY_INVALIDSTREAM, D3D11_MESSAGE_ID_VIDEOPROCESSORSETSTREAMLUMAKEY_INVALIDRANGE, D3D11_MESSAGE_ID_VIDEOPROCESSORSETSTREAMLUMAKEY_UNSUPPORTED, 
+	D3D11_MESSAGE_ID_VIDEOPROCESSORSETSTREAMSTEREOFORMAT_NULLPARAM, D3D11_MESSAGE_ID_VIDEOPROCESSORSETSTREAMSTEREOFORMAT_INVALIDSTREAM, D3D11_MESSAGE_ID_VIDEOPROCESSORSETSTREAMSTEREOFORMAT_UNSUPPORTED, D3D11_MESSAGE_ID_VIDEOPROCESSORSETSTREAMSTEREOFORMAT_FLIPUNSUPPORTED, D3D11_MESSAGE_ID_VIDEOPROCESSORSETSTREAMSTEREOFORMAT_MONOOFFSETUNSUPPORTED, D3D11_MESSAGE_ID_VIDEOPROCESSORSETSTREAMSTEREOFORMAT_FORMATUNSUPPORTED, D3D11_MESSAGE_ID_VIDEOPROCESSORSETSTREAMSTEREOFORMAT_INVALIDFORMAT, D3D11_MESSAGE_ID_VIDEOPROCESSORSETSTREAMAUTOPROCESSINGMODE_NULLPARAM, D3D11_MESSAGE_ID_VIDEOPROCESSORSETSTREAMAUTOPROCESSINGMODE_INVALIDSTREAM, D3D11_MESSAGE_ID_VIDEOPROCESSORSETSTREAMFILTER_NULLPARAM, D3D11_MESSAGE_ID_VIDEOPROCESSORSETSTREAMFILTER_INVALIDSTREAM, 
+	D3D11_MESSAGE_ID_VIDEOPROCESSORSETSTREAMFILTER_INVALIDFILTER, D3D11_MESSAGE_ID_VIDEOPROCESSORSETSTREAMFILTER_UNSUPPORTED, D3D11_MESSAGE_ID_VIDEOPROCESSORSETSTREAMFILTER_INVALIDLEVEL, D3D11_MESSAGE_ID_VIDEOPROCESSORSETSTREAMEXTENSION_NULLPARAM, D3D11_MESSAGE_ID_VIDEOPROCESSORSETSTREAMEXTENSION_INVALIDSTREAM, D3D11_MESSAGE_ID_VIDEOPROCESSORGETSTREAMFRAMEFORMAT_NULLPARAM, D3D11_MESSAGE_ID_VIDEOPROCESSORGETSTREAMCOLORSPACE_NULLPARAM, D3D11_MESSAGE_ID_VIDEOPROCESSORGETSTREAMOUTPUTRATE_NULLPARAM, D3D11_MESSAGE_ID_VIDEOPROCESSORGETSTREAMSOURCERECT_NULLPARAM, D3D11_MESSAGE_ID_VIDEOPROCESSORGETSTREAMDESTRECT_NULLPARAM, D3D11_MESSAGE_ID_VIDEOPROCESSORGETSTREAMALPHA_NULLPARAM, D3D11_MESSAGE_ID_VIDEOPROCESSORGETSTREAMPALETTE_NULLPARAM, 
+	D3D11_MESSAGE_ID_VIDEOPROCESSORGETSTREAMPIXELASPECTRATIO_NULLPARAM, D3D11_MESSAGE_ID_VIDEOPROCESSORGETSTREAMLUMAKEY_NULLPARAM, D3D11_MESSAGE_ID_VIDEOPROCESSORGETSTREAMSTEREOFORMAT_NULLPARAM, D3D11_MESSAGE_ID_VIDEOPROCESSORGETSTREAMAUTOPROCESSINGMODE_NULLPARAM, D3D11_MESSAGE_ID_VIDEOPROCESSORGETSTREAMFILTER_NULLPARAM, D3D11_MESSAGE_ID_VIDEOPROCESSORGETSTREAMEXTENSION_NULLPARAM, D3D11_MESSAGE_ID_VIDEOPROCESSORGETSTREAMEXTENSION_INVALIDSTREAM, D3D11_MESSAGE_ID_VIDEOPROCESSORBLT_NULLPARAM, D3D11_MESSAGE_ID_VIDEOPROCESSORBLT_INVALIDSTREAMCOUNT, D3D11_MESSAGE_ID_VIDEOPROCESSORBLT_TARGETRECT, D3D11_MESSAGE_ID_VIDEOPROCESSORBLT_INVALIDOUTPUT, D3D11_MESSAGE_ID_VIDEOPROCESSORBLT_INVALIDPASTFRAMES, D3D11_MESSAGE_ID_VIDEOPROCESSORBLT_INVALIDFUTUREFRAMES, 
+	D3D11_MESSAGE_ID_VIDEOPROCESSORBLT_INVALIDSOURCERECT, D3D11_MESSAGE_ID_VIDEOPROCESSORBLT_INVALIDDESTRECT, D3D11_MESSAGE_ID_VIDEOPROCESSORBLT_INVALIDINPUTRESOURCE, D3D11_MESSAGE_ID_VIDEOPROCESSORBLT_INVALIDARRAYSIZE, D3D11_MESSAGE_ID_VIDEOPROCESSORBLT_INVALIDARRAY, D3D11_MESSAGE_ID_VIDEOPROCESSORBLT_RIGHTEXPECTED, D3D11_MESSAGE_ID_VIDEOPROCESSORBLT_RIGHTNOTEXPECTED, D3D11_MESSAGE_ID_VIDEOPROCESSORBLT_STEREONOTENABLED, D3D11_MESSAGE_ID_VIDEOPROCESSORBLT_INVALIDRIGHTRESOURCE, D3D11_MESSAGE_ID_VIDEOPROCESSORBLT_NOSTEREOSTREAMS, D3D11_MESSAGE_ID_VIDEOPROCESSORBLT_INPUTHAZARD, D3D11_MESSAGE_ID_VIDEOPROCESSORBLT_OUTPUTHAZARD, D3D11_MESSAGE_ID_CREATEVIDEODECODEROUTPUTVIEW_OUTOFMEMORY_RETURN, D3D11_MESSAGE_ID_CREATEVIDEODECODEROUTPUTVIEW_NULLPARAM, 
+	D3D11_MESSAGE_ID_CREATEVIDEODECODEROUTPUTVIEW_INVALIDTYPE, D3D11_MESSAGE_ID_CREATEVIDEODECODEROUTPUTVIEW_INVALIDBIND, D3D11_MESSAGE_ID_CREATEVIDEODECODEROUTPUTVIEW_UNSUPPORTEDFORMAT, D3D11_MESSAGE_ID_CREATEVIDEODECODEROUTPUTVIEW_INVALIDMIP, D3D11_MESSAGE_ID_CREATEVIDEODECODEROUTPUTVIEW_UNSUPPORTEMIP, D3D11_MESSAGE_ID_CREATEVIDEODECODEROUTPUTVIEW_INVALIDARRAYSIZE, D3D11_MESSAGE_ID_CREATEVIDEODECODEROUTPUTVIEW_INVALIDARRAY, D3D11_MESSAGE_ID_CREATEVIDEODECODEROUTPUTVIEW_INVALIDDIMENSION, D3D11_MESSAGE_ID_CREATEVIDEOPROCESSORINPUTVIEW_OUTOFMEMORY_RETURN, D3D11_MESSAGE_ID_CREATEVIDEOPROCESSORINPUTVIEW_NULLPARAM, D3D11_MESSAGE_ID_CREATEVIDEOPROCESSORINPUTVIEW_INVALIDTYPE, D3D11_MESSAGE_ID_CREATEVIDEOPROCESSORINPUTVIEW_INVALIDBIND, 
+	D3D11_MESSAGE_ID_CREATEVIDEOPROCESSORINPUTVIEW_INVALIDMISC, D3D11_MESSAGE_ID_CREATEVIDEOPROCESSORINPUTVIEW_INVALIDUSAGE, D3D11_MESSAGE_ID_CREATEVIDEOPROCESSORINPUTVIEW_INVALIDFORMAT, D3D11_MESSAGE_ID_CREATEVIDEOPROCESSORINPUTVIEW_INVALIDFOURCC, D3D11_MESSAGE_ID_CREATEVIDEOPROCESSORINPUTVIEW_INVALIDMIP, D3D11_MESSAGE_ID_CREATEVIDEOPROCESSORINPUTVIEW_UNSUPPORTEDMIP, D3D11_MESSAGE_ID_CREATEVIDEOPROCESSORINPUTVIEW_INVALIDARRAYSIZE, D3D11_MESSAGE_ID_CREATEVIDEOPROCESSORINPUTVIEW_INVALIDARRAY, D3D11_MESSAGE_ID_CREATEVIDEOPROCESSORINPUTVIEW_INVALIDDIMENSION, D3D11_MESSAGE_ID_CREATEVIDEOPROCESSOROUTPUTVIEW_OUTOFMEMORY_RETURN, D3D11_MESSAGE_ID_CREATEVIDEOPROCESSOROUTPUTVIEW_NULLPARAM, D3D11_MESSAGE_ID_CREATEVIDEOPROCESSOROUTPUTVIEW_INVALIDTYPE, 
+	D3D11_MESSAGE_ID_CREATEVIDEOPROCESSOROUTPUTVIEW_INVALIDBIND, D3D11_MESSAGE_ID_CREATEVIDEOPROCESSOROUTPUTVIEW_INVALIDFORMAT, D3D11_MESSAGE_ID_CREATEVIDEOPROCESSOROUTPUTVIEW_INVALIDMIP, D3D11_MESSAGE_ID_CREATEVIDEOPROCESSOROUTPUTVIEW_UNSUPPORTEDMIP, D3D11_MESSAGE_ID_CREATEVIDEOPROCESSOROUTPUTVIEW_UNSUPPORTEDARRAY, D3D11_MESSAGE_ID_CREATEVIDEOPROCESSOROUTPUTVIEW_INVALIDARRAY, D3D11_MESSAGE_ID_CREATEVIDEOPROCESSOROUTPUTVIEW_INVALIDDIMENSION, D3D11_MESSAGE_ID_DEVICE_DRAW_INVALID_USE_OF_FORCED_SAMPLE_COUNT, D3D11_MESSAGE_ID_CREATEBLENDSTATE_INVALIDLOGICOPS, D3D11_MESSAGE_ID_CREATESHADERRESOURCEVIEW_INVALIDDARRAYWITHDECODER, D3D11_MESSAGE_ID_CREATEUNORDEREDACCESSVIEW_INVALIDDARRAYWITHDECODER, D3D11_MESSAGE_ID_CREATERENDERTARGETVIEW_INVALIDDARRAYWITHDECODER, 
+	D3D11_MESSAGE_ID_DEVICE_LOCKEDOUT_INTERFACE, D3D11_MESSAGE_ID_REF_WARNING_ATOMIC_INCONSISTENT, D3D11_MESSAGE_ID_REF_WARNING_READING_UNINITIALIZED_RESOURCE, D3D11_MESSAGE_ID_REF_WARNING_RAW_HAZARD, D3D11_MESSAGE_ID_REF_WARNING_WAR_HAZARD, D3D11_MESSAGE_ID_REF_WARNING_WAW_HAZARD, D3D11_MESSAGE_ID_CREATECRYPTOSESSION_NULLPARAM, D3D11_MESSAGE_ID_CREATECRYPTOSESSION_OUTOFMEMORY_RETURN, D3D11_MESSAGE_ID_GETCRYPTOTYPE_NULLPARAM, D3D11_MESSAGE_ID_GETDECODERPROFILE_NULLPARAM, D3D11_MESSAGE_ID_GETCRYPTOSESSIONCERTIFICATESIZE_NULLPARAM, D3D11_MESSAGE_ID_GETCRYPTOSESSIONCERTIFICATE_NULLPARAM, D3D11_MESSAGE_ID_GETCRYPTOSESSIONCERTIFICATE_WRONGSIZE, D3D11_MESSAGE_ID_GETCRYPTOSESSIONHANDLE_WRONGSIZE, D3D11_MESSAGE_ID_NEGOTIATECRPYTOSESSIONKEYEXCHANGE_NULLPARAM, 
+	D3D11_MESSAGE_ID_ENCRYPTIONBLT_UNSUPPORTED, D3D11_MESSAGE_ID_ENCRYPTIONBLT_NULLPARAM, D3D11_MESSAGE_ID_ENCRYPTIONBLT_SRC_WRONGDEVICE, D3D11_MESSAGE_ID_ENCRYPTIONBLT_DST_WRONGDEVICE, D3D11_MESSAGE_ID_ENCRYPTIONBLT_FORMAT_MISMATCH, D3D11_MESSAGE_ID_ENCRYPTIONBLT_SIZE_MISMATCH, D3D11_MESSAGE_ID_ENCRYPTIONBLT_SRC_MULTISAMPLED, D3D11_MESSAGE_ID_ENCRYPTIONBLT_DST_NOT_STAGING, D3D11_MESSAGE_ID_ENCRYPTIONBLT_SRC_MAPPED, D3D11_MESSAGE_ID_ENCRYPTIONBLT_DST_MAPPED, D3D11_MESSAGE_ID_ENCRYPTIONBLT_SRC_OFFERED, D3D11_MESSAGE_ID_ENCRYPTIONBLT_DST_OFFERED, D3D11_MESSAGE_ID_ENCRYPTIONBLT_SRC_CONTENT_UNDEFINED, D3D11_MESSAGE_ID_DECRYPTIONBLT_UNSUPPORTED, D3D11_MESSAGE_ID_DECRYPTIONBLT_NULLPARAM, D3D11_MESSAGE_ID_DECRYPTIONBLT_SRC_WRONGDEVICE, 
+	D3D11_MESSAGE_ID_DECRYPTIONBLT_DST_WRONGDEVICE, D3D11_MESSAGE_ID_DECRYPTIONBLT_FORMAT_MISMATCH, D3D11_MESSAGE_ID_DECRYPTIONBLT_SIZE_MISMATCH, D3D11_MESSAGE_ID_DECRYPTIONBLT_DST_MULTISAMPLED, D3D11_MESSAGE_ID_DECRYPTIONBLT_SRC_NOT_STAGING, D3D11_MESSAGE_ID_DECRYPTIONBLT_DST_NOT_RENDER_TARGET, D3D11_MESSAGE_ID_DECRYPTIONBLT_SRC_MAPPED, D3D11_MESSAGE_ID_DECRYPTIONBLT_DST_MAPPED, D3D11_MESSAGE_ID_DECRYPTIONBLT_SRC_OFFERED, D3D11_MESSAGE_ID_DECRYPTIONBLT_DST_OFFERED, D3D11_MESSAGE_ID_DECRYPTIONBLT_SRC_CONTENT_UNDEFINED, D3D11_MESSAGE_ID_STARTSESSIONKEYREFRESH_NULLPARAM, D3D11_MESSAGE_ID_STARTSESSIONKEYREFRESH_INVALIDSIZE, D3D11_MESSAGE_ID_FINISHSESSIONKEYREFRESH_NULLPARAM, D3D11_MESSAGE_ID_GETENCRYPTIONBLTKEY_NULLPARAM, 
+	D3D11_MESSAGE_ID_GETENCRYPTIONBLTKEY_INVALIDSIZE, D3D11_MESSAGE_ID_GETCONTENTPROTECTIONCAPS_NULLPARAM, D3D11_MESSAGE_ID_CHECKCRYPTOKEYEXCHANGE_NULLPARAM, D3D11_MESSAGE_ID_CHECKCRYPTOKEYEXCHANGE_INVALIDINDEX, D3D11_MESSAGE_ID_CREATEAUTHENTICATEDCHANNEL_NULLPARAM, D3D11_MESSAGE_ID_CREATEAUTHENTICATEDCHANNEL_UNSUPPORTED, D3D11_MESSAGE_ID_CREATEAUTHENTICATEDCHANNEL_INVALIDTYPE, D3D11_MESSAGE_ID_CREATEAUTHENTICATEDCHANNEL_OUTOFMEMORY_RETURN, D3D11_MESSAGE_ID_GETAUTHENTICATEDCHANNELCERTIFICATESIZE_INVALIDCHANNEL, D3D11_MESSAGE_ID_GETAUTHENTICATEDCHANNELCERTIFICATESIZE_NULLPARAM, D3D11_MESSAGE_ID_GETAUTHENTICATEDCHANNELCERTIFICATE_INVALIDCHANNEL, D3D11_MESSAGE_ID_GETAUTHENTICATEDCHANNELCERTIFICATE_NULLPARAM, 
+	D3D11_MESSAGE_ID_GETAUTHENTICATEDCHANNELCERTIFICATE_WRONGSIZE, D3D11_MESSAGE_ID_NEGOTIATEAUTHENTICATEDCHANNELKEYEXCHANGE_INVALIDCHANNEL, D3D11_MESSAGE_ID_NEGOTIATEAUTHENTICATEDCHANNELKEYEXCHANGE_NULLPARAM, D3D11_MESSAGE_ID_QUERYAUTHENTICATEDCHANNEL_NULLPARAM, D3D11_MESSAGE_ID_QUERYAUTHENTICATEDCHANNEL_WRONGCHANNEL, D3D11_MESSAGE_ID_QUERYAUTHENTICATEDCHANNEL_UNSUPPORTEDQUERY, D3D11_MESSAGE_ID_QUERYAUTHENTICATEDCHANNEL_WRONGSIZE, D3D11_MESSAGE_ID_QUERYAUTHENTICATEDCHANNEL_INVALIDPROCESSINDEX, D3D11_MESSAGE_ID_CONFIGUREAUTHENTICATEDCHANNEL_NULLPARAM, D3D11_MESSAGE_ID_CONFIGUREAUTHENTICATEDCHANNEL_WRONGCHANNEL, D3D11_MESSAGE_ID_CONFIGUREAUTHENTICATEDCHANNEL_UNSUPPORTEDCONFIGURE, D3D11_MESSAGE_ID_CONFIGUREAUTHENTICATEDCHANNEL_WRONGSIZE, 
+	D3D11_MESSAGE_ID_CONFIGUREAUTHENTICATEDCHANNEL_INVALIDPROCESSIDTYPE, D3D11_MESSAGE_ID_VSSETCONSTANTBUFFERS_INVALIDBUFFEROFFSETORCOUNT, D3D11_MESSAGE_ID_DSSETCONSTANTBUFFERS_INVALIDBUFFEROFFSETORCOUNT, D3D11_MESSAGE_ID_HSSETCONSTANTBUFFERS_INVALIDBUFFEROFFSETORCOUNT, D3D11_MESSAGE_ID_GSSETCONSTANTBUFFERS_INVALIDBUFFEROFFSETORCOUNT, D3D11_MESSAGE_ID_PSSETCONSTANTBUFFERS_INVALIDBUFFEROFFSETORCOUNT, D3D11_MESSAGE_ID_CSSETCONSTANTBUFFERS_INVALIDBUFFEROFFSETORCOUNT, D3D11_MESSAGE_ID_NEGOTIATECRPYTOSESSIONKEYEXCHANGE_INVALIDSIZE, D3D11_MESSAGE_ID_NEGOTIATEAUTHENTICATEDCHANNELKEYEXCHANGE_INVALIDSIZE, D3D11_MESSAGE_ID_OFFERRESOURCES_INVALIDPRIORITY, D3D11_MESSAGE_ID_GETCRYPTOSESSIONHANDLE_OUTOFMEMORY, D3D11_MESSAGE_ID_ACQUIREHANDLEFORCAPTURE_NULLPARAM, 
+	D3D11_MESSAGE_ID_ACQUIREHANDLEFORCAPTURE_INVALIDTYPE, D3D11_MESSAGE_ID_ACQUIREHANDLEFORCAPTURE_INVALIDBIND, D3D11_MESSAGE_ID_ACQUIREHANDLEFORCAPTURE_INVALIDARRAY, D3D11_MESSAGE_ID_VIDEOPROCESSORSETSTREAMROTATION_NULLPARAM, D3D11_MESSAGE_ID_VIDEOPROCESSORSETSTREAMROTATION_INVALIDSTREAM, D3D11_MESSAGE_ID_VIDEOPROCESSORSETSTREAMROTATION_INVALID, D3D11_MESSAGE_ID_VIDEOPROCESSORSETSTREAMROTATION_UNSUPPORTED, D3D11_MESSAGE_ID_VIDEOPROCESSORGETSTREAMROTATION_NULLPARAM, D3D11_MESSAGE_ID_DEVICE_CLEARVIEW_INVALIDVIEW, D3D11_MESSAGE_ID_DEVICE_CREATEVERTEXSHADER_DOUBLEEXTENSIONSNOTSUPPORTED, D3D11_MESSAGE_ID_DEVICE_CREATEVERTEXSHADER_SHADEREXTENSIONSNOTSUPPORTED, D3D11_MESSAGE_ID_DEVICE_CREATEHULLSHADER_DOUBLEEXTENSIONSNOTSUPPORTED, 
+	D3D11_MESSAGE_ID_DEVICE_CREATEHULLSHADER_SHADEREXTENSIONSNOTSUPPORTED, D3D11_MESSAGE_ID_DEVICE_CREATEDOMAINSHADER_DOUBLEEXTENSIONSNOTSUPPORTED, D3D11_MESSAGE_ID_DEVICE_CREATEDOMAINSHADER_SHADEREXTENSIONSNOTSUPPORTED, D3D11_MESSAGE_ID_DEVICE_CREATEGEOMETRYSHADER_DOUBLEEXTENSIONSNOTSUPPORTED, D3D11_MESSAGE_ID_DEVICE_CREATEGEOMETRYSHADER_SHADEREXTENSIONSNOTSUPPORTED, D3D11_MESSAGE_ID_DEVICE_CREATEGEOMETRYSHADERWITHSTREAMOUTPUT_DOUBLEEXTENSIONSNOTSUPPORTED, D3D11_MESSAGE_ID_DEVICE_CREATEGEOMETRYSHADERWITHSTREAMOUTPUT_SHADEREXTENSIONSNOTSUPPORTED, D3D11_MESSAGE_ID_DEVICE_CREATEPIXELSHADER_DOUBLEEXTENSIONSNOTSUPPORTED, D3D11_MESSAGE_ID_DEVICE_CREATEPIXELSHADER_SHADEREXTENSIONSNOTSUPPORTED, D3D11_MESSAGE_ID_DEVICE_CREATECOMPUTESHADER_DOUBLEEXTENSIONSNOTSUPPORTED, 
+	D3D11_MESSAGE_ID_DEVICE_CREATECOMPUTESHADER_SHADEREXTENSIONSNOTSUPPORTED, D3D11_MESSAGE_ID_DEVICE_SHADER_LINKAGE_MINPRECISION, D3D11_MESSAGE_ID_VIDEOPROCESSORSETSTREAMALPHA_UNSUPPORTED, D3D11_MESSAGE_ID_VIDEOPROCESSORSETSTREAMPIXELASPECTRATIO_UNSUPPORTED, D3D11_MESSAGE_ID_DEVICE_CREATEVERTEXSHADER_UAVSNOTSUPPORTED, D3D11_MESSAGE_ID_DEVICE_CREATEHULLSHADER_UAVSNOTSUPPORTED, D3D11_MESSAGE_ID_DEVICE_CREATEDOMAINSHADER_UAVSNOTSUPPORTED, D3D11_MESSAGE_ID_DEVICE_CREATEGEOMETRYSHADER_UAVSNOTSUPPORTED, D3D11_MESSAGE_ID_DEVICE_CREATEGEOMETRYSHADERWITHSTREAMOUTPUT_UAVSNOTSUPPORTED, D3D11_MESSAGE_ID_DEVICE_CREATEPIXELSHADER_UAVSNOTSUPPORTED, D3D11_MESSAGE_ID_DEVICE_CREATECOMPUTESHADER_UAVSNOTSUPPORTED, 
+	D3D11_MESSAGE_ID_DEVICE_OMSETRENDERTARGETSANDUNORDEREDACCESSVIEWS_INVALIDOFFSET, D3D11_MESSAGE_ID_DEVICE_OMSETRENDERTARGETSANDUNORDEREDACCESSVIEWS_TOOMANYVIEWS, D3D11_MESSAGE_ID_DEVICE_CLEARVIEW_NOTSUPPORTED, D3D11_MESSAGE_ID_SWAPDEVICECONTEXTSTATE_NOTSUPPORTED, D3D11_MESSAGE_ID_UPDATESUBRESOURCE_PREFERUPDATESUBRESOURCE1, D3D11_MESSAGE_ID_GETDC_INACCESSIBLE, D3D11_MESSAGE_ID_DEVICE_CLEARVIEW_INVALIDRECT, D3D11_MESSAGE_ID_DEVICE_DRAW_SAMPLE_MASK_IGNORED_ON_FL9, D3D11_MESSAGE_ID_DEVICE_OPEN_SHARED_RESOURCE1_NOT_SUPPORTED, D3D11_MESSAGE_ID_DEVICE_OPEN_SHARED_RESOURCE_BY_NAME_NOT_SUPPORTED, D3D11_MESSAGE_ID_ENQUEUESETEVENT_NOT_SUPPORTED, D3D11_MESSAGE_ID_OFFERRELEASE_NOT_SUPPORTED, D3D11_MESSAGE_ID_OFFERRESOURCES_INACCESSIBLE, 
+	D3D11_MESSAGE_ID_CREATEVIDEOPROCESSORINPUTVIEW_INVALIDMSAA, D3D11_MESSAGE_ID_CREATEVIDEOPROCESSOROUTPUTVIEW_INVALIDMSAA, D3D11_MESSAGE_ID_DEVICE_CLEARVIEW_INVALIDSOURCERECT, D3D11_MESSAGE_ID_DEVICE_CLEARVIEW_EMPTYRECT, D3D11_MESSAGE_ID_UPDATESUBRESOURCE_EMPTYDESTBOX, D3D11_MESSAGE_ID_COPYSUBRESOURCEREGION_EMPTYSOURCEBOX, D3D11_MESSAGE_ID_DEVICE_DRAW_OM_RENDER_TARGET_DOES_NOT_SUPPORT_LOGIC_OPS, D3D11_MESSAGE_ID_DEVICE_DRAW_DEPTHSTENCILVIEW_NOT_SET, D3D11_MESSAGE_ID_DEVICE_DRAW_RENDERTARGETVIEW_NOT_SET, D3D11_MESSAGE_ID_DEVICE_DRAW_RENDERTARGETVIEW_NOT_SET_DUE_TO_FLIP_PRESENT, D3D11_MESSAGE_ID_DEVICE_UNORDEREDACCESSVIEW_NOT_SET_DUE_TO_FLIP_PRESENT, D3D11_MESSAGE_ID_D3D11_1_MESSAGES_END, D3D11_MESSAGE_ID_D3D11_2_MESSAGES_START, 
+	D3D11_MESSAGE_ID_CREATEBUFFER_INVALIDUSAGE, D3D11_MESSAGE_ID_CREATETEXTURE1D_INVALIDUSAGE, D3D11_MESSAGE_ID_CREATETEXTURE2D_INVALIDUSAGE, D3D11_MESSAGE_ID_CREATEINPUTLAYOUT_LEVEL9_STEPRATE_NOT_1, D3D11_MESSAGE_ID_CREATEINPUTLAYOUT_LEVEL9_INSTANCING_NOT_SUPPORTED, D3D11_MESSAGE_ID_UPDATETILEMAPPINGS_INVALID_PARAMETER, D3D11_MESSAGE_ID_COPYTILEMAPPINGS_INVALID_PARAMETER, D3D11_MESSAGE_ID_COPYTILES_INVALID_PARAMETER, D3D11_MESSAGE_ID_UPDATETILES_INVALID_PARAMETER, D3D11_MESSAGE_ID_RESIZETILEPOOL_INVALID_PARAMETER, D3D11_MESSAGE_ID_TILEDRESOURCEBARRIER_INVALID_PARAMETER, D3D11_MESSAGE_ID_NULL_TILE_MAPPING_ACCESS_WARNING, D3D11_MESSAGE_ID_NULL_TILE_MAPPING_ACCESS_ERROR, D3D11_MESSAGE_ID_DIRTY_TILE_MAPPING_ACCESS, 
+	D3D11_MESSAGE_ID_DUPLICATE_TILE_MAPPINGS_IN_COVERED_AREA, D3D11_MESSAGE_ID_TILE_MAPPINGS_IN_COVERED_AREA_DUPLICATED_OUTSIDE, D3D11_MESSAGE_ID_TILE_MAPPINGS_SHARED_BETWEEN_INCOMPATIBLE_RESOURCES, D3D11_MESSAGE_ID_TILE_MAPPINGS_SHARED_BETWEEN_INPUT_AND_OUTPUT, D3D11_MESSAGE_ID_CHECKMULTISAMPLEQUALITYLEVELS_INVALIDFLAGS, D3D11_MESSAGE_ID_GETRESOURCETILING_NONTILED_RESOURCE, D3D11_MESSAGE_ID_RESIZETILEPOOL_SHRINK_WITH_MAPPINGS_STILL_DEFINED_PAST_END, D3D11_MESSAGE_ID_NEED_TO_CALL_TILEDRESOURCEBARRIER, D3D11_MESSAGE_ID_CREATEDEVICE_INVALIDARGS, D3D11_MESSAGE_ID_CREATEDEVICE_WARNING, D3D11_MESSAGE_ID_CLEARUNORDEREDACCESSVIEWUINT_HAZARD, D3D11_MESSAGE_ID_CLEARUNORDEREDACCESSVIEWFLOAT_HAZARD, D3D11_MESSAGE_ID_TILED_RESOURCE_TIER_1_BUFFER_TEXTURE_MISMATCH, 
+	D3D11_MESSAGE_ID_D3D11_2_MESSAGES_END, D3D11_MESSAGE_ID_D3D11_3_MESSAGES_START, D3D11_MESSAGE_ID_CREATERASTERIZERSTATE_INVALID_CONSERVATIVERASTERMODE, D3D11_MESSAGE_ID_DEVICE_DRAW_INVALID_SYSTEMVALUE, D3D11_MESSAGE_ID_CREATEQUERYORPREDICATE_INVALIDCONTEXTTYPE, D3D11_MESSAGE_ID_CREATEQUERYORPREDICATE_DECODENOTSUPPORTED, D3D11_MESSAGE_ID_CREATEQUERYORPREDICATE_ENCODENOTSUPPORTED, D3D11_MESSAGE_ID_CREATESHADERRESOURCEVIEW_INVALIDPLANEINDEX, D3D11_MESSAGE_ID_CREATESHADERRESOURCEVIEW_INVALIDVIDEOPLANEINDEX, D3D11_MESSAGE_ID_CREATESHADERRESOURCEVIEW_AMBIGUOUSVIDEOPLANEINDEX, D3D11_MESSAGE_ID_CREATERENDERTARGETVIEW_INVALIDPLANEINDEX, D3D11_MESSAGE_ID_CREATERENDERTARGETVIEW_INVALIDVIDEOPLANEINDEX, D3D11_MESSAGE_ID_CREATERENDERTARGETVIEW_AMBIGUOUSVIDEOPLANEINDEX, 
+	D3D11_MESSAGE_ID_CREATEUNORDEREDACCESSVIEW_INVALIDPLANEINDEX, D3D11_MESSAGE_ID_CREATEUNORDEREDACCESSVIEW_INVALIDVIDEOPLANEINDEX, D3D11_MESSAGE_ID_CREATEUNORDEREDACCESSVIEW_AMBIGUOUSVIDEOPLANEINDEX, D3D11_MESSAGE_ID_JPEGDECODE_INVALIDSCANDATAOFFSET, D3D11_MESSAGE_ID_JPEGDECODE_NOTSUPPORTED, D3D11_MESSAGE_ID_JPEGDECODE_DIMENSIONSTOOLARGE, D3D11_MESSAGE_ID_JPEGDECODE_INVALIDCOMPONENTS, D3D11_MESSAGE_ID_JPEGDECODE_DESTINATIONNOT2D, D3D11_MESSAGE_ID_JPEGDECODE_TILEDRESOURCESUNSUPPORTED, D3D11_MESSAGE_ID_JPEGDECODE_GUARDRECTSUNSUPPORTED, D3D11_MESSAGE_ID_JPEGDECODE_FORMATUNSUPPORTED, D3D11_MESSAGE_ID_JPEGDECODE_INVALIDSUBRESOURCE, D3D11_MESSAGE_ID_JPEGDECODE_INVALIDMIPLEVEL, D3D11_MESSAGE_ID_JPEGDECODE_EMPTYDESTBOX, D3D11_MESSAGE_ID_JPEGDECODE_DESTBOXNOT2D, 
+	D3D11_MESSAGE_ID_JPEGDECODE_DESTBOXNOTSUB, D3D11_MESSAGE_ID_JPEGDECODE_DESTBOXESINTERSECT, D3D11_MESSAGE_ID_JPEGDECODE_XSUBSAMPLEMISMATCH, D3D11_MESSAGE_ID_JPEGDECODE_YSUBSAMPLEMISMATCH, D3D11_MESSAGE_ID_JPEGDECODE_XSUBSAMPLEODD, D3D11_MESSAGE_ID_JPEGDECODE_YSUBSAMPLEODD, D3D11_MESSAGE_ID_JPEGDECODE_OUTPUTDIMENSIONSTOOLARGE, D3D11_MESSAGE_ID_JPEGDECODE_NONPOW2SCALEUNSUPPORTED, D3D11_MESSAGE_ID_JPEGDECODE_FRACTIONALDOWNSCALETOLARGE, D3D11_MESSAGE_ID_JPEGDECODE_CHROMASIZEMISMATCH, D3D11_MESSAGE_ID_JPEGDECODE_LUMACHROMASIZEMISMATCH, D3D11_MESSAGE_ID_JPEGDECODE_INVALIDNUMDESTINATIONS, D3D11_MESSAGE_ID_JPEGDECODE_SUBBOXUNSUPPORTED, D3D11_MESSAGE_ID_JPEGDECODE_1DESTUNSUPPORTEDFORMAT, D3D11_MESSAGE_ID_JPEGDECODE_3DESTUNSUPPORTEDFORMAT, 
+	D3D11_MESSAGE_ID_JPEGDECODE_SCALEUNSUPPORTED, D3D11_MESSAGE_ID_JPEGDECODE_INVALIDSOURCESIZE, D3D11_MESSAGE_ID_JPEGDECODE_INVALIDCOPYFLAGS, D3D11_MESSAGE_ID_JPEGDECODE_HAZARD, D3D11_MESSAGE_ID_JPEGDECODE_UNSUPPORTEDSRCBUFFERUSAGE, D3D11_MESSAGE_ID_JPEGDECODE_UNSUPPORTEDSRCBUFFERMISCFLAGS, D3D11_MESSAGE_ID_JPEGDECODE_UNSUPPORTEDDSTTEXTUREUSAGE, D3D11_MESSAGE_ID_JPEGDECODE_BACKBUFFERNOTSUPPORTED, D3D11_MESSAGE_ID_JPEGDECODE_UNSUPPRTEDCOPYFLAGS, D3D11_MESSAGE_ID_JPEGENCODE_NOTSUPPORTED, D3D11_MESSAGE_ID_JPEGENCODE_INVALIDSCANDATAOFFSET, D3D11_MESSAGE_ID_JPEGENCODE_INVALIDCOMPONENTS, D3D11_MESSAGE_ID_JPEGENCODE_SOURCENOT2D, D3D11_MESSAGE_ID_JPEGENCODE_TILEDRESOURCESUNSUPPORTED, D3D11_MESSAGE_ID_JPEGENCODE_GUARDRECTSUNSUPPORTED, 
+	D3D11_MESSAGE_ID_JPEGENCODE_XSUBSAMPLEMISMATCH, D3D11_MESSAGE_ID_JPEGENCODE_YSUBSAMPLEMISMATCH, D3D11_MESSAGE_ID_JPEGENCODE_FORMATUNSUPPORTED, D3D11_MESSAGE_ID_JPEGENCODE_INVALIDSUBRESOURCE, D3D11_MESSAGE_ID_JPEGENCODE_INVALIDMIPLEVEL, D3D11_MESSAGE_ID_JPEGENCODE_DIMENSIONSTOOLARGE, D3D11_MESSAGE_ID_JPEGENCODE_HAZARD, D3D11_MESSAGE_ID_JPEGENCODE_UNSUPPORTEDDSTBUFFERUSAGE, D3D11_MESSAGE_ID_JPEGENCODE_UNSUPPORTEDDSTBUFFERMISCFLAGS, D3D11_MESSAGE_ID_JPEGENCODE_UNSUPPORTEDSRCTEXTUREUSAGE, D3D11_MESSAGE_ID_JPEGENCODE_BACKBUFFERNOTSUPPORTED, D3D11_MESSAGE_ID_CREATEQUERYORPREDICATE_UNSUPPORTEDCONTEXTTTYPEFORQUERY, D3D11_MESSAGE_ID_FLUSH1_INVALIDCONTEXTTYPE, D3D11_MESSAGE_ID_DEVICE_SETHARDWAREPROTECTION_INVALIDCONTEXT, 
+	D3D11_MESSAGE_ID_VIDEOPROCESSORSETOUTPUTHDRMETADATA_NULLPARAM, D3D11_MESSAGE_ID_VIDEOPROCESSORSETOUTPUTHDRMETADATA_INVALIDSIZE, D3D11_MESSAGE_ID_VIDEOPROCESSORGETOUTPUTHDRMETADATA_NULLPARAM, D3D11_MESSAGE_ID_VIDEOPROCESSORGETOUTPUTHDRMETADATA_INVALIDSIZE, D3D11_MESSAGE_ID_VIDEOPROCESSORSETSTREAMHDRMETADATA_NULLPARAM, D3D11_MESSAGE_ID_VIDEOPROCESSORSETSTREAMHDRMETADATA_INVALIDSTREAM, D3D11_MESSAGE_ID_VIDEOPROCESSORSETSTREAMHDRMETADATA_INVALIDSIZE, D3D11_MESSAGE_ID_VIDEOPROCESSORGETSTREAMHDRMETADATA_NULLPARAM, D3D11_MESSAGE_ID_VIDEOPROCESSORGETSTREAMHDRMETADATA_INVALIDSTREAM, D3D11_MESSAGE_ID_VIDEOPROCESSORGETSTREAMHDRMETADATA_INVALIDSIZE, D3D11_MESSAGE_ID_D3D11_3_MESSAGES_END };
+
+typedef TD3D11_MESSAGE_ID *PD3D11_MESSAGE_ID;
+
+struct DECLSPEC_DRECORD TD3D11_MESSAGE
+{
+public:
+	TD3D11_MESSAGE_CATEGORY Category;
+	TD3D11_MESSAGE_SEVERITY Severity;
+	TD3D11_MESSAGE_ID ID;
+	System::WideChar *pDescription;
+	NativeUInt DescriptionByteLength;
+};
+
+
+typedef TD3D11_MESSAGE *PD3D11_MESSAGE;
+
+struct DECLSPEC_DRECORD TD3D11_INFO_QUEUE_FILTER_DESC
+{
+public:
+	unsigned NumCategories;
+	TD3D11_MESSAGE_CATEGORY *pCategoryList;
+	unsigned NumSeverities;
+	TD3D11_MESSAGE_SEVERITY *pSeverityList;
+	unsigned NumIDs;
+	TD3D11_MESSAGE_ID *pIDList;
+};
+
+
+typedef TD3D11_INFO_QUEUE_FILTER_DESC *PD3D11_INFO_QUEUE_FILTER_DESC;
+
+struct DECLSPEC_DRECORD TD3D11_INFO_QUEUE_FILTER
+{
+public:
+	TD3D11_INFO_QUEUE_FILTER_DESC AllowList;
+	TD3D11_INFO_QUEUE_FILTER_DESC DenyList;
+};
+
+
+typedef TD3D11_INFO_QUEUE_FILTER *PD3D11_INFO_QUEUE_FILTER;
+
+#pragma pack(push,4)
+class PASCALIMPLEMENTATION THtD2DHelper : public System::TObject
+{
+	typedef System::TObject inherited;
+	
+private:
+	_di_ID3D11Device FD3DDevice;
+	_di_ID3D11DeviceContext FD3DDeviceContext;
+	_di_ID2D1DeviceContext FDeviceContext;
+	_di_ID2D1Device FD2D1Device;
+	_di_ID2D1Factory FFactory;
+	_di_ID2D1Factory1 FFactory1;
+	_di_IDXGIDevice FDXGIDevice;
+	_di_IDWriteFactory FDWriteFactory;
+	_di_IDXGIAdapter FDXGIAdapter;
+	_di_IDXGIFactory1 FDXGIFactory;
+	_di_IDXGISurface1 LSurface;
+	_di_ID2D1DCRenderTarget FDCRenderTarget;
+	
+public:
+	_di_IDXGISwapChain FSwapChain;
+	__fastcall virtual THtD2DHelper();
+	bool __fastcall CreateTargetBitmap(_di_IDXGISwapChain ASwapChain, /* out */ _di_ID2D1Bitmap1 &ATargetBitmap);
+	bool __fastcall CreateMemoryBitmap(int AWidth, int AHeight, /* out */ _di_ID2D1Bitmap1 &ATargetBitmap);
+	void __fastcall CreateSwapChain(const NativeUInt AWindowHandle, int AWidth, int AHeight);
+	void __fastcall RecreateDCTarget();
+	__property _di_ID2D1DeviceContext DeviceContext = {read=FDeviceContext};
+	__property _di_ID2D1Device D2D1Device = {read=FD2D1Device};
+	__property _di_IDXGISwapChain SwapChain = {read=FSwapChain};
+	__property _di_ID2D1Factory1 D2D1Factory1 = {read=FFactory1};
+	__property _di_ID2D1Factory D2D1Factory = {read=FFactory};
+	__property _di_ID2D1DCRenderTarget DCRenderTarget = {read=FDCRenderTarget};
+public:
+	/* TObject.Destroy */ inline __fastcall virtual ~THtD2DHelper() { }
+	
+};
+
+#pragma pack(pop)
+
+#pragma pack(push,4)
+class PASCALIMPLEMENTATION THtRenderingTarget : public System::TObject
+{
+	typedef System::TObject inherited;
+	
+protected:
+	_di_ID2D1DeviceContext FDeviceContext;
+	
+public:
+	__property _di_ID2D1DeviceContext DeviceContext = {read=FDeviceContext};
+public:
+	/* TObject.Create */ inline __fastcall THtRenderingTarget() : System::TObject() { }
+	/* TObject.Destroy */ inline __fastcall virtual ~THtRenderingTarget() { }
+	
+};
+
+#pragma pack(pop)
+
+//-- var, const, procedure ---------------------------------------------------
+#define D2D1_DLL L"d2d1.dll"
+static const System::Int8 D2D1_ALPHA_MODE_UNKNOWN = System::Int8(0x0);
+static const System::Int8 D2D1_ALPHA_MODE_PREMULTIPLIED = System::Int8(0x1);
+static const System::Int8 D2D1_ALPHA_MODE_STRAIGHT = System::Int8(0x2);
+static const System::Int8 D2D1_ALPHA_MODE_IGNORE = System::Int8(0x3);
+#define DXGI_DLL L"dxgi.dll"
+static const System::Int8 DXGI_FORMAT_DEFINED = System::Int8(0x1);
+extern DELPHI_PACKAGE GUID IID_IDXGIObject;
+extern DELPHI_PACKAGE GUID IID_IDXGIDeviceSubObject;
+extern DELPHI_PACKAGE GUID IID_IDXGIResource;
+extern DELPHI_PACKAGE GUID IID_IDXGIKeyedMutex;
+extern DELPHI_PACKAGE GUID IID_IDXGISurface;
+extern DELPHI_PACKAGE GUID IID_IDXGISurface1;
+extern DELPHI_PACKAGE GUID IID_IDXGIAdapter;
+extern DELPHI_PACKAGE GUID IID_IDXGIOutput;
+extern DELPHI_PACKAGE GUID IID_IDXGISwapChain;
+extern DELPHI_PACKAGE GUID IID_IDXGIFactory;
+extern DELPHI_PACKAGE GUID IID_IDXGIDevice;
+extern DELPHI_PACKAGE GUID IID_IDXGIFactory1;
+extern DELPHI_PACKAGE GUID IID_IDXGIAdapter1;
+extern DELPHI_PACKAGE GUID IID_IDXGIDevice1;
+static const System::Int8 DXGI_CPU_ACCESS_NONE = System::Int8(0x0);
+static const System::Int8 DXGI_CPU_ACCESS_DYNAMIC = System::Int8(0x1);
+static const System::Int8 DXGI_CPU_ACCESS_READ_WRITE = System::Int8(0x2);
+static const System::Int8 DXGI_CPU_ACCESS_SCRATCH = System::Int8(0x3);
+static const System::Int8 DXGI_CPU_ACCESS_FIELD = System::Int8(0xf);
+static const System::Int8 DXGI_USAGE_SHADER_INPUT = System::Int8(0x10);
+static const System::Int8 DXGI_USAGE_RENDER_TARGET_OUTPUT = System::Int8(0x20);
+static const System::Int8 DXGI_USAGE_BACK_BUFFER = System::Int8(0x40);
+static const System::Byte DXGI_USAGE_SHARED = System::Byte(0x80);
+static const System::Word DXGI_USAGE_READ_ONLY = System::Word(0x100);
+static const System::Word DXGI_USAGE_DISCARD_ON_PRESENT = System::Word(0x200);
+static const System::Word DXGI_USAGE_UNORDERED_ACCESS = System::Word(0x400);
+static const int DXGI_RESOURCE_PRIORITY_MINIMUM = int(0x28000000);
+static const int DXGI_RESOURCE_PRIORITY_LOW = int(0x50000000);
+static const int DXGI_RESOURCE_PRIORITY_NORMAL = int(0x78000000);
+static const unsigned DXGI_RESOURCE_PRIORITY_HIGH = unsigned(0xa0000000);
+static const unsigned DXGI_RESOURCE_PRIORITY_MAXIMUM = unsigned(0xc8000000);
+static const System::Int8 DXGI_MAP_READ = System::Int8(0x1);
+static const System::Int8 DXGI_MAP_WRITE = System::Int8(0x2);
+static const System::Int8 DXGI_MAP_DISCARD = System::Int8(0x4);
+static const System::Int8 DXGI_ENUM_MODES_INTERLACED = System::Int8(0x1);
+static const System::Int8 DXGI_ENUM_MODES_SCALING = System::Int8(0x2);
+static const System::Int8 DXGI_MAX_SWAP_CHAIN_BUFFERS = System::Int8(0x10);
+static const System::Int8 DXGI_PRESENT_TEST = System::Int8(0x1);
+static const System::Int8 DXGI_PRESENT_DO_NOT_SEQUENCE = System::Int8(0x2);
+static const System::Int8 DXGI_PRESENT_RESTART = System::Int8(0x4);
+static const System::Int8 DXGI_PRESENT_DO_NOT_WAIT = System::Int8(0x8);
+static const System::Int8 DXGI_PRESENT_STEREO_PREFER_RIGHT = System::Int8(0x10);
+static const System::Int8 DXGI_PRESENT_STEREO_TEMPORARY_MONO = System::Int8(0x20);
+static const System::Int8 DXGI_PRESENT_RESTRICT_TO_OUTPUT = System::Int8(0x40);
+static const System::Word DXGI_PRESENT_USE_DURATION = System::Word(0x100);
+static const System::Word DXGI_PRESENT_ALLOW_TEARING = System::Word(0x200);
+static const System::Int8 DXGI_MWA_NO_WINDOW_CHANGES = System::Int8(0x1);
+static const System::Int8 DXGI_MWA_NO_ALT_ENTER = System::Int8(0x2);
+static const System::Int8 DXGI_MWA_NO_PRINT_SCREEN = System::Int8(0x4);
+static const System::Int8 DXGI_MWA_VALID = System::Int8(0x7);
+static const System::Int8 sc_redShift = System::Int8(0x10);
+static const System::Int8 sc_greenShift = System::Int8(0x8);
+static const System::Int8 sc_blueShift = System::Int8(0x0);
+extern DELPHI_PACKAGE unsigned sc_redMask;
+extern DELPHI_PACKAGE unsigned sc_greenMask;
+extern DELPHI_PACKAGE unsigned sc_blueMask;
+#define DWRITE_DLL L"DWrite.dll"
+static const System::Byte DWRITE_ALPHA_MAX = System::Byte(0xff);
+extern DELPHI_PACKAGE GUID IID_ID2D1Resource;
+extern DELPHI_PACKAGE GUID IID_ID2D1Image;
+extern DELPHI_PACKAGE GUID IID_ID2D1Bitmap;
+extern DELPHI_PACKAGE GUID IID_ID2D1GradientStopCollection;
+extern DELPHI_PACKAGE GUID IID_ID2D1Brush;
+extern DELPHI_PACKAGE GUID IID_ID2D1BitmapBrush;
+extern DELPHI_PACKAGE GUID IID_ID2D1SolidColorBrush;
+extern DELPHI_PACKAGE GUID IID_ID2D1LinearGradientBrush;
+extern DELPHI_PACKAGE GUID IID_ID2D1RadialGradientBrush;
+extern DELPHI_PACKAGE GUID IID_ID2D1StrokeStyle;
+extern DELPHI_PACKAGE GUID IID_ID2D1Geometry;
+extern DELPHI_PACKAGE GUID IID_ID2D1RectangleGeometry;
+extern DELPHI_PACKAGE GUID IID_ID2D1RoundedRectangleGeometry;
+extern DELPHI_PACKAGE GUID IID_ID2D1EllipseGeometry;
+extern DELPHI_PACKAGE GUID IID_ID2D1GeometryGroup;
+extern DELPHI_PACKAGE GUID IID_ID2D1TransformedGeometry;
+extern DELPHI_PACKAGE GUID IID_ID2D1SimplifiedGeometrySink;
+extern DELPHI_PACKAGE GUID IID_ID2D1GeometrySink;
+extern DELPHI_PACKAGE GUID IID_ID2D1TessellationSink;
+extern DELPHI_PACKAGE GUID IID_ID2D1PathGeometry;
+extern DELPHI_PACKAGE GUID IID_ID2D1Mesh;
+extern DELPHI_PACKAGE GUID IID_ID2D1Layer;
+extern DELPHI_PACKAGE GUID IID_ID2D1DrawingStateBlock;
+extern DELPHI_PACKAGE GUID IID_ID2D1RenderTarget;
+extern DELPHI_PACKAGE GUID IID_ID2D1BitmapRenderTarget;
+extern DELPHI_PACKAGE GUID IID_ID2D1HwndRenderTarget;
+extern DELPHI_PACKAGE GUID IID_ID2D1GdiInteropRenderTarget;
+extern DELPHI_PACKAGE GUID IID_ID2D1DCRenderTarget;
+extern DELPHI_PACKAGE GUID IID_ID2D1Factory;
+extern DELPHI_PACKAGE GUID IID_ID2D1GdiMetafileSink;
+extern DELPHI_PACKAGE GUID IID_ID2D1GdiMetafile;
+extern DELPHI_PACKAGE GUID IID_ID2D1CommandSink;
+extern DELPHI_PACKAGE GUID IID_ID2D1CommandList;
+extern DELPHI_PACKAGE GUID IID_ID2D1PrintControl;
+extern DELPHI_PACKAGE GUID IID_ID2D1ImageBrush;
+extern DELPHI_PACKAGE GUID IID_ID2D1BitmapBrush1;
+extern DELPHI_PACKAGE GUID IID_ID2D1StrokeStyle1;
+extern DELPHI_PACKAGE GUID IID_ID2D1PathGeometry1;
+extern DELPHI_PACKAGE GUID IID_ID2D1Properties;
+extern DELPHI_PACKAGE GUID IID_ID2D1Effect;
+extern DELPHI_PACKAGE GUID IID_ID2D1Bitmap1;
+extern DELPHI_PACKAGE GUID IID_ID2D1ColorContext;
+extern DELPHI_PACKAGE GUID IID_ID2D1GradientStopCollection1;
+extern DELPHI_PACKAGE GUID IID_ID2D1DrawingStateBlock1;
+extern DELPHI_PACKAGE GUID IID_ID2D1DeviceContext;
+extern DELPHI_PACKAGE GUID IID_ID2D1Device;
+extern DELPHI_PACKAGE GUID IID_ID2D1Factory1;
+extern DELPHI_PACKAGE GUID IID_ID2D1Multithread;
+extern DELPHI_PACKAGE GUID IID_ID2D1VertexBuffer;
+extern DELPHI_PACKAGE GUID IID_ID2D1ResourceTexture;
+extern DELPHI_PACKAGE GUID IID_ID2D1RenderInfo;
+extern DELPHI_PACKAGE GUID IID_ID2D1DrawInfo;
+extern DELPHI_PACKAGE GUID IID_ID2D1ComputeInfo;
+extern DELPHI_PACKAGE GUID IID_ID2D1TransformNode;
+extern DELPHI_PACKAGE GUID IID_ID2D1TransformGraph;
+extern DELPHI_PACKAGE GUID IID_ID2D1Transform;
+extern DELPHI_PACKAGE GUID IID_ID2D1DrawTransform;
+extern DELPHI_PACKAGE GUID IID_ID2D1ComputeTransform;
+extern DELPHI_PACKAGE GUID IID_ID2D1AnalysisTransform;
+extern DELPHI_PACKAGE GUID IID_ID2D1SourceTransform;
+extern DELPHI_PACKAGE GUID IID_ID2D1ConcreteTransform;
+extern DELPHI_PACKAGE GUID IID_ID2D1BlendTransform;
+extern DELPHI_PACKAGE GUID IID_ID2D1BorderTransform;
+extern DELPHI_PACKAGE GUID IID_ID2D1OffsetTransform;
+extern DELPHI_PACKAGE GUID IID_ID2D1BoundsAdjustmentTransform;
+extern DELPHI_PACKAGE GUID IID_ID2D1EffectImpl;
+extern DELPHI_PACKAGE GUID IID_ID2D1EffectContext;
+extern DELPHI_PACKAGE GUID IID_ID2D1GeometryRealization;
+extern DELPHI_PACKAGE GUID IID_ID2D1DeviceContext1;
+extern DELPHI_PACKAGE GUID IID_ID2D1Device1;
+extern DELPHI_PACKAGE GUID IID_ID2D1Factory2;
+extern DELPHI_PACKAGE GUID IID_ID2D1CommandSink1;
+extern DELPHI_PACKAGE GUID IID_IDWriteFontFileLoader;
+extern DELPHI_PACKAGE GUID IID_IDWriteLocalFontFileLoader;
+extern DELPHI_PACKAGE GUID IID_IDWriteFontFileStream;
+extern DELPHI_PACKAGE GUID IID_IDWriteFontFile;
+extern DELPHI_PACKAGE GUID IID_IDWriteRenderingParams;
+extern DELPHI_PACKAGE GUID IID_IDWriteFontFace;
+extern DELPHI_PACKAGE GUID SID_IDWriteFontCollectionLoader;
+extern DELPHI_PACKAGE GUID IID_IDWriteFontFileEnumerator;
+extern DELPHI_PACKAGE GUID SID_IDWriteLocalizedStrings;
+extern DELPHI_PACKAGE GUID IID_IDWriteFontCollection;
+extern DELPHI_PACKAGE GUID IID_IDWriteFontList;
+extern DELPHI_PACKAGE GUID IID_IDWriteFontFamily;
+extern DELPHI_PACKAGE GUID IID_IDWriteFont;
+extern DELPHI_PACKAGE GUID IID_IDWriteTextFormat;
+extern DELPHI_PACKAGE GUID IID_IDWriteTypography;
+extern DELPHI_PACKAGE GUID IID_IDWriteNumberSubstitution;
+extern DELPHI_PACKAGE GUID IID_IDWriteTextAnalysisSource;
+extern DELPHI_PACKAGE GUID IID_IDWriteTextAnalysisSink;
+extern DELPHI_PACKAGE GUID IID_IDWriteTextAnalyzer;
+extern DELPHI_PACKAGE GUID IID_IDWriteInlineObject;
+extern DELPHI_PACKAGE GUID IID_IDWritePixelSnapping;
+extern DELPHI_PACKAGE GUID IID_IDWriteTextRenderer;
+extern DELPHI_PACKAGE GUID IID_IDWriteTextLayout;
+extern DELPHI_PACKAGE GUID IID_IDWriteBitmapRenderTarget;
+extern DELPHI_PACKAGE GUID IID_IDWriteGdiInterop;
+extern DELPHI_PACKAGE GUID IID_IDWriteGlyphRunAnalysis;
+extern DELPHI_PACKAGE GUID SID_IDWriteFactory;
+extern DELPHI_PACKAGE GUID IID_IDWriteFactory1;
+extern DELPHI_PACKAGE GUID IID_IDWriteFontFace1;
+extern DELPHI_PACKAGE GUID IID_IDWriteFont1;
+extern DELPHI_PACKAGE GUID IID_IDWriteRenderingParams1;
+extern DELPHI_PACKAGE GUID IID_IDWriteTextAnalyzer1;
+extern DELPHI_PACKAGE GUID IID_IDWriteTextAnalysisSource1;
+extern DELPHI_PACKAGE GUID IID_IDWriteTextAnalysisSink1;
+extern DELPHI_PACKAGE GUID IID_IDWriteTextLayout1;
+extern DELPHI_PACKAGE GUID IID_IDWriteBitmapRenderTarget1;
+extern DELPHI_PACKAGE GUID IID_IDWriteTextRenderer1;
+extern DELPHI_PACKAGE GUID IID_IDWriteTextFormat1;
+extern DELPHI_PACKAGE GUID IID_IDWriteTextLayout2;
+extern DELPHI_PACKAGE GUID IID_IDWriteTextAnalyzer2;
+extern DELPHI_PACKAGE GUID IID_IDWriteFontFallback;
+extern DELPHI_PACKAGE GUID IID_IDWriteFontFallbackBuilder;
+extern DELPHI_PACKAGE GUID IID_IDWriteFont2;
+extern DELPHI_PACKAGE GUID IID_IDWriteFontFace2;
+extern DELPHI_PACKAGE GUID IID_IDWriteColorGlyphRunEnumerator;
+extern DELPHI_PACKAGE GUID IID_IDWriteRenderingParams2;
+extern DELPHI_PACKAGE GUID IID_IDWriteFactory2;
+extern DELPHI_PACKAGE GUID CLSID_D2D12DAffineTransform;
+extern DELPHI_PACKAGE GUID CLSID_D2D13DPerspectiveTransform;
+extern DELPHI_PACKAGE GUID CLSID_D2D13DTransform;
+extern DELPHI_PACKAGE GUID CLSID_D2D1ArithmeticComposite;
+extern DELPHI_PACKAGE GUID CLSID_D2D1Atlas;
+extern DELPHI_PACKAGE GUID CLSID_D2D1BitmapSource;
+extern DELPHI_PACKAGE GUID CLSID_D2D1Blend;
+extern DELPHI_PACKAGE GUID CLSID_D2D1Border;
+extern DELPHI_PACKAGE GUID CLSID_D2D1Brightness;
+extern DELPHI_PACKAGE GUID CLSID_D2D1ColorManagement;
+extern DELPHI_PACKAGE GUID CLSID_D2D1ColorMatrix;
+extern DELPHI_PACKAGE GUID CLSID_D2D1Composite;
+extern DELPHI_PACKAGE GUID CLSID_D2D1ConvolveMatrix;
+extern DELPHI_PACKAGE GUID CLSID_D2D1Crop;
+extern DELPHI_PACKAGE GUID CLSID_D2D1DirectionalBlur;
+extern DELPHI_PACKAGE GUID CLSID_D2D1DiscreteTransfer;
+extern DELPHI_PACKAGE GUID CLSID_D2D1DisplacementMap;
+extern DELPHI_PACKAGE GUID CLSID_D2D1DistantDiffuse;
+extern DELPHI_PACKAGE GUID CLSID_D2D1DistantSpecular;
+extern DELPHI_PACKAGE GUID CLSID_D2D1DpiCompensation;
+extern DELPHI_PACKAGE GUID CLSID_D2D1Flood;
+extern DELPHI_PACKAGE GUID CLSID_D2D1GammaTransfer;
+extern DELPHI_PACKAGE GUID CLSID_D2D1GaussianBlur;
+extern DELPHI_PACKAGE GUID CLSID_D2D1Scale;
+extern DELPHI_PACKAGE GUID CLSID_D2D1Histogram;
+extern DELPHI_PACKAGE GUID CLSID_D2D1HueRotation;
+extern DELPHI_PACKAGE GUID CLSID_D2D1LinearTransfer;
+extern DELPHI_PACKAGE GUID CLSID_D2D1LuminanceToAlpha;
+extern DELPHI_PACKAGE GUID CLSID_D2D1Morphology;
+extern DELPHI_PACKAGE GUID CLSID_D2D1OpacityMetadata;
+extern DELPHI_PACKAGE GUID CLSID_D2D1PointDiffuse;
+extern DELPHI_PACKAGE GUID CLSID_D2D1PointSpecular;
+extern DELPHI_PACKAGE GUID CLSID_D2D1Premultiply;
+extern DELPHI_PACKAGE GUID CLSID_D2D1Saturation;
+extern DELPHI_PACKAGE GUID CLSID_D2D1Shadow;
+extern DELPHI_PACKAGE GUID CLSID_D2D1SpotDiffuse;
+extern DELPHI_PACKAGE GUID CLSID_D2D1SpotSpecular;
+extern DELPHI_PACKAGE GUID CLSID_D2D1TableTransfer;
+extern DELPHI_PACKAGE GUID CLSID_D2D1Tile;
+extern DELPHI_PACKAGE GUID CLSID_D2D1Turbulence;
+extern DELPHI_PACKAGE GUID CLSID_D2D1UnPremultiply;
+extern DELPHI_PACKAGE GUID CLSID_D2D1YCbCr;
+static const unsigned __int64 D2D1_INVALID_TAG = 0xffffffffffffffffULL;
+#define D2D1_DEFAULT_FLATTENING_TOLERANCE  (2.500000E-01)
+static const System::Int8 D2D1_INTERPOLATION_MODE_DEFINITION_NEAREST_NEIGHBOR = System::Int8(0x0);
+static const System::Int8 D2D1_INTERPOLATION_MODE_DEFINITION_LINEAR = System::Int8(0x1);
+static const System::Int8 D2D1_INTERPOLATION_MODE_DEFINITION_CUBIC = System::Int8(0x2);
+static const System::Int8 D2D1_INTERPOLATION_MODE_DEFINITION_MULTI_SAMPLE_LINEAR = System::Int8(0x3);
+static const System::Int8 D2D1_INTERPOLATION_MODE_DEFINITION_ANISOTROPIC = System::Int8(0x4);
+static const System::Int8 D2D1_INTERPOLATION_MODE_DEFINITION_HIGH_QUALITY_CUBIC = System::Int8(0x5);
+static const System::Int8 D2D1_INTERPOLATION_MODE_DEFINITION_FANT = System::Int8(0x6);
+static const System::Int8 D2D1_INTERPOLATION_MODE_DEFINITION_MIPMAP_LINEAR = System::Int8(0x7);
+static const System::Int8 DXGI_FORMAT_UNKNOWN = System::Int8(0x0);
+static const System::Int8 DXGI_FORMAT_R32G32B32A32_TYPELESS = System::Int8(0x1);
+static const System::Int8 DXGI_FORMAT_R32G32B32A32_FLOAT = System::Int8(0x2);
+static const System::Int8 DXGI_FORMAT_R32G32B32A32_UINT = System::Int8(0x3);
+static const System::Int8 DXGI_FORMAT_R32G32B32A32_SINT = System::Int8(0x4);
+static const System::Int8 DXGI_FORMAT_R32G32B32_TYPELESS = System::Int8(0x5);
+static const System::Int8 DXGI_FORMAT_R32G32B32_FLOAT = System::Int8(0x6);
+static const System::Int8 DXGI_FORMAT_R32G32B32_UINT = System::Int8(0x7);
+static const System::Int8 DXGI_FORMAT_R32G32B32_SINT = System::Int8(0x8);
+static const System::Int8 DXGI_FORMAT_R16G16B16A16_TYPELESS = System::Int8(0x9);
+static const System::Int8 DXGI_FORMAT_R16G16B16A16_FLOAT = System::Int8(0xa);
+static const System::Int8 DXGI_FORMAT_R16G16B16A16_UNORM = System::Int8(0xb);
+static const System::Int8 DXGI_FORMAT_R16G16B16A16_UINT = System::Int8(0xc);
+static const System::Int8 DXGI_FORMAT_R16G16B16A16_SNORM = System::Int8(0xd);
+static const System::Int8 DXGI_FORMAT_R16G16B16A16_SINT = System::Int8(0xe);
+static const System::Int8 DXGI_FORMAT_R32G32_TYPELESS = System::Int8(0xf);
+static const System::Int8 DXGI_FORMAT_R32G32_FLOAT = System::Int8(0x10);
+static const System::Int8 DXGI_FORMAT_R32G32_UINT = System::Int8(0x11);
+static const System::Int8 DXGI_FORMAT_R32G32_SINT = System::Int8(0x12);
+static const System::Int8 DXGI_FORMAT_R32G8X24_TYPELESS = System::Int8(0x13);
+static const System::Int8 DXGI_FORMAT_D32_FLOAT_S8X24_UINT = System::Int8(0x14);
+static const System::Int8 DXGI_FORMAT_R32_FLOAT_X8X24_TYPELESS = System::Int8(0x15);
+static const System::Int8 DXGI_FORMAT_X32_TYPELESS_G8X24_UINT = System::Int8(0x16);
+static const System::Int8 DXGI_FORMAT_R10G10B10A2_TYPELESS = System::Int8(0x17);
+static const System::Int8 DXGI_FORMAT_R10G10B10A2_UNORM = System::Int8(0x18);
+static const System::Int8 DXGI_FORMAT_R10G10B10A2_UINT = System::Int8(0x19);
+static const System::Int8 DXGI_FORMAT_R11G11B10_FLOAT = System::Int8(0x1a);
+static const System::Int8 DXGI_FORMAT_R8G8B8A8_TYPELESS = System::Int8(0x1b);
+static const System::Int8 DXGI_FORMAT_R8G8B8A8_UNORM = System::Int8(0x1c);
+static const System::Int8 DXGI_FORMAT_R8G8B8A8_UNORM_SRGB = System::Int8(0x1d);
+static const System::Int8 DXGI_FORMAT_R8G8B8A8_UINT = System::Int8(0x1e);
+static const System::Int8 DXGI_FORMAT_R8G8B8A8_SNORM = System::Int8(0x1f);
+static const System::Int8 DXGI_FORMAT_R8G8B8A8_SINT = System::Int8(0x20);
+static const System::Int8 DXGI_FORMAT_R16G16_TYPELESS = System::Int8(0x21);
+static const System::Int8 DXGI_FORMAT_R16G16_FLOAT = System::Int8(0x22);
+static const System::Int8 DXGI_FORMAT_R16G16_UNORM = System::Int8(0x23);
+static const System::Int8 DXGI_FORMAT_R16G16_UINT = System::Int8(0x24);
+static const System::Int8 DXGI_FORMAT_R16G16_SNORM = System::Int8(0x25);
+static const System::Int8 DXGI_FORMAT_R16G16_SINT = System::Int8(0x26);
+static const System::Int8 DXGI_FORMAT_R32_TYPELESS = System::Int8(0x27);
+static const System::Int8 DXGI_FORMAT_D32_FLOAT = System::Int8(0x28);
+static const System::Int8 DXGI_FORMAT_R32_FLOAT = System::Int8(0x29);
+static const System::Int8 DXGI_FORMAT_R32_UINT = System::Int8(0x2a);
+static const System::Int8 DXGI_FORMAT_R32_SINT = System::Int8(0x2b);
+static const System::Int8 DXGI_FORMAT_R24G8_TYPELESS = System::Int8(0x2c);
+static const System::Int8 DXGI_FORMAT_D24_UNORM_S8_UINT = System::Int8(0x2d);
+static const System::Int8 DXGI_FORMAT_R24_UNORM_X8_TYPELESS = System::Int8(0x2e);
+static const System::Int8 DXGI_FORMAT_X24_TYPELESS_G8_UINT = System::Int8(0x2f);
+static const System::Int8 DXGI_FORMAT_R8G8_TYPELESS = System::Int8(0x30);
+static const System::Int8 DXGI_FORMAT_R8G8_UNORM = System::Int8(0x31);
+static const System::Int8 DXGI_FORMAT_R8G8_UINT = System::Int8(0x32);
+static const System::Int8 DXGI_FORMAT_R8G8_SNORM = System::Int8(0x33);
+static const System::Int8 DXGI_FORMAT_R8G8_SINT = System::Int8(0x34);
+static const System::Int8 DXGI_FORMAT_R16_TYPELESS = System::Int8(0x35);
+static const System::Int8 DXGI_FORMAT_R16_FLOAT = System::Int8(0x36);
+static const System::Int8 DXGI_FORMAT_D16_UNORM = System::Int8(0x37);
+static const System::Int8 DXGI_FORMAT_R16_UNORM = System::Int8(0x38);
+static const System::Int8 DXGI_FORMAT_R16_UINT = System::Int8(0x39);
+static const System::Int8 DXGI_FORMAT_R16_SNORM = System::Int8(0x3a);
+static const System::Int8 DXGI_FORMAT_R16_SINT = System::Int8(0x3b);
+static const System::Int8 DXGI_FORMAT_R8_TYPELESS = System::Int8(0x3c);
+static const System::Int8 DXGI_FORMAT_R8_UNORM = System::Int8(0x3d);
+static const System::Int8 DXGI_FORMAT_R8_UINT = System::Int8(0x3e);
+static const System::Int8 DXGI_FORMAT_R8_SNORM = System::Int8(0x3f);
+static const System::Int8 DXGI_FORMAT_R8_SINT = System::Int8(0x40);
+static const System::Int8 DXGI_FORMAT_A8_UNORM = System::Int8(0x41);
+static const System::Int8 DXGI_FORMAT_R1_UNORM = System::Int8(0x42);
+static const System::Int8 DXGI_FORMAT_R9G9B9E5_SHAREDEXP = System::Int8(0x43);
+static const System::Int8 DXGI_FORMAT_R8G8_B8G8_UNORM = System::Int8(0x44);
+static const System::Int8 DXGI_FORMAT_G8R8_G8B8_UNORM = System::Int8(0x45);
+static const System::Int8 DXGI_FORMAT_BC1_TYPELESS = System::Int8(0x46);
+static const System::Int8 DXGI_FORMAT_BC1_UNORM = System::Int8(0x47);
+static const System::Int8 DXGI_FORMAT_BC1_UNORM_SRGB = System::Int8(0x48);
+static const System::Int8 DXGI_FORMAT_BC2_TYPELESS = System::Int8(0x49);
+static const System::Int8 DXGI_FORMAT_BC2_UNORM = System::Int8(0x4a);
+static const System::Int8 DXGI_FORMAT_BC2_UNORM_SRGB = System::Int8(0x4b);
+static const System::Int8 DXGI_FORMAT_BC3_TYPELESS = System::Int8(0x4c);
+static const System::Int8 DXGI_FORMAT_BC3_UNORM = System::Int8(0x4d);
+static const System::Int8 DXGI_FORMAT_BC3_UNORM_SRGB = System::Int8(0x4e);
+static const System::Int8 DXGI_FORMAT_BC4_TYPELESS = System::Int8(0x4f);
+static const System::Int8 DXGI_FORMAT_BC4_UNORM = System::Int8(0x50);
+static const System::Int8 DXGI_FORMAT_BC4_SNORM = System::Int8(0x51);
+static const System::Int8 DXGI_FORMAT_BC5_TYPELESS = System::Int8(0x52);
+static const System::Int8 DXGI_FORMAT_BC5_UNORM = System::Int8(0x53);
+static const System::Int8 DXGI_FORMAT_BC5_SNORM = System::Int8(0x54);
+static const System::Int8 DXGI_FORMAT_B5G6R5_UNORM = System::Int8(0x55);
+static const System::Int8 DXGI_FORMAT_B5G5R5A1_UNORM = System::Int8(0x56);
+static const System::Int8 DXGI_FORMAT_B8G8R8A8_UNORM = System::Int8(0x57);
+static const System::Int8 DXGI_FORMAT_B8G8R8X8_UNORM = System::Int8(0x58);
+static const System::Int8 DXGI_FORMAT_R10G10B10_XR_BIAS_A2_UNORM = System::Int8(0x59);
+static const System::Int8 DXGI_FORMAT_B8G8R8A8_TYPELESS = System::Int8(0x5a);
+static const System::Int8 DXGI_FORMAT_B8G8R8A8_UNORM_SRGB = System::Int8(0x5b);
+static const System::Int8 DXGI_FORMAT_B8G8R8X8_TYPELESS = System::Int8(0x5c);
+static const System::Int8 DXGI_FORMAT_B8G8R8X8_UNORM_SRGB = System::Int8(0x5d);
+static const System::Int8 DXGI_FORMAT_BC6H_TYPELESS = System::Int8(0x5e);
+static const System::Int8 DXGI_FORMAT_BC6H_UF16 = System::Int8(0x5f);
+static const System::Int8 DXGI_FORMAT_BC6H_SF16 = System::Int8(0x60);
+static const System::Int8 DXGI_FORMAT_BC7_TYPELESS = System::Int8(0x61);
+static const System::Int8 DXGI_FORMAT_BC7_UNORM = System::Int8(0x62);
+static const System::Int8 DXGI_FORMAT_BC7_UNORM_SRGB = System::Int8(0x63);
+static const System::Int8 DXGI_FORMAT_AYUV = System::Int8(0x64);
+static const System::Int8 DXGI_FORMAT_Y410 = System::Int8(0x65);
+static const System::Int8 DXGI_FORMAT_Y416 = System::Int8(0x66);
+static const System::Int8 DXGI_FORMAT_NV12 = System::Int8(0x67);
+static const System::Int8 DXGI_FORMAT_P010 = System::Int8(0x68);
+static const System::Int8 DXGI_FORMAT_P016 = System::Int8(0x69);
+static const System::Int8 DXGI_FORMAT_420_OPAQUE = System::Int8(0x6a);
+static const System::Int8 DXGI_FORMAT_YUY2 = System::Int8(0x6b);
+static const System::Int8 DXGI_FORMAT_Y210 = System::Int8(0x6c);
+static const System::Int8 DXGI_FORMAT_Y216 = System::Int8(0x6d);
+static const System::Int8 DXGI_FORMAT_NV11 = System::Int8(0x6e);
+static const System::Int8 DXGI_FORMAT_AI44 = System::Int8(0x6f);
+static const System::Int8 DXGI_FORMAT_IA44 = System::Int8(0x70);
+static const System::Int8 DXGI_FORMAT_P8 = System::Int8(0x71);
+static const System::Int8 DXGI_FORMAT_A8P8 = System::Int8(0x72);
+static const System::Int8 DXGI_FORMAT_B4G4R4A4_UNORM = System::Int8(0x73);
+static const System::Byte DXGI_FORMAT_P208 = System::Byte(0x82);
+static const System::Byte DXGI_FORMAT_V208 = System::Byte(0x83);
+static const System::Byte DXGI_FORMAT_V408 = System::Byte(0x84);
+static const System::Word _FACDXGI = System::Word(0x87a);
+static const int MAKE_DXGI_HRESULT = int(-2005270528);
+static const int MAKE_DXGI_STATUS = int(142213120);
+static const int DXGI_STATUS_OCCLUDED = int(0x87a0001);
+static const int DXGI_STATUS_CLIPPED = int(0x87a0002);
+static const int DXGI_STATUS_NO_REDIRECTION = int(0x87a0004);
+static const int DXGI_STATUS_NO_DESKTOP_ACCESS = int(0x87a0005);
+static const int DXGI_STATUS_GRAPHICS_VIDPN_SOURCE_IN_USE = int(0x87a0006);
+static const int DXGI_STATUS_MODE_CHANGED = int(0x87a0007);
+static const int DXGI_STATUS_MODE_CHANGE_IN_PROGRESS = int(0x87a0008);
+static const int DXGI_ERROR_INVALID_CALL = int(-2005270527);
+static const int DXGI_ERROR_NOT_FOUND = int(-2005270526);
+static const int DXGI_ERROR_MORE_DATA = int(-2005270525);
+static const int DXGI_ERROR_UNSUPPORTED = int(-2005270524);
+static const int DXGI_ERROR_DEVICE_REMOVED = int(-2005270523);
+static const int DXGI_ERROR_DEVICE_HUNG = int(-2005270522);
+static const int DXGI_ERROR_DEVICE_RESET = int(-2005270521);
+static const int DXGI_ERROR_WAS_STILL_DRAWING = int(-2005270518);
+static const int DXGI_ERROR_FRAME_STATISTICS_DISJOINT = int(-2005270517);
+static const int DXGI_ERROR_GRAPHICS_VIDPN_SOURCE_IN_USE = int(-2005270516);
+static const int DXGI_ERROR_DRIVER_INTERNAL_ERROR = int(-2005270496);
+static const int DXGI_ERROR_NONEXCLUSIVE = int(-2005270495);
+static const int DXGI_ERROR_NOT_CURRENTLY_AVAILABLE = int(-2005270494);
+static const int DXGI_ERROR_REMOTE_CLIENT_DISCONNECTED = int(-2005270493);
+static const int DXGI_ERROR_REMOTE_OUTOFMEMORY = int(-2005270492);
+static const unsigned DXGI_STANDARD_MULTISAMPLE_QUALITY_PATTERN = unsigned(0xffffffff);
+static const unsigned DXGI_CENTER_MULTISAMPLE_QUALITY_PATTERN = unsigned(0xfffffffe);
+static const System::Int8 DXGI_COLOR_SPACE_RGB_FULL_G22_NONE_P709 = System::Int8(0x0);
+static const System::Int8 DXGI_COLOR_SPACE_RGB_FULL_G10_NONE_P709 = System::Int8(0x1);
+static const System::Int8 DXGI_COLOR_SPACE_RGB_STUDIO_G22_NONE_P709 = System::Int8(0x2);
+static const System::Int8 DXGI_COLOR_SPACE_RGB_STUDIO_G22_NONE_P2020 = System::Int8(0x3);
+static const System::Int8 DXGI_COLOR_SPACE_RESERVED = System::Int8(0x4);
+static const System::Int8 DXGI_COLOR_SPACE_YCBCR_FULL_G22_NONE_P709_X601 = System::Int8(0x5);
+static const System::Int8 DXGI_COLOR_SPACE_YCBCR_STUDIO_G22_LEFT_P601 = System::Int8(0x6);
+static const System::Int8 DXGI_COLOR_SPACE_YCBCR_FULL_G22_LEFT_P601 = System::Int8(0x7);
+static const System::Int8 DXGI_COLOR_SPACE_YCBCR_STUDIO_G22_LEFT_P709 = System::Int8(0x8);
+static const System::Int8 DXGI_COLOR_SPACE_YCBCR_FULL_G22_LEFT_P709 = System::Int8(0x9);
+static const System::Int8 DXGI_COLOR_SPACE_YCBCR_STUDIO_G22_LEFT_P2020 = System::Int8(0xa);
+static const System::Int8 DXGI_COLOR_SPACE_YCBCR_FULL_G22_LEFT_P2020 = System::Int8(0xb);
+static const System::Int8 DXGI_COLOR_SPACE_RGB_FULL_G2084_NONE_P2020 = System::Int8(0xc);
+static const System::Int8 DXGI_COLOR_SPACE_YCBCR_STUDIO_G2084_LEFT_P2020 = System::Int8(0xd);
+static const System::Int8 DXGI_COLOR_SPACE_RGB_STUDIO_G2084_NONE_P2020 = System::Int8(0xe);
+static const System::Int8 DXGI_COLOR_SPACE_YCBCR_STUDIO_G22_TOPLEFT_P2020 = System::Int8(0xf);
+static const System::Int8 DXGI_COLOR_SPACE_YCBCR_STUDIO_G2084_TOPLEFT_P2020 = System::Int8(0x10);
+static const System::Int8 DXGI_COLOR_SPACE_RGB_FULL_G22_NONE_P2020 = System::Int8(0x11);
+static const System::Int8 DXGI_COLOR_SPACE_YCBCR_STUDIO_GHLG_TOPLEFT_P2020 = System::Int8(0x12);
+static const System::Int8 DXGI_COLOR_SPACE_YCBCR_FULL_GHLG_TOPLEFT_P2020 = System::Int8(0x13);
+static const System::Int8 DXGI_COLOR_SPACE_RGB_STUDIO_G24_NONE_P709 = System::Int8(0x14);
+static const System::Int8 DXGI_COLOR_SPACE_RGB_STUDIO_G24_NONE_P2020 = System::Int8(0x15);
+static const System::Int8 DXGI_COLOR_SPACE_YCBCR_STUDIO_G24_LEFT_P709 = System::Int8(0x16);
+static const System::Int8 DXGI_COLOR_SPACE_YCBCR_STUDIO_G24_LEFT_P2020 = System::Int8(0x17);
+static const System::Int8 DXGI_COLOR_SPACE_YCBCR_STUDIO_G24_TOPLEFT_P2020 = System::Int8(0x18);
+static const unsigned DXGI_COLOR_SPACE_CUSTOM = unsigned(0xffffffff);
+static const System::Int8 DXGI_ADAPTER_FLAG_NONE = System::Int8(0x0);
+static const System::Int8 DXGI_ADAPTER_FLAG_REMOTE = System::Int8(0x1);
+static const System::Int8 DXGI_ADAPTER_FLAG_SOFTWARE = System::Int8(0x2);
+static const System::Int8 D2D1_GAMMA_2_2 = System::Int8(0x0);
+static const System::Int8 D2D1_GAMMA_1_0 = System::Int8(0x1);
+static const System::Int8 D2D1_OPACITY_MASK_CONTENT_GRAPHICS = System::Int8(0x0);
+static const System::Int8 D2D1_OPACITY_MASK_CONTENT_TEXT_NATURAL = System::Int8(0x1);
+static const System::Int8 D2D1_OPACITY_MASK_CONTENT_TEXT_GDI_COMPATIBLE = System::Int8(0x2);
+static const System::Int8 D2D1_EXTEND_MODE_CLAMP = System::Int8(0x0);
+static const System::Int8 D2D1_EXTEND_MODE_WRAP = System::Int8(0x1);
+static const System::Int8 D2D1_EXTEND_MODE_MIRROR = System::Int8(0x2);
+static const System::Int8 D2D1_ANTIALIAS_MODE_PER_PRIMITIVE = System::Int8(0x0);
+static const System::Int8 D2D1_ANTIALIAS_MODE_ALIASED = System::Int8(0x1);
+static const System::Int8 D2D1_TEXT_ANTIALIAS_MODE_DEFAULT = System::Int8(0x0);
+static const System::Int8 D2D1_TEXT_ANTIALIAS_MODE_CLEARTYPE = System::Int8(0x1);
+static const System::Int8 D2D1_TEXT_ANTIALIAS_MODE_GRAYSCALE = System::Int8(0x2);
+static const System::Int8 D2D1_TEXT_ANTIALIAS_MODE_ALIASED = System::Int8(0x3);
+static const System::Int8 D2D1_BITMAP_INTERPOLATION_MODE_NEAREST_NEIGHBOR = System::Int8(0x0);
+static const System::Int8 D2D1_BITMAP_INTERPOLATION_MODE_LINEAR = System::Int8(0x1);
+static const System::Int8 D2D1_DRAW_TEXT_OPTIONS_NO_SNAP = System::Int8(0x1);
+static const System::Int8 D2D1_DRAW_TEXT_OPTIONS_CLIP = System::Int8(0x2);
+static const System::Int8 D2D1_DRAW_TEXT_OPTIONS_ENABLE_COLOR_FONT = System::Int8(0x4);
+static const System::Int8 D2D1_DRAW_TEXT_OPTIONS_DISABLE_COLOR_BITMAP_SNAPPING = System::Int8(0x8);
+static const System::Int8 D2D1_DRAW_TEXT_OPTIONS_NONE = System::Int8(0x0);
+static const System::Int8 D2D1_ARC_SIZE_SMALL = System::Int8(0x0);
+static const System::Int8 D2D1_ARC_SIZE_LARGE = System::Int8(0x1);
+static const System::Int8 D2D1_CAP_STYLE_FLAT = System::Int8(0x0);
+static const System::Int8 D2D1_CAP_STYLE_SQUARE = System::Int8(0x1);
+static const System::Int8 D2D1_CAP_STYLE_ROUND = System::Int8(0x2);
+static const System::Int8 D2D1_CAP_STYLE_TRIANGLE = System::Int8(0x3);
+static const System::Int8 D2D1_DASH_STYLE_SOLID = System::Int8(0x0);
+static const System::Int8 D2D1_DASH_STYLE_DASH = System::Int8(0x1);
+static const System::Int8 D2D1_DASH_STYLE_DOT = System::Int8(0x2);
+static const System::Int8 D2D1_DASH_STYLE_DASH_DOT = System::Int8(0x3);
+static const System::Int8 D2D1_DASH_STYLE_DASH_DOT_DOT = System::Int8(0x4);
+static const System::Int8 D2D1_DASH_STYLE_CUSTOM = System::Int8(0x5);
+static const System::Int8 D2D1_LINE_JOIN_MITER = System::Int8(0x0);
+static const System::Int8 D2D1_LINE_JOIN_BEVEL = System::Int8(0x1);
+static const System::Int8 D2D1_LINE_JOIN_ROUND = System::Int8(0x2);
+static const System::Int8 D2D1_LINE_JOIN_MITER_OR_BEVEL = System::Int8(0x3);
+static const System::Int8 D2D1_COMBINE_MODE_UNION = System::Int8(0x0);
+static const System::Int8 D2D1_COMBINE_MODE_INTERSECT = System::Int8(0x1);
+static const System::Int8 D2D1_COMBINE_MODE_XOR = System::Int8(0x2);
+static const System::Int8 D2D1_COMBINE_MODE_EXCLUDE = System::Int8(0x3);
+static const System::Int8 D2D1_GEOMETRY_RELATION_UNKNOWN = System::Int8(0x0);
+static const System::Int8 D2D1_GEOMETRY_RELATION_DISJOINT = System::Int8(0x1);
+static const System::Int8 D2D1_GEOMETRY_RELATION_IS_CONTAINED = System::Int8(0x2);
+static const System::Int8 D2D1_GEOMETRY_RELATION_CONTAINS = System::Int8(0x3);
+static const System::Int8 D2D1_GEOMETRY_RELATION_OVERLAP = System::Int8(0x4);
+static const System::Int8 D2D1_GEOMETRY_SIMPLIFICATION_OPTION_CUBICS_AND_LINES = System::Int8(0x0);
+static const System::Int8 D2D1_GEOMETRY_SIMPLIFICATION_OPTION_LINES = System::Int8(0x1);
+static const System::Int8 D2D1_FIGURE_BEGIN_FILLED = System::Int8(0x0);
+static const System::Int8 D2D1_FIGURE_BEGIN_HOLLOW = System::Int8(0x1);
+static const System::Int8 D2D1_FIGURE_END_OPEN = System::Int8(0x0);
+static const System::Int8 D2D1_FIGURE_END_CLOSED = System::Int8(0x1);
+static const System::Int8 D2D1_PATH_SEGMENT_NONE = System::Int8(0x0);
+static const System::Int8 D2D1_PATH_SEGMENT_FORCE_UNSTROKED = System::Int8(0x1);
+static const System::Int8 D2D1_PATH_SEGMENT_FORCE_ROUND_LINE_JOIN = System::Int8(0x2);
+static const System::Int8 D2D1_SWEEP_DIRECTION_COUNTER_CLOCKWISE = System::Int8(0x0);
+static const System::Int8 D2D1_SWEEP_DIRECTION_CLOCKWISE = System::Int8(0x1);
+static const System::Int8 D2D1_FILL_MODE_ALTERNATE = System::Int8(0x0);
+static const System::Int8 D2D1_FILL_MODE_WINDING = System::Int8(0x1);
+static const System::Int8 D2D1_LAYER_OPTIONS_NONE = System::Int8(0x0);
+static const System::Int8 D2D1_LAYER_OPTIONS_INITIALIZE_FOR_CLEARTYPE = System::Int8(0x1);
+static const System::Int8 D2D1_BORDER_MODE_SOFT = System::Int8(0x0);
+static const System::Int8 D2D1_BORDER_MODE_HARD = System::Int8(0x1);
+static const System::Int8 D2D1_CHANNEL_SELECTOR_R = System::Int8(0x0);
+static const System::Int8 D2D1_CHANNEL_SELECTOR_G = System::Int8(0x1);
+static const System::Int8 D2D1_CHANNEL_SELECTOR_B = System::Int8(0x2);
+static const System::Int8 D2D1_CHANNEL_SELECTOR_A = System::Int8(0x3);
+static const System::Int8 D2D1_BITMAPSOURCE_ORIENTATION_DEFAULT = System::Int8(0x1);
+static const System::Int8 D2D1_BITMAPSOURCE_ORIENTATION_FLIP_HORIZONTAL = System::Int8(0x2);
+static const System::Int8 D2D1_BITMAPSOURCE_ORIENTATION_ROTATE_CLOCKWISE180 = System::Int8(0x3);
+static const System::Int8 D2D1_BITMAPSOURCE_ORIENTATION_ROTATE_CLOCKWISE180_FLIP_HORIZONTAL = System::Int8(0x4);
+static const System::Int8 D2D1_BITMAPSOURCE_ORIENTATION_ROTATE_CLOCKWISE270_FLIP_HORIZONTAL = System::Int8(0x5);
+static const System::Int8 D2D1_BITMAPSOURCE_ORIENTATION_ROTATE_CLOCKWISE90 = System::Int8(0x6);
+static const System::Int8 D2D1_BITMAPSOURCE_ORIENTATION_ROTATE_CLOCKWISE90_FLIP_HORIZONTAL = System::Int8(0x7);
+static const System::Int8 D2D1_BITMAPSOURCE_ORIENTATION_ROTATE_CLOCKWISE270 = System::Int8(0x8);
+static const System::Int8 D2D1_GAUSSIANBLUR_PROP_STANDARD_DEVIATION = System::Int8(0x0);
+static const System::Int8 D2D1_GAUSSIANBLUR_PROP_OPTIMIZATION = System::Int8(0x1);
+static const System::Int8 D2D1_GAUSSIANBLUR_PROP_BORDER_MODE = System::Int8(0x2);
+static const System::Int8 D2D1_GAUSSIANBLUR_OPTIMIZATION_SPEED = System::Int8(0x0);
+static const System::Int8 D2D1_GAUSSIANBLUR_OPTIMIZATION_BALANCED = System::Int8(0x1);
+static const System::Int8 D2D1_GAUSSIANBLUR_OPTIMIZATION_QUALITY = System::Int8(0x2);
+static const System::Int8 D2D1_DIRECTIONALBLUR_PROP_STANDARD_DEVIATION = System::Int8(0x0);
+static const System::Int8 D2D1_DIRECTIONALBLUR_PROP_ANGLE = System::Int8(0x1);
+static const System::Int8 D2D1_DIRECTIONALBLUR_PROP_OPTIMIZATION = System::Int8(0x2);
+static const System::Int8 D2D1_DIRECTIONALBLUR_PROP_BORDER_MODE = System::Int8(0x3);
+static const System::Int8 D2D1_DIRECTIONALBLUR_OPTIMIZATION_SPEED = System::Int8(0x0);
+static const System::Int8 D2D1_DIRECTIONALBLUR_OPTIMIZATION_BALANCED = System::Int8(0x1);
+static const System::Int8 D2D1_DIRECTIONALBLUR_OPTIMIZATION_QUALITY = System::Int8(0x2);
+static const System::Int8 D2D1_SHADOW_PROP_BLUR_STANDARD_DEVIATION = System::Int8(0x0);
+static const System::Int8 D2D1_SHADOW_PROP_COLOR = System::Int8(0x1);
+static const System::Int8 D2D1_SHADOW_PROP_OPTIMIZATION = System::Int8(0x2);
+static const System::Int8 D2D1_SHADOW_OPTIMIZATION_SPEED = System::Int8(0x0);
+static const System::Int8 D2D1_SHADOW_OPTIMIZATION_BALANCED = System::Int8(0x1);
+static const System::Int8 D2D1_SHADOW_OPTIMIZATION_QUALITY = System::Int8(0x2);
+static const System::Int8 D2D1_BLEND_PROP_MODE = System::Int8(0x0);
+static const System::Int8 D2D1_BLEND_MODE_MULTIPLY = System::Int8(0x0);
+static const System::Int8 D2D1_BLEND_MODE_SCREEN = System::Int8(0x1);
+static const System::Int8 D2D1_BLEND_MODE_DARKEN = System::Int8(0x2);
+static const System::Int8 D2D1_BLEND_MODE_LIGHTEN = System::Int8(0x3);
+static const System::Int8 D2D1_BLEND_MODE_DISSOLVE = System::Int8(0x4);
+static const System::Int8 D2D1_BLEND_MODE_COLOR_BURN = System::Int8(0x5);
+static const System::Int8 D2D1_BLEND_MODE_LINEAR_BURN = System::Int8(0x6);
+static const System::Int8 D2D1_BLEND_MODE_DARKER_COLOR = System::Int8(0x7);
+static const System::Int8 D2D1_BLEND_MODE_LIGHTER_COLOR = System::Int8(0x8);
+static const System::Int8 D2D1_BLEND_MODE_COLOR_DODGE = System::Int8(0x9);
+static const System::Int8 D2D1_BLEND_MODE_LINEAR_DODGE = System::Int8(0xa);
+static const System::Int8 D2D1_BLEND_MODE_OVERLAY = System::Int8(0xb);
+static const System::Int8 D2D1_BLEND_MODE_SOFT_LIGHT = System::Int8(0xc);
+static const System::Int8 D2D1_BLEND_MODE_HARD_LIGHT = System::Int8(0xd);
+static const System::Int8 D2D1_BLEND_MODE_VIVID_LIGHT = System::Int8(0xe);
+static const System::Int8 D2D1_BLEND_MODE_LINEAR_LIGHT = System::Int8(0xf);
+static const System::Int8 D2D1_BLEND_MODE_PIN_LIGHT = System::Int8(0x10);
+static const System::Int8 D2D1_BLEND_MODE_HARD_MIX = System::Int8(0x11);
+static const System::Int8 D2D1_BLEND_MODE_DIFFERENCE = System::Int8(0x12);
+static const System::Int8 D2D1_BLEND_MODE_EXCLUSION = System::Int8(0x13);
+static const System::Int8 D2D1_BLEND_MODE_HUE = System::Int8(0x14);
+static const System::Int8 D2D1_BLEND_MODE_SATURATION = System::Int8(0x15);
+static const System::Int8 D2D1_BLEND_MODE_COLOR = System::Int8(0x16);
+static const System::Int8 D2D1_BLEND_MODE_LUMINOSITY = System::Int8(0x17);
+static const System::Int8 D2D1_BLEND_MODE_SUBTRACT = System::Int8(0x18);
+static const System::Int8 D2D1_BLEND_MODE_DIVISION = System::Int8(0x19);
+static const System::Int8 D2D1_SATURATION_PROP_SATURATION = System::Int8(0x0);
+static const System::Int8 D2D1_HUEROTATION_PROP_ANGLE = System::Int8(0x0);
+static const System::Int8 D2D1_COLORMATRIX_PROP_COLOR_MATRIX = System::Int8(0x0);
+static const System::Int8 D2D1_COLORMATRIX_PROP_ALPHA_MODE = System::Int8(0x1);
+static const System::Int8 D2D1_COLORMATRIX_PROP_CLAMP_OUTPUT = System::Int8(0x2);
+static const System::Int8 D2D1_COLORMATRIX_ALPHA_MODE_PREMULTIPLIED = System::Int8(0x1);
+static const System::Int8 D2D1_COLORMATRIX_ALPHA_MODE_STRAIGHT = System::Int8(0x2);
+static const System::Int8 D2D1_BITMAPSOURCE_PROP_WIC_BITMAP_SOURCE = System::Int8(0x0);
+static const System::Int8 D2D1_BITMAPSOURCE_PROP_SCALE = System::Int8(0x1);
+static const System::Int8 D2D1_BITMAPSOURCE_PROP_INTERPOLATION_MODE = System::Int8(0x2);
+static const System::Int8 D2D1_BITMAPSOURCE_PROP_ENABLE_DPI_CORRECTION = System::Int8(0x3);
+static const System::Int8 D2D1_BITMAPSOURCE_PROP_ALPHA_MODE = System::Int8(0x4);
+static const System::Int8 D2D1_BITMAPSOURCE_PROP_ORIENTATION = System::Int8(0x5);
+static const System::Int8 D2D1_BITMAPSOURCE_INTERPOLATION_MODE_NEAREST_NEIGHBOR = System::Int8(0x0);
+static const System::Int8 D2D1_BITMAPSOURCE_INTERPOLATION_MODE_LINEAR = System::Int8(0x1);
+static const System::Int8 D2D1_BITMAPSOURCE_INTERPOLATION_MODE_CUBIC = System::Int8(0x2);
+static const System::Int8 D2D1_BITMAPSOURCE_INTERPOLATION_MODE_FANT = System::Int8(0x6);
+static const System::Int8 D2D1_BITMAPSOURCE_INTERPOLATION_MODE_MIPMAP_LINEAR = System::Int8(0x7);
+static const System::Int8 D2D1_BITMAPSOURCE_ALPHA_MODE_PREMULTIPLIED = System::Int8(0x1);
+static const System::Int8 D2D1_BITMAPSOURCE_ALPHA_MODE_STRAIGHT = System::Int8(0x2);
+static const System::Int8 D2D1_COMPOSITE_PROP_MODE = System::Int8(0x0);
+static const System::Int8 D2D1_3DTRANSFORM_PROP_INTERPOLATION_MODE = System::Int8(0x0);
+static const System::Int8 D2D1_3DTRANSFORM_PROP_BORDER_MODE = System::Int8(0x1);
+static const System::Int8 D2D1_3DTRANSFORM_PROP_TRANSFORM_MATRIX = System::Int8(0x2);
+static const System::Int8 D2D1_3DTRANSFORM_INTERPOLATION_MODE_NEAREST_NEIGHBOR = System::Int8(0x0);
+static const System::Int8 D2D1_3DTRANSFORM_INTERPOLATION_MODE_LINEAR = System::Int8(0x1);
+static const System::Int8 D2D1_3DTRANSFORM_INTERPOLATION_MODE_CUBIC = System::Int8(0x2);
+static const System::Int8 D2D1_3DTRANSFORM_INTERPOLATION_MODE_MULTI_SAMPLE_LINEAR = System::Int8(0x3);
+static const System::Int8 D2D1_3DTRANSFORM_INTERPOLATION_MODE_ANISOTROPIC = System::Int8(0x4);
+static const System::Int8 D2D1_3DPERSPECTIVETRANSFORM_PROP_INTERPOLATION_MODE = System::Int8(0x0);
+static const System::Int8 D2D1_3DPERSPECTIVETRANSFORM_PROP_BORDER_MODE = System::Int8(0x1);
+static const System::Int8 D2D1_3DPERSPECTIVETRANSFORM_PROP_DEPTH = System::Int8(0x2);
+static const System::Int8 D2D1_3DPERSPECTIVETRANSFORM_PROP_PERSPECTIVE_ORIGIN = System::Int8(0x3);
+static const System::Int8 D2D1_3DPERSPECTIVETRANSFORM_PROP_LOCAL_OFFSET = System::Int8(0x4);
+static const System::Int8 D2D1_3DPERSPECTIVETRANSFORM_PROP_GLOBAL_OFFSET = System::Int8(0x5);
+static const System::Int8 D2D1_3DPERSPECTIVETRANSFORM_PROP_ROTATION_ORIGIN = System::Int8(0x6);
+static const System::Int8 D2D1_3DPERSPECTIVETRANSFORM_PROP_ROTATION = System::Int8(0x7);
+static const System::Int8 D2D1_3DPERSPECTIVETRANSFORM_INTERPOLATION_MODE_NEAREST_NEIGHBOR = System::Int8(0x0);
+static const System::Int8 D2D1_3DPERSPECTIVETRANSFORM_INTERPOLATION_MODE_LINEAR = System::Int8(0x1);
+static const System::Int8 D2D1_3DPERSPECTIVETRANSFORM_INTERPOLATION_MODE_CUBIC = System::Int8(0x2);
+static const System::Int8 D2D1_3DPERSPECTIVETRANSFORM_INTERPOLATION_MODE_MULTI_SAMPLE_LINEAR = System::Int8(0x3);
+static const System::Int8 D2D1_3DPERSPECTIVETRANSFORM_INTERPOLATION_MODE_ANISOTROPIC = System::Int8(0x4);
+static const System::Int8 D2D1_2DAFFINETRANSFORM_PROP_INTERPOLATION_MODE = System::Int8(0x0);
+static const System::Int8 D2D1_2DAFFINETRANSFORM_PROP_BORDER_MODE = System::Int8(0x1);
+static const System::Int8 D2D1_2DAFFINETRANSFORM_PROP_TRANSFORM_MATRIX = System::Int8(0x2);
+static const System::Int8 D2D1_2DAFFINETRANSFORM_PROP_SHARPNESS = System::Int8(0x3);
+static const System::Int8 D2D1_2DAFFINETRANSFORM_INTERPOLATION_MODE_NEAREST_NEIGHBOR = System::Int8(0x0);
+static const System::Int8 D2D1_2DAFFINETRANSFORM_INTERPOLATION_MODE_LINEAR = System::Int8(0x1);
+static const System::Int8 D2D1_2DAFFINETRANSFORM_INTERPOLATION_MODE_CUBIC = System::Int8(0x2);
+static const System::Int8 D2D1_2DAFFINETRANSFORM_INTERPOLATION_MODE_MULTI_SAMPLE_LINEAR = System::Int8(0x3);
+static const System::Int8 D2D1_2DAFFINETRANSFORM_INTERPOLATION_MODE_ANISOTROPIC = System::Int8(0x4);
+static const System::Int8 D2D1_2DAFFINETRANSFORM_INTERPOLATION_MODE_HIGH_QUALITY_CUBIC = System::Int8(0x5);
+static const System::Int8 D2D1_DPICOMPENSATION_PROP_INTERPOLATION_MODE = System::Int8(0x0);
+static const System::Int8 D2D1_DPICOMPENSATION_PROP_BORDER_MODE = System::Int8(0x1);
+static const System::Int8 D2D1_DPICOMPENSATION_PROP_INPUT_DPI = System::Int8(0x2);
+static const System::Int8 D2D1_DPICOMPENSATION_INTERPOLATION_MODE_NEAREST_NEIGHBOR = System::Int8(0x0);
+static const System::Int8 D2D1_DPICOMPENSATION_INTERPOLATION_MODE_LINEAR = System::Int8(0x1);
+static const System::Int8 D2D1_DPICOMPENSATION_INTERPOLATION_MODE_CUBIC = System::Int8(0x2);
+static const System::Int8 D2D1_DPICOMPENSATION_INTERPOLATION_MODE_MULTI_SAMPLE_LINEAR = System::Int8(0x3);
+static const System::Int8 D2D1_DPICOMPENSATION_INTERPOLATION_MODE_ANISOTROPIC = System::Int8(0x4);
+static const System::Int8 D2D1_DPICOMPENSATION_INTERPOLATION_MODE_HIGH_QUALITY_CUBIC = System::Int8(0x5);
+static const System::Int8 D2D1_SCALE_PROP_SCALE = System::Int8(0x0);
+static const System::Int8 D2D1_SCALE_PROP_CENTER_POINT = System::Int8(0x1);
+static const System::Int8 D2D1_SCALE_PROP_INTERPOLATION_MODE = System::Int8(0x2);
+static const System::Int8 D2D1_SCALE_PROP_BORDER_MODE = System::Int8(0x3);
+static const System::Int8 D2D1_SCALE_PROP_SHARPNESS = System::Int8(0x4);
+static const System::Int8 D2D1_SCALE_INTERPOLATION_MODE_NEAREST_NEIGHBOR = System::Int8(0x0);
+static const System::Int8 D2D1_SCALE_INTERPOLATION_MODE_LINEAR = System::Int8(0x1);
+static const System::Int8 D2D1_SCALE_INTERPOLATION_MODE_CUBIC = System::Int8(0x2);
+static const System::Int8 D2D1_SCALE_INTERPOLATION_MODE_MULTI_SAMPLE_LINEAR = System::Int8(0x3);
+static const System::Int8 D2D1_SCALE_INTERPOLATION_MODE_ANISOTROPIC = System::Int8(0x4);
+static const System::Int8 D2D1_SCALE_INTERPOLATION_MODE_HIGH_QUALITY_CUBIC = System::Int8(0x5);
+static const System::Int8 D2D1_TURBULENCE_PROP_OFFSET = System::Int8(0x0);
+static const System::Int8 D2D1_TURBULENCE_PROP_SIZE = System::Int8(0x1);
+static const System::Int8 D2D1_TURBULENCE_PROP_BASE_FREQUENCY = System::Int8(0x2);
+static const System::Int8 D2D1_TURBULENCE_PROP_NUM_OCTAVES = System::Int8(0x3);
+static const System::Int8 D2D1_TURBULENCE_PROP_SEED = System::Int8(0x4);
+static const System::Int8 D2D1_TURBULENCE_PROP_NOISE = System::Int8(0x5);
+static const System::Int8 D2D1_TURBULENCE_PROP_STITCHABLE = System::Int8(0x6);
+static const System::Int8 D2D1_TURBULENCE_NOISE_FRACTAL_SUM = System::Int8(0x0);
+static const System::Int8 D2D1_TURBULENCE_NOISE_TURBULENCE = System::Int8(0x1);
+static const System::Int8 D2D1_DISPLACEMENTMAP_PROP_SCALE = System::Int8(0x0);
+static const System::Int8 D2D1_DISPLACEMENTMAP_PROP_X_CHANNEL_SELECT = System::Int8(0x1);
+static const System::Int8 D2D1_DISPLACEMENTMAP_PROP_Y_CHANNEL_SELECT = System::Int8(0x2);
+static const System::Int8 D2D1_COLORMANAGEMENT_PROP_SOURCE_COLOR_CONTEXT = System::Int8(0x0);
+static const System::Int8 D2D1_COLORMANAGEMENT_PROP_SOURCE_RENDERING_INTENT = System::Int8(0x1);
+static const System::Int8 D2D1_COLORMANAGEMENT_PROP_DESTINATION_COLOR_CONTEXT = System::Int8(0x2);
+static const System::Int8 D2D1_COLORMANAGEMENT_PROP_DESTINATION_RENDERING_INTENT = System::Int8(0x3);
+static const System::Int8 D2D1_COLORMANAGEMENT_PROP_ALPHA_MODE = System::Int8(0x4);
+static const System::Int8 D2D1_COLORMANAGEMENT_PROP_QUALITY = System::Int8(0x5);
+static const System::Int8 D2D1_COLORMANAGEMENT_ALPHA_MODE_PREMULTIPLIED = System::Int8(0x1);
+static const System::Int8 D2D1_COLORMANAGEMENT_ALPHA_MODE_STRAIGHT = System::Int8(0x2);
+static const System::Int8 D2D1_COLORMANAGEMENT_QUALITY_PROOF = System::Int8(0x0);
+static const System::Int8 D2D1_COLORMANAGEMENT_QUALITY_NORMAL = System::Int8(0x1);
+static const System::Int8 D2D1_COLORMANAGEMENT_QUALITY_BEST = System::Int8(0x2);
+static const System::Int8 D2D1_COLORMANAGEMENT_RENDERING_INTENT_PERCEPTUAL = System::Int8(0x0);
+static const System::Int8 D2D1_COLORMANAGEMENT_RENDERING_INTENT_RELATIVE_COLORIMETRIC = System::Int8(0x1);
+static const System::Int8 D2D1_COLORMANAGEMENT_RENDERING_INTENT_SATURATION = System::Int8(0x2);
+static const System::Int8 D2D1_COLORMANAGEMENT_RENDERING_INTENT_ABSOLUTE_COLORIMETRIC = System::Int8(0x3);
+static const System::Int8 D2D1_HISTOGRAM_PROP_NUM_BINS = System::Int8(0x0);
+static const System::Int8 D2D1_HISTOGRAM_PROP_CHANNEL_SELECT = System::Int8(0x1);
+static const System::Int8 D2D1_HISTOGRAM_PROP_HISTOGRAM_OUTPUT = System::Int8(0x2);
+static const System::Int8 D2D1_POINTSPECULAR_PROP_LIGHT_POSITION = System::Int8(0x0);
+static const System::Int8 D2D1_POINTSPECULAR_PROP_SPECULAR_EXPONENT = System::Int8(0x1);
+static const System::Int8 D2D1_POINTSPECULAR_PROP_SPECULAR_CONSTANT = System::Int8(0x2);
+static const System::Int8 D2D1_POINTSPECULAR_PROP_SURFACE_SCALE = System::Int8(0x3);
+static const System::Int8 D2D1_POINTSPECULAR_PROP_COLOR = System::Int8(0x4);
+static const System::Int8 D2D1_POINTSPECULAR_PROP_KERNEL_UNIT_LENGTH = System::Int8(0x5);
+static const System::Int8 D2D1_POINTSPECULAR_PROP_SCALE_MODE = System::Int8(0x6);
+static const System::Int8 D2D1_POINTSPECULAR_SCALE_MODE_NEAREST_NEIGHBOR = System::Int8(0x0);
+static const System::Int8 D2D1_POINTSPECULAR_SCALE_MODE_LINEAR = System::Int8(0x1);
+static const System::Int8 D2D1_POINTSPECULAR_SCALE_MODE_CUBIC = System::Int8(0x2);
+static const System::Int8 D2D1_POINTSPECULAR_SCALE_MODE_MULTI_SAMPLE_LINEAR = System::Int8(0x3);
+static const System::Int8 D2D1_POINTSPECULAR_SCALE_MODE_ANISOTROPIC = System::Int8(0x4);
+static const System::Int8 D2D1_POINTSPECULAR_SCALE_MODE_HIGH_QUALITY_CUBIC = System::Int8(0x5);
+static const System::Int8 D2D1_SPOTSPECULAR_PROP_LIGHT_POSITION = System::Int8(0x0);
+static const System::Int8 D2D1_SPOTSPECULAR_PROP_POINTS_AT = System::Int8(0x1);
+static const System::Int8 D2D1_SPOTSPECULAR_PROP_FOCUS = System::Int8(0x2);
+static const System::Int8 D2D1_SPOTSPECULAR_PROP_LIMITING_CONE_ANGLE = System::Int8(0x3);
+static const System::Int8 D2D1_SPOTSPECULAR_PROP_SPECULAR_EXPONENT = System::Int8(0x4);
+static const System::Int8 D2D1_SPOTSPECULAR_PROP_SPECULAR_CONSTANT = System::Int8(0x5);
+static const System::Int8 D2D1_SPOTSPECULAR_PROP_SURFACE_SCALE = System::Int8(0x6);
+static const System::Int8 D2D1_SPOTSPECULAR_PROP_COLOR = System::Int8(0x7);
+static const System::Int8 D2D1_SPOTSPECULAR_PROP_KERNEL_UNIT_LENGTH = System::Int8(0x8);
+static const System::Int8 D2D1_SPOTSPECULAR_PROP_SCALE_MODE = System::Int8(0x9);
+static const System::Int8 D2D1_SPOTSPECULAR_SCALE_MODE_NEAREST_NEIGHBOR = System::Int8(0x0);
+static const System::Int8 D2D1_SPOTSPECULAR_SCALE_MODE_LINEAR = System::Int8(0x1);
+static const System::Int8 D2D1_SPOTSPECULAR_SCALE_MODE_CUBIC = System::Int8(0x2);
+static const System::Int8 D2D1_SPOTSPECULAR_SCALE_MODE_MULTI_SAMPLE_LINEAR = System::Int8(0x3);
+static const System::Int8 D2D1_SPOTSPECULAR_SCALE_MODE_ANISOTROPIC = System::Int8(0x4);
+static const System::Int8 D2D1_SPOTSPECULAR_SCALE_MODE_HIGH_QUALITY_CUBIC = System::Int8(0x5);
+static const System::Int8 D2D1_DISTANTSPECULAR_PROP_AZIMUTH = System::Int8(0x0);
+static const System::Int8 D2D1_DISTANTSPECULAR_PROP_ELEVATION = System::Int8(0x1);
+static const System::Int8 D2D1_DISTANTSPECULAR_PROP_SPECULAR_EXPONENT = System::Int8(0x2);
+static const System::Int8 D2D1_DISTANTSPECULAR_PROP_SPECULAR_CONSTANT = System::Int8(0x3);
+static const System::Int8 D2D1_DISTANTSPECULAR_PROP_SURFACE_SCALE = System::Int8(0x4);
+static const System::Int8 D2D1_DISTANTSPECULAR_PROP_COLOR = System::Int8(0x5);
+static const System::Int8 D2D1_DISTANTSPECULAR_PROP_KERNEL_UNIT_LENGTH = System::Int8(0x6);
+static const System::Int8 D2D1_DISTANTSPECULAR_PROP_SCALE_MODE = System::Int8(0x7);
+static const System::Int8 D2D1_DISTANTSPECULAR_SCALE_MODE_NEAREST_NEIGHBOR = System::Int8(0x0);
+static const System::Int8 D2D1_DISTANTSPECULAR_SCALE_MODE_LINEAR = System::Int8(0x1);
+static const System::Int8 D2D1_DISTANTSPECULAR_SCALE_MODE_CUBIC = System::Int8(0x2);
+static const System::Int8 D2D1_DISTANTSPECULAR_SCALE_MODE_MULTI_SAMPLE_LINEAR = System::Int8(0x3);
+static const System::Int8 D2D1_DISTANTSPECULAR_SCALE_MODE_ANISOTROPIC = System::Int8(0x4);
+static const System::Int8 D2D1_DISTANTSPECULAR_SCALE_MODE_HIGH_QUALITY_CUBIC = System::Int8(0x5);
+static const System::Int8 D2D1_POINTDIFFUSE_PROP_LIGHT_POSITION = System::Int8(0x0);
+static const System::Int8 D2D1_POINTDIFFUSE_PROP_DIFFUSE_CONSTANT = System::Int8(0x1);
+static const System::Int8 D2D1_POINTDIFFUSE_PROP_SURFACE_SCALE = System::Int8(0x2);
+static const System::Int8 D2D1_POINTDIFFUSE_PROP_COLOR = System::Int8(0x3);
+static const System::Int8 D2D1_POINTDIFFUSE_PROP_KERNEL_UNIT_LENGTH = System::Int8(0x4);
+static const System::Int8 D2D1_POINTDIFFUSE_PROP_SCALE_MODE = System::Int8(0x5);
+static const System::Int8 D2D1_POINTDIFFUSE_SCALE_MODE_NEAREST_NEIGHBOR = System::Int8(0x0);
+static const System::Int8 D2D1_POINTDIFFUSE_SCALE_MODE_LINEAR = System::Int8(0x1);
+static const System::Int8 D2D1_POINTDIFFUSE_SCALE_MODE_CUBIC = System::Int8(0x2);
+static const System::Int8 D2D1_POINTDIFFUSE_SCALE_MODE_MULTI_SAMPLE_LINEAR = System::Int8(0x3);
+static const System::Int8 D2D1_POINTDIFFUSE_SCALE_MODE_ANISOTROPIC = System::Int8(0x4);
+static const System::Int8 D2D1_POINTDIFFUSE_SCALE_MODE_HIGH_QUALITY_CUBIC = System::Int8(0x5);
+static const System::Int8 D2D1_SPOTDIFFUSE_PROP_LIGHT_POSITION = System::Int8(0x0);
+static const System::Int8 D2D1_SPOTDIFFUSE_PROP_POINTS_AT = System::Int8(0x1);
+static const System::Int8 D2D1_SPOTDIFFUSE_PROP_FOCUS = System::Int8(0x2);
+static const System::Int8 D2D1_SPOTDIFFUSE_PROP_LIMITING_CONE_ANGLE = System::Int8(0x3);
+static const System::Int8 D2D1_SPOTDIFFUSE_PROP_DIFFUSE_CONSTANT = System::Int8(0x4);
+static const System::Int8 D2D1_SPOTDIFFUSE_PROP_SURFACE_SCALE = System::Int8(0x5);
+static const System::Int8 D2D1_SPOTDIFFUSE_PROP_COLOR = System::Int8(0x6);
+static const System::Int8 D2D1_SPOTDIFFUSE_PROP_KERNEL_UNIT_LENGTH = System::Int8(0x7);
+static const System::Int8 D2D1_SPOTDIFFUSE_PROP_SCALE_MODE = System::Int8(0x8);
+static const System::Int8 D2D1_SPOTDIFFUSE_SCALE_MODE_NEAREST_NEIGHBOR = System::Int8(0x0);
+static const System::Int8 D2D1_SPOTDIFFUSE_SCALE_MODE_LINEAR = System::Int8(0x1);
+static const System::Int8 D2D1_SPOTDIFFUSE_SCALE_MODE_CUBIC = System::Int8(0x2);
+static const System::Int8 D2D1_SPOTDIFFUSE_SCALE_MODE_MULTI_SAMPLE_LINEAR = System::Int8(0x3);
+static const System::Int8 D2D1_SPOTDIFFUSE_SCALE_MODE_ANISOTROPIC = System::Int8(0x4);
+static const System::Int8 D2D1_SPOTDIFFUSE_SCALE_MODE_HIGH_QUALITY_CUBIC = System::Int8(0x5);
+static const System::Int8 D2D1_DISTANTDIFFUSE_PROP_AZIMUTH = System::Int8(0x0);
+static const System::Int8 D2D1_DISTANTDIFFUSE_PROP_ELEVATION = System::Int8(0x1);
+static const System::Int8 D2D1_DISTANTDIFFUSE_PROP_DIFFUSE_CONSTANT = System::Int8(0x2);
+static const System::Int8 D2D1_DISTANTDIFFUSE_PROP_SURFACE_SCALE = System::Int8(0x3);
+static const System::Int8 D2D1_DISTANTDIFFUSE_PROP_COLOR = System::Int8(0x4);
+static const System::Int8 D2D1_DISTANTDIFFUSE_PROP_KERNEL_UNIT_LENGTH = System::Int8(0x5);
+static const System::Int8 D2D1_DISTANTDIFFUSE_PROP_SCALE_MODE = System::Int8(0x6);
+static const System::Int8 D2D1_DISTANTDIFFUSE_SCALE_MODE_NEAREST_NEIGHBOR = System::Int8(0x0);
+static const System::Int8 D2D1_DISTANTDIFFUSE_SCALE_MODE_LINEAR = System::Int8(0x1);
+static const System::Int8 D2D1_DISTANTDIFFUSE_SCALE_MODE_CUBIC = System::Int8(0x2);
+static const System::Int8 D2D1_DISTANTDIFFUSE_SCALE_MODE_MULTI_SAMPLE_LINEAR = System::Int8(0x3);
+static const System::Int8 D2D1_DISTANTDIFFUSE_SCALE_MODE_ANISOTROPIC = System::Int8(0x4);
+static const System::Int8 D2D1_DISTANTDIFFUSE_SCALE_MODE_HIGH_QUALITY_CUBIC = System::Int8(0x5);
+static const System::Int8 D2D1_FLOOD_PROP_COLOR = System::Int8(0x0);
+static const System::Int8 D2D1_LINEARTRANSFER_PROP_RED_Y_INTERCEPT = System::Int8(0x0);
+static const System::Int8 D2D1_LINEARTRANSFER_PROP_RED_SLOPE = System::Int8(0x1);
+static const System::Int8 D2D1_LINEARTRANSFER_PROP_RED_DISABLE = System::Int8(0x2);
+static const System::Int8 D2D1_LINEARTRANSFER_PROP_GREEN_Y_INTERCEPT = System::Int8(0x3);
+static const System::Int8 D2D1_LINEARTRANSFER_PROP_GREEN_SLOPE = System::Int8(0x4);
+static const System::Int8 D2D1_LINEARTRANSFER_PROP_GREEN_DISABLE = System::Int8(0x5);
+static const System::Int8 D2D1_LINEARTRANSFER_PROP_BLUE_Y_INTERCEPT = System::Int8(0x6);
+static const System::Int8 D2D1_LINEARTRANSFER_PROP_BLUE_SLOPE = System::Int8(0x7);
+static const System::Int8 D2D1_LINEARTRANSFER_PROP_BLUE_DISABLE = System::Int8(0x8);
+static const System::Int8 D2D1_LINEARTRANSFER_PROP_ALPHA_Y_INTERCEPT = System::Int8(0x9);
+static const System::Int8 D2D1_LINEARTRANSFER_PROP_ALPHA_SLOPE = System::Int8(0xa);
+static const System::Int8 D2D1_LINEARTRANSFER_PROP_ALPHA_DISABLE = System::Int8(0xb);
+static const System::Int8 D2D1_LINEARTRANSFER_PROP_CLAMP_OUTPUT = System::Int8(0xc);
+static const System::Int8 D2D1_GAMMATRANSFER_PROP_RED_AMPLITUDE = System::Int8(0x0);
+static const System::Int8 D2D1_GAMMATRANSFER_PROP_RED_EXPONENT = System::Int8(0x1);
+static const System::Int8 D2D1_GAMMATRANSFER_PROP_RED_OFFSET = System::Int8(0x2);
+static const System::Int8 D2D1_GAMMATRANSFER_PROP_RED_DISABLE = System::Int8(0x3);
+static const System::Int8 D2D1_GAMMATRANSFER_PROP_GREEN_AMPLITUDE = System::Int8(0x4);
+static const System::Int8 D2D1_GAMMATRANSFER_PROP_GREEN_EXPONENT = System::Int8(0x5);
+static const System::Int8 D2D1_GAMMATRANSFER_PROP_GREEN_OFFSET = System::Int8(0x6);
+static const System::Int8 D2D1_GAMMATRANSFER_PROP_GREEN_DISABLE = System::Int8(0x7);
+static const System::Int8 D2D1_GAMMATRANSFER_PROP_BLUE_AMPLITUDE = System::Int8(0x8);
+static const System::Int8 D2D1_GAMMATRANSFER_PROP_BLUE_EXPONENT = System::Int8(0x9);
+static const System::Int8 D2D1_GAMMATRANSFER_PROP_BLUE_OFFSET = System::Int8(0xa);
+static const System::Int8 D2D1_GAMMATRANSFER_PROP_BLUE_DISABLE = System::Int8(0xb);
+static const System::Int8 D2D1_GAMMATRANSFER_PROP_ALPHA_AMPLITUDE = System::Int8(0xc);
+static const System::Int8 D2D1_GAMMATRANSFER_PROP_ALPHA_EXPONENT = System::Int8(0xd);
+static const System::Int8 D2D1_GAMMATRANSFER_PROP_ALPHA_OFFSET = System::Int8(0xe);
+static const System::Int8 D2D1_GAMMATRANSFER_PROP_ALPHA_DISABLE = System::Int8(0xf);
+static const System::Int8 D2D1_GAMMATRANSFER_PROP_CLAMP_OUTPUT = System::Int8(0x10);
+static const System::Int8 D2D1_TABLETRANSFER_PROP_RED_TABLE = System::Int8(0x0);
+static const System::Int8 D2D1_TABLETRANSFER_PROP_RED_DISABLE = System::Int8(0x1);
+static const System::Int8 D2D1_TABLETRANSFER_PROP_GREEN_TABLE = System::Int8(0x2);
+static const System::Int8 D2D1_TABLETRANSFER_PROP_GREEN_DISABLE = System::Int8(0x3);
+static const System::Int8 D2D1_TABLETRANSFER_PROP_BLUE_TABLE = System::Int8(0x4);
+static const System::Int8 D2D1_TABLETRANSFER_PROP_BLUE_DISABLE = System::Int8(0x5);
+static const System::Int8 D2D1_TABLETRANSFER_PROP_ALPHA_TABLE = System::Int8(0x6);
+static const System::Int8 D2D1_TABLETRANSFER_PROP_ALPHA_DISABLE = System::Int8(0x7);
+static const System::Int8 D2D1_TABLETRANSFER_PROP_CLAMP_OUTPUT = System::Int8(0x8);
+static const System::Int8 D2D1_DISCRETETRANSFER_PROP_RED_TABLE = System::Int8(0x0);
+static const System::Int8 D2D1_DISCRETETRANSFER_PROP_RED_DISABLE = System::Int8(0x1);
+static const System::Int8 D2D1_DISCRETETRANSFER_PROP_GREEN_TABLE = System::Int8(0x2);
+static const System::Int8 D2D1_DISCRETETRANSFER_PROP_GREEN_DISABLE = System::Int8(0x3);
+static const System::Int8 D2D1_DISCRETETRANSFER_PROP_BLUE_TABLE = System::Int8(0x4);
+static const System::Int8 D2D1_DISCRETETRANSFER_PROP_BLUE_DISABLE = System::Int8(0x5);
+static const System::Int8 D2D1_DISCRETETRANSFER_PROP_ALPHA_TABLE = System::Int8(0x6);
+static const System::Int8 D2D1_DISCRETETRANSFER_PROP_ALPHA_DISABLE = System::Int8(0x7);
+static const System::Int8 D2D1_DISCRETETRANSFER_PROP_CLAMP_OUTPUT = System::Int8(0x8);
+static const System::Int8 D2D1_CONVOLVEMATRIX_PROP_KERNEL_UNIT_LENGTH = System::Int8(0x0);
+static const System::Int8 D2D1_CONVOLVEMATRIX_PROP_SCALE_MODE = System::Int8(0x1);
+static const System::Int8 D2D1_CONVOLVEMATRIX_PROP_KERNEL_SIZE_X = System::Int8(0x2);
+static const System::Int8 D2D1_CONVOLVEMATRIX_PROP_KERNEL_SIZE_Y = System::Int8(0x3);
+static const System::Int8 D2D1_CONVOLVEMATRIX_PROP_KERNEL_MATRIX = System::Int8(0x4);
+static const System::Int8 D2D1_CONVOLVEMATRIX_PROP_DIVISOR = System::Int8(0x5);
+static const System::Int8 D2D1_CONVOLVEMATRIX_PROP_BIAS = System::Int8(0x6);
+static const System::Int8 D2D1_CONVOLVEMATRIX_PROP_KERNEL_OFFSET = System::Int8(0x7);
+static const System::Int8 D2D1_CONVOLVEMATRIX_PROP_PRESERVE_ALPHA = System::Int8(0x8);
+static const System::Int8 D2D1_CONVOLVEMATRIX_PROP_BORDER_MODE = System::Int8(0x9);
+static const System::Int8 D2D1_CONVOLVEMATRIX_PROP_CLAMP_OUTPUT = System::Int8(0xa);
+static const System::Int8 D2D1_CONVOLVEMATRIX_SCALE_MODE_NEAREST_NEIGHBOR = System::Int8(0x0);
+static const System::Int8 D2D1_CONVOLVEMATRIX_SCALE_MODE_LINEAR = System::Int8(0x1);
+static const System::Int8 D2D1_CONVOLVEMATRIX_SCALE_MODE_CUBIC = System::Int8(0x2);
+static const System::Int8 D2D1_CONVOLVEMATRIX_SCALE_MODE_MULTI_SAMPLE_LINEAR = System::Int8(0x3);
+static const System::Int8 D2D1_CONVOLVEMATRIX_SCALE_MODE_ANISOTROPIC = System::Int8(0x4);
+static const System::Int8 D2D1_CONVOLVEMATRIX_SCALE_MODE_HIGH_QUALITY_CUBIC = System::Int8(0x5);
+static const System::Int8 D2D1_BRIGHTNESS_PROP_WHITE_POINT = System::Int8(0x0);
+static const System::Int8 D2D1_BRIGHTNESS_PROP_BLACK_POINT = System::Int8(0x1);
+static const System::Int8 D2D1_ARITHMETICCOMPOSITE_PROP_COEFFICIENTS = System::Int8(0x0);
+static const System::Int8 D2D1_ARITHMETICCOMPOSITE_PROP_CLAMP_OUTPUT = System::Int8(0x1);
+static const System::Int8 D2D1_CROP_PROP_RECT = System::Int8(0x0);
+static const System::Int8 D2D1_CROP_PROP_BORDER_MODE = System::Int8(0x1);
+static const System::Int8 D2D1_BORDER_PROP_EDGE_MODE_X = System::Int8(0x0);
+static const System::Int8 D2D1_BORDER_PROP_EDGE_MODE_Y = System::Int8(0x1);
+static const System::Int8 D2D1_BORDER_EDGE_MODE_CLAMP = System::Int8(0x0);
+static const System::Int8 D2D1_BORDER_EDGE_MODE_WRAP = System::Int8(0x1);
+static const System::Int8 D2D1_BORDER_EDGE_MODE_MIRROR = System::Int8(0x2);
+static const System::Int8 D2D1_MORPHOLOGY_PROP_MODE = System::Int8(0x0);
+static const System::Int8 D2D1_MORPHOLOGY_PROP_WIDTH = System::Int8(0x1);
+static const System::Int8 D2D1_MORPHOLOGY_PROP_HEIGHT = System::Int8(0x2);
+static const System::Int8 D2D1_MORPHOLOGY_MODE_ERODE = System::Int8(0x0);
+static const System::Int8 D2D1_MORPHOLOGY_MODE_DILATE = System::Int8(0x1);
+static const System::Int8 D2D1_TILE_PROP_RECT = System::Int8(0x0);
+static const System::Int8 D2D1_ATLAS_PROP_INPUT_RECT = System::Int8(0x0);
+static const System::Int8 D2D1_ATLAS_PROP_INPUT_PADDING_RECT = System::Int8(0x1);
+static const System::Int8 D2D1_OPACITYMETADATA_PROP_INPUT_OPAQUE_RECT = System::Int8(0x0);
+static const System::Int8 D2D1_DC_INITIALIZE_MODE_COPY = System::Int8(0x0);
+static const System::Int8 D2D1_DC_INITIALIZE_MODE_CLEAR = System::Int8(0x1);
+static const System::Int8 D2D1_DEBUG_LEVEL_NONE = System::Int8(0x0);
+static const System::Int8 D2D1_DEBUG_LEVEL_ERROR = System::Int8(0x1);
+static const System::Int8 D2D1_DEBUG_LEVEL_WARNING = System::Int8(0x2);
+static const System::Int8 D2D1_DEBUG_LEVEL_INFORMATION = System::Int8(0x3);
+static const System::Int8 D2D1_FACTORY_TYPE_SINGLE_THREADED = System::Int8(0x0);
+static const System::Int8 D2D1_FACTORY_TYPE_MULTI_THREADED = System::Int8(0x1);
+static const System::Int8 D2D1_YCBCR_PROP_CHROMA_SUBSAMPLING = System::Int8(0x0);
+static const System::Int8 D2D1_YCBCR_PROP_TRANSFORM_MATRIX = System::Int8(0x1);
+static const System::Int8 D2D1_YCBCR_PROP_INTERPOLATION_MODE = System::Int8(0x2);
+static const System::Int8 D2D1_YCBCR_CHROMA_SUBSAMPLING_AUTO = System::Int8(0x0);
+static const System::Int8 D2D1_YCBCR_CHROMA_SUBSAMPLING_420 = System::Int8(0x1);
+static const System::Int8 D2D1_YCBCR_CHROMA_SUBSAMPLING_422 = System::Int8(0x2);
+static const System::Int8 D2D1_YCBCR_CHROMA_SUBSAMPLING_444 = System::Int8(0x3);
+static const System::Int8 D2D1_YCBCR_CHROMA_SUBSAMPLING_440 = System::Int8(0x4);
+static const System::Int8 D2D1_YCBCR_INTERPOLATION_MODE_NEAREST_NEIGHBOR = System::Int8(0x0);
+static const System::Int8 D2D1_YCBCR_INTERPOLATION_MODE_LINEAR = System::Int8(0x1);
+static const System::Int8 D2D1_YCBCR_INTERPOLATION_MODE_CUBIC = System::Int8(0x2);
+static const System::Int8 D2D1_YCBCR_INTERPOLATION_MODE_MULTI_SAMPLE_LINEAR = System::Int8(0x3);
+static const System::Int8 D2D1_YCBCR_INTERPOLATION_MODE_ANISOTROPIC = System::Int8(0x4);
+static const System::Int8 D2D1_YCBCR_INTERPOLATION_MODE_HIGH_QUALITY_CUBIC = System::Int8(0x5);
+static const System::Int8 D2D1_CHANGE_TYPE_NONE = System::Int8(0x0);
+static const System::Int8 D2D1_CHANGE_TYPE_PROPERTIES = System::Int8(0x1);
+static const System::Int8 D2D1_CHANGE_TYPE_CONTEXT = System::Int8(0x2);
+static const System::Int8 D2D1_CHANGE_TYPE_GRAPH = System::Int8(0x3);
+static const System::Int8 D2D1_PIXEL_OPTIONS_NONE = System::Int8(0x0);
+static const System::Int8 D2D1_PIXEL_OPTIONS_TRIVIAL_SAMPLING = System::Int8(0x1);
+static const System::Int8 D2D1_VERTEX_OPTIONS_NONE = System::Int8(0x0);
+static const System::Int8 D2D1_VERTEX_OPTIONS_DO_NOT_CLEAR = System::Int8(0x1);
+static const System::Int8 D2D1_VERTEX_OPTIONS_USE_DEPTH_BUFFER = System::Int8(0x2);
+static const System::Int8 D2D1_VERTEX_OPTIONS_ASSUME_NO_OVERLAP = System::Int8(0x4);
+static const System::Int8 D2D1_VERTEX_USAGE_STATIC = System::Int8(0x0);
+static const System::Int8 D2D1_VERTEX_USAGE_DYNAMIC = System::Int8(0x1);
+static const System::Int8 D2D1_BLEND_OPERATION_ADD = System::Int8(0x1);
+static const System::Int8 D2D1_BLEND_OPERATION_SUBTRACT = System::Int8(0x2);
+static const System::Int8 D2D1_BLEND_OPERATION_REV_SUBTRACT = System::Int8(0x3);
+static const System::Int8 D2D1_BLEND_OPERATION_MIN = System::Int8(0x4);
+static const System::Int8 D2D1_BLEND_OPERATION_MAX = System::Int8(0x5);
+static const System::Int8 D2D1_BLEND_ZERO = System::Int8(0x1);
+static const System::Int8 D2D1_BLEND_ONE = System::Int8(0x2);
+static const System::Int8 D2D1_BLEND_SRC_COLOR = System::Int8(0x3);
+static const System::Int8 D2D1_BLEND_INV_SRC_COLOR = System::Int8(0x4);
+static const System::Int8 D2D1_BLEND_SRC_ALPHA = System::Int8(0x5);
+static const System::Int8 D2D1_BLEND_INV_SRC_ALPHA = System::Int8(0x6);
+static const System::Int8 D2D1_BLEND_DEST_ALPHA = System::Int8(0x7);
+static const System::Int8 D2D1_BLEND_INV_DEST_ALPHA = System::Int8(0x8);
+static const System::Int8 D2D1_BLEND_DEST_COLOR = System::Int8(0x9);
+static const System::Int8 D2D1_BLEND_INV_DEST_COLOR = System::Int8(0xa);
+static const System::Int8 D2D1_BLEND_SRC_ALPHA_SAT = System::Int8(0xb);
+static const System::Int8 D2D1_BLEND_BLEND_FACTOR = System::Int8(0xe);
+static const System::Int8 D2D1_BLEND_INV_BLEND_FACTOR = System::Int8(0xf);
+static const System::Int8 D2D1_CHANNEL_DEPTH_DEFAULT = System::Int8(0x0);
+static const System::Int8 D2D1_CHANNEL_DEPTH_1 = System::Int8(0x1);
+static const System::Int8 D2D1_CHANNEL_DEPTH_4 = System::Int8(0x4);
+static const System::Int8 D2D1_FILTER_MIN_MAG_MIP_POINT = System::Int8(0x0);
+static const System::Int8 D2D1_FILTER_MIN_MAG_POINT_MIP_LINEAR = System::Int8(0x1);
+static const System::Int8 D2D1_FILTER_MIN_POINT_MAG_LINEAR_MIP_POINT = System::Int8(0x4);
+static const System::Int8 D2D1_FILTER_MIN_POINT_MAG_MIP_LINEAR = System::Int8(0x5);
+static const System::Int8 D2D1_FILTER_MIN_LINEAR_MAG_MIP_POINT = System::Int8(0x10);
+static const System::Int8 D2D1_FILTER_MIN_LINEAR_MAG_POINT_MIP_LINEAR = System::Int8(0x11);
+static const System::Int8 D2D1_FILTER_MIN_MAG_LINEAR_MIP_POINT = System::Int8(0x14);
+static const System::Int8 D2D1_FILTER_MIN_MAG_MIP_LINEAR = System::Int8(0x15);
+static const System::Int8 D2D1_FILTER_ANISOTROPIC = System::Int8(0x55);
+static const System::Int8 D2D1_FEATURE_DOUBLES = System::Int8(0x0);
+static const System::Int8 D2D1_FEATURE_D3D10_X_HARDWARE_OPTIONS = System::Int8(0x1);
+static const System::Int8 D2D1_PROPERTY_TYPE_UNKNOWN = System::Int8(0x0);
+static const System::Int8 D2D1_PROPERTY_TYPE_STRING = System::Int8(0x1);
+static const System::Int8 D2D1_PROPERTY_TYPE_BOOL = System::Int8(0x2);
+static const System::Int8 D2D1_PROPERTY_TYPE_UINT32 = System::Int8(0x3);
+static const System::Int8 D2D1_PROPERTY_TYPE_INT32 = System::Int8(0x4);
+static const System::Int8 D2D1_PROPERTY_TYPE_FLOAT = System::Int8(0x5);
+static const System::Int8 D2D1_PROPERTY_TYPE_VECTOR2 = System::Int8(0x6);
+static const System::Int8 D2D1_PROPERTY_TYPE_VECTOR3 = System::Int8(0x7);
+static const System::Int8 D2D1_PROPERTY_TYPE_VECTOR4 = System::Int8(0x8);
+static const System::Int8 D2D1_PROPERTY_TYPE_BLOB = System::Int8(0x9);
+static const System::Int8 D2D1_PROPERTY_TYPE_IUNKNOWN = System::Int8(0xa);
+static const System::Int8 D2D1_PROPERTY_TYPE_ENUM = System::Int8(0xb);
+static const System::Int8 D2D1_PROPERTY_TYPE_ARRAY = System::Int8(0xc);
+static const System::Int8 D2D1_PROPERTY_TYPE_CLSID = System::Int8(0xd);
+static const System::Int8 D2D1_PROPERTY_TYPE_MATRIX_3X2 = System::Int8(0xe);
+static const System::Int8 D2D1_PROPERTY_TYPE_MATRIX_4X3 = System::Int8(0xf);
+static const System::Int8 D2D1_PROPERTY_TYPE_MATRIX_4X4 = System::Int8(0x10);
+static const System::Int8 D2D1_PROPERTY_TYPE_MATRIX_5X4 = System::Int8(0x11);
+static const System::Int8 D2D1_PROPERTY_TYPE_COLOR_CONTEXT = System::Int8(0x12);
+static const unsigned D2D1_PROPERTY_CLSID = unsigned(0x80000000);
+static const unsigned D2D1_PROPERTY_DISPLAYNAME = unsigned(0x80000001);
+static const unsigned D2D1_PROPERTY_AUTHOR = unsigned(0x80000002);
+static const unsigned D2D1_PROPERTY_CATEGORY = unsigned(0x80000003);
+static const unsigned D2D1_PROPERTY_DESCRIPTION = unsigned(0x80000004);
+static const unsigned D2D1_PROPERTY_INPUTS = unsigned(0x80000005);
+static const unsigned D2D1_PROPERTY_CACHED = unsigned(0x80000006);
+static const unsigned D2D1_PROPERTY_PRECISION = unsigned(0x80000007);
+static const unsigned D2D1_PROPERTY_MIN_INPUTS = unsigned(0x80000008);
+static const unsigned D2D1_PROPERTY_MAX_INPUTS = unsigned(0x80000009);
+static const unsigned D2D1_SUBPROPERTY_DISPLAYNAME = unsigned(0x80000000);
+static const unsigned D2D1_SUBPROPERTY_ISREADONLY = unsigned(0x80000001);
+static const unsigned D2D1_SUBPROPERTY_MIN = unsigned(0x80000002);
+static const unsigned D2D1_SUBPROPERTY_MAX = unsigned(0x80000003);
+static const unsigned D2D1_SUBPROPERTY_DEFAULT = unsigned(0x80000004);
+static const unsigned D2D1_SUBPROPERTY_FIELDS = unsigned(0x80000005);
+static const unsigned D2D1_SUBPROPERTY_INDEX = unsigned(0x80000006);
+static const System::Int8 D2D1_BITMAP_OPTIONS_NONE = System::Int8(0x0);
+static const System::Int8 D2D1_BITMAP_OPTIONS_TARGET = System::Int8(0x1);
+static const System::Int8 D2D1_BITMAP_OPTIONS_CANNOT_DRAW = System::Int8(0x2);
+static const System::Int8 D2D1_BITMAP_OPTIONS_CPU_READ = System::Int8(0x4);
+static const System::Int8 D2D1_BITMAP_OPTIONS_GDI_COMPATIBLE = System::Int8(0x8);
+static const System::Int8 D2D1_COMPOSITE_MODE_SOURCE_OVER = System::Int8(0x0);
+static const System::Int8 D2D1_COMPOSITE_MODE_DESTINATION_OVER = System::Int8(0x1);
+static const System::Int8 D2D1_COMPOSITE_MODE_SOURCE_IN = System::Int8(0x2);
+static const System::Int8 D2D1_COMPOSITE_MODE_DESTINATION_IN = System::Int8(0x3);
+static const System::Int8 D2D1_COMPOSITE_MODE_SOURCE_OUT = System::Int8(0x4);
+static const System::Int8 D2D1_COMPOSITE_MODE_DESTINATION_OUT = System::Int8(0x5);
+static const System::Int8 D2D1_COMPOSITE_MODE_SOURCE_ATOP = System::Int8(0x6);
+static const System::Int8 D2D1_COMPOSITE_MODE_DESTINATION_ATOP = System::Int8(0x7);
+static const System::Int8 D2D1_COMPOSITE_MODE_XOR = System::Int8(0x8);
+static const System::Int8 D2D1_COMPOSITE_MODE_PLUS = System::Int8(0x9);
+static const System::Int8 D2D1_COMPOSITE_MODE_SOURCE_COPY = System::Int8(0xa);
+static const System::Int8 D2D1_COMPOSITE_MODE_BOUNDED_SOURCE_COPY = System::Int8(0xb);
+static const System::Int8 D2D1_COMPOSITE_MODE_MASK_INVERT = System::Int8(0xc);
+static const System::Int8 D2D1_BUFFER_PRECISION_UNKNOWN = System::Int8(0x0);
+static const System::Int8 D2D1_BUFFER_PRECISION_8BPC_UNORM = System::Int8(0x1);
+static const System::Int8 D2D1_BUFFER_PRECISION_8BPC_UNORM_SRGB = System::Int8(0x2);
+static const System::Int8 D2D1_BUFFER_PRECISION_16BPC_UNORM = System::Int8(0x3);
+static const System::Int8 D2D1_BUFFER_PRECISION_16BPC_FLOAT = System::Int8(0x4);
+static const System::Int8 D2D1_BUFFER_PRECISION_32BPC_FLOAT = System::Int8(0x5);
+static const System::Int8 D2D1_MAP_OPTIONS_NONE = System::Int8(0x0);
+static const System::Int8 D2D1_MAP_OPTIONS_READ = System::Int8(0x1);
+static const System::Int8 D2D1_MAP_OPTIONS_WRITE = System::Int8(0x2);
+static const System::Int8 D2D1_MAP_OPTIONS_DISCARD = System::Int8(0x4);
+static const System::Int8 D2D1_INTERPOLATION_MODE_NEAREST_NEIGHBOR = System::Int8(0x0);
+static const System::Int8 D2D1_INTERPOLATION_MODE_LINEAR = System::Int8(0x1);
+static const System::Int8 D2D1_INTERPOLATION_MODE_CUBIC = System::Int8(0x2);
+static const System::Int8 D2D1_INTERPOLATION_MODE_MULTI_SAMPLE_LINEAR = System::Int8(0x3);
+static const System::Int8 D2D1_INTERPOLATION_MODE_ANISOTROPIC = System::Int8(0x4);
+static const System::Int8 D2D1_INTERPOLATION_MODE_HIGH_QUALITY_CUBIC = System::Int8(0x5);
+static const System::Int8 D2D1_UNIT_MODE_DIPS = System::Int8(0x0);
+static const System::Int8 D2D1_UNIT_MODE_PIXELS = System::Int8(0x1);
+static const System::Int8 D2D1_COLOR_SPACE_CUSTOM = System::Int8(0x0);
+static const System::Int8 D2D1_COLOR_SPACE_SRGB = System::Int8(0x1);
+static const System::Int8 D2D1_COLOR_SPACE_SCRGB = System::Int8(0x2);
+static const System::Int8 D2D1_DEVICE_CONTEXT_OPTIONS_NONE = System::Int8(0x0);
+static const System::Int8 D2D1_DEVICE_CONTEXT_OPTIONS_ENABLE_MULTITHREADED_OPTIMIZATIONS = System::Int8(0x1);
+static const System::Int8 D2D1_STROKE_TRANSFORM_TYPE_NORMAL = System::Int8(0x0);
+static const System::Int8 D2D1_STROKE_TRANSFORM_TYPE_FIXED = System::Int8(0x1);
+static const System::Int8 D2D1_STROKE_TRANSFORM_TYPE_HAIRLINE = System::Int8(0x2);
+static const System::Int8 D2D1_PRIMITIVE_BLEND_SOURCE_OVER = System::Int8(0x0);
+static const System::Int8 D2D1_PRIMITIVE_BLEND_COPY = System::Int8(0x1);
+static const System::Int8 D2D1_PRIMITIVE_BLEND_MIN = System::Int8(0x2);
+static const System::Int8 D2D1_PRIMITIVE_BLEND_ADD = System::Int8(0x3);
+static const System::Int8 D2D1_PRIMITIVE_BLEND_MAX = System::Int8(0x4);
+static const System::Int8 D2D1_THREADING_MODE_SINGLE_THREADED = System::Int8(0);
+static const System::Int8 D2D1_THREADING_MODE_MULTI_THREADED = System::Int8(1);
+static const System::Int8 D2D1_COLOR_INTERPOLATION_MODE_STRAIGHT = System::Int8(0x0);
+static const System::Int8 D2D1_COLOR_INTERPOLATION_MODE_PREMULTIPLIED = System::Int8(0x1);
+static const System::Int8 D2D1_LAYER_OPTIONS1_NONE = System::Int8(0x0);
+static const System::Int8 D2D1_LAYER_OPTIONS1_INITIALIZE_FROM_BACKGROUND = System::Int8(0x1);
+static const System::Int8 D2D1_LAYER_OPTIONS1_IGNORE_ALPHA = System::Int8(0x2);
+static const System::Int8 D2D1_PRINT_FONT_SUBSET_MODE_DEFAULT = System::Int8(0x0);
+static const System::Int8 D2D1_PRINT_FONT_SUBSET_MODE_EACHPAGE = System::Int8(0x1);
+static const System::Int8 D2D1_PRINT_FONT_SUBSET_MODE_NONE = System::Int8(0x2);
+static const System::Int8 D2D1_RENDERING_PRIORITY_NORMAL = System::Int8(0x0);
+static const System::Int8 D2D1_RENDERING_PRIORITY_LOW = System::Int8(0x1);
+static const System::Int8 D2D1_WINDOW_STATE_NONE = System::Int8(0x0);
+static const System::Int8 D2D1_WINDOW_STATE_OCCLUDED = System::Int8(0x1);
+static const System::Int8 D2D1_RENDER_TARGET_TYPE_DEFAULT = System::Int8(0x0);
+static const System::Int8 D2D1_RENDER_TARGET_TYPE_SOFTWARE = System::Int8(0x1);
+static const System::Int8 D2D1_RENDER_TARGET_TYPE_HARDWARE = System::Int8(0x2);
+static const System::Word D3D_FEATURE_LEVEL_9_1 = System::Word(0x9100);
+static const System::Word D3D_FEATURE_LEVEL_9_2 = System::Word(0x9200);
+static const System::Word D3D_FEATURE_LEVEL_9_3 = System::Word(0x9300);
+static const System::Word D3D_FEATURE_LEVEL_10_0 = System::Word(0xa000);
+static const System::Word D3D_FEATURE_LEVEL_10_1 = System::Word(0xa100);
+static const System::Word D3D_FEATURE_LEVEL_11_0 = System::Word(0xb000);
+static const System::Word D3D_FEATURE_LEVEL_11_1 = System::Word(0xb100);
+static const System::Word D3D_FEATURE_LEVEL_12_0 = System::Word(0xc000);
+static const System::Word D3D_FEATURE_LEVEL_12_1 = System::Word(0xc100);
+static const System::Int8 D2D1_FEATURE_LEVEL_DEFAULT = System::Int8(0x0);
+static const System::Word D2D1_FEATURE_LEVEL_9 = System::Word(0x9100);
+static const System::Word D2D1_FEATURE_LEVEL_10 = System::Word(0xa000);
+static const System::Int8 D2D1_RENDER_TARGET_USAGE_NONE = System::Int8(0x0);
+static const System::Int8 D2D1_RENDER_TARGET_USAGE_FORCE_BITMAP_REMOTING = System::Int8(0x1);
+static const System::Int8 D2D1_RENDER_TARGET_USAGE_GDI_COMPATIBLE = System::Int8(0x2);
+static const System::Int8 D2D1_PRESENT_OPTIONS_NONE = System::Int8(0x0);
+static const System::Int8 D2D1_PRESENT_OPTIONS_RETAIN_CONTENTS = System::Int8(0x1);
+static const System::Int8 D2D1_PRESENT_OPTIONS_IMMEDIATELY = System::Int8(0x2);
+static const System::Int8 D2D1_COMPATIBLE_RENDER_TARGET_OPTIONS_NONE = System::Int8(0x0);
+static const System::Int8 D2D1_COMPATIBLE_RENDER_TARGET_OPTIONS_GDI_COMPATIBLE = System::Int8(0x1);
+static const System::Word WINCODEC_SDK_VERSION1 = System::Word(0x236);
+static const System::Word WINCODEC_SDK_VERSION2 = System::Word(0x237);
+static const System::Word WINCODEC_SDK_VERSION = System::Word(0x237);
+#define WINCODEC_DLL L"Windowscodecs.dll"
+static const System::Word FACILITY_WINCODEC_ERR = System::Word(0x898);
+static const System::Word WINCODEC_ERR_BASE = System::Word(0x2000);
+static const int WINCODEC_ERR_GENERIC_ERROR = int(-2147467259);
+static const int WINCODEC_ERR_INVALIDPARAMETER = int(-2147024809);
+static const int WINCODEC_ERR_OUTOFMEMORY = int(-2147024882);
+static const int WINCODEC_ERR_NOTIMPLEMENTED = int(-2147467263);
+static const int WINCODEC_ERR_ABORTED = int(-2147467260);
+static const int WINCODEC_ERR_ACCESSDENIED = int(-2147024891);
+static const System::Int8 WICRawChangeNotification_ExposureCompensation = System::Int8(0x1);
+static const System::Int8 WICRawChangeNotification_NamedWhitePoint = System::Int8(0x2);
+static const System::Int8 WICRawChangeNotification_KelvinWhitePoint = System::Int8(0x4);
+static const System::Int8 WICRawChangeNotification_RGBWhitePoint = System::Int8(0x8);
+static const System::Int8 WICRawChangeNotification_Contrast = System::Int8(0x10);
+static const System::Int8 WICRawChangeNotification_Gamma = System::Int8(0x20);
+static const System::Int8 WICRawChangeNotification_Sharpness = System::Int8(0x40);
+static const System::Byte WICRawChangeNotification_Saturation = System::Byte(0x80);
+static const System::Word WICRawChangeNotification_Tint = System::Word(0x100);
+static const System::Word WICRawChangeNotification_NoiseReduction = System::Word(0x200);
+static const System::Word WICRawChangeNotification_DestinationColorContext = System::Word(0x400);
+static const System::Word WICRawChangeNotification_ToneCurve = System::Word(0x800);
+static const System::Word WICRawChangeNotification_Rotation = System::Word(0x1000);
+static const System::Word WICRawChangeNotification_RenderMode = System::Word(0x2000);
+extern DELPHI_PACKAGE GUID CLSID_WICImagingFactory;
+extern DELPHI_PACKAGE GUID CLSID_WICImagingFactory1;
+extern DELPHI_PACKAGE GUID CLSID_WICImagingFactory2;
+extern DELPHI_PACKAGE GUID GUID_VendorMicrosoft;
+extern DELPHI_PACKAGE GUID GUID_VendorMicrosoftBuiltIn;
+extern DELPHI_PACKAGE GUID CLSID_WICPngDecoder;
+extern DELPHI_PACKAGE GUID CLSID_WICPngDecoder1;
+extern DELPHI_PACKAGE GUID CLSID_WICPngDecoder2;
+extern DELPHI_PACKAGE GUID CLSID_WICBmpDecoder;
+extern DELPHI_PACKAGE GUID CLSID_WICIcoDecoder;
+extern DELPHI_PACKAGE GUID CLSID_WICJpegDecoder;
+extern DELPHI_PACKAGE GUID CLSID_WICGifDecoder;
+extern DELPHI_PACKAGE GUID CLSID_WICTiffDecoder;
+extern DELPHI_PACKAGE GUID CLSID_WICWmpDecoder;
+extern DELPHI_PACKAGE GUID CLSID_WICDdsDecoder;
+extern DELPHI_PACKAGE GUID CLSID_WICBmpEncoder;
+extern DELPHI_PACKAGE GUID CLSID_WICPngEncoder;
+extern DELPHI_PACKAGE GUID CLSID_WICJpegEncoder;
+extern DELPHI_PACKAGE GUID CLSID_WICGifEncoder;
+extern DELPHI_PACKAGE GUID CLSID_WICTiffEncoder;
+extern DELPHI_PACKAGE GUID CLSID_WICWmpEncoder;
+extern DELPHI_PACKAGE GUID CLSID_WICDdsEncoder;
+extern DELPHI_PACKAGE GUID GUID_ContainerFormatBmp;
+extern DELPHI_PACKAGE GUID GUID_ContainerFormatPng;
+extern DELPHI_PACKAGE GUID GUID_ContainerFormatIco;
+extern DELPHI_PACKAGE GUID GUID_ContainerFormatJpeg;
+extern DELPHI_PACKAGE GUID GUID_ContainerFormatTiff;
+extern DELPHI_PACKAGE GUID GUID_ContainerFormatGif;
+extern DELPHI_PACKAGE GUID GUID_ContainerFormatWmp;
+extern DELPHI_PACKAGE GUID GUID_ContainerFormatDds;
+extern DELPHI_PACKAGE GUID CLSID_WICImagingCategories;
+extern DELPHI_PACKAGE GUID CATID_WICBitmapDecoders;
+extern DELPHI_PACKAGE GUID CATID_WICBitmapEncoders;
+extern DELPHI_PACKAGE GUID CATID_WICPixelFormats;
+extern DELPHI_PACKAGE GUID CATID_WICFormatConverters;
+extern DELPHI_PACKAGE GUID CATID_WICMetadataReader;
+extern DELPHI_PACKAGE GUID CATID_WICMetadataWriter;
+extern DELPHI_PACKAGE GUID CLSID_WICDefaultFormatConverter;
+extern DELPHI_PACKAGE GUID CLSID_WICFormatConverterHighColor;
+extern DELPHI_PACKAGE GUID CLSID_WICFormatConverterNChannel;
+extern DELPHI_PACKAGE GUID CLSID_WICFormatConverterWMPhoto;
+extern DELPHI_PACKAGE GUID CLSID_WICPlanarFormatConverter;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormatDontCare;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat1bppIndexed;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat2bppIndexed;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat4bppIndexed;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat8bppIndexed;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormatBlackWhite;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat2bppGray;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat4bppGray;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat8bppGray;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat8bppAlpha;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat16bppBGR555;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat16bppBGR565;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat16bppBGRA5551;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat16bppGray;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat24bppBGR;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat24bppRGB;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat32bppBGR;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat32bppBGRA;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat32bppPBGRA;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat32bppGrayFloat;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat32bppRGB;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat32bppRGBA;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat32bppPRGBA;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat48bppRGB;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat48bppBGR;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat64bppRGB;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat64bppRGBA;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat64bppBGRA;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat64bppPRGBA;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat64bppPBGRA;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat16bppGrayFixedPoint;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat32bppBGR101010;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat48bppRGBFixedPoint;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat48bppBGRFixedPoint;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat96bppRGBFixedPoint;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat96bppRGBFloat;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat128bppRGBAFloat;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat128bppPRGBAFloat;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat128bppRGBFloat;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat32bppCMYK;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat64bppRGBAFixedPoint;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat64bppBGRAFixedPoint;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat64bppRGBFixedPoint;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat128bppRGBAFixedPoint;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat128bppRGBFixedPoint;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat64bppRGBAHalf;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat64bppPRGBAHalf;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat64bppRGBHalf;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat48bppRGBHalf;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat32bppRGBE;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat16bppGrayHalf;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat32bppGrayFixedPoint;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat32bppRGBA1010102;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat32bppRGBA1010102XR;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat64bppCMYK;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat24bpp3Channels;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat32bpp4Channels;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat40bpp5Channels;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat48bpp6Channels;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat56bpp7Channels;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat64bpp8Channels;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat48bpp3Channels;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat64bpp4Channels;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat80bpp5Channels;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat96bpp6Channels;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat112bpp7Channels;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat128bpp8Channels;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat40bppCMYKAlpha;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat80bppCMYKAlpha;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat32bpp3ChannelsAlpha;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat40bpp4ChannelsAlpha;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat48bpp5ChannelsAlpha;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat56bpp6ChannelsAlpha;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat64bpp7ChannelsAlpha;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat72bpp8ChannelsAlpha;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat64bpp3ChannelsAlpha;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat80bpp4ChannelsAlpha;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat96bpp5ChannelsAlpha;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat112bpp6ChannelsAlpha;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat128bpp7ChannelsAlpha;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat144bpp8ChannelsAlpha;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat8bppY;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat8bppCb;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat8bppCr;
+extern DELPHI_PACKAGE GUID GUID_WICPixelFormat16bppCbCr;
+extern DELPHI_PACKAGE GUID IID_IWICPalette;
+extern DELPHI_PACKAGE GUID IID_IWICBitmapSource;
+extern DELPHI_PACKAGE GUID IID_IWICFormatConverter;
+extern DELPHI_PACKAGE GUID IID_IWICPlanarFormatConverter;
+extern DELPHI_PACKAGE GUID IID_IWICBitmapScaler;
+extern DELPHI_PACKAGE GUID IID_IWICBitmapClipper;
+extern DELPHI_PACKAGE GUID IID_IWICBitmapFlipRotator;
+extern DELPHI_PACKAGE GUID IID_IWICBitmapLock;
+extern DELPHI_PACKAGE GUID IID_IWICBitmap;
+extern DELPHI_PACKAGE GUID IID_IWICColorContext;
+extern DELPHI_PACKAGE GUID IID_IWICColorTransform;
+extern DELPHI_PACKAGE GUID IID_IWICFastMetadataEncoder;
+extern DELPHI_PACKAGE GUID IID_IWICStream;
+extern DELPHI_PACKAGE GUID IID_IWICEnumMetadataItem;
+extern DELPHI_PACKAGE GUID IID_IWICMetadataQueryReader;
+extern DELPHI_PACKAGE GUID IID_IWICMetadataQueryWriter;
+extern DELPHI_PACKAGE GUID IID_IWICBitmapEncoder;
+extern DELPHI_PACKAGE GUID IID_IWICBitmapFrameEncode;
+extern DELPHI_PACKAGE GUID IID_IWICPlanarBitmapFrameEncode;
+extern DELPHI_PACKAGE GUID IID_IWICImageEncoder;
+extern DELPHI_PACKAGE GUID IID_IWICBitmapDecoder;
+extern DELPHI_PACKAGE GUID IID_IWICBitmapSourceTransform;
+extern DELPHI_PACKAGE GUID IID_IWICPlanarBitmapSourceTransform;
+extern DELPHI_PACKAGE GUID IID_IWICBitmapFrameDecode;
+extern DELPHI_PACKAGE GUID IID_IWICProgressiveLevelControl;
+extern DELPHI_PACKAGE GUID IID_IWICProgressCallback;
+extern DELPHI_PACKAGE GUID IID_IWICBitmapCodecProgressNotification;
+extern DELPHI_PACKAGE GUID IID_IWICComponentInfo;
+extern DELPHI_PACKAGE GUID IID_IWICBitmapCodecInfo;
+extern DELPHI_PACKAGE GUID IID_IWICFormatConverterInfo;
+extern DELPHI_PACKAGE GUID IID_IWICBitmapEncoderInfo;
+extern DELPHI_PACKAGE GUID IID_IWICBitmapDecoderInfo;
+extern DELPHI_PACKAGE GUID IID_IWICPixelFormatInfo;
+extern DELPHI_PACKAGE GUID IID_IWICPixelFormatInfo2;
+extern DELPHI_PACKAGE GUID IID_IWICImagingFactory;
+extern DELPHI_PACKAGE GUID IID_IWICImagingFactory2;
+extern DELPHI_PACKAGE GUID IID_IWICDevelopRawNotificationCallback;
+extern DELPHI_PACKAGE GUID IID_IWICDevelopRaw;
+extern DELPHI_PACKAGE GUID IID_IWICDdsDecoder;
+extern DELPHI_PACKAGE GUID IID_IWICDdsEncoder;
+extern DELPHI_PACKAGE GUID IID_IWICDdsFrameDecode;
+extern DELPHI_PACKAGE GUID IID_IPrintDocumentPackageTarget;
+extern DELPHI_PACKAGE GUID IID_IPrintDocumentPackageStatusEvent;
+extern DELPHI_PACKAGE GUID IID_IPrintDocumentPackageTargetFactory;
+extern DELPHI_PACKAGE GUID ID_DOCUMENTPACKAGETARGET_MSXPS;
+extern DELPHI_PACKAGE GUID ID_DOCUMENTPACKAGETARGET_OPENXPS;
+extern DELPHI_PACKAGE GUID ID_DOCUMENTPACKAGETARGET_OPENXPS_WITH_3D;
+static const System::Int8 WICComponentEnumerateDefault = System::Int8(0x0);
+static const System::Int8 WICComponentEnumerateRefresh = System::Int8(0x1);
+static const unsigned WICComponentEnumerateDisabled = unsigned(0x80000000);
+static const int WICComponentEnumerateUnsigned = int(0x40000000);
+static const int WICComponentEnumerateBuiltInOnly = int(0x20000000);
+static const int WICProgressNotificationBegin = int(0x10000);
+static const int WICProgressNotificationEnd = int(0x20000);
+static const int WICProgressNotificationFrequent = int(0x40000);
+static const unsigned WICProgressNotificationAll = unsigned(0xffff0000);
+static const System::Int8 WICComponentSigned = System::Int8(0x1);
+static const System::Int8 WICComponentUnsigned = System::Int8(0x2);
+static const System::Int8 WICComponentSafe = System::Int8(0x4);
+static const unsigned WICComponentDisabled = unsigned(0x80000000);
+#define DLL_D3D11 L"d3d11.dll"
+#define D3DCompiler_DLL L"D3dcompiler_44.dll"
+extern DELPHI_PACKAGE GUID IID_ID3D11DeviceChild;
+extern DELPHI_PACKAGE GUID IID_ID3D11DepthStencilState;
+extern DELPHI_PACKAGE GUID IID_ID3D11BlendState;
+extern DELPHI_PACKAGE GUID IID_ID3D11RasterizerState;
+extern DELPHI_PACKAGE GUID IID_ID3D11Resource;
+extern DELPHI_PACKAGE GUID IID_ID3D11Buffer;
+extern DELPHI_PACKAGE GUID IID_ID3D11Texture1D;
+extern DELPHI_PACKAGE GUID IID_ID3D11Texture2D;
+extern DELPHI_PACKAGE GUID IID_ID3D11Texture3D;
+extern DELPHI_PACKAGE GUID IID_ID3D11View;
+extern DELPHI_PACKAGE GUID IID_ID3D11ShaderResourceView;
+extern DELPHI_PACKAGE GUID IID_ID3D11RenderTargetView;
+extern DELPHI_PACKAGE GUID IID_ID3D11DepthStencilView;
+extern DELPHI_PACKAGE GUID IID_ID3D11UnorderedAccessView;
+extern DELPHI_PACKAGE GUID IID_ID3D11VertexShader;
+extern DELPHI_PACKAGE GUID IID_ID3D11HullShader;
+extern DELPHI_PACKAGE GUID IID_ID3D11DomainShader;
+extern DELPHI_PACKAGE GUID IID_ID3D11GeometryShader;
+extern DELPHI_PACKAGE GUID IID_ID3D11PixelShader;
+extern DELPHI_PACKAGE GUID IID_ID3D11ComputeShader;
+extern DELPHI_PACKAGE GUID IID_ID3D11InputLayout;
+extern DELPHI_PACKAGE GUID IID_ID3D11SamplerState;
+extern DELPHI_PACKAGE GUID IID_ID3D11Asynchronous;
+extern DELPHI_PACKAGE GUID IID_ID3D11Query;
+extern DELPHI_PACKAGE GUID IID_ID3D11Predicate;
+extern DELPHI_PACKAGE GUID IID_ID3D11Counter;
+extern DELPHI_PACKAGE GUID IID_ID3D11ClassInstance;
+extern DELPHI_PACKAGE GUID IID_ID3D11ClassLinkage;
+extern DELPHI_PACKAGE GUID IID_ID3D11CommandList;
+extern DELPHI_PACKAGE GUID IID_ID3D11DeviceContext;
+extern DELPHI_PACKAGE GUID IID_ID3D11VideoDecoder;
+extern DELPHI_PACKAGE GUID IID_ID3D11VideoProcessorEnumerator;
+extern DELPHI_PACKAGE GUID IID_ID3D11VideoProcessor;
+extern DELPHI_PACKAGE GUID IID_ID3D11AuthenticatedChannel;
+extern DELPHI_PACKAGE GUID IID_ID3D11CryptoSession;
+extern DELPHI_PACKAGE GUID IID_ID3D11VideoDecoderOutputView;
+extern DELPHI_PACKAGE GUID IID_ID3D11VideoProcessorInputView;
+extern DELPHI_PACKAGE GUID IID_ID3D11VideoProcessorOutputView;
+extern DELPHI_PACKAGE GUID IID_ID3D11VideoContext;
+extern DELPHI_PACKAGE GUID IID_ID3D11VideoDevice;
+extern DELPHI_PACKAGE GUID IID_ID3D11Device;
+extern DELPHI_PACKAGE GUID D3D11_DECODER_PROFILE_MPEG2_MOCOMP;
+extern DELPHI_PACKAGE GUID D3D11_DECODER_PROFILE_MPEG2_IDCT;
+extern DELPHI_PACKAGE GUID D3D11_DECODER_PROFILE_MPEG2_VLD;
+extern DELPHI_PACKAGE GUID D3D11_DECODER_PROFILE_MPEG1_VLD;
+extern DELPHI_PACKAGE GUID D3D11_DECODER_PROFILE_MPEG2and1_VLD;
+extern DELPHI_PACKAGE GUID D3D11_DECODER_PROFILE_H264_MOCOMP_NOFGT;
+extern DELPHI_PACKAGE GUID D3D11_DECODER_PROFILE_H264_MOCOMP_FGT;
+extern DELPHI_PACKAGE GUID D3D11_DECODER_PROFILE_H264_IDCT_NOFGT;
+extern DELPHI_PACKAGE GUID D3D11_DECODER_PROFILE_H264_IDCT_FGT;
+extern DELPHI_PACKAGE GUID D3D11_DECODER_PROFILE_H264_VLD_NOFGT;
+extern DELPHI_PACKAGE GUID D3D11_DECODER_PROFILE_H264_VLD_FGT;
+extern DELPHI_PACKAGE GUID D3D11_DECODER_PROFILE_H264_VLD_WITHFMOASO_NOFGT;
+extern DELPHI_PACKAGE GUID D3D11_DECODER_PROFILE_H264_VLD_STEREO_PROGRESSIVE_NOFGT;
+extern DELPHI_PACKAGE GUID D3D11_DECODER_PROFILE_H264_VLD_STEREO_NOFGT;
+extern DELPHI_PACKAGE GUID D3D11_DECODER_PROFILE_H264_VLD_MULTIVIEW_NOFGT;
+extern DELPHI_PACKAGE GUID D3D11_DECODER_PROFILE_WMV8_POSTPROC;
+extern DELPHI_PACKAGE GUID D3D11_DECODER_PROFILE_WMV8_MOCOMP;
+extern DELPHI_PACKAGE GUID D3D11_DECODER_PROFILE_WMV9_POSTPROC;
+extern DELPHI_PACKAGE GUID D3D11_DECODER_PROFILE_WMV9_MOCOMP;
+extern DELPHI_PACKAGE GUID D3D11_DECODER_PROFILE_WMV9_IDCT;
+extern DELPHI_PACKAGE GUID D3D11_DECODER_PROFILE_VC1_POSTPROC;
+extern DELPHI_PACKAGE GUID D3D11_DECODER_PROFILE_VC1_MOCOMP;
+extern DELPHI_PACKAGE GUID D3D11_DECODER_PROFILE_VC1_IDCT;
+extern DELPHI_PACKAGE GUID D3D11_DECODER_PROFILE_VC1_VLD;
+extern DELPHI_PACKAGE GUID D3D11_DECODER_PROFILE_VC1_D2010;
+extern DELPHI_PACKAGE GUID D3D11_DECODER_PROFILE_MPEG4PT2_VLD_SIMPLE;
+extern DELPHI_PACKAGE GUID D3D11_DECODER_PROFILE_MPEG4PT2_VLD_ADVSIMPLE_NOGMC;
+extern DELPHI_PACKAGE GUID D3D11_DECODER_PROFILE_MPEG4PT2_VLD_ADVSIMPLE_GMC;
+extern DELPHI_PACKAGE GUID D3D11_DECODER_PROFILE_HEVC_VLD_MAIN;
+extern DELPHI_PACKAGE GUID D3D11_DECODER_PROFILE_HEVC_VLD_MAIN10;
+extern DELPHI_PACKAGE GUID D3D11_DECODER_PROFILE_VP9_VLD_PROFILE0;
+extern DELPHI_PACKAGE GUID D3D11_DECODER_PROFILE_VP9_VLD_10BIT_PROFILE2;
+extern DELPHI_PACKAGE GUID D3D11_DECODER_PROFILE_VP8_VLD;
+extern DELPHI_PACKAGE GUID D3D11_CRYPTO_TYPE_AES128_CTR;
+extern DELPHI_PACKAGE GUID D3D11_AUTHENTICATED_QUERY_PROTECTION;
+extern DELPHI_PACKAGE GUID D3D11_AUTHENTICATED_QUERY_CHANNEL_TYPE;
+extern DELPHI_PACKAGE GUID D3D11_AUTHENTICATED_QUERY_DEVICE_HANDLE;
+extern DELPHI_PACKAGE GUID D3D11_AUTHENTICATED_QUERY_CRYPTO_SESSION;
+extern DELPHI_PACKAGE GUID D3D11_AUTHENTICATED_QUERY_UNRESTRICTED_PROTECTED_SHARED_RESOURCE_COUNT;
+extern DELPHI_PACKAGE GUID D3D11_AUTHENTICATED_QUERY_OUTPUT_ID_COUNT;
+extern DELPHI_PACKAGE GUID D3D11_AUTHENTICATED_QUERY_OUTPUT_ID;
+extern DELPHI_PACKAGE GUID D3D11_AUTHENTICATED_QUERY_ACCESSIBILITY_ATTRIBUTES;
+extern DELPHI_PACKAGE GUID D3D11_AUTHENTICATED_QUERY_ENCRYPTION_WHEN_ACCESSIBLE_GUID_COUNT;
+extern DELPHI_PACKAGE GUID D3D11_AUTHENTICATED_QUERY_ENCRYPTION_WHEN_ACCESSIBLE_GUID;
+extern DELPHI_PACKAGE GUID D3D11_AUTHENTICATED_QUERY_CURRENT_ENCRYPTION_WHEN_ACCESSIBLE;
+extern DELPHI_PACKAGE GUID D3D11_AUTHENTICATED_CONFIGURE_INITIALIZE;
+extern DELPHI_PACKAGE GUID D3D11_AUTHENTICATED_CONFIGURE_PROTECTION;
+extern DELPHI_PACKAGE GUID D3D11_AUTHENTICATED_CONFIGURE_CRYPTO_SESSION;
+extern DELPHI_PACKAGE GUID D3D11_AUTHENTICATED_CONFIGURE_SHARED_RESOURCE;
+extern DELPHI_PACKAGE GUID D3D11_AUTHENTICATED_CONFIGURE_ENCRYPTION_WHEN_ACCESSIBLE;
+extern DELPHI_PACKAGE GUID D3D11_AUTHENTICATED_QUERY_RESTRICTED_SHARED_RESOURCE_PROCESS_COUNT;
+extern DELPHI_PACKAGE GUID D3D11_AUTHENTICATED_QUERY_RESTRICTED_SHARED_RESOURCE_PROCESS;
+extern DELPHI_PACKAGE GUID D3D11_KEY_EXCHANGE_RSAES_OAEP;
+extern DELPHI_PACKAGE GUID IID_ID3D11ShaderReflectionType;
+extern DELPHI_PACKAGE GUID IID_ID3D11ShaderReflectionVariable;
+extern DELPHI_PACKAGE GUID IID_ID3D11ShaderReflectionConstantBuffer;
+extern DELPHI_PACKAGE GUID IID_ID3D11LibraryReflection;
+extern DELPHI_PACKAGE GUID IID_ID3D11FunctionReflection;
+extern DELPHI_PACKAGE GUID IID_ID3D11ShaderReflection;
+extern DELPHI_PACKAGE GUID IID_ID3D11FunctionParameterReflection;
+extern DELPHI_PACKAGE GUID IID_ID3D11Module;
+extern DELPHI_PACKAGE GUID IID_ID3D11ModuleInstance;
+extern DELPHI_PACKAGE GUID IID_ID3D11Linker;
+extern DELPHI_PACKAGE GUID IID_ID3D11LinkingNode;
+extern DELPHI_PACKAGE GUID IID_ID3D11FunctionLinkingGraph;
+extern DELPHI_PACKAGE GUID IID_ID3D11ShaderTrace;
+extern DELPHI_PACKAGE GUID IID_ID3D11ShaderTraceFactory;
+extern DELPHI_PACKAGE GUID IID_ID3D11Debug;
+extern DELPHI_PACKAGE GUID IID_ID3D11SwitchToRef;
+extern DELPHI_PACKAGE GUID IID_ID3D11TracingDevice;
+extern DELPHI_PACKAGE GUID IID_ID3D11RefTrackingOptions;
+extern DELPHI_PACKAGE GUID IID_ID3D11RefDefaultTrackingOptions;
+extern DELPHI_PACKAGE GUID IID_ID3D11InfoQueue;
+extern DELPHI_PACKAGE GUID DXGI_DEBUG_D3D11;
+static const System::Int8 D3D11_SDK_VERSION = System::Int8(0x7);
+static const System::Word D3D11_16BIT_INDEX_STRIP_CUT_VALUE = System::Word(0xffff);
+static const unsigned D3D11_32BIT_INDEX_STRIP_CUT_VALUE = unsigned(0xffffffff);
+static const System::Byte D3D11_8BIT_INDEX_STRIP_CUT_VALUE = System::Byte(0xff);
+static const System::Int8 D3D11_ARRAY_AXIS_ADDRESS_RANGE_BIT_COUNT = System::Int8(0x9);
+static const System::Int8 D3D11_CLIP_OR_CULL_DISTANCE_COUNT = System::Int8(0x8);
+static const System::Int8 D3D11_CLIP_OR_CULL_DISTANCE_ELEMENT_COUNT = System::Int8(0x2);
+static const System::Int8 D3D11_COMMONSHADER_CONSTANT_BUFFER_API_SLOT_COUNT = System::Int8(0xe);
+static const System::Int8 D3D11_COMMONSHADER_CONSTANT_BUFFER_COMPONENTS = System::Int8(0x4);
+static const System::Int8 D3D11_COMMONSHADER_CONSTANT_BUFFER_COMPONENT_BIT_COUNT = System::Int8(0x20);
+static const System::Int8 D3D11_COMMONSHADER_CONSTANT_BUFFER_HW_SLOT_COUNT = System::Int8(0xf);
+static const System::Int8 D3D11_COMMONSHADER_CONSTANT_BUFFER_PARTIAL_UPDATE_EXTENTS_BYTE_ALIGNMENT = System::Int8(0x10);
+static const System::Int8 D3D11_COMMONSHADER_CONSTANT_BUFFER_REGISTER_COMPONENTS = System::Int8(0x4);
+static const System::Int8 D3D11_COMMONSHADER_CONSTANT_BUFFER_REGISTER_COUNT = System::Int8(0xf);
+static const System::Int8 D3D11_COMMONSHADER_CONSTANT_BUFFER_REGISTER_READS_PER_INST = System::Int8(0x1);
+static const System::Int8 D3D11_COMMONSHADER_CONSTANT_BUFFER_REGISTER_READ_PORTS = System::Int8(0x1);
+static const System::Int8 D3D11_COMMONSHADER_FLOWCONTROL_NESTING_LIMIT = System::Int8(0x40);
+static const System::Int8 D3D11_COMMONSHADER_IMMEDIATE_CONSTANT_BUFFER_REGISTER_COMPONENTS = System::Int8(0x4);
+static const System::Int8 D3D11_COMMONSHADER_IMMEDIATE_CONSTANT_BUFFER_REGISTER_COUNT = System::Int8(0x1);
+static const System::Int8 D3D11_COMMONSHADER_IMMEDIATE_CONSTANT_BUFFER_REGISTER_READS_PER_INST = System::Int8(0x1);
+static const System::Int8 D3D11_COMMONSHADER_IMMEDIATE_CONSTANT_BUFFER_REGISTER_READ_PORTS = System::Int8(0x1);
+static const System::Int8 D3D11_COMMONSHADER_IMMEDIATE_VALUE_COMPONENT_BIT_COUNT = System::Int8(0x20);
+static const System::Int8 D3D11_COMMONSHADER_INPUT_RESOURCE_REGISTER_COMPONENTS = System::Int8(0x1);
+static const System::Byte D3D11_COMMONSHADER_INPUT_RESOURCE_REGISTER_COUNT = System::Byte(0x80);
+static const System::Int8 D3D11_COMMONSHADER_INPUT_RESOURCE_REGISTER_READS_PER_INST = System::Int8(0x1);
+static const System::Int8 D3D11_COMMONSHADER_INPUT_RESOURCE_REGISTER_READ_PORTS = System::Int8(0x1);
+static const System::Byte D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT = System::Byte(0x80);
+static const System::Int8 D3D11_COMMONSHADER_SAMPLER_REGISTER_COMPONENTS = System::Int8(0x1);
+static const System::Int8 D3D11_COMMONSHADER_SAMPLER_REGISTER_COUNT = System::Int8(0x10);
+static const System::Int8 D3D11_COMMONSHADER_SAMPLER_REGISTER_READS_PER_INST = System::Int8(0x1);
+static const System::Int8 D3D11_COMMONSHADER_SAMPLER_REGISTER_READ_PORTS = System::Int8(0x1);
+static const System::Int8 D3D11_COMMONSHADER_SAMPLER_SLOT_COUNT = System::Int8(0x10);
+static const System::Int8 D3D11_COMMONSHADER_SUBROUTINE_NESTING_LIMIT = System::Int8(0x20);
+static const System::Int8 D3D11_COMMONSHADER_TEMP_REGISTER_COMPONENTS = System::Int8(0x4);
+static const System::Int8 D3D11_COMMONSHADER_TEMP_REGISTER_COMPONENT_BIT_COUNT = System::Int8(0x20);
+static const System::Word D3D11_COMMONSHADER_TEMP_REGISTER_COUNT = System::Word(0x1000);
+static const System::Int8 D3D11_COMMONSHADER_TEMP_REGISTER_READS_PER_INST = System::Int8(0x3);
+static const System::Int8 D3D11_COMMONSHADER_TEMP_REGISTER_READ_PORTS = System::Int8(0x3);
+static const System::Int8 D3D11_COMMONSHADER_TEXCOORD_RANGE_REDUCTION_MAX = System::Int8(0xa);
+static const System::Int8 D3D11_COMMONSHADER_TEXCOORD_RANGE_REDUCTION_MIN = System::Int8(-10);
+static const System::Int8 D3D11_COMMONSHADER_TEXEL_OFFSET_MAX_NEGATIVE = System::Int8(-8);
+static const System::Int8 D3D11_COMMONSHADER_TEXEL_OFFSET_MAX_POSITIVE = System::Int8(0x7);
+static const System::Word D3D11_CS_4_X_BUCKET00_MAX_BYTES_TGSM_WRITABLE_PER_THREAD = System::Word(0x100);
+static const System::Int8 D3D11_CS_4_X_BUCKET00_MAX_NUM_THREADS_PER_GROUP = System::Int8(0x40);
+static const System::Byte D3D11_CS_4_X_BUCKET01_MAX_BYTES_TGSM_WRITABLE_PER_THREAD = System::Byte(0xf0);
+static const System::Int8 D3D11_CS_4_X_BUCKET01_MAX_NUM_THREADS_PER_GROUP = System::Int8(0x44);
+static const System::Byte D3D11_CS_4_X_BUCKET02_MAX_BYTES_TGSM_WRITABLE_PER_THREAD = System::Byte(0xe0);
+static const System::Int8 D3D11_CS_4_X_BUCKET02_MAX_NUM_THREADS_PER_GROUP = System::Int8(0x48);
+static const System::Byte D3D11_CS_4_X_BUCKET03_MAX_BYTES_TGSM_WRITABLE_PER_THREAD = System::Byte(0xd0);
+static const System::Int8 D3D11_CS_4_X_BUCKET03_MAX_NUM_THREADS_PER_GROUP = System::Int8(0x4c);
+static const System::Byte D3D11_CS_4_X_BUCKET04_MAX_BYTES_TGSM_WRITABLE_PER_THREAD = System::Byte(0xc0);
+static const System::Int8 D3D11_CS_4_X_BUCKET04_MAX_NUM_THREADS_PER_GROUP = System::Int8(0x54);
+static const System::Byte D3D11_CS_4_X_BUCKET05_MAX_BYTES_TGSM_WRITABLE_PER_THREAD = System::Byte(0xb0);
+static const System::Int8 D3D11_CS_4_X_BUCKET05_MAX_NUM_THREADS_PER_GROUP = System::Int8(0x5c);
+static const System::Byte D3D11_CS_4_X_BUCKET06_MAX_BYTES_TGSM_WRITABLE_PER_THREAD = System::Byte(0xa0);
+static const System::Int8 D3D11_CS_4_X_BUCKET06_MAX_NUM_THREADS_PER_GROUP = System::Int8(0x64);
+static const System::Byte D3D11_CS_4_X_BUCKET07_MAX_BYTES_TGSM_WRITABLE_PER_THREAD = System::Byte(0x90);
+static const System::Int8 D3D11_CS_4_X_BUCKET07_MAX_NUM_THREADS_PER_GROUP = System::Int8(0x70);
+static const System::Byte D3D11_CS_4_X_BUCKET08_MAX_BYTES_TGSM_WRITABLE_PER_THREAD = System::Byte(0x80);
+static const System::Byte D3D11_CS_4_X_BUCKET08_MAX_NUM_THREADS_PER_GROUP = System::Byte(0x80);
+static const System::Int8 D3D11_CS_4_X_BUCKET09_MAX_BYTES_TGSM_WRITABLE_PER_THREAD = System::Int8(0x70);
+static const System::Byte D3D11_CS_4_X_BUCKET09_MAX_NUM_THREADS_PER_GROUP = System::Byte(0x90);
+static const System::Int8 D3D11_CS_4_X_BUCKET10_MAX_BYTES_TGSM_WRITABLE_PER_THREAD = System::Int8(0x60);
+static const System::Byte D3D11_CS_4_X_BUCKET10_MAX_NUM_THREADS_PER_GROUP = System::Byte(0xa8);
+static const System::Int8 D3D11_CS_4_X_BUCKET11_MAX_BYTES_TGSM_WRITABLE_PER_THREAD = System::Int8(0x50);
+static const System::Byte D3D11_CS_4_X_BUCKET11_MAX_NUM_THREADS_PER_GROUP = System::Byte(0xcc);
+static const System::Int8 D3D11_CS_4_X_BUCKET12_MAX_BYTES_TGSM_WRITABLE_PER_THREAD = System::Int8(0x40);
+static const System::Word D3D11_CS_4_X_BUCKET12_MAX_NUM_THREADS_PER_GROUP = System::Word(0x100);
+static const System::Int8 D3D11_CS_4_X_BUCKET13_MAX_BYTES_TGSM_WRITABLE_PER_THREAD = System::Int8(0x30);
+static const System::Word D3D11_CS_4_X_BUCKET13_MAX_NUM_THREADS_PER_GROUP = System::Word(0x154);
+static const System::Int8 D3D11_CS_4_X_BUCKET14_MAX_BYTES_TGSM_WRITABLE_PER_THREAD = System::Int8(0x20);
+static const System::Word D3D11_CS_4_X_BUCKET14_MAX_NUM_THREADS_PER_GROUP = System::Word(0x200);
+static const System::Int8 D3D11_CS_4_X_BUCKET15_MAX_BYTES_TGSM_WRITABLE_PER_THREAD = System::Int8(0x10);
+static const System::Word D3D11_CS_4_X_BUCKET15_MAX_NUM_THREADS_PER_GROUP = System::Word(0x300);
+static const System::Int8 D3D11_CS_4_X_DISPATCH_MAX_THREAD_GROUPS_IN_Z_DIMENSION = System::Int8(0x1);
+static const System::Word D3D11_CS_4_X_RAW_UAV_BYTE_ALIGNMENT = System::Word(0x100);
+static const System::Word D3D11_CS_4_X_THREAD_GROUP_MAX_THREADS_PER_GROUP = System::Word(0x300);
+static const System::Word D3D11_CS_4_X_THREAD_GROUP_MAX_X = System::Word(0x300);
+static const System::Word D3D11_CS_4_X_THREAD_GROUP_MAX_Y = System::Word(0x300);
+static const System::Int8 D3D11_CS_4_X_UAV_REGISTER_COUNT = System::Int8(0x1);
+static const System::Word D3D11_CS_DISPATCH_MAX_THREAD_GROUPS_PER_DIMENSION = System::Word(0xffff);
+static const System::Word D3D11_CS_TGSM_REGISTER_COUNT = System::Word(0x2000);
+static const System::Int8 D3D11_CS_TGSM_REGISTER_READS_PER_INST = System::Int8(0x1);
+static const System::Int8 D3D11_CS_TGSM_RESOURCE_REGISTER_COMPONENTS = System::Int8(0x1);
+static const System::Int8 D3D11_CS_TGSM_RESOURCE_REGISTER_READ_PORTS = System::Int8(0x1);
+static const System::Int8 D3D11_CS_THREADGROUPID_REGISTER_COMPONENTS = System::Int8(0x3);
+static const System::Int8 D3D11_CS_THREADGROUPID_REGISTER_COUNT = System::Int8(0x1);
+static const System::Int8 D3D11_CS_THREADIDINGROUPFLATTENED_REGISTER_COMPONENTS = System::Int8(0x1);
+static const System::Int8 D3D11_CS_THREADIDINGROUPFLATTENED_REGISTER_COUNT = System::Int8(0x1);
+static const System::Int8 D3D11_CS_THREADIDINGROUP_REGISTER_COMPONENTS = System::Int8(0x3);
+static const System::Int8 D3D11_CS_THREADIDINGROUP_REGISTER_COUNT = System::Int8(0x1);
+static const System::Int8 D3D11_CS_THREADID_REGISTER_COMPONENTS = System::Int8(0x3);
+static const System::Int8 D3D11_CS_THREADID_REGISTER_COUNT = System::Int8(0x1);
+static const System::Word D3D11_CS_THREAD_GROUP_MAX_THREADS_PER_GROUP = System::Word(0x400);
+static const System::Word D3D11_CS_THREAD_GROUP_MAX_X = System::Word(0x400);
+static const System::Word D3D11_CS_THREAD_GROUP_MAX_Y = System::Word(0x400);
+static const System::Int8 D3D11_CS_THREAD_GROUP_MAX_Z = System::Int8(0x40);
+static const System::Int8 D3D11_CS_THREAD_GROUP_MIN_X = System::Int8(0x1);
+static const System::Int8 D3D11_CS_THREAD_GROUP_MIN_Y = System::Int8(0x1);
+static const System::Int8 D3D11_CS_THREAD_GROUP_MIN_Z = System::Int8(0x1);
+static const System::Word D3D11_CS_THREAD_LOCAL_TEMP_REGISTER_POOL = System::Word(0x4000);
+#define D3D11_DEFAULT_BLEND_FACTOR_ALPHA  (1.000000E+00)
+#define D3D11_DEFAULT_BLEND_FACTOR_BLUE  (1.000000E+00)
+#define D3D11_DEFAULT_BLEND_FACTOR_GREEN  (1.000000E+00)
+#define D3D11_DEFAULT_BLEND_FACTOR_RED  (1.000000E+00)
+#define D3D11_DEFAULT_BORDER_COLOR_COMPONENT  (0.000000E+00)
+static const System::Int8 D3D11_DEFAULT_DEPTH_BIAS = System::Int8(0x0);
+#define D3D11_DEFAULT_DEPTH_BIAS_CLAMP  (0.000000E+00)
+static const System::Int8 D3D11_DEFAULT_MAX_ANISOTROPY = System::Int8(0x10);
+#define D3D11_DEFAULT_MIP_LOD_BIAS  (0.000000E+00)
+static const System::Int8 D3D11_DEFAULT_RENDER_TARGET_ARRAY_INDEX = System::Int8(0x0);
+static const unsigned D3D11_DEFAULT_SAMPLE_MASK = unsigned(0xffffffff);
+static const System::Int8 D3D11_DEFAULT_SCISSOR_ENDX = System::Int8(0x0);
+static const System::Int8 D3D11_DEFAULT_SCISSOR_ENDY = System::Int8(0x0);
+static const System::Int8 D3D11_DEFAULT_SCISSOR_STARTX = System::Int8(0x0);
+static const System::Int8 D3D11_DEFAULT_SCISSOR_STARTY = System::Int8(0x0);
+#define D3D11_DEFAULT_SLOPE_SCALED_DEPTH_BIAS  (0.000000E+00)
+static const System::Byte D3D11_DEFAULT_STENCIL_READ_MASK = System::Byte(0xff);
+static const System::Int8 D3D11_DEFAULT_STENCIL_REFERENCE = System::Int8(0x0);
+static const System::Byte D3D11_DEFAULT_STENCIL_WRITE_MASK = System::Byte(0xff);
+static const System::Int8 D3D11_DEFAULT_VIEWPORT_AND_SCISSORRECT_INDEX = System::Int8(0x0);
+static const System::Int8 D3D11_DEFAULT_VIEWPORT_HEIGHT = System::Int8(0x0);
+#define D3D11_DEFAULT_VIEWPORT_MAX_DEPTH  (0.000000E+00)
+#define D3D11_DEFAULT_VIEWPORT_MIN_DEPTH  (0.000000E+00)
+static const System::Int8 D3D11_DEFAULT_VIEWPORT_TOPLEFTX = System::Int8(0x0);
+static const System::Int8 D3D11_DEFAULT_VIEWPORT_TOPLEFTY = System::Int8(0x0);
+static const System::Int8 D3D11_DEFAULT_VIEWPORT_WIDTH = System::Int8(0x0);
+static const System::Word D3D11_DS_INPUT_CONTROL_POINTS_MAX_TOTAL_SCALARS = System::Word(0xf80);
+static const System::Int8 D3D11_DS_INPUT_CONTROL_POINT_REGISTER_COMPONENTS = System::Int8(0x4);
+static const System::Int8 D3D11_DS_INPUT_CONTROL_POINT_REGISTER_COMPONENT_BIT_COUNT = System::Int8(0x20);
+static const System::Int8 D3D11_DS_INPUT_CONTROL_POINT_REGISTER_COUNT = System::Int8(0x20);
+static const System::Int8 D3D11_DS_INPUT_CONTROL_POINT_REGISTER_READS_PER_INST = System::Int8(0x2);
+static const System::Int8 D3D11_DS_INPUT_CONTROL_POINT_REGISTER_READ_PORTS = System::Int8(0x1);
+static const System::Int8 D3D11_DS_INPUT_DOMAIN_POINT_REGISTER_COMPONENTS = System::Int8(0x3);
+static const System::Int8 D3D11_DS_INPUT_DOMAIN_POINT_REGISTER_COMPONENT_BIT_COUNT = System::Int8(0x20);
+static const System::Int8 D3D11_DS_INPUT_DOMAIN_POINT_REGISTER_COUNT = System::Int8(0x1);
+static const System::Int8 D3D11_DS_INPUT_DOMAIN_POINT_REGISTER_READS_PER_INST = System::Int8(0x2);
+static const System::Int8 D3D11_DS_INPUT_DOMAIN_POINT_REGISTER_READ_PORTS = System::Int8(0x1);
+static const System::Int8 D3D11_DS_INPUT_PATCH_CONSTANT_REGISTER_COMPONENTS = System::Int8(0x4);
+static const System::Int8 D3D11_DS_INPUT_PATCH_CONSTANT_REGISTER_COMPONENT_BIT_COUNT = System::Int8(0x20);
+static const System::Int8 D3D11_DS_INPUT_PATCH_CONSTANT_REGISTER_COUNT = System::Int8(0x20);
+static const System::Int8 D3D11_DS_INPUT_PATCH_CONSTANT_REGISTER_READS_PER_INST = System::Int8(0x2);
+static const System::Int8 D3D11_DS_INPUT_PATCH_CONSTANT_REGISTER_READ_PORTS = System::Int8(0x1);
+static const System::Int8 D3D11_DS_INPUT_PRIMITIVE_ID_REGISTER_COMPONENTS = System::Int8(0x1);
+static const System::Int8 D3D11_DS_INPUT_PRIMITIVE_ID_REGISTER_COMPONENT_BIT_COUNT = System::Int8(0x20);
+static const System::Int8 D3D11_DS_INPUT_PRIMITIVE_ID_REGISTER_COUNT = System::Int8(0x1);
+static const System::Int8 D3D11_DS_INPUT_PRIMITIVE_ID_REGISTER_READS_PER_INST = System::Int8(0x2);
+static const System::Int8 D3D11_DS_INPUT_PRIMITIVE_ID_REGISTER_READ_PORTS = System::Int8(0x1);
+static const System::Int8 D3D11_DS_OUTPUT_REGISTER_COMPONENTS = System::Int8(0x4);
+static const System::Int8 D3D11_DS_OUTPUT_REGISTER_COMPONENT_BIT_COUNT = System::Int8(0x20);
+static const System::Int8 D3D11_DS_OUTPUT_REGISTER_COUNT = System::Int8(0x20);
+#define D3D11_FLOAT16_FUSED_TOLERANCE_IN_ULP  (6.000000E-01)
+static const System::Extended D3D11_FLOAT32_MAX = 3.402823E+38;
+#define D3D11_FLOAT32_TO_INTEGER_TOLERANCE_IN_ULP  (6.000000E-01)
+#define D3D11_FLOAT_TO_SRGB_EXPONENT_DENOMINATOR  (2.400000E+00)
+#define D3D11_FLOAT_TO_SRGB_EXPONENT_NUMERATOR  (1.000000E+00)
+#define D3D11_FLOAT_TO_SRGB_OFFSET  (5.500000E-02)
+#define D3D11_FLOAT_TO_SRGB_SCALE_1  (1.292000E+01)
+#define D3D11_FLOAT_TO_SRGB_SCALE_2  (1.055000E+00)
+static const System::Extended D3D11_FLOAT_TO_SRGB_THRESHOLD = 3.130800E-03;
+#define D3D11_FTOI_INSTRUCTION_MAX_INPUT  (2.147484E+09)
+#define D3D11_FTOI_INSTRUCTION_MIN_INPUT  (-2.147484E+09)
+#define D3D11_FTOU_INSTRUCTION_MAX_INPUT  (4.294967E+09)
+#define D3D11_FTOU_INSTRUCTION_MIN_INPUT  (0.000000E+00)
+static const System::Int8 D3D11_GS_INPUT_INSTANCE_ID_READS_PER_INST = System::Int8(0x2);
+static const System::Int8 D3D11_GS_INPUT_INSTANCE_ID_READ_PORTS = System::Int8(0x1);
+static const System::Int8 D3D11_GS_INPUT_INSTANCE_ID_REGISTER_COMPONENTS = System::Int8(0x1);
+static const System::Int8 D3D11_GS_INPUT_INSTANCE_ID_REGISTER_COMPONENT_BIT_COUNT = System::Int8(0x20);
+static const System::Int8 D3D11_GS_INPUT_INSTANCE_ID_REGISTER_COUNT = System::Int8(0x1);
+static const System::Int8 D3D11_GS_INPUT_PRIM_CONST_REGISTER_COMPONENTS = System::Int8(0x1);
+static const System::Int8 D3D11_GS_INPUT_PRIM_CONST_REGISTER_COMPONENT_BIT_COUNT = System::Int8(0x20);
+static const System::Int8 D3D11_GS_INPUT_PRIM_CONST_REGISTER_COUNT = System::Int8(0x1);
+static const System::Int8 D3D11_GS_INPUT_PRIM_CONST_REGISTER_READS_PER_INST = System::Int8(0x2);
+static const System::Int8 D3D11_GS_INPUT_PRIM_CONST_REGISTER_READ_PORTS = System::Int8(0x1);
+static const System::Int8 D3D11_GS_INPUT_REGISTER_COMPONENTS = System::Int8(0x4);
+static const System::Int8 D3D11_GS_INPUT_REGISTER_COMPONENT_BIT_COUNT = System::Int8(0x20);
+static const System::Int8 D3D11_GS_INPUT_REGISTER_COUNT = System::Int8(0x20);
+static const System::Int8 D3D11_GS_INPUT_REGISTER_READS_PER_INST = System::Int8(0x2);
+static const System::Int8 D3D11_GS_INPUT_REGISTER_READ_PORTS = System::Int8(0x1);
+static const System::Int8 D3D11_GS_INPUT_REGISTER_VERTICES = System::Int8(0x20);
+static const System::Int8 D3D11_GS_MAX_INSTANCE_COUNT = System::Int8(0x20);
+static const System::Word D3D11_GS_MAX_OUTPUT_VERTEX_COUNT_ACROSS_INSTANCES = System::Word(0x400);
+static const System::Int8 D3D11_GS_OUTPUT_ELEMENTS = System::Int8(0x20);
+static const System::Int8 D3D11_GS_OUTPUT_REGISTER_COMPONENTS = System::Int8(0x4);
+static const System::Int8 D3D11_GS_OUTPUT_REGISTER_COMPONENT_BIT_COUNT = System::Int8(0x20);
+static const System::Int8 D3D11_GS_OUTPUT_REGISTER_COUNT = System::Int8(0x20);
+static const System::Int8 D3D11_HS_CONTROL_POINT_PHASE_INPUT_REGISTER_COUNT = System::Int8(0x20);
+static const System::Int8 D3D11_HS_CONTROL_POINT_PHASE_OUTPUT_REGISTER_COUNT = System::Int8(0x20);
+static const System::Int8 D3D11_HS_CONTROL_POINT_REGISTER_COMPONENTS = System::Int8(0x4);
+static const System::Int8 D3D11_HS_CONTROL_POINT_REGISTER_COMPONENT_BIT_COUNT = System::Int8(0x20);
+static const System::Int8 D3D11_HS_CONTROL_POINT_REGISTER_READS_PER_INST = System::Int8(0x2);
+static const System::Int8 D3D11_HS_CONTROL_POINT_REGISTER_READ_PORTS = System::Int8(0x1);
+static const unsigned D3D11_HS_FORK_PHASE_INSTANCE_COUNT_UPPER_BOUND = unsigned(0xffffffff);
+static const System::Int8 D3D11_HS_INPUT_FORK_INSTANCE_ID_REGISTER_COMPONENTS = System::Int8(0x1);
+static const System::Int8 D3D11_HS_INPUT_FORK_INSTANCE_ID_REGISTER_COMPONENT_BIT_COUNT = System::Int8(0x20);
+static const System::Int8 D3D11_HS_INPUT_FORK_INSTANCE_ID_REGISTER_COUNT = System::Int8(0x1);
+static const System::Int8 D3D11_HS_INPUT_FORK_INSTANCE_ID_REGISTER_READS_PER_INST = System::Int8(0x2);
+static const System::Int8 D3D11_HS_INPUT_FORK_INSTANCE_ID_REGISTER_READ_PORTS = System::Int8(0x1);
+static const System::Int8 D3D11_HS_INPUT_JOIN_INSTANCE_ID_REGISTER_COMPONENTS = System::Int8(0x1);
+static const System::Int8 D3D11_HS_INPUT_JOIN_INSTANCE_ID_REGISTER_COMPONENT_BIT_COUNT = System::Int8(0x20);
+static const System::Int8 D3D11_HS_INPUT_JOIN_INSTANCE_ID_REGISTER_COUNT = System::Int8(0x1);
+static const System::Int8 D3D11_HS_INPUT_JOIN_INSTANCE_ID_REGISTER_READS_PER_INST = System::Int8(0x2);
+static const System::Int8 D3D11_HS_INPUT_JOIN_INSTANCE_ID_REGISTER_READ_PORTS = System::Int8(0x1);
+static const System::Int8 D3D11_HS_INPUT_PRIMITIVE_ID_REGISTER_COMPONENTS = System::Int8(0x1);
+static const System::Int8 D3D11_HS_INPUT_PRIMITIVE_ID_REGISTER_COMPONENT_BIT_COUNT = System::Int8(0x20);
+static const System::Int8 D3D11_HS_INPUT_PRIMITIVE_ID_REGISTER_COUNT = System::Int8(0x1);
+static const System::Int8 D3D11_HS_INPUT_PRIMITIVE_ID_REGISTER_READS_PER_INST = System::Int8(0x2);
+static const System::Int8 D3D11_HS_INPUT_PRIMITIVE_ID_REGISTER_READ_PORTS = System::Int8(0x1);
+static const unsigned D3D11_HS_JOIN_PHASE_INSTANCE_COUNT_UPPER_BOUND = unsigned(0xffffffff);
+#define D3D11_HS_MAXTESSFACTOR_LOWER_BOUND  (1.000000E+00)
+#define D3D11_HS_MAXTESSFACTOR_UPPER_BOUND  (6.400000E+01)
+static const System::Word D3D11_HS_OUTPUT_CONTROL_POINTS_MAX_TOTAL_SCALARS = System::Word(0xf80);
+static const System::Int8 D3D11_HS_OUTPUT_CONTROL_POINT_ID_REGISTER_COMPONENTS = System::Int8(0x1);
+static const System::Int8 D3D11_HS_OUTPUT_CONTROL_POINT_ID_REGISTER_COMPONENT_BIT_COUNT = System::Int8(0x20);
+static const System::Int8 D3D11_HS_OUTPUT_CONTROL_POINT_ID_REGISTER_COUNT = System::Int8(0x1);
+static const System::Int8 D3D11_HS_OUTPUT_CONTROL_POINT_ID_REGISTER_READS_PER_INST = System::Int8(0x2);
+static const System::Int8 D3D11_HS_OUTPUT_CONTROL_POINT_ID_REGISTER_READ_PORTS = System::Int8(0x1);
+static const System::Int8 D3D11_HS_OUTPUT_PATCH_CONSTANT_REGISTER_COMPONENTS = System::Int8(0x4);
+static const System::Int8 D3D11_HS_OUTPUT_PATCH_CONSTANT_REGISTER_COMPONENT_BIT_COUNT = System::Int8(0x20);
+static const System::Int8 D3D11_HS_OUTPUT_PATCH_CONSTANT_REGISTER_COUNT = System::Int8(0x20);
+static const System::Int8 D3D11_HS_OUTPUT_PATCH_CONSTANT_REGISTER_READS_PER_INST = System::Int8(0x2);
+static const System::Int8 D3D11_HS_OUTPUT_PATCH_CONSTANT_REGISTER_READ_PORTS = System::Int8(0x1);
+static const System::Byte D3D11_HS_OUTPUT_PATCH_CONSTANT_REGISTER_SCALAR_COMPONENTS = System::Byte(0x80);
+static const System::Int8 D3D11_IA_DEFAULT_INDEX_BUFFER_OFFSET_IN_BYTES = System::Int8(0x0);
+static const System::Int8 D3D11_IA_DEFAULT_PRIMITIVE_TOPOLOGY = System::Int8(0x0);
+static const System::Int8 D3D11_IA_DEFAULT_VERTEX_BUFFER_OFFSET_IN_BYTES = System::Int8(0x0);
+static const System::Int8 D3D11_IA_INDEX_INPUT_RESOURCE_SLOT_COUNT = System::Int8(0x1);
+static const System::Int8 D3D11_IA_INSTANCE_ID_BIT_COUNT = System::Int8(0x20);
+static const System::Int8 D3D11_IA_INTEGER_ARITHMETIC_BIT_COUNT = System::Int8(0x20);
+static const System::Int8 D3D11_IA_PATCH_MAX_CONTROL_POINT_COUNT = System::Int8(0x20);
+static const System::Int8 D3D11_IA_PRIMITIVE_ID_BIT_COUNT = System::Int8(0x20);
+static const System::Int8 D3D11_IA_VERTEX_ID_BIT_COUNT = System::Int8(0x20);
+static const System::Int8 D3D11_IA_VERTEX_INPUT_RESOURCE_SLOT_COUNT = System::Int8(0x20);
+static const System::Byte D3D11_IA_VERTEX_INPUT_STRUCTURE_ELEMENTS_COMPONENTS = System::Byte(0x80);
+static const System::Int8 D3D11_IA_VERTEX_INPUT_STRUCTURE_ELEMENT_COUNT = System::Int8(0x20);
+static const unsigned D3D11_INTEGER_DIVIDE_BY_ZERO_QUOTIENT = unsigned(0xffffffff);
+static const unsigned D3D11_INTEGER_DIVIDE_BY_ZERO_REMAINDER = unsigned(0xffffffff);
+static const unsigned D3D11_KEEP_RENDER_TARGETS_AND_DEPTH_STENCIL = unsigned(0xffffffff);
+static const unsigned D3D11_KEEP_UNORDERED_ACCESS_VIEWS = unsigned(0xffffffff);
+#define D3D11_LINEAR_GAMMA  (1.000000E+00)
+static const System::Int8 D3D11_MAJOR_VERSION = System::Int8(0xb);
+#define D3D11_MAX_BORDER_COLOR_COMPONENT  (1.000000E+00)
+#define D3D11_MAX_DEPTH  (1.000000E+00)
+static const System::Int8 D3D11_MAX_MAXANISOTROPY = System::Int8(0x10);
+static const System::Int8 D3D11_MAX_MULTISAMPLE_SAMPLE_COUNT = System::Int8(0x20);
+static const System::Extended D3D11_MAX_POSITION_VALUE = 3.402823E+34;
+static const System::Int8 D3D11_MAX_TEXTURE_DIMENSION_2_TO_EXP = System::Int8(0x11);
+static const System::Int8 D3D11_MINOR_VERSION = System::Int8(0x0);
+#define D3D11_MIN_BORDER_COLOR_COMPONENT  (0.000000E+00)
+#define D3D11_MIN_DEPTH  (0.000000E+00)
+static const System::Int8 D3D11_MIN_MAXANISOTROPY = System::Int8(0x0);
+#define D3D11_MIP_LOD_BIAS_MAX  (1.599000E+01)
+#define D3D11_MIP_LOD_BIAS_MIN  (-1.600000E+01)
+static const System::Int8 D3D11_MIP_LOD_FRACTIONAL_BIT_COUNT = System::Int8(0x8);
+static const System::Int8 D3D11_MIP_LOD_RANGE_BIT_COUNT = System::Int8(0x8);
+#define D3D11_MULTISAMPLE_ANTIALIAS_LINE_WIDTH  (1.400000E+00)
+static const System::Int8 D3D11_NONSAMPLE_FETCH_OUT_OF_RANGE_ACCESS_RESULT = System::Int8(0x0);
+static const System::Int8 D3D11_PIXEL_ADDRESS_RANGE_BIT_COUNT = System::Int8(0xf);
+static const System::Int8 D3D11_PRE_SCISSOR_PIXEL_ADDRESS_RANGE_BIT_COUNT = System::Int8(0x10);
+static const System::Int8 D3D11_PS_CS_UAV_REGISTER_COMPONENTS = System::Int8(0x1);
+static const System::Int8 D3D11_PS_CS_UAV_REGISTER_COUNT = System::Int8(0x8);
+static const System::Int8 D3D11_PS_CS_UAV_REGISTER_READS_PER_INST = System::Int8(0x1);
+static const System::Int8 D3D11_PS_CS_UAV_REGISTER_READ_PORTS = System::Int8(0x1);
+static const unsigned D3D11_PS_FRONTFACING_DEFAULT_VALUE = unsigned(0xffffffff);
+static const System::Int8 D3D11_PS_FRONTFACING_FALSE_VALUE = System::Int8(0x0);
+static const unsigned D3D11_PS_FRONTFACING_TRUE_VALUE = unsigned(0xffffffff);
+static const System::Int8 D3D11_PS_INPUT_REGISTER_COMPONENTS = System::Int8(0x4);
+static const System::Int8 D3D11_PS_INPUT_REGISTER_COMPONENT_BIT_COUNT = System::Int8(0x20);
+static const System::Int8 D3D11_PS_INPUT_REGISTER_COUNT = System::Int8(0x20);
+static const System::Int8 D3D11_PS_INPUT_REGISTER_READS_PER_INST = System::Int8(0x2);
+static const System::Int8 D3D11_PS_INPUT_REGISTER_READ_PORTS = System::Int8(0x1);
+#define D3D11_PS_LEGACY_PIXEL_CENTER_FRACTIONAL_COMPONENT  (0.000000E+00)
+static const System::Int8 D3D11_PS_OUTPUT_DEPTH_REGISTER_COMPONENTS = System::Int8(0x1);
+static const System::Int8 D3D11_PS_OUTPUT_DEPTH_REGISTER_COMPONENT_BIT_COUNT = System::Int8(0x20);
+static const System::Int8 D3D11_PS_OUTPUT_DEPTH_REGISTER_COUNT = System::Int8(0x1);
+static const System::Int8 D3D11_PS_OUTPUT_MASK_REGISTER_COMPONENTS = System::Int8(0x1);
+static const System::Int8 D3D11_PS_OUTPUT_MASK_REGISTER_COMPONENT_BIT_COUNT = System::Int8(0x20);
+static const System::Int8 D3D11_PS_OUTPUT_MASK_REGISTER_COUNT = System::Int8(0x1);
+static const System::Int8 D3D11_PS_OUTPUT_REGISTER_COMPONENTS = System::Int8(0x4);
+static const System::Int8 D3D11_PS_OUTPUT_REGISTER_COMPONENT_BIT_COUNT = System::Int8(0x20);
+static const System::Int8 D3D11_PS_OUTPUT_REGISTER_COUNT = System::Int8(0x8);
+#define D3D11_PS_PIXEL_CENTER_FRACTIONAL_COMPONENT  (5.000000E-01)
+static const System::Int8 D3D11_RAW_UAV_SRV_BYTE_ALIGNMENT = System::Int8(0x10);
+static const System::Word D3D11_REQ_BLEND_OBJECT_COUNT_PER_DEVICE = System::Word(0x1000);
+static const System::Int8 D3D11_REQ_BUFFER_RESOURCE_TEXEL_COUNT_2_TO_EXP = System::Int8(0x1b);
+static const System::Word D3D11_REQ_CONSTANT_BUFFER_ELEMENT_COUNT = System::Word(0x1000);
+static const System::Word D3D11_REQ_DEPTH_STENCIL_OBJECT_COUNT_PER_DEVICE = System::Word(0x1000);
+static const System::Int8 D3D11_REQ_DRAWINDEXED_INDEX_COUNT_2_TO_EXP = System::Int8(0x20);
+static const System::Int8 D3D11_REQ_DRAW_VERTEX_COUNT_2_TO_EXP = System::Int8(0x20);
+static const System::Word D3D11_REQ_FILTERING_HW_ADDRESSABLE_RESOURCE_DIMENSION = System::Word(0x4000);
+static const System::Word D3D11_REQ_GS_INVOCATION_32BIT_OUTPUT_COMPONENT_LIMIT = System::Word(0x400);
+static const System::Word D3D11_REQ_IMMEDIATE_CONSTANT_BUFFER_ELEMENT_COUNT = System::Word(0x1000);
+static const System::Int8 D3D11_REQ_MAXANISOTROPY = System::Int8(0x10);
+static const System::Int8 D3D11_REQ_MIP_LEVELS = System::Int8(0xf);
+static const System::Word D3D11_REQ_MULTI_ELEMENT_STRUCTURE_SIZE_IN_BYTES = System::Word(0x800);
+static const System::Word D3D11_REQ_RASTERIZER_OBJECT_COUNT_PER_DEVICE = System::Word(0x1000);
+static const System::Word D3D11_REQ_RENDER_TO_BUFFER_WINDOW_WIDTH = System::Word(0x4000);
+static const System::Byte D3D11_REQ_RESOURCE_SIZE_IN_MEGABYTES_EXPRESSION_A_TERM = System::Byte(0x80);
+#define D3D11_REQ_RESOURCE_SIZE_IN_MEGABYTES_EXPRESSION_B_TERM  (2.500000E-01)
+static const System::Word D3D11_REQ_RESOURCE_SIZE_IN_MEGABYTES_EXPRESSION_C_TERM = System::Word(0x800);
+static const System::Int8 D3D11_REQ_RESOURCE_VIEW_COUNT_PER_DEVICE_2_TO_EXP = System::Int8(0x14);
+static const System::Word D3D11_REQ_SAMPLER_OBJECT_COUNT_PER_DEVICE = System::Word(0x1000);
+static const System::Word D3D11_REQ_TEXTURE1D_ARRAY_AXIS_DIMENSION = System::Word(0x800);
+static const System::Word D3D11_REQ_TEXTURE1D_U_DIMENSION = System::Word(0x4000);
+static const System::Word D3D11_REQ_TEXTURE2D_ARRAY_AXIS_DIMENSION = System::Word(0x800);
+static const System::Word D3D11_REQ_TEXTURE2D_U_OR_V_DIMENSION = System::Word(0x4000);
+static const System::Word D3D11_REQ_TEXTURE3D_U_V_OR_W_DIMENSION = System::Word(0x800);
+static const System::Word D3D11_REQ_TEXTURECUBE_DIMENSION = System::Word(0x4000);
+static const System::Int8 D3D11_RESINFO_INSTRUCTION_MISSING_COMPONENT_RETVAL = System::Int8(0x0);
+static const System::Int8 D3D11_SHADER_MAJOR_VERSION = System::Int8(0x5);
+static const System::Word D3D11_SHADER_MAX_INSTANCES = System::Word(0xffff);
+static const System::Byte D3D11_SHADER_MAX_INTERFACES = System::Byte(0xfd);
+static const System::Word D3D11_SHADER_MAX_INTERFACE_CALL_SITES = System::Word(0x1000);
+static const System::Word D3D11_SHADER_MAX_TYPES = System::Word(0xffff);
+static const System::Int8 D3D11_SHADER_MINOR_VERSION = System::Int8(0x0);
+static const System::Int8 D3D11_SHIFT_INSTRUCTION_PAD_VALUE = System::Int8(0x0);
+static const System::Int8 D3D11_SHIFT_INSTRUCTION_SHIFT_VALUE_BIT_COUNT = System::Int8(0x5);
+static const System::Int8 D3D11_SIMULTANEOUS_RENDER_TARGET_COUNT = System::Int8(0x8);
+static const System::Word D3D11_SO_BUFFER_MAX_STRIDE_IN_BYTES = System::Word(0x800);
+static const System::Word D3D11_SO_BUFFER_MAX_WRITE_WINDOW_IN_BYTES = System::Word(0x200);
+static const System::Int8 D3D11_SO_BUFFER_SLOT_COUNT = System::Int8(0x4);
+static const unsigned D3D11_SO_DDI_REGISTER_INDEX_DENOTING_GAP = unsigned(0xffffffff);
+static const unsigned D3D11_SO_NO_RASTERIZED_STREAM = unsigned(0xffffffff);
+static const System::Byte D3D11_SO_OUTPUT_COMPONENT_COUNT = System::Byte(0x80);
+static const System::Int8 D3D11_SO_STREAM_COUNT = System::Int8(0x4);
+static const System::Int8 D3D11_SPEC_DATE_DAY = System::Int8(0x10);
+static const System::Int8 D3D11_SPEC_DATE_MONTH = System::Int8(0x5);
+static const System::Word D3D11_SPEC_DATE_YEAR = System::Word(0x7db);
+#define D3D11_SPEC_VERSION  (1.070000E+00)
+#define D3D11_SRGB_GAMMA  (2.200000E+00)
+#define D3D11_SRGB_TO_FLOAT_DENOMINATOR_1  (1.292000E+01)
+#define D3D11_SRGB_TO_FLOAT_DENOMINATOR_2  (1.055000E+00)
+#define D3D11_SRGB_TO_FLOAT_EXPONENT  (2.400000E+00)
+#define D3D11_SRGB_TO_FLOAT_OFFSET  (5.500000E-02)
+static const System::Extended D3D11_SRGB_TO_FLOAT_THRESHOLD = 4.045000E-02;
+#define D3D11_SRGB_TO_FLOAT_TOLERANCE_IN_ULP  (5.000000E-01)
+static const System::Int8 D3D11_STANDARD_COMPONENT_BIT_COUNT = System::Int8(0x20);
+static const System::Int8 D3D11_STANDARD_COMPONENT_BIT_COUNT_DOUBLED = System::Int8(0x40);
+static const System::Int8 D3D11_STANDARD_MAXIMUM_ELEMENT_ALIGNMENT_BYTE_MULTIPLE = System::Int8(0x4);
+static const System::Byte D3D11_STANDARD_PIXEL_COMPONENT_COUNT = System::Byte(0x80);
+static const System::Int8 D3D11_STANDARD_PIXEL_ELEMENT_COUNT = System::Int8(0x20);
+static const System::Int8 D3D11_STANDARD_VECTOR_SIZE = System::Int8(0x4);
+static const System::Int8 D3D11_STANDARD_VERTEX_ELEMENT_COUNT = System::Int8(0x20);
+static const System::Int8 D3D11_STANDARD_VERTEX_TOTAL_COMPONENT_COUNT = System::Int8(0x40);
+static const System::Int8 D3D11_SUBPIXEL_FRACTIONAL_BIT_COUNT = System::Int8(0x8);
+static const System::Int8 D3D11_SUBTEXEL_FRACTIONAL_BIT_COUNT = System::Int8(0x8);
+static const System::Int8 D3D11_TESSELLATOR_MAX_EVEN_TESSELLATION_FACTOR = System::Int8(0x40);
+static const System::Int8 D3D11_TESSELLATOR_MAX_ISOLINE_DENSITY_TESSELLATION_FACTOR = System::Int8(0x40);
+static const System::Int8 D3D11_TESSELLATOR_MAX_ODD_TESSELLATION_FACTOR = System::Int8(0x3f);
+static const System::Int8 D3D11_TESSELLATOR_MAX_TESSELLATION_FACTOR = System::Int8(0x40);
+static const System::Int8 D3D11_TESSELLATOR_MIN_EVEN_TESSELLATION_FACTOR = System::Int8(0x2);
+static const System::Int8 D3D11_TESSELLATOR_MIN_ISOLINE_DENSITY_TESSELLATION_FACTOR = System::Int8(0x1);
+static const System::Int8 D3D11_TESSELLATOR_MIN_ODD_TESSELLATION_FACTOR = System::Int8(0x1);
+static const System::Int8 D3D11_TEXEL_ADDRESS_RANGE_BIT_COUNT = System::Int8(0x10);
+static const System::Int8 D3D11_UNBOUND_MEMORY_ACCESS_RESULT = System::Int8(0x0);
+static const System::Int8 D3D11_VIEWPORT_AND_SCISSORRECT_MAX_INDEX = System::Int8(0xf);
+static const System::Int8 D3D11_VIEWPORT_AND_SCISSORRECT_OBJECT_COUNT_PER_PIPELINE = System::Int8(0x10);
+static const System::Word D3D11_VIEWPORT_BOUNDS_MAX = System::Word(0x7fff);
+static const short D3D11_VIEWPORT_BOUNDS_MIN = short(-32768);
+static const System::Int8 D3D11_VS_INPUT_REGISTER_COMPONENTS = System::Int8(0x4);
+static const System::Int8 D3D11_VS_INPUT_REGISTER_COMPONENT_BIT_COUNT = System::Int8(0x20);
+static const System::Int8 D3D11_VS_INPUT_REGISTER_COUNT = System::Int8(0x20);
+static const System::Int8 D3D11_VS_INPUT_REGISTER_READS_PER_INST = System::Int8(0x2);
+static const System::Int8 D3D11_VS_INPUT_REGISTER_READ_PORTS = System::Int8(0x1);
+static const System::Int8 D3D11_VS_OUTPUT_REGISTER_COMPONENTS = System::Int8(0x4);
+static const System::Int8 D3D11_VS_OUTPUT_REGISTER_COMPONENT_BIT_COUNT = System::Int8(0x20);
+static const System::Int8 D3D11_VS_OUTPUT_REGISTER_COUNT = System::Int8(0x20);
+static const System::Int8 D3D11_WHQL_CONTEXT_COUNT_FOR_RESOURCE_LIMIT = System::Int8(0xa);
+static const System::Int8 D3D11_WHQL_DRAWINDEXED_INDEX_COUNT_2_TO_EXP = System::Int8(0x19);
+static const System::Int8 D3D11_WHQL_DRAW_VERTEX_COUNT_2_TO_EXP = System::Int8(0x19);
+static const System::Int8 D3D11_1_UAV_SLOT_COUNT = System::Int8(0x40);
+static const int D3D11_2_TILED_RESOURCE_TILE_SIZE_IN_BYTES = int(0x10000);
+static const unsigned D3D11_APPEND_ALIGNED_ELEMENT = unsigned(0xffffffff);
+static const System::Word _FACD3D11 = System::Word(0x87c);
+static const System::Word _FACD3D11DEBUG = System::Word(0x87d);
+static const int MAKE_D3D11_HRESULT = int(-2147481476);
+static const System::Word MAKE_D3D11_STATUS = System::Word(0x87c);
+static const System::Int8 D3D11_FILTER_REDUCTION_TYPE_MASK = System::Int8(0x3);
+static const System::Int8 D3D11_FILTER_REDUCTION_TYPE_SHIFT = System::Int8(0x7);
+static const System::Int8 D3D11_FILTER_TYPE_MASK = System::Int8(0x3);
+static const System::Int8 D3D11_MIN_FILTER_SHIFT = System::Int8(0x4);
+static const System::Int8 D3D11_MAG_FILTER_SHIFT = System::Int8(0x2);
+static const System::Int8 D3D11_MIP_FILTER_SHIFT = System::Int8(0x0);
+static const System::Byte D3D11_COMPARISON_FILTERING_BIT = System::Byte(0x80);
+static const System::Int8 D3D11_ANISOTROPIC_FILTERING_BIT = System::Int8(0x40);
+static const System::Int8 D3D_RETURN_PARAMETER_INDEX = System::Int8(-1);
+static const System::Int8 D3D_SHADER_REQUIRES_DOUBLES = System::Int8(0x1);
+static const System::Int8 D3D_SHADER_REQUIRES_EARLY_DEPTH_STENCIL = System::Int8(0x2);
+static const System::Int8 D3D_SHADER_REQUIRES_UAVS_AT_EVERY_STAGE = System::Int8(0x4);
+static const System::Int8 D3D_SHADER_REQUIRES_64_UAVS = System::Int8(0x8);
+static const System::Int8 D3D_SHADER_REQUIRES_MINIMUM_PRECISION = System::Int8(0x10);
+static const System::Int8 D3D_SHADER_REQUIRES_11_1_DOUBLE_EXTENSIONS = System::Int8(0x20);
+static const System::Int8 D3D_SHADER_REQUIRES_11_1_SHADER_EXTENSIONS = System::Int8(0x40);
+static const System::Byte D3D_SHADER_REQUIRES_LEVEL_9_COMPARISON_FILTERING = System::Byte(0x80);
+static const System::Word D3D_SHADER_REQUIRES_TILED_RESOURCES = System::Word(0x100);
+static const System::Int8 D3D11_TRACE_COMPONENT_X = System::Int8(0x1);
+static const System::Int8 D3D11_TRACE_COMPONENT_Y = System::Int8(0x2);
+static const System::Int8 D3D11_TRACE_COMPONENT_Z = System::Int8(0x4);
+static const System::Int8 D3D11_TRACE_COMPONENT_W = System::Int8(0x8);
+static const System::Int8 D3D11_SHADER_TRACE_FLAG_RECORD_REGISTER_WRITES = System::Int8(0x1);
+static const System::Int8 D3D11_SHADER_TRACE_FLAG_RECORD_REGISTER_READS = System::Int8(0x2);
+static const System::Int8 D3D11_TRACE_REGISTER_FLAGS_RELATIVE_INDEXING = System::Int8(0x1);
+static const System::Int8 D3D11_TRACE_MISC_GS_EMIT = System::Int8(0x1);
+static const System::Int8 D3D11_TRACE_MISC_GS_CUT = System::Int8(0x2);
+static const System::Int8 D3D11_TRACE_MISC_PS_DISCARD = System::Int8(0x4);
+static const System::Int8 D3D11_TRACE_MISC_GS_EMIT_STREAM = System::Int8(0x8);
+static const System::Int8 D3D11_TRACE_MISC_GS_CUT_STREAM = System::Int8(0x10);
+static const System::Int8 D3D11_TRACE_MISC_HALT = System::Int8(0x20);
+static const System::Int8 D3D11_TRACE_MISC_MESSAGE = System::Int8(0x40);
+static const System::Int8 D3D11_SDK_LAYERS_VERSION = System::Int8(0x1);
+static const System::Int8 D3D11_DEBUG_FEATURE_FLUSH_PER_RENDER_OP = System::Int8(0x1);
+static const System::Int8 D3D11_DEBUG_FEATURE_FINISH_PER_RENDER_OP = System::Int8(0x2);
+static const System::Int8 D3D11_DEBUG_FEATURE_PRESENT_PER_RENDER_OP = System::Int8(0x4);
+static const System::Int8 D3D11_DEBUG_FEATURE_ALWAYS_DISCARD_OFFERED_RESOURCE = System::Int8(0x8);
+static const System::Int8 D3D11_DEBUG_FEATURE_NEVER_DISCARD_OFFERED_RESOURCE = System::Int8(0x10);
+static const System::Int8 D3D11_DEBUG_FEATURE_AVOID_BEHAVIOR_CHANGING_DEBUG_AIDS = System::Int8(0x40);
+static const System::Byte D3D11_DEBUG_FEATURE_DISABLE_TILED_RESOURCE_MAPPING_TRACKING_AND_VALIDATION = System::Byte(0x80);
+#define D3D11_REGKEY_PATH L"Software\\\\Microsoft\\\\Direct3D"
+#define D3D11_MUTE_DEBUG_OUTPUT L"MuteDebugOutput"
+#define D3D11_ENABLE_BREAK_ON_MESSAGE L"EnableBreakOnMessage"
+#define D3D11_INFOQUEUE_STORAGE_FILTER_OVERRIDE L"InfoQueueStorageFilterOverride"
+#define D3D11_MUTE_CATEGORY L"Mute_CATEGORY_%s"
+#define D3D11_MUTE_SEVERITY L"Mute_SEVERITY_%s"
+#define D3D11_MUTE_ID_STRING L"Mute_ID_%s"
+#define D3D11_MUTE_ID_DECIMAL L"Mute_ID_%d"
+#define D3D11_UNMUTE_SEVERITY_INFO L"Unmute_SEVERITY_INFO"
+#define D3D11_BREAKON_CATEGORY L"BreakOn_CATEGORY_%s"
+#define D3D11_BREAKON_SEVERITY L"BreakOn_SEVERITY_%s"
+#define D3D11_BREAKON_ID_STRING L"BreakOn_ID_%s"
+#define D3D11_BREAKON_ID_DECIMAL L"BreakOn_ID_%d"
+#define D3D11_APPSIZE_STRING L"Size"
+#define D3D11_APPNAME_STRING L"Name"
+#define D3D11_FORCE_DEBUGGABLE L"ForceDebuggable"
+#define D3D11_FORCE_SHADER_SKIP_OPTIMIZATION L"ForceShaderSkipOptimization"
+static const System::Word D3D11_INFO_QUEUE_DEFAULT_MESSAGE_COUNT_LIMIT = System::Word(0x400);
+static const unsigned D3D11_STANDARD_MULTISAMPLE_PATTERN = unsigned(0xffffffff);
+static const unsigned D3D11_CENTER_MULTISAMPLE_PATTERN = unsigned(0xfffffffe);
+static const System::Int8 D3D11_VIDEO_PROCESSOR_ITELECINE_CAPS_32 = System::Int8(0x1);
+static const System::Int8 D3D11_VIDEO_PROCESSOR_ITELECINE_CAPS_22 = System::Int8(0x2);
+static const System::Int8 D3D11_VIDEO_PROCESSOR_ITELECINE_CAPS_2224 = System::Int8(0x4);
+static const System::Int8 D3D11_VIDEO_PROCESSOR_ITELECINE_CAPS_2332 = System::Int8(0x8);
+static const System::Int8 D3D11_VIDEO_PROCESSOR_ITELECINE_CAPS_32322 = System::Int8(0x10);
+static const System::Int8 D3D11_VIDEO_PROCESSOR_ITELECINE_CAPS_55 = System::Int8(0x20);
+static const System::Int8 D3D11_VIDEO_PROCESSOR_ITELECINE_CAPS_64 = System::Int8(0x40);
+static const System::Byte D3D11_VIDEO_PROCESSOR_ITELECINE_CAPS_87 = System::Byte(0x80);
+static const System::Word D3D11_VIDEO_PROCESSOR_ITELECINE_CAPS_222222222223 = System::Word(0x100);
+static const unsigned D3D11_VIDEO_PROCESSOR_ITELECINE_CAPS_OTHER = unsigned(0x80000000);
+static const System::Int8 D3D11_BUS_TYPE_OTHER = System::Int8(0x0);
+static const System::Int8 D3D11_BUS_TYPE_PCI = System::Int8(0x1);
+static const System::Int8 D3D11_BUS_TYPE_PCIX = System::Int8(0x2);
+static const System::Int8 D3D11_BUS_TYPE_PCIEXPRESS = System::Int8(0x3);
+static const System::Int8 D3D11_BUS_TYPE_AGP = System::Int8(0x4);
+static const int D3D11_BUS_IMPL_MODIFIER_INSIDE_OF_CHIPSET = int(0x10000);
+static const int D3D11_BUS_IMPL_MODIFIER_TRACKS_ON_MOTHER_BOARD_TO_CHIP = int(0x20000);
+static const int D3D11_BUS_IMPL_MODIFIER_TRACKS_ON_MOTHER_BOARD_TO_SOCKET = int(0x30000);
+static const int D3D11_BUS_IMPL_MODIFIER_DAUGHTER_BOARD_CONNECTOR = int(0x40000);
+static const int D3D11_BUS_IMPL_MODIFIER_DAUGHTER_BOARD_CONNECTOR_INSIDE_OF_NUAE = int(0x50000);
+static const unsigned D3D11_BUS_IMPL_MODIFIER_NON_STANDARD = unsigned(0x80000000);
+static const System::Int8 D3D_PARAMETER_FLAG_NONE = System::Int8(0x0);
+static const System::Int8 D3D_PARAMETER_FLAG_IN = System::Int8(0x1);
+static const System::Int8 D3D_PARAMETER_FLAG_OUT = System::Int8(0x2);
+extern "C" HRESULT __stdcall D3D11CreateDevice(_di_IDXGIAdapter pAdapter, unsigned DriverType, NativeUInt Software, unsigned Flags, void * pFeatureLevels, unsigned FeatureLevels, unsigned SDKVersion, /* out */ _di_ID3D11Device &ppDevice, unsigned* pFeatureLevel, /* out */ _di_ID3D11DeviceContext &ppImmediateContext);
+extern "C" HRESULT __stdcall D3D11CreateDeviceAndSwapChain(_di_IDXGIAdapter pAdapter, unsigned DriverType, NativeUInt Software, unsigned Flags, const unsigned pFeatureLevels, unsigned FeatureLevels, unsigned SDKVersion, PDXGI_SWAP_CHAIN_DESC pSwapChainDesc, /* out */ _di_IDXGISwapChain &ppSwapChain, /* out */ _di_ID3D11Device &ppDevice, /* out */ unsigned &pFeatureLevel, /* out */ _di_ID3D11DeviceContext &ppImmediateContext);
+extern "C" HRESULT __stdcall D2D1CreateFactory(unsigned factoryType, const GUID &riid, PD2D1_FACTORY_OPTIONS pFactoryOptions, /* out */ void *ppIFactory);
+extern "C" void __stdcall D2D1MakeRotateMatrix(const float angle, TD2D_POINT_2F center, /* out */ TD2D_MATRIX_3X2_F &matrix);
+extern "C" void __stdcall D2D1MakeSkewMatrix(float angleX, float angleY, TD2D_POINT_2F center, /* out */ TD2D_MATRIX_3X2_F &matrix);
+extern "C" System::LongBool __stdcall D2D1IsMatrixInvertible(PD2D1_MATRIX_3X2_F matrix);
+extern "C" System::LongBool __stdcall D2D1InvertMatrix(TD2D_MATRIX_3X2_F &matrix);
+extern "C" HRESULT __stdcall D2D1CreateDevice(_di_IDXGIDevice dxgiDevice, PD2D1_CREATION_PROPERTIES creationProperties, /* out */ _di_ID2D1Device &d2dDevice);
+extern "C" HRESULT __stdcall D2D1CreateDeviceContext(_di_IDXGISurface dxgiSurface, PD2D1_CREATION_PROPERTIES creationProperties, /* out */ _di_ID2D1DeviceContext &d2dDeviceContext);
+extern "C" TD3DCOLORVALUE __stdcall D2D1ConvertColorSpace(unsigned sourceColorSpace, unsigned destinationColorSpace, PD2D1_COLOR_F color);
+extern "C" void __stdcall D2D1SinCos(float angle, /* out */ float &s, /* out */ float &c);
+extern "C" float __stdcall D2D1Tan(float angle);
+extern "C" float __stdcall D2D1Vec3Length(float x, float y, float z);
+extern "C" float __stdcall D2D1ComputeMaximumScaleFactor(const TD2D_MATRIX_3X2_F &matrix);
+extern "C" HRESULT __stdcall CreateDXGIFactory(const GUID &riid, /* out */ void *ppFactory);
+extern "C" HRESULT __stdcall CreateDXGIFactory1(const GUID &riid, /* out */ void *ppFactory);
+extern "C" HRESULT __stdcall DWriteCreateFactory(TDWRITE_FACTORY_TYPE factoryType, const GUID &iid, /* out */ void *factory);
+extern "C" HRESULT __stdcall WICConvertBitmapSource(const GUID &dstFormat, _di_IWICBitmapSource pISrc, _di_IWICBitmapSource ppIDst);
+extern "C" HRESULT __stdcall WICCreateBitmapFromSection(unsigned Width, unsigned Height, const GUID &pixelFormat, NativeUInt hSection, unsigned stride, unsigned offset, /* out */ _di_IWICBitmap &ppIBitmap);
+extern "C" HRESULT __stdcall WICCreateBitmapFromSectionEx(unsigned Width, unsigned Height, const GUID &pixelFormat, NativeUInt hSection, unsigned stride, unsigned offset, TWICSectionAccessLevel desiredAccessLevel, /* out */ _di_IWICBitmap &ppIBitmap);
+extern "C" HRESULT __stdcall WICMapGuidToShortName(GUID guid, unsigned cchName, System::WideChar * &wzName, /* out */ unsigned &pcchActual);
+extern "C" HRESULT __stdcall WICMapShortNameToGuid(System::WideChar * wzName, /* out */ GUID &pguid);
+extern "C" HRESULT __stdcall WICMapSchemaToName(GUID guidMetadataFormat, System::WideChar * pwzSchema, unsigned cchName, System::WideChar * &wzName, /* out */ unsigned &pcchActual);
+extern DELPHI_PACKAGE TD2D_POINT_2F __fastcall D2D1PointF(const float X, const float Y);
+extern DELPHI_PACKAGE TD2D1_RENDER_TARGET_PROPERTIES __fastcall D2D1RenderTargetProperties(unsigned _Type, const D2D1_PIXEL_FORMAT &PixelFormat, float DpiX = 0.000000E+00f, float DpiY = 0.000000E+00f, unsigned Usage = (unsigned)(0x0), unsigned MinLevel = (unsigned)(0x0));
+extern DELPHI_PACKAGE D2D1_PIXEL_FORMAT __fastcall D2D1PixelFormat(unsigned AFormat = (unsigned)(0x57), unsigned AAlphaMode = (unsigned)(0x1));
+extern DELPHI_PACKAGE TD3DCOLORVALUE __fastcall D2D1ColorF(const float r, const float g, const float b, const float a);
+extern DELPHI_PACKAGE _di_IDWriteFactory __fastcall DWriteFactory(void);
+extern DELPHI_PACKAGE THtD2DHelper* __fastcall D2DHelper(void);
+extern DELPHI_PACKAGE unsigned __fastcall DWRITE_MAKE_OPENTYPE_TAG(System::Byte a, System::Byte b, System::Byte c, System::Byte d);
+extern DELPHI_PACKAGE float __fastcall FloatMax(void);
+extern DELPHI_PACKAGE TD2D_POINT_2U __fastcall Point2(unsigned x, unsigned y)/* overload */;
+extern DELPHI_PACKAGE TD2D_POINT_2F __fastcall Point2(float x, float y)/* overload */;
+extern DELPHI_PACKAGE D2D_SIZE_U __fastcall D2D1SizeU(unsigned Width, unsigned Height)/* overload */;
+extern DELPHI_PACKAGE TD2D_SIZE_F __fastcall D2D1SizeF(float Width, float Height)/* overload */;
+extern DELPHI_PACKAGE TD2D_RECT_U __fastcall D2D1Rect(int left, int top, int right, int bottom)/* overload */;
+extern DELPHI_PACKAGE TD2D_RECT_F __fastcall D2D1RectF(float left, float top, float right, float bottom)/* overload */;
+extern DELPHI_PACKAGE TD2D_RECT_F __fastcall InfiniteRect(void);
+extern DELPHI_PACKAGE D2D_SIZE_U __fastcall SizeU(unsigned Width = (unsigned)(0x0), unsigned Height = (unsigned)(0x0));
+extern DELPHI_PACKAGE D2D1_PIXEL_FORMAT __fastcall PixelFormat(unsigned dxgiFormat = (unsigned)(0x0), unsigned alphaMode = (unsigned)(0x0));
+extern DELPHI_PACKAGE TD2D1_RENDER_TARGET_PROPERTIES __fastcall RenderTargetProperties(const D2D1_PIXEL_FORMAT &pixelFormat, unsigned _type = (unsigned)(0x0), float dpiX = 0.000000E+00f, float dpiY = 0.000000E+00f, unsigned usage = (unsigned)(0x0), unsigned minLevel = (unsigned)(0x0))/* overload */;
+extern DELPHI_PACKAGE TD2D1_RENDER_TARGET_PROPERTIES __fastcall RenderTargetProperties(unsigned _type = (unsigned)(0x0), float dpiX = 0.000000E+00f, float dpiY = 0.000000E+00f, unsigned usage = (unsigned)(0x0), unsigned minLevel = (unsigned)(0x0))/* overload */;
+extern DELPHI_PACKAGE TD2D1_HWND_RENDER_TARGET_PROPERTIES __fastcall HwndRenderTargetProperties(HWND hwnd, const D2D_SIZE_U &pixelSize, unsigned presentOptions = (unsigned)(0x0))/* overload */;
+extern DELPHI_PACKAGE TD2D1_HWND_RENDER_TARGET_PROPERTIES __fastcall HwndRenderTargetProperties(HWND hwnd, unsigned presentOptions = (unsigned)(0x0))/* overload */;
+extern DELPHI_PACKAGE TD2D_SIZE_F __fastcall SizeF(float Width = 0.000000E+00f, float Height = 0.000000E+00f);
+extern DELPHI_PACKAGE TD2D_POINT_2F __fastcall Point2F(float x = 0.000000E+00f, float y = 0.000000E+00f);
+extern DELPHI_PACKAGE TD2D_POINT_2U __fastcall Point2U(int x = 0x0, int y = 0x0);
+extern DELPHI_PACKAGE TD2D1_ARC_SEGMENT __fastcall ArcSegment(const TD2D_POINT_2F &point, const TD2D_SIZE_F &size, float rotationAngle, unsigned sweepDirection, unsigned arcSize);
+extern DELPHI_PACKAGE TD2D1_BEZIER_SEGMENT __fastcall D2D1BezierSegment(const TD2D_POINT_2F &point1, const TD2D_POINT_2F &point2, const TD2D_POINT_2F &point3);
+extern DELPHI_PACKAGE D2D1_ELLIPSE __fastcall Ellipse(const TD2D_POINT_2F &center, float radiusX, float radiusY);
+extern DELPHI_PACKAGE D2D1_ROUNDED_RECT __fastcall D2D1RoundedRect(const TD2D_RECT_F &rect, const float radiusX, const float radiusY);
+extern DELPHI_PACKAGE D2D1_BRUSH_PROPERTIES __fastcall BrushProperties(const TD2D_MATRIX_3X2_F &transform, float opacity = 1.000000E+00f)/* overload */;
+extern DELPHI_PACKAGE D2D1_BRUSH_PROPERTIES __fastcall BrushProperties(float opacity = 1.000000E+00f)/* overload */;
+extern DELPHI_PACKAGE D2D1_GRADIENT_STOP __fastcall GradientStop(const float position, const TD3DCOLORVALUE &color);
+extern DELPHI_PACKAGE TD2D1_QUADRATIC_BEZIER_SEGMENT __fastcall QuadraticBezierSegment(const TD2D_POINT_2F &point1, const TD2D_POINT_2F &point2);
+extern DELPHI_PACKAGE D2D1_STROKE_STYLE_PROPERTIES __fastcall StrokeStyleProperties(unsigned startCap = (unsigned)(0x0), unsigned endCap = (unsigned)(0x0), unsigned dashCap = (unsigned)(0x0), unsigned lineJoin = (unsigned)(0x0), float miterLimit = 1.000000E+01f, unsigned dashStyle = (unsigned)(0x0), float dashOffset = 0.000000E+00f);
+extern DELPHI_PACKAGE D2D1_BITMAP_BRUSH_PROPERTIES __fastcall BitmapBrushProperties(unsigned extendModeX = (unsigned)(0x0), unsigned extendModeY = (unsigned)(0x0), unsigned interpolationMode = (unsigned)(0x1));
+extern DELPHI_PACKAGE D2D1_LINEAR_GRADIENT_BRUSH_PROPERTIES __fastcall LinearGradientBrushProperties(const TD2D_POINT_2F &startPoint, const TD2D_POINT_2F &endPoint);
+extern DELPHI_PACKAGE D2D1_RADIAL_GRADIENT_BRUSH_PROPERTIES __fastcall RadialGradientBrushProperties(const TD2D_POINT_2F &center, const TD2D_POINT_2F &gradientOriginOffset, float radiusX, float radiusY);
+extern DELPHI_PACKAGE TD2D1_BITMAP_PROPERTIES __fastcall BitmapProperties(const D2D1_PIXEL_FORMAT &pixelFormat, float dpiX = 9.600000E+01f, float dpiY = 9.600000E+01f)/* overload */;
+extern DELPHI_PACKAGE TD2D1_BITMAP_PROPERTIES __fastcall BitmapProperties(const float dpiX = 9.600000E+01f, const float dpiY = 9.600000E+01f)/* overload */;
+extern DELPHI_PACKAGE D2D1_LAYER_PARAMETERS __fastcall LayerParameters(const TD2D_RECT_F &contentBounds, const TD2D_MATRIX_3X2_F &maskTransform, _di_ID2D1Geometry geometricMask = _di_ID2D1Geometry(), unsigned maskAntialiasMode = (unsigned)(0x0), float opacity = 1.000000E+00f, _di_ID2D1Brush opacityBrush = _di_ID2D1Brush(), unsigned layerOptions = (unsigned)(0x0))/* overload */;
+extern DELPHI_PACKAGE D2D1_LAYER_PARAMETERS __fastcall LayerParameters(_di_ID2D1Geometry geometricMask = _di_ID2D1Geometry(), unsigned maskAntialiasMode = (unsigned)(0x0), float opacity = 1.000000E+00f, _di_ID2D1Brush opacityBrush = _di_ID2D1Brush(), unsigned layerOptions = (unsigned)(0x0))/* overload */;
+extern DELPHI_PACKAGE TD2D1_DRAWING_STATE_DESCRIPTION __fastcall DrawingStateDescription(const TD2D_MATRIX_3X2_F &transform, unsigned antialiasMode = (unsigned)(0x0), unsigned textAntialiasMode = (unsigned)(0x0), unsigned __int64 tag1 = 0ULL, unsigned __int64 tag2 = 0ULL)/* overload */;
+extern DELPHI_PACKAGE TD2D1_DRAWING_STATE_DESCRIPTION __fastcall DrawingStateDescription(unsigned antialiasMode = (unsigned)(0x0), unsigned textAntialiasMode = (unsigned)(0x0), unsigned __int64 tag1 = 0ULL, unsigned __int64 tag2 = 0ULL)/* overload */;
+extern DELPHI_PACKAGE TD2D_MATRIX_3X2_F __fastcall Matrix3x2F_Rotation(const float angle, const TD2D_POINT_2F &center)/* overload */;
+extern DELPHI_PACKAGE TD2D_MATRIX_3X2_F __fastcall Matrix3x2F_Rotation(const float angle, const float x, const float y)/* overload */;
+extern DELPHI_PACKAGE TD2D_MATRIX_3X2_F __fastcall Matrix3x2F_Scale(const TD2D_SIZE_F &size, const TD2D_POINT_2F &center)/* overload */;
+extern DELPHI_PACKAGE TD2D_MATRIX_3X2_F __fastcall Matrix3x2F_Scale(const TD2D_SIZE_F &size)/* overload */;
+extern DELPHI_PACKAGE TD2D_MATRIX_3X2_F __fastcall Matrix3x2F_Scale(const float x, const float y, const TD2D_POINT_2F &center)/* overload */;
+extern DELPHI_PACKAGE TD2D_MATRIX_3X2_F __fastcall Matrix3x2F_Scale(const float x, const float y)/* overload */;
+extern DELPHI_PACKAGE TD2D_MATRIX_3X2_F __fastcall Matrix3x2F_Translation(const float x, const float y);
+extern DELPHI_PACKAGE TD2D_MATRIX_3X2_F __fastcall IdentityMatrix(void);
+extern DELPHI_PACKAGE TD2D_MATRIX_3X2_F __fastcall Matrix3X2F_Multiply(const TD2D_MATRIX_3X2_F &a, const TD2D_MATRIX_3X2_F &b);
+extern DELPHI_PACKAGE System::LongBool __fastcall Matrix3X2F_Invert(TD2D_MATRIX_3X2_F &M);
+extern DELPHI_PACKAGE TD2D_RECT_F __fastcall Matrix3X2F_TransformRect(const TD2D_MATRIX_3X2_F &M, const TD2D_RECT_F &R);
+extern DELPHI_PACKAGE TD3DCOLORVALUE __fastcall ConvertColorSpace(unsigned sourceColorSpace, unsigned destinationColorSpace, const TD3DCOLORVALUE &color);
+extern DELPHI_PACKAGE TD2D1_DRAWING_STATE_DESCRIPTION1 __fastcall DrawingStateDescription1(const TD2D_MATRIX_3X2_F &transform, unsigned antialiasMode = (unsigned)(0x0), unsigned textAntialiasMode = (unsigned)(0x0), unsigned __int64 tag1 = 0ULL, unsigned __int64 tag2 = 0ULL, unsigned primitiveBlend = (unsigned)(0x0), unsigned unitMode = (unsigned)(0x0))/* overload */;
+extern DELPHI_PACKAGE TD2D1_DRAWING_STATE_DESCRIPTION1 __fastcall DrawingStateDescription1(unsigned antialiasMode = (unsigned)(0x0), unsigned textAntialiasMode = (unsigned)(0x0), unsigned __int64 tag1 = 0ULL, unsigned __int64 tag2 = 0ULL, unsigned primitiveBlend = (unsigned)(0x0), unsigned unitMode = (unsigned)(0x0))/* overload */;
+extern DELPHI_PACKAGE TD2D1_DRAWING_STATE_DESCRIPTION1 __fastcall DrawingStateDescription1(const TD2D1_DRAWING_STATE_DESCRIPTION &desc, unsigned primitiveBlend = (unsigned)(0x0), unsigned unitMode = (unsigned)(0x0))/* overload */;
+extern DELPHI_PACKAGE TD2D1_BITMAP_PROPERTIES1 __fastcall BitmapProperties1(const D2D1_PIXEL_FORMAT &pixelFormat, unsigned bitmapOptions = (unsigned)(0x0), float dpiX = 9.600000E+01f, float dpiY = 9.600000E+01f, _di_ID2D1ColorContext colorContext = _di_ID2D1ColorContext())/* overload */;
+extern DELPHI_PACKAGE TD2D1_BITMAP_PROPERTIES1 __fastcall BitmapProperties1(unsigned bitmapOptions = (unsigned)(0x0), float dpiX = 9.600000E+01f, float dpiY = 9.600000E+01f, _di_ID2D1ColorContext colorContext = _di_ID2D1ColorContext())/* overload */;
+extern DELPHI_PACKAGE D2D1_LAYER_PARAMETERS1 __fastcall LayerParameters1(const TD2D_RECT_F &contentBounds, const TD2D_MATRIX_3X2_F &maskTransform, _di_ID2D1Geometry geometricMask = _di_ID2D1Geometry(), unsigned maskAntialiasMode = (unsigned)(0x0), float opacity = 1.000000E+00f, _di_ID2D1Brush opacityBrush = _di_ID2D1Brush(), unsigned layerOptions = (unsigned)(0x0))/* overload */;
+extern DELPHI_PACKAGE D2D1_LAYER_PARAMETERS1 __fastcall LayerParameters1(_di_ID2D1Geometry geometricMask = _di_ID2D1Geometry(), unsigned maskAntialiasMode = (unsigned)(0x0), float opacity = 1.000000E+00f, _di_ID2D1Brush opacityBrush = _di_ID2D1Brush(), unsigned layerOptions = (unsigned)(0x0))/* overload */;
+extern DELPHI_PACKAGE D2D1_STROKE_STYLE_PROPERTIES1 __fastcall StrokeStyleProperties1(unsigned startCap = (unsigned)(0x0), unsigned endCap = (unsigned)(0x0), unsigned dashCap = (unsigned)(0x0), unsigned lineJoin = (unsigned)(0x0), float miterLimit = 1.000000E+01f, unsigned dashStyle = (unsigned)(0x0), float dashOffset = 0.000000E+00f, unsigned transformType = (unsigned)(0x0));
+extern DELPHI_PACKAGE TD2D1_IMAGE_BRUSH_PROPERTIES __fastcall ImageBrushProperties(const TD2D_RECT_F &sourceRectangle, unsigned extendModeX = (unsigned)(0x0), unsigned extendModeY = (unsigned)(0x0), unsigned interpolationMode = (unsigned)(0x1));
+extern DELPHI_PACKAGE D2D1_BITMAP_BRUSH_PROPERTIES __fastcall BitmapBrushProperties1(unsigned extendModeX = (unsigned)(0x0), unsigned extendModeY = (unsigned)(0x0), unsigned interpolationMode = (unsigned)(0x1));
+extern DELPHI_PACKAGE TD2D1_PRINT_CONTROL_PROPERTIES __fastcall PrintControlProperties(unsigned fontSubsetMode = (unsigned)(0x0), float rasterDpi = 1.500000E+02f, unsigned colorSpace = (unsigned)(0x1));
+extern DELPHI_PACKAGE TD2D1_RENDERING_CONTROLS __fastcall RenderingControls(unsigned bufferPrecision, const D2D_SIZE_U &tileSize);
+extern DELPHI_PACKAGE TD2D1_EFFECT_INPUT_DESCRIPTION __fastcall EffectInputDescription(_di_ID2D1Effect effect, unsigned inputIndex, const TD2D_RECT_F &inputRectangle);
+extern DELPHI_PACKAGE TD2D1_CREATION_PROPERTIES __fastcall CreationProperties(unsigned threadingMode, unsigned debugLevel, unsigned options);
+extern DELPHI_PACKAGE TD2D_VECTOR_2F __fastcall Vector2F(const float x = 0.000000E+00f, const float y = 0.000000E+00f);
+extern DELPHI_PACKAGE TD2D_VECTOR_3F __fastcall Vector3F(const float x = 0.000000E+00f, const float y = 0.000000E+00f, const float z = 0.000000E+00f);
+extern DELPHI_PACKAGE TD2D_VECTOR_4F __fastcall Vector4F(const float x = 0.000000E+00f, const float y = 0.000000E+00f, const float z = 0.000000E+00f, const float w = 0.000000E+00f);
+extern DELPHI_PACKAGE HRESULT __fastcall SetDpiCompensatedEffectInput(_di_ID2D1DeviceContext deviceContext, _di_ID2D1Effect effect, unsigned inputIndex, _di_ID2D1Bitmap inputBitmap = _di_ID2D1Bitmap(), unsigned interpolationMode = (unsigned)(0x1), unsigned borderMode = (unsigned)(0x1));
+extern DELPHI_PACKAGE float __fastcall ComputeFlatteningTolerance(const TD2D_MATRIX_3X2_F &matrix, float dpiX = 9.600000E+01f, float dpiY = 9.600000E+01f, float maxZoomFactor = 1.000000E+00f);
+extern DELPHI_PACKAGE unsigned __fastcall D3D11_SHVER_GET_TYPE(unsigned _Version);
+extern DELPHI_PACKAGE unsigned __fastcall D3D11_SHVER_GET_MAJOR(unsigned _Version);
+extern DELPHI_PACKAGE unsigned __fastcall D3D11_SHVER_GET_MINOR(unsigned _Version);
+extern DELPHI_PACKAGE TD3D11_FILTER __fastcall D3D11_ENCODE_BASIC_FILTER(unsigned min, unsigned mag, unsigned mip, unsigned reduction);
+extern DELPHI_PACKAGE TD3D11_FILTER __fastcall D3D11_ENCODE_ANISOTROPIC_FILTER(unsigned reduction);
+extern DELPHI_PACKAGE TD3D11_FILTER_TYPE __fastcall D3D11_DECODE_MIN_FILTER(TD3D11_FILTER d3d11Filter);
+extern DELPHI_PACKAGE TFloatArray4 __fastcall DefaultColor(void);
+extern DELPHI_PACKAGE unsigned __fastcall D3D11CalcSubresource(unsigned MipSlice, unsigned ArraySlice, unsigned MipLevels);
+}	/* namespace Htdirect2d */
+#if !defined(DELPHIHEADER_NO_IMPLICIT_NAMESPACE_USE) && !defined(NO_USING_NAMESPACE_HTDIRECT2D)
+using namespace Htdirect2d;
+#endif
+#pragma pack(pop)
+#pragma option pop
+
+#pragma delphiheader end.
+//-- end unit ----------------------------------------------------------------
+#endif	// Htdirect2dHPP

@@ -741,6 +741,7 @@ var
   EmailTipSMTP_prm, EmailPosiljatelj, SMTP_UseSSL_prm : boolean;
   SMTP_host_prm, SMTP_user_prm, SMTP_pass_prm, SMTP_SSL_VER_prm : String;
   SMTP_port_prm, AUTHm_prm : Integer;
+  HTMLEditorUseEdgeBrowser_prm : boolean;
 
   OsnovniPdfFile_prm,EmailNaslov_Porocilo_prm,EmailPrejemnik_Porocilo_prm : string;
 
@@ -2432,6 +2433,8 @@ begin
           Priprava_dokumentov_dovoli_posiljanje_starih_prm := ReadString('PARAMETRI','PRIPRAVA DOKUMENTOV DOVOLI POSILJANJE STARIH','0') = '1';
           Priprava_dokumentov_privzeta_js_za_OSTALO_prm := ReadInteger('PARAMETRI','PRIPRAVA DOKUMENTOV PRIVZETA JS ZA OSTALE DOKUMENTE',0);
           PotZaStareDokumente_prm := ReadString('PARAMETRI','POT ZA WORD ARHIV','');
+
+          HTMLEditorUseEdgeBrowser_prm := ReadString('PARAMETRI','HTML EDITOR UPORABI EDGE BROWSER','0') = '1';
 
           SMTP_host_prm    := ReadString('PARAMETRI','SMTP HOST','');
           SMTP_user_prm    := ReadString('PARAMETRI','SMTP USER','');

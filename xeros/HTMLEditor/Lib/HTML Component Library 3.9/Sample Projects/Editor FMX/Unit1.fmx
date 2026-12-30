@@ -1,0 +1,2259 @@
+object MainForm: TMainForm
+  Left = 0
+  Top = 0
+  Caption = 'HTML Editor FMX Demo'
+  ClientHeight = 889
+  ClientWidth = 1213
+  Position = ScreenCenter
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  OnCreate = FormCreate
+  DesignerMasterStyle = 0
+  object ToolBar1: TToolBar
+    Size.Width = 1213.000000000000000000
+    Size.Height = 35.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 0
+    object SpeedButton1: TSpeedButton
+      Action = HtmlEditHtActionNew1
+      Enabled = True
+      Images = ImageList1
+      ImageIndex = 0
+      Position.X = 8.000000000000000000
+      Position.Y = 5.000000000000000000
+      Size.Width = 27.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      Text = ' '
+    end
+    object SpeedButton2: TSpeedButton
+      Action = HtmlEditHtFileOpen1
+      EnableDragHighlight = False
+      Enabled = True
+      Images = ImageList1
+      ImageIndex = 1
+      Position.X = 37.000000000000000000
+      Position.Y = 5.000000000000000000
+      Size.Width = 24.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      Text = ' '
+    end
+    object SpeedButton3: TSpeedButton
+      Action = HtmlEditHtFileSave1
+      EnableDragHighlight = False
+      Enabled = True
+      Images = ImageList1
+      ImageIndex = 5
+      Position.X = 63.000000000000000000
+      Position.Y = 5.000000000000000000
+      Size.Width = 26.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      Text = ' '
+    end
+    object SpeedButton4: TSpeedButton
+      Action = HtmlEditHtFileSaveAs1
+      EnableDragHighlight = False
+      Enabled = True
+      Images = ImageList1
+      ImageIndex = 6
+      Position.X = 93.000000000000000000
+      Position.Y = 5.000000000000000000
+      Size.Width = 24.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      Text = ' '
+    end
+    object SpeedButton5: TSpeedButton
+      Action = HtmlEditHtActionCopy1
+      EnableDragHighlight = False
+      Enabled = True
+      HelpType = htKeyword
+      Images = ImageList1
+      ImageIndex = 2
+      Position.X = 121.000000000000000000
+      Position.Y = 5.000000000000000000
+      Size.Width = 24.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      Text = ' '
+    end
+    object SpeedButton6: TSpeedButton
+      Action = HtmlEditHtActionPaste1
+      EnableDragHighlight = False
+      Enabled = True
+      Images = ImageList1
+      ImageIndex = 4
+      Position.X = 171.000000000000000000
+      Position.Y = 5.000000000000000000
+      Size.Width = 25.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      Text = ' '
+    end
+    object SpeedButton7: TSpeedButton
+      Action = HtmlEditHtActionFontBold1
+      EnableDragHighlight = False
+      Enabled = True
+      Images = ImageList1
+      ImageIndex = 8
+      Position.X = 270.000000000000000000
+      Position.Y = 5.000000000000000000
+      Size.Width = 24.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      Text = ' '
+    end
+    object SpeedButton8: TSpeedButton
+      Action = HtmlEditHtActionFontItalic1
+      EnableDragHighlight = False
+      Enabled = True
+      Images = ImageList1
+      ImageIndex = 14
+      Position.X = 294.000000000000000000
+      Position.Y = 5.000000000000000000
+      Size.Width = 23.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      Text = ' '
+    end
+    object SpeedButton9: TSpeedButton
+      Action = HtmlEditHtActionFontUnderline1
+      EnableDragHighlight = False
+      Enabled = True
+      Images = ImageList1
+      ImageIndex = 15
+      Position.X = 317.000000000000000000
+      Position.Y = 5.000000000000000000
+      Size.Width = 23.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      Text = ' '
+    end
+    object SpeedButton10: TSpeedButton
+      Action = HtmlEditHtActionFontStrikeout1
+      EnableDragHighlight = False
+      Enabled = True
+      Images = ImageList1
+      ImageIndex = 16
+      Position.X = 342.000000000000000000
+      Position.Y = 5.000000000000000000
+      Size.Width = 24.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      Text = ' '
+    end
+    object SpeedButton11: TSpeedButton
+      Action = HtmlEditHtActionAlignLeft1
+      EnableDragHighlight = False
+      Enabled = True
+      Images = ImageList1
+      ImageIndex = 10
+      Position.X = 416.000000000000000000
+      Position.Y = 5.000000000000000000
+      Size.Width = 23.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      Text = ' '
+    end
+    object SpeedButton12: TSpeedButton
+      Action = HtmlEditHtActionAlignCenter1
+      EnableDragHighlight = False
+      Enabled = True
+      Images = ImageList1
+      ImageIndex = 9
+      Position.X = 438.000000000000000000
+      Position.Y = 5.000000000000000000
+      Size.Width = 21.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      Text = ' '
+    end
+    object SpeedButton13: TSpeedButton
+      Action = HtmlEditHtActionAlignRight1
+      EnableDragHighlight = False
+      Enabled = True
+      Images = ImageList1
+      ImageIndex = 11
+      Position.X = 460.000000000000000000
+      Position.Y = 5.000000000000000000
+      Size.Width = 25.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      Text = ' '
+    end
+    object SpeedButton14: TSpeedButton
+      Action = HtmlEditHtActionOrderedList1
+      EnableDragHighlight = False
+      Enabled = True
+      Images = ImageList1
+      ImageIndex = 17
+      Position.X = 518.000000000000000000
+      Position.Y = 5.000000000000000000
+      Size.Width = 23.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      Text = ' '
+    end
+    object SpeedButton15: TSpeedButton
+      Action = HtmlEditHtActionUnorderedList1
+      EnableDragHighlight = False
+      Enabled = True
+      Images = ImageList1
+      ImageIndex = 18
+      Position.X = 541.000000000000000000
+      Position.Y = 5.000000000000000000
+      Size.Width = 24.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      Text = ' '
+    end
+    object SpeedButton16: TSpeedButton
+      Action = HtmlEditHtActionAddChar1
+      EnableDragHighlight = False
+      Enabled = True
+      Images = ImageList1
+      ImageIndex = 19
+      Position.X = 629.000000000000000000
+      Position.Y = 5.000000000000000000
+      Size.Width = 24.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      Text = ' '
+    end
+    object SpeedButton17: TSpeedButton
+      Action = HtmlEditHtActionDecreaseIndent1
+      EnableDragHighlight = False
+      Enabled = True
+      Images = ImageList1
+      ImageIndex = 13
+      Position.X = 572.000000000000000000
+      Position.Y = 5.000000000000000000
+      Size.Width = 26.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      Text = ' '
+    end
+    object SpeedButton18: TSpeedButton
+      Action = HtmlEditHtActionIncreaseIndent1
+      EnableDragHighlight = False
+      Enabled = True
+      Images = ImageList1
+      ImageIndex = 12
+      Position.X = 598.000000000000000000
+      Position.Y = 5.000000000000000000
+      Size.Width = 27.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      Text = ' '
+    end
+    object SpeedButton19: TSpeedButton
+      Action = HtmlEditHtActionAddUrl1
+      EnableDragHighlight = False
+      Enabled = True
+      Images = ImageList1
+      ImageIndex = 20
+      Position.X = 653.000000000000000000
+      Position.Y = 5.000000000000000000
+      Size.Width = 26.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      Text = ' '
+    end
+    object SpeedButton20: TSpeedButton
+      Action = HtmlEditHtActionCut1
+      EnableDragHighlight = False
+      Enabled = True
+      Images = ImageList1
+      ImageIndex = 3
+      Position.X = 147.000000000000000000
+      Position.Y = 5.000000000000000000
+      Size.Width = 24.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      Text = ' '
+    end
+    object SpeedButton21: TSpeedButton
+      Action = HtmlEditHtActionPasteImage1
+      EnableDragHighlight = False
+      Enabled = True
+      Images = ImageList1
+      ImageIndex = 22
+      Position.X = 195.000000000000000000
+      Position.Y = 5.000000000000000000
+      Size.Width = 27.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      Text = ' '
+    end
+    object SpeedButton22: TSpeedButton
+      Action = HtmlEditHtActionSubscript1
+      EnableDragHighlight = False
+      Enabled = True
+      Images = ImageList1
+      ImageIndex = 23
+      Position.X = 367.000000000000000000
+      Position.Y = 5.000000000000000000
+      Size.Width = 24.000000000000000000
+      Size.Height = 21.000000000000000000
+      Size.PlatformDefault = False
+    end
+    object SpeedButton23: TSpeedButton
+      Action = HtmlEditHtActionSuperscript1
+      EnableDragHighlight = False
+      Enabled = True
+      Images = ImageList1
+      ImageIndex = 24
+      Position.X = 390.000000000000000000
+      Position.Y = 5.000000000000000000
+      Size.Width = 24.000000000000000000
+      Size.Height = 21.000000000000000000
+      Size.PlatformDefault = False
+    end
+    object SpeedButton24: TSpeedButton
+      EnableDragHighlight = False
+      Images = ImageList1
+      ImageIndex = 25
+      Position.X = 682.000000000000000000
+      Position.Y = 5.000000000000000000
+      Size.Width = 26.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      Text = ' '
+      OnClick = SpeedButton24Click
+    end
+    object Edit1: TEdit
+      Touch.InteractiveGestures = [LongTap, DoubleTap]
+      Anchors = [akRight]
+      TabOrder = 6
+      Position.X = 1076.000000000000000000
+      Position.Y = 3.000000000000000000
+      Size.Width = 129.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      OnChangeTracking = Edit1Change
+    end
+    object SpeedButton25: TSpeedButton
+      Action = HtTableAddRow1
+      EnableDragHighlight = False
+      Enabled = True
+      Images = ImageList1
+      ImageIndex = 28
+      Position.X = 722.000000000000000000
+      Position.Y = 5.000000000000000000
+      Size.Width = 26.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      Text = ' '
+    end
+    object SpeedButton26: TSpeedButton
+      Action = HtTableDeleteRow1
+      EnableDragHighlight = False
+      Enabled = True
+      Images = ImageList1
+      ImageIndex = 29
+      Position.X = 750.000000000000000000
+      Position.Y = 5.000000000000000000
+      Size.Width = 26.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      Text = ' '
+    end
+    object SpeedButton27: TSpeedButton
+      Action = HtTableInsertCol1
+      EnableDragHighlight = False
+      Enabled = True
+      Images = ImageList1
+      ImageIndex = 26
+      Position.X = 782.000000000000000000
+      Position.Y = 5.000000000000000000
+      Size.Width = 26.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      Text = ' '
+    end
+    object SpeedButton28: TSpeedButton
+      Action = HtTableDeleteCol1
+      EnableDragHighlight = False
+      Enabled = True
+      Images = ImageList1
+      ImageIndex = 27
+      Position.X = 806.000000000000000000
+      Position.Y = 5.000000000000000000
+      Size.Width = 26.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      Text = ' '
+    end
+    object SpeedButton29: TSpeedButton
+      EnableDragHighlight = False
+      Images = ImageList1
+      ImageIndex = 30
+      Position.X = 833.000000000000000000
+      Position.Y = 3.000000000000000000
+      Size.Width = 26.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      Text = ' '
+      OnClick = SpeedButton29Click
+    end
+    object SpeedButton30: TSpeedButton
+      Action = HtmlEditHtActionUndo1
+      EnableDragHighlight = False
+      Enabled = True
+      Images = ImageList1
+      ImageIndex = 7
+      Position.X = 219.000000000000000000
+      Position.Y = 5.000000000000000000
+      Size.Width = 27.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      Text = ' '
+    end
+    object SpeedButton31: TSpeedButton
+      Action = HtActionRedo1
+      EnableDragHighlight = False
+      Enabled = True
+      Images = ImageList1
+      ImageIndex = 31
+      Position.X = 246.000000000000000000
+      Position.Y = 5.000000000000000000
+      Size.Width = 24.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+    end
+    object PDFBtn: TSpeedButton
+      Position.X = 867.000000000000000000
+      Position.Y = 2.000000000000000000
+      Text = 'PDFBtn'
+      Visible = False
+    end
+    object SpeedButton32: TSpeedButton
+      Action = HtActionAlignFull1
+      Enabled = True
+      Images = ImageList1
+      ImageIndex = 32
+      Position.X = 483.000000000000000000
+      Position.Y = 5.000000000000000000
+      Size.Width = 22.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+    end
+    object PrintPreviewBtn: TSpeedButton
+      Hint = 'Print preview'
+      Images = ImageList1
+      ImageIndex = 33
+      Position.X = 859.000000000000000000
+      Position.Y = 3.000000000000000000
+      Size.Width = 24.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      OnClick = PrintPreviewBtnClick
+    end
+  end
+  object HtmlEditor1: THtmlEditor
+    Align = Client
+    Cursor = crIBeam
+    Size.Width = 1213.000000000000000000
+    Size.Height = 818.000000000000000000
+    Size.PlatformDefault = False
+    StyleLookup = 'ScrollBoxstyle'
+    TabOrder = 2
+    Styles.Strings = (
+      'body {margin: 8 8} '
+      'td, th {resize: horizontal}'
+      'img {draggable: true; resize: both}'
+      '@page {margin: 5mm 5mm 5mm 5mm}')
+    HTML.Strings = (
+      '<style>'
+      ''
+      'body {font-family: Arial; font-size: 16px; }'
+      ''
+      '  a {color: navy }'
+      ''
+      
+        '  h1, h2, h3, h4 {color: #507090; font-family: '#39'Segoe UI'#39'; font-' +
+        'weight: normal;}'
+      '  dd {font-style: italic}'
+      '  dt {color: navy; }'
+      '</style>'
+      '<h1>HTML Editor Library</h1>'
+      '<blockquote>'
+      
+        '  <blockquote type="cite"><b><i>Note</i></b><i>: This document h' +
+        'as been entirely created using&nbsp;the'
+      
+        '   <a href="http://delphihtmlcomponents.com/htedit.zip" class="h' +
+        'int--top hint--success" data-hint="Download Editor Application">' +
+        ' HTML Editor demo application. </a></i><i>&nbsp;</i></blockquote' +
+        '>'
+      '</blockquote>'
+      '<h2>Basic features</h2>'
+      '<ul>'
+      '  <li><b>WYSIWYG</b>&nbsp;editing.</li>'
+      
+        '  <li>Does not use IE or other libraries (<b>100%</b>&nbsp;<b>na' +
+        'tive</b>&nbsp;Delphi code).</li>'
+      
+        '  <li>Supports all Delphi versions from <span style="color: #FF6' +
+        '600;"><b>Delphi 5</b></span>&nbsp;to <b><span style="color: #FF6' +
+        '600">10.2</span></b>.</li>'
+      
+        '  <li><b>Unicode</b>&nbsp;support for Delphi 5 - 2007 (requires ' +
+        'TNTUnicode).</li>'
+      '  <li><b>Scalable</b>&nbsp;(High DPI&nbsp; support).</li>'
+      
+        '  <li>Live <b>spellchecking</b>&nbsp;and <b>autocorrection</b>&n' +
+        'bsp;(built-in support for <b>Addict</b>).</li>'
+      '  <li>Full support for HTML tags and CSS&nbsp;properties.</li>'
+      '  <li>Full access from Delphi code to DOM and Styles.</li>'
+      '  <li>Images, lists, blocks, font styles</li>'
+      
+        '  <li>Copy from/paste to MS Word, browsers and other application' +
+        's</li>'
+      
+        '  <li>Embedded <b>Markdown</b>&nbsp;and <b>Pascal</b>&nbsp;synta' +
+        'x highlighting.</li>'
+      '</ul>'
+      '<h2>Getting started</h2>'
+      
+        '<p>To start using the editor simply drop a&nbsp;<b>THtmlEditor</' +
+        'b>&nbsp;component on a form and set&nbsp;its HTML:TStrings prope' +
+        'rty or call <span style="font-family: '#39'Courier New'#39'">Editor.HTML' +
+        '.LoadfromFile</span>&nbsp;function in code.</p>'
+      
+        '<p>Don'#39't leave HTML&nbsp;blank, at least <span style="font-famil' +
+        'y: '#39'Courier New'#39'">&lt;p>&amp;nbsp;&lt;/p></span>&nbsp;code is re' +
+        'quired.</p>'
+      
+        '<p><b>THtmlEditor</b>&nbsp;is ready to use and most of&nbsp;it'#39's' +
+        ' function are accessible via keyboard (f.e. Ctrl+B for <b>bold</' +
+        'b>). </p>'
+      '<h2>Using Editor commands</h2>'
+      
+        '<p><img align="right" src="file://stdactions.png"/>All basic com' +
+        'mands are accessible via actions. Place&nbsp;an ActionList on th' +
+        'e form and use the&nbsp;<b>New standard action</b>&nbsp;command ' +
+        'to add actions from the HtmlEdit group. </p>'
+      '<h3>The available pre-defined&nbsp;actions are:</h3>'
+      
+        '<p>&nbsp; &nbsp;THtActionNew - new document<br/>&nbsp; &nbsp; TH' +
+        'tFileOpen,- open file.<br/>&nbsp; &nbsp; THtFileSaveAs,- save fi' +
+        'le as.<br/>&nbsp; &nbsp; THtActionCopy - copy to clipboard<br/>&' +
+        'nbsp; &nbsp; THtActionPaste -paste from clipboard.<br/>&nbsp; &n' +
+        'bsp; THtActionPasteImage - paste image from clipboard.<br/>&nbsp' +
+        '; &nbsp; THtActionFontBold - set&nbsp;font bold.<br/>&nbsp; &nbs' +
+        'p; THtActionFontItalic - set&nbsp;font italic.<br/>&nbsp; &nbsp;' +
+        ' THtActionFontUnderline - set&nbsp;font underline.<br/>&nbsp; &n' +
+        'bsp; THtActionFontStrikeout - set&nbsp;font strikeout.<br/>&nbsp' +
+        '; &nbsp; THtActionSubscript - subscript.<br/>&nbsp; &nbsp; THtAc' +
+        'tionSuperscript - superscript.<br/>&nbsp; &nbsp; THtActionAlignL' +
+        'eft - set paragraph alignment to left.<br/>&nbsp; &nbsp; THtActi' +
+        'onAlignRight - set paragraph alignment to right.<br/>&nbsp; &nbs' +
+        'p; THtActionAlignCenter - set paragraph alignment to center.<br/' +
+        '>&nbsp; &nbsp; THtActionUnorderedList - convert selection to uno' +
+        'rdered list.<br/>&nbsp; &nbsp; THtActionOrderedList - - convert '
+      
+        'selection to ordered list.<br/>&nbsp; &nbsp; THtActionIncreaseIn' +
+        'dent - increase block or list indent.<br/>&nbsp; &nbsp; THtActio' +
+        'nDecreaseIndent - decrease block or list indent.<br/>&nbsp; &nbs' +
+        'p; THtActionAddUrl - convert selection to URL (link).<br/>&nbsp;' +
+        ' &nbsp; THtActionSetHeader- convert current block to header (hea' +
+        'der level are defined by ActionComponent tag).</p>'
+      
+        '<p>To control font name and size use <b>THtFontCombo</b>&nbsp;an' +
+        'd <b>THtFontSizeC</b><b>ombo</b>&nbsp;components. Just place the' +
+        'm on toolbar and set Editor property if there is more than one T' +
+        'HtmlEditor component on form.</p>'
+      '<p/>'
+      '<h2>Basic Editor properties:</h2>'
+      '<dl>'
+      '  <dt>Doc: THtDocument</dt>'
+      
+        '  <dd>Current document object (see HTML Component Library docume' +
+        'ntation)</dd>'
+      '  <dt>Caret: THtCaret</dt>'
+      '  <dd>Current caret positon and state</dd>'
+      '  <dt>TextStyle: THtTextStyle</dt>'
+      '  <dd>Current text styles (at caret)</dd>'
+      '  <dt>OffsetX, OffsetY: integer</dt>'
+      
+        '  <dd>Offset (in screen pixels) of document (equal to negative s' +
+        'crollbars positions)&nbsp;&nbsp;&nbsp;&nbsp;</dd>'
+      '  <dt>DesignerElement: TElement</dt>'
+      '  <dd>Highligted block element containing caret.</dd>'
+      '  <dt>Scale: integer</dt>'
+      
+        '  <dd>Current document scale in&nbsp;percent.&nbsp; Default =100' +
+        ' (%)</dd>'
+      '  <dt>History: THtEditorStateStack;</dt>'
+      '  <dd>Undo history</dd>'
+      '</dl>'
+      '<h2>Spellchecking</h2>'
+      
+        '<p>To use&nbsp;Addict library enable<span style="font-family: '#39'C' +
+        'ourier New'#39'">&nbsp;$DEFINE ADDICT</span>&nbsp;in \VCL\htmlinc.in' +
+        'c before installing the package. </p>'
+      
+        '<p>Add <b>TAddictSpell</b>&nbsp;component on the form and set <b' +
+        '>THtmlEditor.AddictSpell</b>&nbsp;property.&nbsp; </p>'
+      
+        '<p>To use another spellchecking library you&nbsp;will&nbsp;need&' +
+        'nbsp;to&nbsp;write handlers for&nbsp;the <b>OnSpellCheck</b>&nbs' +
+        'p;and <b>OnWordCorrection</b>&nbsp;events.</p>'
+      
+        '<p>You can enable/disable live spellchecking and autocorrection ' +
+        'by using&nbsp;the <b>Spellchecking</b>&nbsp;and <b>WordCorrectio' +
+        'n</b>&nbsp;properties.</p>'
+      '<h2>Text style functions</h2>'
+      
+        '<p>Many&nbsp;text style functions are accessible via&nbsp;the <b' +
+        '>THtmlEditor.TextStyle</b>&nbsp;class.</p>'
+      '<p>It has&nbsp;the following properties</p>'
+      
+        '<pre class="sourcecode"><code><b>  property</b>&nbsp;Bold: boole' +
+        'an;'
+      '&nbsp; <b>property</b>&nbsp;Italic: boolean;'
+      '&nbsp; <b>property</b>&nbsp;Underline: boolean;'
+      '&nbsp; <b>property</b>&nbsp;StrikeOut: boolean;'
+      '&nbsp; <b>property</b>&nbsp;Subscript: boolean;'
+      '&nbsp; <b>property</b>&nbsp;SuperScript: boolean;'
+      '&nbsp; <b>property</b> FontName: <b>string</b>;'
+      '&nbsp; <b>property</b>&nbsp;FontSize: integer;'
+      '&nbsp; <b>property</b>&nbsp;Color: cardinal;'
+      '&nbsp; <b>property</b>&nbsp;BGColor: cardinal;'
+      '&nbsp; <b>property</b>&nbsp;TextTransform: TCSSTextTransform;'
+      
+        '&nbsp; <b>property</b>&nbsp;Alignment: THAlignment; <br/></code>' +
+        '</pre>'
+      
+        '<p>Changing these properties will change style of current select' +
+        'ion, or current word at cursor&nbsp; (if nothing is selected) or' +
+        '&nbsp;style&nbsp;of&nbsp;subsequent text entered by user.&nbsp;<' +
+        '/p>'
+      '<h2>Changing&nbsp;document scale</h2>'
+      
+        '<p><strong pbzloc="126">THtmlEditor</strong> has a deicated prop' +
+        'erty to make it simple to alter the scale of the document. Simpl' +
+        'y alter <strong pbzloc="128">THtmlEditor.Scale</strong> and the ' +
+        'document and its contents will be fully rescaled.&nbsp;</p>'
+      
+        '<p>For examaple, place TTrackBar on form, set its&nbsp;Position ' +
+        'to 100 and Min/Max&nbsp; to 50-200.</p>'
+      
+        '<p>Add TrackBar.OnChange handler:<span style="color:#800000; fon' +
+        't-weight:bold; "/></p>'
+      
+        '<pre><span color="navy"><b>procedure</b></span><span color="navy' +
+        '"><b> </b></span>TForm1.TrackBar1Change(Sender: <span color="nav' +
+        'y">tobject</span>);'
+      '<span color="navy"><b>begin</b></span><span color="navy"><b>'
+      '  </b></span>E.Scale:=TrackBar1.Position'
+      '<span color="navy"><b>end</b></span>; </pre>'
+      
+        '<pre><span style="color:#800000; font-weight:bold; "/><span styl' +
+        'e="color:#800080; "/></pre>'
+      '<h2>Enabling Unicode for non-Unicode Delphi</h2>'
+      
+        '<p>To use Unicode in old Delphi you should have <b>TntUnicode</b' +
+        '>&nbsp;library installed.</p>'
+      
+        '<p>Open /VCL/htmlinc.inc file,&nbsp;uncomment $WIDESTRINGS defin' +
+        'e and recompile&nbsp;library package.</p>'
+      '<h2>Adding&nbsp;images to document</h2>'
+      '<p>To add image to document use</p>'
+      
+        '<pre style="color:#000000;background:#ffffff;"><pre><span style=' +
+        '"color:#800000; font-weight:bold; "/><span color="navy"><b>funct' +
+        'ion</b></span><span color="navy"><b>  </b></span>AddImageAtCurso' +
+        'r(<span color="navy"><b>const</b></span><span color="navy"><b> <' +
+        '/b></span>Url: <span color="navy">string</span>; AWidth: <span c' +
+        'olor="navy">integer</span>=<span color="blue">0</span>; AHeight:' +
+        ' <span color="navy">integer</span>=<span color="blue">0</span>; ' +
+        '<span color="navy"><b>const</b></span><span color="navy"><b> </b' +
+        '></span>Align: <span color="navy">string</span>=<span color="blu' +
+        'e">'#39#39'</span>): TImageElement; <span style="color:#800080; "/></p' +
+        're></pre>'
+      
+        '<p>To set image alignment&nbsp;use Align parameter - set it to '#39 +
+        'right'#39' or '#39'left'#39'.</p>'
+      '<p>To embed image to document use</p>'
+      
+        '<pre><span color="navy"><b>function</b></span><span color="navy"' +
+        '/> AddImageAtCursor(<span color="navy"><b>const</b></span><span ' +
+        'color="navy"><b> </b></span>ImageData: TBytes; Url: <span color=' +
+        '"navy">string</span>=<span color="blue">'#39#39'</span>): TImageElemen' +
+        't;<span color="navy"><b/></span> </pre>'
+      '<h2>Working with Lists&nbsp;</h2>'
+      
+        '<pre><span color="navy"><b>procedure</b></span><span color="navy' +
+        '"><b> </b></span>SetListStyle(<span color="navy"><b>const</b></s' +
+        'pan><span color="navy"><b> </b></span>ListStyle: <span color="na' +
+        'vy">string</span>);</pre>'
+      
+        '<p>Convert&nbsp;the current&nbsp;block&nbsp;to&nbsp;a list.&nbsp' +
+        ';Set ListStyle to ul for unordered list or ol for ordered list.&' +
+        'nbsp;</p>'
+      
+        '<pre><span color="navy"/><span color="navy"><b>procedure</b></sp' +
+        'an><span color="navy"><b> </b></span>UnListSelection(<span color' +
+        '="navy"><b>const</b></span><span color="navy"><b> </b></span>New' +
+        'Tag: <span color="navy">string</span>=<span color="blue">'#39'p'#39'</sp' +
+        'an>); </pre>'
+      '<p>Convert the current list to paragraph.</p>'
+      
+        '<pre><span color="navy"><b>procedure</b></span><span color="navy' +
+        '"><b> </b></span>IncreaseIdent; </pre>'
+      
+        '<p>&nbsp;Increase the&nbsp;indent of the current list item (crea' +
+        'te sublist)</p>'
+      
+        '<pre><span color="navy"><b>procedure</b></span><span color="navy' +
+        '"><b> </b></span>DecreaseIdent;</pre>'
+      
+        '<p>Decrease the indent of the current list item or remove the li' +
+        'st style.</p>'
+      '<h2>Caret moving</h2>'
+      
+        '<p>There is a comprehensive suite of methods for managing caret ' +
+        'movement and positioning:&nbsp;</p>'
+      
+        '<pre><span color="navy"><b>   </b></span><span color="navy"><b>p' +
+        'rocedure</b></span><span color="navy"><b> </b></span>CaretStart;'
+      
+        '   <span color="navy"><b>procedure</b></span><span color="navy">' +
+        '<b> </b></span>CaretEnd;'
+      
+        '   <span color="navy"><b>procedure</b></span><span color="navy">' +
+        '<b> </b></span>CaretLineStart;'
+      
+        '   <span color="navy"><b>procedure</b></span><span color="navy">' +
+        '<b> </b></span>CaretLineEnd;'
+      
+        '   <span color="navy"><b>function</b></span><span color="navy"><' +
+        'b>  </b></span>CaretNext: <span color="navy">boolean</span>;'
+      
+        '   <span color="navy"><b>function</b></span><span color="navy"><' +
+        'b>  </b></span>CaretPrevious: <span color="navy">boolean</span>;'
+      
+        '   <span color="navy"><b>procedure</b></span><span color="navy">' +
+        '<b> </b></span>CaretNextWord;'
+      
+        '   <span color="navy"><b>procedure</b></span><span color="navy">' +
+        '<b> </b></span>CaretPreviousWord;'
+      
+        '   <span color="navy"><b>procedure</b></span><span color="navy">' +
+        '<b> </b></span>CaretNextCell;'
+      
+        '   <span color="navy"><b>procedure</b></span><span color="navy">' +
+        '<b> </b></span>CaretPreviousCell;'
+      
+        '   <span color="navy"><b>procedure</b></span><span color="navy">' +
+        '<b> </b></span>CaretFirstCell;'
+      
+        '   <span color="navy"><b>procedure</b></span><span color="navy">' +
+        '<b> </b></span>CaretLastCell;'
+      
+        '   <span color="navy"><b>function</b></span><span color="navy"><' +
+        'b>  </b></span>CaretDown: <span color="navy">boolean</span>;'
+      
+        '   <span color="navy"><b>function</b></span><span color="navy"><' +
+        'b>  </b></span>CaretUp: <span color="navy">boolean</span>;'
+      
+        '   <span color="navy"><b>procedure</b></span><span color="navy">' +
+        '<b> </b></span>CaretPageUp;'
+      
+        '   <span color="navy"><b>procedure</b></span><span color="navy">' +
+        '<b> </b></span>CaretPageDown;'
+      
+        '   <span color="navy"><b>procedure</b></span><span color="navy">' +
+        '<b> </b></span>CarettoStartof(E: TElement);'
+      
+        '   <span color="navy"><b>procedure</b></span><span color="navy">' +
+        '<b> </b></span>CarettoEndof(E: TElement);'
+      
+        '   <span color="navy"><b>procedure</b></span><span color="navy">' +
+        '<b> </b></span>CaretParaStart;'
+      
+        '   <span color="navy"><b>procedure</b></span><span color="navy">' +
+        '<b> </b></span>CaretParaEnd; </pre>'
+      '<p/>'
+      '<h2>Adding objects to document</h2>'
+      
+        '<p>There are functions and procedures to add various types of ob' +
+        'jects into the current document.&nbsp;</p>'
+      
+        '<pre><span color="navy"/><span color="navy"><b>procedure</b></sp' +
+        'an><span color="navy"><b> </b></span>AddChar(Key: <span color="n' +
+        'avy">char</span>);</pre>'
+      '<p>Add one char&nbsp;at caret position.</p>'
+      
+        '<pre><span color="navy"/><span color="navy"><b>procedure</b></sp' +
+        'an><span color="navy"><b> </b></span>AddString(<span color="navy' +
+        '"><b>const</b></span><span color="navy"><b> </b></span>Str: hstr' +
+        'ing);</pre>'
+      '<p>Add string at caret position.</p>'
+      
+        '<pre><span color="navy"/><span color="navy"><b>procedure</b></sp' +
+        'an><span color="navy"><b> </b></span>AddHTMLAtCursor(<span color' +
+        '="navy"><b>const</b></span><span color="navy"><b> </b></span>HTM' +
+        'L: hstring);</pre>'
+      
+        '<p>Add HTML at caret position. If HTML contains block elements c' +
+        'urrent block element will be split.</p>'
+      
+        '<pre><span color="navy"/><span color="navy"><b>function</b></spa' +
+        'n><span color="navy"><b>  </b></span>AddPara: TElement;</pre>'
+      '<p>Add paragraph at caret position.</p>'
+      
+        '<pre><span color="navy"/><span color="navy"><b>function</b></spa' +
+        'n><span color="navy"><b>  </b></span>AddHR: TElement;</pre>'
+      '<p>Add horizontal divider at caret position.</p>'
+      
+        '<pre><span color="navy"/><span color="navy"><b>function</b></spa' +
+        'n><span color="navy"><b>  </b></span>AddLineBreak(AddAfter: TEle' +
+        'ment=<span color="navy"><b>nil</b></span>): TElement; &nbsp;</pr' +
+        'e>'
+      '<p>Add line break at cursor or after AddAfter element.</p>'
+      
+        '<pre><span color="navy"><b>function</b></span><span color="navy"' +
+        '><b>  </b></span>AddImageAtCursor(<span color="navy"><b>const</b' +
+        '></span><span color="navy"><b> </b></span>ImageData: TBytes; Url' +
+        ': <span color="navy">string</span>=<span color="blue">'#39#39'</span>)' +
+        ': TImageElement; </pre>'
+      '<p>Add&nbsp;embedded image at caret position.</p>'
+      
+        '<pre><span color="navy"/><span color="navy"><b>function</b></spa' +
+        'n><span color="navy"/> AddImageAtCursor(<span color="navy"><b>co' +
+        'nst</b></span><span color="navy"><b> </b></span>Url: <span color' +
+        '="navy">string</span>; AWidth: <span color="navy">integer</span>' +
+        '=<span color="blue">0</span>; AHeight: <span color="navy">intege' +
+        'r</span>=<span color="blue">0</span>; <span color="navy"><b>cons' +
+        't</b></span><span color="navy"><b> </b></span>Align: <span color' +
+        '="navy">string</span>=<span color="blue">'#39#39'</span>): TImageEleme' +
+        'nt; </pre>'
+      '<p>Add image and set its alignment (left/right)</p>'
+      '<h2>Selection</h2>'
+      
+        '<pre><span color="navy"/><span color="navy"><b>procedure</b></sp' +
+        'an><span color="navy"><b> </b></span>SelectWordAtCursor; </pre>'
+      '<p>Select word at caret position.</p>'
+      
+        '<pre><span color="navy"/><span color="navy"><b>procedure</b></sp' +
+        'an><span color="navy"><b> </b></span>DeleteSelection(DeleteEmpty' +
+        'Elements: <span color="navy">boolean</span>=true);</pre>'
+      
+        '<p>Delete selection. DeleteEmptyElements=true means that empty b' +
+        'lock or inline element in selection will be deleted.</p>'
+      
+        '<pre><span color="navy"><b>procedure</b></span><span color="navy' +
+        '"><b> </b></span>TagSelection(<span color="navy"><b>const</b></s' +
+        'pan><span color="navy"><b> </b></span>Tag: <span color="navy">st' +
+        'ring</span>; attributes: <span color="navy">string</span>=<span ' +
+        'color="blue">'#39#39'</span>);</pre>'
+      
+        '<p>Wrap selected elements&nbsp;by tag.&nbsp;Additional attribute' +
+        's could be added to tag.</p>'
+      
+        '<pre><span color="navy"/><span color="navy"><b>procedure</b></sp' +
+        'an><span color="navy"><b> </b></span>UntagSelection(<span color=' +
+        '"navy"><b>const</b></span><span color="navy"><b> </b></span>Tag:' +
+        ' <span color="navy">string</span>; <span color="navy"><b>const</' +
+        'b></span><span color="navy"><b> </b></span>attributes: <span col' +
+        'or="navy">string</span>=<span color="blue">'#39#39'</span>);</pre>'
+      '<p>Remove parent tag from selected elements.</p>'
+      
+        '<pre><span color="navy"><b>procedure</b></span><span color="navy' +
+        '"><b> </b></span>Current.SelectPara;<br/></pre>'
+      '<p>Select paragraph at caret position.</p>'
+      '<h2>Caret context&nbsp;&nbsp;&nbsp;</h2>'
+      
+        '<pre><span color="navy"/><span color="navy"><b>function</b></spa' +
+        'n><span color="navy"><b>  </b></span>CharAtCursor: <span color="' +
+        'navy">char</span>;'
+      
+        '<span color="navy"><b>function</b></span><span color="navy"><b> ' +
+        ' </b></span>WordAtCursor: hstring;</pre>'
+      '<p>Get&nbsp;the&nbsp;character/word at caret position.</p>'
+      
+        '<pre><span color="navy"/><span color="navy"><b>function</b></spa' +
+        'n><span color="navy"><b>  </b></span>CurrentIsText: <span color=' +
+        '"navy">boolean</span>;</pre>'
+      '<p>Check if the current element is a text element.</p>'
+      
+        '<pre><span color="navy"/><span color="navy"><b>function</b></spa' +
+        'n><span color="navy"><b>  </b></span>CurrentText: TTextElement;&' +
+        'nbsp;&nbsp;</pre>'
+      '<p>Get the current text element.<br/></p>'
+      '<p/>'
+      '<h2>Keyboard shortcuts<span color="navy"><b/></span></h2>'
+      '<dl>'
+      '  <dt>Ctrl+Left/Right</dt>'
+      '  <dd>Next/Previous word</dd>'
+      '  <dt>Ctrl+Up/Down</dt>'
+      '  <dd>Paragraph start/End or Next/Previous </dd>'
+      '  <dt>Ctrl+Home/End</dt>'
+      '  <dd>Start/End of document</dd>'
+      '  <dt>Ctrl+Alt+1..5</dt>'
+      '  <dd>Header 1..5</dd>'
+      '  <dt>Ctrl+1, 2, 5</dt>'
+      '  <dd>Line spacing 1, 2, 1.5</dd>'
+      '  <dt>Ctrl+Shift+A</dt>'
+      '  <dd>Upper case</dd>'
+      '  <dt>Ctrl+Shift+K</dt>'
+      '  <dd>Lower case</dd>'
+      '  <dt>Ctrl+B</dt>'
+      '  <dd>Bold</dd>'
+      '  <dt>Ctrl+I</dt>'
+      '  <dd>Italic</dd>'
+      '  <dt>Ctrl+U</dt>'
+      '  <dd>Underline</dd>'
+      '  <dt>Ctrl+E</dt>'
+      '  <dd>Center alignment</dd>'
+      '  <dt>Ctrl+L</dt>'
+      '  <dd>Left alignment</dd>'
+      '  <dt>Ctrl+R </dt>'
+      '  <dd>Right alignment</dd>'
+      '  <dt>Ctrl+C/Ctrl+Ins</dt>'
+      '  <dd>Copy to clipboard</dd>'
+      '  <dt>Ctrl+V/Shift+Ins</dt>'
+      '  <dd>Paste from clipboard</dd>'
+      '  <dt>Ctrl+Z </dt>'
+      '  <dd>Undo</dd>'
+      '  <dt>Ctrl+M</dt>'
+      '  <dd>Increase indent</dd>'
+      '  <dt>Ctrl+Shift+M</dt>'
+      '  <dd>Decrease indent</dd>'
+      '  <dt>Ctrl+Alt+C</dt>'
+      '  <dd>'#169'</dd>'
+      '  <dt>Ctrl+Alt+R</dt>'
+      '  <dd>'#174'</dd>'
+      '  <dt>Ctrl+Alt+T</dt>'
+      '  <dd>'#8482'</dd>'
+      '  <dt>Ctrl+Alt+-</dt>'
+      '  <dd>-</dd>'
+      '  <dt>Ctrl+-</dt>'
+      '  <dd>-</dd>'
+      '  <dt>Ctrl+Shift++</dt>'
+      '  <dd>Superscript</dd>'
+      '  <dt>Ctrl++</dt>'
+      '  <dd>Subscript&nbsp;</dd>'
+      '  <dt>Shift+Enter</dt>'
+      '  <dd>Soft line-break</dd>'
+      '  <dd>&nbsp;</dd>'
+      '</dl>'
+      '<h2 style="">Autoreplace</h2>'
+      '<p>Following&nbsp;sequences will be replaced</p>'
+      '<ul>'
+      '  <li>(c)&nbsp;-&nbsp;'#169'</li>'
+      '  <li>(tm) - '#8482'</li>'
+      '  <li>(r) - '#174'</li>'
+      '  <li>'#8230' - '#8230' </li>'
+      '  <li>&nbsp;* at line start - unordered list</li>'
+      '  <li>1.&nbsp;&nbsp;at line start-&nbsp;orderd&nbsp;list </li>'
+      '  <li>--&nbsp;- -</li>'
+      '  <li>---+Enter - horizontal divider</li>'
+      '</ul>'
+      '<h2>Tag Navigator component</h2>'
+      
+        '<p><img align="right" src="file://htnavigator.png"/>Tag navigato' +
+        'r component is&nbsp;used&nbsp;to show path to current element (f' +
+        'rom document root) and highlight block element in document. Simp' +
+        'ly place it on the form and set its width.</p>'
+      
+        '<p>To highlight block in document simply hover mouse on block na' +
+        'me.</p>'
+      '<p>&nbsp;</p>'
+      '')
+    AutoHeight = False
+    BackgroundColor = -1
+    Active = True
+    TouchScroll = False
+    ContentScale = 1.000000000000000000
+    AdaptiveZoom = False
+    EnableSelection = True
+    SelectHandleStyle = shPlatform
+    WebLoading = True
+    BackgroundImageLoading = False
+    OnCaretMoved = HtmlEditor1CaretMoved
+    WordCorrection = True
+    BlockHighlightColor = 1356914784
+    Encoding = heDefault
+    Options = [eoCaretVisible, eoEmbedDroppedImages, eoEmbedPastedImages]
+    DefaultParaTag = 'p'
+    Viewport.Width = 1197.000000000000000000
+    Viewport.Height = 802.000000000000000000
+  end
+  object ToolBar2: TToolBar
+    Position.Y = 35.000000000000000000
+    Size.Width = 1213.000000000000000000
+    Size.Height = 36.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 5
+    object FontCombo: TComboBox
+      DropDownCount = 20
+      Position.X = 8.000000000000000000
+      Position.Y = 8.000000000000000000
+      Size.Width = 185.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 10
+      OnChange = FontComboChange
+    end
+    object FontSizeCombo: TComboBox
+      Items.Strings = (
+        '7'
+        '8'
+        '9'
+        '10'
+        '11'
+        '12'
+        '13'
+        '14'
+        '15'
+        '16'
+        '17'
+        '18'
+        '19'
+        '20'
+        '22'
+        '24'
+        '26'
+        '28'
+        '32'
+        '36'
+        '42'
+        '48'
+        '72')
+      Position.X = 200.000000000000000000
+      Position.Y = 8.000000000000000000
+      Size.Width = 81.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 9
+      OnChange = FontSizeComboChange
+    end
+    object ColorCombo: TComboColorBox
+      Color = claWhite
+      Position.X = 304.000000000000000000
+      Position.Y = 8.000000000000000000
+      Size.Width = 73.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 8
+      OnChange = ColorComboChange
+      OnClick = ColorComboChange
+    end
+    object BGColorCombo: TComboColorBox
+      Color = claWhite
+      Position.X = 384.000000000000000000
+      Position.Y = 8.000000000000000000
+      Size.Width = 67.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 7
+      OnChange = BGColorComboChange
+      OnClick = BGColorComboChange
+    end
+  end
+  object ActionList1: TActionList
+    Images = ImageList1
+    Left = 112
+    Top = 80
+    object HtmlEditHtActionNew1: THtActionNew
+      Category = 'HtmlEdit'
+      Text = 'New'
+      Hint = 'New'
+      ImageIndex = 26
+      Editor = HtmlEditor1
+      ImageIndex = 26
+    end
+    object HtmlEditHtFileOpen1: THtFileOpen
+      Category = 'HtmlEdit'
+      Text = 'HtmlEditHtFileOpen1'
+      ImageIndex = 9
+      ShortCut = 16463
+      Editor = HtmlEditor1
+      ImageIndex = 9
+    end
+    object HtmlEditHtFileSave1: THtFileSave
+      Category = 'HtmlEdit'
+      Text = '&Save'
+      Hint = 'Save'
+      ImageIndex = 41
+      ShortCut = 16467
+      Editor = HtmlEditor1
+      ImageIndex = 41
+    end
+    object HtmlEditHtFileSaveAs1: THtFileSaveAs
+      Category = 'HtmlEdit'
+      Text = 'HtmlEditHtFileSaveAs1'
+      ImageIndex = 24
+      Editor = HtmlEditor1
+      ImageIndex = 24
+    end
+    object HtmlEditHtActionCopy1: THtActionCopy
+      Category = 'HtmlEdit'
+      Text = '&Copy'
+      Hint = '&Copy'
+      ImageIndex = 17
+      ShortCut = 16451
+      Editor = HtmlEditor1
+      ImageIndex = 17
+    end
+    object HtmlEditHtActionCut1: THtActionCut
+      Category = 'HtmlEdit'
+      Text = '&Cut'
+      Hint = 'Cut'
+      ImageIndex = 40
+      ShortCut = 16472
+      Editor = HtmlEditor1
+      ImageIndex = 40
+    end
+    object HtmlEditHtActionPaste1: THtActionPaste
+      Category = 'HtmlEdit'
+      Text = '&Paste'
+      Hint = '&Paste'
+      ImageIndex = 5
+      ShortCut = 16470
+      Editor = HtmlEditor1
+      ImageIndex = 5
+    end
+    object HtmlEditHtActionPasteImage1: THtActionPasteImage
+      Category = 'HtmlEdit'
+      Text = 'Paste Image'
+      Hint = 'Paste Image'
+      ImageIndex = 4
+      Editor = HtmlEditor1
+      ImageIndex = 4
+    end
+    object HtmlEditHtActionUndo1: THtActionUndo
+      Category = 'HtmlEdit'
+      Text = 'Undo'
+      Hint = 'Undo'
+      ImageIndex = 28
+      Editor = HtmlEditor1
+      ImageIndex = 28
+    end
+    object HtmlEditHtActionFontBold1: THtActionFontBold
+      Category = 'HtmlEdit'
+      Text = '&Bold'
+      Hint = 'Bold'
+      ImageIndex = 0
+      ShortCut = 16450
+      Editor = HtmlEditor1
+      ImageIndex = 0
+    end
+    object HtmlEditHtActionFontItalic1: THtActionFontItalic
+      Category = 'HtmlEdit'
+      Text = '&Italic'
+      Hint = 'Italic'
+      ImageIndex = 1
+      ShortCut = 16457
+      Editor = HtmlEditor1
+      ImageIndex = 1
+    end
+    object HtmlEditHtActionFontUnderline1: THtActionFontUnderline
+      Category = 'HtmlEdit'
+      Text = '&Underline'
+      Hint = 'Underline'
+      ImageIndex = 2
+      ShortCut = 16469
+      Editor = HtmlEditor1
+      ImageIndex = 2
+    end
+    object HtmlEditHtActionFontStrikeout1: THtActionFontStrikeout
+      Category = 'HtmlEdit'
+      Text = '&Strikeout'
+      Hint = 'Strikeout'
+      ImageIndex = 3
+      ShortCut = 16467
+      Editor = HtmlEditor1
+      ImageIndex = 3
+    end
+    object HtmlEditHtActionSubscript1: THtActionSubscript
+      Category = 'HtmlEdit'
+      Text = '&Subscript'
+      Hint = 'Subscript'
+      ImageIndex = 20
+      Editor = HtmlEditor1
+      ImageIndex = 20
+    end
+    object HtmlEditHtActionSuperscript1: THtActionSuperscript
+      Category = 'HtmlEdit'
+      Text = '&Superscript'
+      Hint = 'Superscript'
+      ImageIndex = 19
+      Editor = HtmlEditor1
+      ImageIndex = 19
+    end
+    object HtmlEditHtActionAlignLeft1: THtActionAlignLeft
+      Category = 'HtmlEdit'
+      Text = 'Left alignment'
+      Hint = 'Left alignment'
+      ImageIndex = 6
+      ShortCut = 16460
+      Editor = HtmlEditor1
+      ImageIndex = 6
+    end
+    object HtmlEditHtActionAlignRight1: THtActionAlignRight
+      Category = 'HtmlEdit'
+      Text = 'Right alignment'
+      Hint = 'Right alignment'
+      ImageIndex = 8
+      ShortCut = 16466
+      Editor = HtmlEditor1
+      ImageIndex = 8
+    end
+    object HtmlEditHtActionAlignCenter1: THtActionAlignCenter
+      Category = 'HtmlEdit'
+      Text = 'Center alignment'
+      Hint = 'Center alignment'
+      ImageIndex = 7
+      ShortCut = 16453
+      Editor = HtmlEditor1
+      ImageIndex = 7
+    end
+    object HtActionAlignFull1: THtActionAlignFull
+      Category = 'HtmlEdit'
+      Text = 'HtActionAlignFull1'
+      Editor = HtmlEditor1
+    end
+    object HtmlEditHtActionUnorderedList1: THtActionUnorderedList
+      Category = 'HtmlEdit'
+      Text = 'Unordered list'
+      Hint = 'Unordered list'
+      ImageIndex = 16
+      Editor = HtmlEditor1
+      ImageIndex = 16
+    end
+    object HtmlEditHtActionOrderedList1: THtActionOrderedList
+      Category = 'HtmlEdit'
+      Text = 'Ordered list'
+      Hint = 'Ordered list'
+      ImageIndex = 15
+      Editor = HtmlEditor1
+      ImageIndex = 15
+    end
+    object HtmlEditHtActionIncreaseIndent1: THtActionIncreaseIndent
+      Category = 'HtmlEdit'
+      Text = 'Increase Indent'
+      Hint = 'Increase Indent'
+      ImageIndex = 21
+      ShortCut = 16461
+      Editor = HtmlEditor1
+      ImageIndex = 21
+    end
+    object HtmlEditHtActionDecreaseIndent1: THtActionDecreaseIndent
+      Category = 'HtmlEdit'
+      Text = 'Decrease Indent'
+      Hint = 'Decrease Indent'
+      ImageIndex = 22
+      Editor = HtmlEditor1
+      ImageIndex = 22
+    end
+    object HtmlEditHtActionAddUrl1: THtActionAddUrl
+      Category = 'HtmlEdit'
+      Text = 'Add URL'
+      Hint = 'Add URL'
+      ImageIndex = 10
+      ShortCut = 16459
+      Editor = HtmlEditor1
+      ImageIndex = 10
+    end
+    object HtmlEditHtActionSetHeader1: THtActionSetHeader
+      Category = 'HtmlEdit'
+      Text = 'Header'
+      Hint = 'Header'
+      Editor = HtmlEditor1
+    end
+    object HtmlEditHtActionMarkdownHighlight1: THtActionMarkdownHighlight
+      Category = 'HtmlEdit'
+      Text = 'Markdown syntax highlight'
+      Hint = 'Markdown syntax highlight'
+      Editor = HtmlEditor1
+    end
+    object HtmlEditHtActionPascalHighlight1: THtActionPascalHighlight
+      Category = 'HtmlEdit'
+      Text = 'Pascal syntax highlight'
+      Hint = 'Pascal syntax highlight'
+      Editor = HtmlEditor1
+    end
+    object HtmlEditHtActionHTMLHighlight1: THtActionHTMLHighlight
+      Category = 'HtmlEdit'
+      Text = 'HTML syntax highlight'
+      Hint = 'HTML syntax highlight'
+      Editor = HtmlEditor1
+    end
+    object HtmlEditHtActionAddChar1: THtActionAddChar
+      Category = 'HtmlEdit'
+      Text = 'Add Char'
+      Hint = 'Add Char'
+      ImageIndex = 36
+      Editor = HtmlEditor1
+      ImageIndex = 36
+    end
+    object HtTableAddRow1: THtTableAddRow
+      Category = 'HtmlEdit.Table'
+      Text = 'Insert row'
+      Hint = 'Insert row'
+      ImageIndex = 32
+      ImageIndex = 32
+    end
+    object HtTableDeleteRow1: THtTableDeleteRow
+      Category = 'HtmlEdit.Table'
+      Text = 'Delete row'
+      Hint = 'Delete row'
+      ImageIndex = 33
+      ImageIndex = 33
+    end
+    object HtTableInsertCol1: THtTableInsertCol
+      Category = 'HtmlEdit.Table'
+      Text = 'Insert column'
+      Hint = 'Insert column'
+      ImageIndex = 34
+      ImageIndex = 34
+    end
+    object HtTableDeleteCol1: THtTableDeleteCol
+      Category = 'HtmlEdit.Table'
+      Text = 'Delete column'
+      Hint = 'Delete column'
+      ImageIndex = 35
+      ImageIndex = 35
+    end
+    object HtTableIncColspan1: THtTableIncColspan
+      Category = 'HtmlEdit.Table'
+      Text = 'HtTableIncColspan1'
+    end
+    object HtTableDecColspan1: THtTableDecColspan
+      Category = 'HtmlEdit.Table'
+      Text = 'HtTableDecColspan1'
+    end
+    object HtActionRedo1: THtActionRedo
+      Category = 'HtmlEdit'
+      Text = 'HtActionRedo1'
+    end
+  end
+  object ImageList1: TImageList
+    Source = <
+      item
+        MultiResBitmap.TransparentColor = 536870912
+        MultiResBitmap = <
+          item
+            Width = 16
+            Height = 16
+            PNG = {
+              89504E470D0A1A0A0000000D49484452000000100000001008060000001FF3FF
+              61000000017352474200AECE1CE90000000467414D410000B18F0BFC61050000
+              00FF49444154384F9553B11183300C0CA928D36695ACC04A94ACC40A59232525
+              7476E7E8DF92100472C95F841D49AF7F7CB8B928C6E7542E6DABFF1439EBE618
+              DDE3EE7C0E48A994F9C71886B18077255BD08A3A0CDC4E427E8C594C210C3E20
+              7FB16BA54956F4C55E1F70860524595FB231E292B8106140C82AD08F88962319
+              5807EC0A20421D69DA96D5C8735D88E06095A1B2EF2B390B19FC48063ECEC0C8
+              F5B495CC8A02F590F0019624814D81ACEA78A5C5728ACD2B90200F283B946CA9
+              241B842138C85430DB541226DE19FDC8D9E0FAACD89E41ACA832727B32BE4883
+              0F4852A11A22D886932365C3D681004D246B1836E4706BFD3ADAEDFA077DDF35
+              6F99F4D1F9009F2F300000000049454E44AE426082}
+            FileName = 'G:\Distr\Bitmap\glyphspro\glyphspro\16x16\empty page.bmp'
+          end>
+        Name = 'empty page'
+      end
+      item
+        MultiResBitmap.TransparentColor = 536870912
+        MultiResBitmap = <
+          item
+            Width = 16
+            Height = 16
+            PNG = {
+              89504E470D0A1A0A0000000D49484452000000100000001008060000001FF3FF
+              61000000017352474200AECE1CE90000000467414D410000B18F0BFC61050000
+              014649444154384FC552AB56C430101D3888CA545616D775C5B19FC14A3E6325
+              487E01894482A312B972EB368EC8C4258E716566F2D8EE02EB38DC73D276A6B9
+              F7CE4C02FF8EB3F4868FB77E424408E8255EDEBAF2EF1464D3EEA59D9AFE0E54
+              BB9064303BB0E33D89495850D1BA3A124E02DDD4DD3CD1D796166F5B729A9406
+              7A5480DE4868C767B85CFD2AB006A016E6401B89661CA43505B5C48C005EDABC
+              48714126452091DFA1E91FA0AB75CA3114E8812B767020C0E4EC96D15D3F826A
+              483415879EFF79AAC04ABC17A0F299CC6E6D1D77573C0ECC649E452405B329A7
+              742E19422E5DB59E8856168D4D72C7306EDF6611C8EE719064CDAF543623BBA3
+              D30777A408D4AA2377FE22D6EC349838275B3B1FE64C208206448D6752260622
+              9AF115B4D9C262657EBE074DBF06553B707A039E5C027ECA06C6A96B5D042A76
+              C6F0CDE18F01F00562DEAD04635124EC0000000049454E44AE426082}
+            FileName = 'G:\Distr\Bitmap\glyphspro\glyphspro\16x16\Folder.bmp'
+          end>
+        Name = 'Folder'
+      end
+      item
+        MultiResBitmap.TransparentColor = 536870912
+        MultiResBitmap = <
+          item
+            Width = 16
+            Height = 16
+            PNG = {
+              89504E470D0A1A0A0000000D49484452000000100000001008060000001FF3FF
+              61000000017352474200AECE1CE90000000467414D410000B18F0BFC61050000
+              014749444154384F75532D778330147DDD99080E5C27239120B173ABEB5F989C
+              04B7DA39F819EB3F2872B2B2934864EBA823AE7B2F5F842CB9E7DCF35E72C2CD
+              BB17D800A26D4F0FAA2108C1E0707895E7A220811068FFE3343D3EDB73F48227
+              5D57109A043E9C2183293A6550C060BFAFA0AA3870CEE06A143D3CEB2A6F1C6F
+              AAEFBF7BD5387861CAAA9F891520FC4EBA41D4F59BEE16745D0FD7A204CAE4AB
+              A9A488B52070843C13C0D9FF5969C7ECFA99AC3210B36E220865B24C801CD11F
+              D1AC07CC8438DE0456012249811739146803E6BB3C670566F490E3F8AE05CA44
+              91C180A4FE6744F1441F40588184314833802D92E066E2B2C03DB22AEECAAF7D
+              0BF57BA73B80B2CC65F533A1A532A82C12A440D3EC56DF7A59E2FBC66AF27081
+              5148ABF3E465E0C3CDC465CED48306510137139769865325CB64C1DF943E92CB
+              65D0AB388EC766F3076313ABD69CF1A12B0000000049454E44AE426082}
+            FileName = 'G:\Distr\Bitmap\glyphspro\glyphspro\16x16\copy.bmp'
+          end>
+        Name = 'copy'
+      end
+      item
+        MultiResBitmap.TransparentColor = 536870912
+        MultiResBitmap = <
+          item
+            Width = 16
+            Height = 16
+            PNG = {
+              89504E470D0A1A0A0000000D49484452000000100000001008060000001FF3FF
+              61000000017352474200AECE1CE90000000467414D410000B18F0BFC61050000
+              011249444154384FAD902F14C15014C6BF49341A51146913451ACDA248A34D14
+              6934E2341A8D4813A7599C66CDDAB3BBBD8DEDCDBFC3EF9C77DEEEB77BBF7BDF
+              C5DFA9D45B8C7FC6D255D5D0FF04BF038A85EC53132AB6ED0C8F3C04034A180F
+              07820915571B0A8EC6912B1E82C164D493B4F90A7249E6CA9DA5B6C676399378
+              E8221810D6C582D2AC05533CEBFE12753065FAC96464B239E8ACDD1DC6EE2576
+              0282A620FCA77CD5DD87BAFA53704920B49080E68EE16C209BBCA294B3B0D6F3
+              40CA064CD319A5F76689546C3889D724CE970CCAC59CA73B31D28E5121BC0BD1
+              808A2D03D83724BAFB1DC5EB48719E9B3D10BFC4C89801F3B2A08B06D4A5A231
+              F7F8D0FBE50573CF475062E4ADAE6154FB1DE00664327834ECB4751A00000000
+              49454E44AE426082}
+            FileName = 'G:\Distr\Bitmap\glyphspro\glyphspro\16x16\cut.bmp'
+          end>
+        Name = 'cut'
+      end
+      item
+        MultiResBitmap.TransparentColor = 536870912
+        MultiResBitmap = <
+          item
+            Width = 16
+            Height = 16
+            PNG = {
+              89504E470D0A1A0A0000000D49484452000000100000001008060000001FF3FF
+              61000000017352474200AECE1CE90000000467414D410000B18F0BFC61050000
+              019349444154384F8553215BC3400C7DE3435C5DEB5A595CE736B7C94A2493B3
+              FC834990E0989C6312C9DC9093CC815B1D959D6B5DCF419266EB758C8FF77DEF
+              72B94B5E93B4EDC1C1D773F2CD766567E2BBB83173B157B75927E7E870B2377E
+              C2FA3DC7389D009EAF37409167D8EFDE900E0DEA8F654744369C1C4FD7D866C0
+              2ECB91EDF672E9228E434C267DF8E52B8ACDE2287229B78A4112C1D84F0C633D
+              70607C8BD0AF618B4A4F1A5CA815186330185DA344F28B451561B3ADC86AB0C2
+              11B0CA26A29F0C301C28750F445815A9DC1FD00A584DB6B5B8BE7148F364EB99
+              1A0562AC82A5C4303A2D34C927351258DBD212460152BFA43A80D9DD8BBCF293
+              1638B9148F51D1D19E968A920BBEA6190D69C2A371D204101C017E3A27371570
+              7C4EDB5D6988B42766B467EB91D001DD0A2CCF8053D958EADB22F040340D29C6
+              27BFD618C6490B4C6D81F598B515964499102D16E72A10D5B6050EE640B6CCBF
+              E054A0D0FE58CED04A151F790E22C0DF75BE7E4045A3B639A7365F65405A61D0
+              3256EBCCB0FD1B1987DF7991DF8BFF1FE68FD3DE0F7BDAAE21EE93E162000000
+              0049454E44AE426082}
+            FileName = 'G:\Distr\Bitmap\glyphspro\glyphspro\16x16\paste.bmp'
+          end>
+        Name = 'paste'
+      end
+      item
+        MultiResBitmap.TransparentColor = 536870912
+        MultiResBitmap = <
+          item
+            Width = 16
+            Height = 16
+            PNG = {
+              89504E470D0A1A0A0000000D49484452000000100000001008060000001FF3FF
+              61000000017352474200AECE1CE90000000467414D410000B18F0BFC61050000
+              017249444154384F85932177C23010C78FBD89C4054765243870F01190935422
+              272767917C052CAE48DC2CB8499095C5A5AEE7D8FF92520AA16FFFBE7B4D2F97
+              DF2577698F6ACD3FB2EBE7D292B58A98B9F6C6524AD1F9CCB4D99C69BF4F7B1E
+              F0F5FD7315E76A35A1A11DFC0B381C72002E445CD05BEDF75278984B2A8ABCD3
+              64BEAD0780173228D5EFB467C5006C9FB9C220B6E07F540CF012486CE27F5604
+              50CA5092D84E9322B6D502B4B22046E25ED9B39A36E668A3048C467DDC05E3C7
+              8293359E2B12085ECE111D8F8C777E079497B8C237555520682DCB832481435B
+              DFEBEF4655E56832D33E53593A0432CE6EB0AB11EE4145EBF5D1C7596BFD765E
+              7401D9D8E19A9E28CB723286693C4E683A1D00A43D94311F5ADBD14629A69C53
+              2A6EED100B937A26D64B801C436BA2D92C012001C878BF033574E25E8B074098
+              9462112DF167A6E904D9073EFED6E2A6238420A8F99D178BEC2A9312389F2B14
+              52B67DCB14569D7E1D6DB7851F1BA369B74B7B7F42DAB837F5A5971B00000000
+              49454E44AE426082}
+            FileName = 'G:\Distr\Bitmap\glyphspro\glyphspro\16x16\save.bmp'
+          end>
+        Name = 'save'
+      end
+      item
+        MultiResBitmap.TransparentColor = 536870912
+        MultiResBitmap = <
+          item
+            Width = 16
+            Height = 16
+            PNG = {
+              89504E470D0A1A0A0000000D49484452000000100000001008060000001FF3FF
+              61000000017352474200AECE1CE90000000467414D410000B18F0BFC61050000
+              00EA49444154384FAD93AF16823014C63F3D864588C6C5D946341235FA1A366C
+              1A8DD87C05A2D1E82B487371914AD386EC8FE0707A381E7EE78C7B77B7FBED72
+              611804CE8F95757BF3919324E7DE22EF7B47D66A92EDA512A244BA6790F261A3
+              064A09363B814216C8F3759337B6D681528638E68817ED50B1804CED8E16AF40
+              832AC22DE483DF023DE827F0A30A6F130342EA5968821D84B83A4D9C58DBA01A
+              15CD8D3F0DEFDA523A0388C431D55387AFAF70CA6EC832699221C119370B1DBC
+              02F3886ACB58FDD9EA9339F7272B1C814296EAA9FDC36189D52AD27E2E723D5E
+              6B5EFEFD9535835CA6FF009E884B4BA16195DB270000000049454E44AE426082}
+            FileName = 'G:\Distr\Bitmap\glyphspro\glyphspro\16x16\Save As.bmp'
+          end>
+        Name = 'Save As'
+      end
+      item
+        MultiResBitmap.TransparentColor = 536870912
+        MultiResBitmap = <
+          item
+            Width = 16
+            Height = 16
+            PNG = {
+              89504E470D0A1A0A0000000D49484452000000100000001008060000001FF3FF
+              61000000017352474200AECE1CE90000000467414D410000B18F0BFC61050000
+              017549444154384FD552AF53C33014FEC6215A973A222B871B6EC8CE0D5789ED
+              9F805CE5704870CCCEAD6EB672B8CE311999B9C6352EBC9714AE8C3B7E48BEBB
+              E4EE25EFFBDE4FFC7F8CF85A3C364E198B7579EDED2196CF8D7B78B13051141E
+              DA165902D44F33EF7BC657AD81783A45BED839B6DF91DE6E5DA9244C9A024200
+              2C9224A86D0C31DF785F2F70B44063001BF75108A2D8397579158CE615398EB8
+              9306425334829112C572E7CED9D024A05B12F75F847CEB7C54729ED816FB6A36
+              AAFA2F8FF9D68104368D0E195812B07435F4C0648CC79E9C0B22AF42AD4364E3
+              108ADA1604884E96814924154EE4A341212DAAFBAFE4530481AE0B47500F4848
+              A803D28BC84F808FF719A03E843EB07B88C06973CDBE16FF32804516751F6363
+              C192C6CA2888123260227797668CEEF4744865ECDD1865A5E8A6D0D4F515EDCD
+              8F350EC17BA162EA1365C5D1FF243021F23EE6EE47483B0DB5BEF1DC5F097832
+              6F092D9A68354C15C88C7E8CDF2395FD866AF5890C006FB2E6A827246AE0F200
+              00000049454E44AE426082}
+            FileName = 'G:\Distr\Bitmap\glyphspro\glyphspro\16x16\undo.bmp'
+          end>
+        Name = 'undo'
+      end
+      item
+        MultiResBitmap.TransparentColor = 536870912
+        MultiResBitmap = <
+          item
+            Width = 16
+            Height = 16
+            PNG = {
+              89504E470D0A1A0A0000000D49484452000000100000001008060000001FF3FF
+              61000000017352474200AECE1CE90000000467414D410000B18F0BFC61050000
+              004C49444154384F63187EE03F2EECE0E000A20903A8421806039818364398A0
+              3451E0C08103501602906400D00550161E80E605748C0108B980118461360F8D
+              3040F7331C6373FE280001060600745E29EFA40759A10000000049454E44AE42
+              6082}
+            FileName = 'G:\Distr\Bitmap\gpro0618\16x16\Bold.bmp'
+          end>
+        Name = 'Bold'
+      end
+      item
+        MultiResBitmap.TransparentColor = 536870912
+        MultiResBitmap = <
+          item
+            Width = 16
+            Height = 16
+            PNG = {
+              89504E470D0A1A0A0000000D49484452000000100000001008060000001FF3FF
+              61000000017352474200AECE1CE90000000467414D410000B18F0BFC61050000
+              003149444154384F631870C0E81414F51FCA261A38194533D4D4783342B99401
+              B829C4B884AA36C3C068188C86C160000C0C000EDA18075B3FC4ED0000000049
+              454E44AE426082}
+            FileName = 'G:\Distr\Bitmap\gpro0618\16x16\align center.bmp'
+          end>
+        Name = 'align center'
+      end
+      item
+        MultiResBitmap.TransparentColor = 536870912
+        MultiResBitmap = <
+          item
+            Width = 16
+            Height = 16
+            PNG = {
+              89504E470D0A1A0A0000000D49484452000000100000001008060000001FF3FF
+              61000000017352474200AECE1CE90000000467414D410000B18F0BFC61050000
+              002F49444154384F631870C0E81554FC1FCAC609AC8C9C186A6ABC19A15CEA02
+              A25C800EA8EAA2D130180D83C10018180090E218076525C9900000000049454E
+              44AE426082}
+            FileName = 'G:\Distr\Bitmap\gpro0618\16x16\align left.bmp'
+          end>
+        Name = 'align left'
+      end
+      item
+        MultiResBitmap.TransparentColor = 536870912
+        MultiResBitmap = <
+          item
+            Width = 16
+            Height = 16
+            PNG = {
+              89504E470D0A1A0A0000000D49484452000000100000001008060000001FF3FF
+              61000000017352474200AECE1CE90000000467414D410000B18F0BFC61050000
+              003049444154384F631870C0E81554FC1FCA261A58193931D4D4783342B99401
+              0C53887111755D301A06A361300800030300D0D318079663AFB7000000004945
+              4E44AE426082}
+            FileName = 'G:\Distr\Bitmap\gpro0618\16x16\align right.bmp'
+          end>
+        Name = 'align right'
+      end
+      item
+        MultiResBitmap.TransparentColor = 536870912
+        MultiResBitmap = <
+          item
+            Width = 16
+            Height = 16
+            PNG = {
+              89504E470D0A1A0A0000000D49484452000000100000001008060000001FF3FF
+              61000000017352474200AECE1CE90000000467414D410000B18F0BFC61050000
+              007F49444154384F63C0079C82A2FE4399B4038C501A6C1B078324986D65E4C4
+              5053E3CD0873014C1C1D80D4510CE02EE0E861F8FFA304C10701625CC0046583
+              01C810289368C0C8518CA4096A11BA4BF0018417A006FDE8450D58108DEC0558
+              0043B9A85E40D64C3780E2DC814D07B85CE064148D1268F405B030A021606000
+              0077E22C32D2EB18760000000049454E44AE426082}
+            FileName = 'G:\Distr\Bitmap\gpro0618\16x16\indent increase.bmp'
+          end>
+        Name = 'indent increase'
+      end
+      item
+        MultiResBitmap.TransparentColor = 536870912
+        MultiResBitmap = <
+          item
+            Width = 16
+            Height = 16
+            PNG = {
+              89504E470D0A1A0A0000000D49484452000000100000001008060000001FF3FF
+              61000000017352474200AECE1CE90000000467414D410000B18F0BFC61050000
+              007E49444154384F63C0079C82A2FE4399B4038C501A6C1B078324986D65E4C4
+              5053E3CD0873014C1C1D80D4510CE02EE0E861F8FFA304C10701625CC0046280
+              348345C8008C70CDCFC12418FCE84575093E0056C8510C31045D23362FC00218
+              CA857881141BA90EE0360F7C3AC0E50290D8B675BD031446B030A02160600000
+              1A1F2D325DAC286B0000000049454E44AE426082}
+            FileName = 'G:\Distr\Bitmap\gpro0618\16x16\indent decrease.bmp'
+          end>
+        Name = 'indent decrease'
+      end
+      item
+        MultiResBitmap.TransparentColor = 536870912
+        MultiResBitmap = <
+          item
+            Width = 16
+            Height = 16
+            PNG = {
+              89504E470D0A1A0A0000000D49484452000000100000001008060000001FF3FF
+              61000000017352474200AECE1CE90000000467414D410000B18F0BFC61050000
+              004149444154384F6318FA80114AE302FFA1343240D1C304A57101B8E2969616
+              1045C8425400D40472010C9305C09AA10691064690EDE8D1824B0369D137A200
+              03030055891EC96A3807D10000000049454E44AE426082}
+            FileName = 'G:\Distr\Bitmap\gpro0618\16x16\Italic.bmp'
+          end>
+        Name = 'Italic'
+      end
+      item
+        MultiResBitmap.TransparentColor = 536870912
+        MultiResBitmap = <
+          item
+            Width = 16
+            Height = 16
+            PNG = {
+              89504E470D0A1A0A0000000D49484452000000100000001008060000001FF3FF
+              61000000017352474200AECE1CE90000000467414D410000B18F0BFC61050000
+              004649444154384F6318FA80114AC3C07F280D0320796C6278014803BA266C62
+              60C004A5C906A306E031A0A5A5051CEA309A6800D58081493688584028256203
+              0453223D010303008FD616327F4CAF860000000049454E44AE426082}
+            FileName = 'G:\Distr\Bitmap\gpro0618\16x16\Underline.bmp'
+          end>
+        Name = 'Underline'
+      end
+      item
+        MultiResBitmap.TransparentColor = 536870912
+        MultiResBitmap = <
+          item
+            Width = 16
+            Height = 16
+            PNG = {
+              89504E470D0A1A0A0000000D49484452000000100000001008060000001FF3FF
+              61000000017352474200AECE1CE90000000467414D410000B18F0BFC61050000
+              005D49444154384FED8F510E80300843D1B3736F4D59BB20C31FFDDD4BA03036
+              06B659B8A800F134778F1A35DB40055D245DFC568F4426BA389FD909977E3DE0
+              9A2930D9C80A78F0E8F895DA44799D246B80156AA1D3B90235CE689B7F98DDD2
+              0D37C99078A5DF0000000049454E44AE426082}
+            FileName = 'G:\Distr\Bitmap\gpro0618\16x16\strikeout.bmp'
+          end>
+        Name = 'strikeout'
+      end
+      item
+        MultiResBitmap.TransparentColor = 536870912
+        MultiResBitmap = <
+          item
+            Width = 16
+            Height = 16
+            PNG = {
+              89504E470D0A1A0A0000000D49484452000000100000001008060000001FF3FF
+              61000000017352474200AECE1CE90000000467414D410000B18F0BFC61050000
+              005A49444154384F63A00A30349CF21FCA241930C2349F3F9FC308160102A7A0
+              28BC063A194533D4D478C3D553C7052080EC0AFA01900B28F20294061B04F3C2
+              080B448A5D00D6801C80204072208200D90109D248B666CA0103030079A333AF
+              3DA07E2C0000000049454E44AE426082}
+            FileName = 'G:\Distr\Bitmap\gpro0618\16x16\numbering.bmp'
+          end>
+        Name = 'numbering'
+      end
+      item
+        MultiResBitmap.TransparentColor = 536870912
+        MultiResBitmap = <
+          item
+            Width = 16
+            Height = 16
+            PNG = {
+              89504E470D0A1A0A0000000D49484452000000100000001008060000001FF3FF
+              61000000017352474200AECE1CE90000000467414D410000B18F0BFC61050000
+              005849444154384F63A00A88DFF4FF3F63DAFFFF502E498011A4D94F85812164
+              0203C3FF47071818763832126BD8FF598C4080A418D980FF1F2F41043FBE83D0
+              D800502D98061BE2B19F2C2F50078C062215C068205202181800649A6BA4AB47
+              2A910000000049454E44AE426082}
+            FileName = 'G:\Distr\Bitmap\gpro0618\16x16\bullets 3.bmp'
+          end>
+        Name = 'bullets 3'
+      end
+      item
+        MultiResBitmap.TransparentColor = 536870912
+        MultiResBitmap = <
+          item
+            Width = 16
+            Height = 16
+            PNG = {
+              89504E470D0A1A0A0000000D49484452000000100000001008060000001FF3FF
+              61000000017352474200AECE1CE90000000467414D410000B18F0BFC61050000
+              009949444154384F631870C008A511A0E6D77F86E757A01C2890D461606861C3
+              540B04A882C9E7FE8369900664003370AE1156432000A419643B2E0092835980
+              0498C0244C230E6782014C0ECD12880114008A0D400090D30885013E7930C012
+              487080430ED50BA0E8C3A61024861EB550003100A6095B48C3D83039340B102E
+              40F623724A84B191E59100C2009042F4248C0C08C90F106060000044314B0F4B
+              8F4E4D0000000049454E44AE426082}
+            FileName = 'G:\Distr\Bitmap\gpro0618\16x16\symbol.bmp'
+          end>
+        Name = 'symbol'
+      end
+      item
+        MultiResBitmap.TransparentColor = 536870912
+        MultiResBitmap = <
+          item
+            Width = 16
+            Height = 16
+            PNG = {
+              89504E470D0A1A0A0000000D49484452000000100000001008060000001FF3FF
+              61000000017352474200AECE1CE90000000467414D410000B18F0BFC61050000
+              00B149444154384FAD91310EC3201004EDE7B8CC9B52A64C4BC9DBF816612E2C
+              3A23B0519495107BB03780BDFD4531C6CC9C8B9EAFB779660DEA5B3D8E23A794
+              6058933C5A82700B0FC1F7D01A9DAB3EA535E197210411E1526660022E4104D0
+              53CAD209740B21A4006135D6EDF68D107E08F1A7D45B9804F700BFDFA48D01C4
+              6A84E7F42100F5106A46D93A812FFF480F4123C8373D918778EFC1153A971AFD
+              F03032BB252FD49F1242D8B586B7C5DFB56D1F6B514964962A1AFC0000000049
+              454E44AE426082}
+            FileName = 'G:\Distr\Bitmap\gpro0618\16x16\link.bmp'
+          end>
+        Name = 'link'
+      end
+      item
+        MultiResBitmap.TransparentColor = 536870912
+        MultiResBitmap = <
+          item
+            Width = 16
+            Height = 16
+            PNG = {
+              89504E470D0A1A0A0000000D49484452000000100000001008060000001FF3FF
+              61000000017352474200AECE1CE90000000467414D410000B18F0BFC61050000
+              011249444154384FAD902F14C15014C6BF49341A51146913451ACDA248A34D14
+              6934E2341A8D4813A7599C66CDDAB3BBBD8DEDCDBFC3EF9C77DEEEB77BBF7BDF
+              C5DFA9D45B8C7FC6D255D5D0FF04BF038A85EC53132AB6ED0C8F3C04034A180F
+              07820915571B0A8EC6912B1E82C164D493B4F90A7249E6CA9DA5B6C676399378
+              E8221810D6C582D2AC05533CEBFE12753065FAC96464B239E8ACDD1DC6EE2576
+              0282A620FCA77CD5DD87BAFA53704920B49080E68EE16C209BBCA294B3B0D6F3
+              40CA064CD319A5F76689546C3889D724CE970CCAC59CA73B31D28E5121BC0BD1
+              808A2D03D83724BAFB1DC5EB48719E9B3D10BFC4C89801F3B2A08B06D4A5A231
+              F7F8D0FBE50573CF475062E4ADAE6154FB1DE00664327834ECB4751A00000000
+              49454E44AE426082}
+            FileName = 'G:\Distr\Bitmap\gpro0618\16x16\cut.bmp'
+          end>
+        Name = 'Item 0'
+      end
+      item
+        MultiResBitmap.TransparentColor = 536870912
+        MultiResBitmap = <
+          item
+            Width = 16
+            Height = 16
+            PNG = {
+              89504E470D0A1A0A0000000D49484452000000100000001008060000001FF3FF
+              61000000017352474200AECE1CE90000000467414D410000B18F0BFC61050000
+              01EA49444154384F6D532D78DB30107DD93720338739D0630E6BA0A161600307
+              1B5638C3C2C10D96353030610D346C58C26236419749CCC7B677B293D9DDDEE7
+              B34ED2FD3CDD49130CF0EB25FBADE35EBE85F910F7E66718BFACEB91CF6DA2CE
+              51FE03AF6F1679B102A2B8DF011A5BE3FD7240B130684F9B5190A0A873FAF515
+              C71AB8D416F5E53D6C0E91A60956AB3962B743533DDF827C0EBB3DEEB2198C9C
+              B148FB85014C2C48E216D2F87EA5C388018C7A0A8EC7339C7341EF3FFEC23FE8
+              6DDB067DBD5E4F3E052D40B754BA0C7E96530AF8B480A3EE74A4B41499AF20BE
+              B3FB1B2064E0A274D1150E060D651AC741A0620C8F6368DE311A302082731759
+              1DF78DC1C61AEC38AA44749EA7068B8C0182D5A88857FA8E6704AAF6198999A1
+              20E56496C05AC1A66AE0D8A573EDF1B234C16B1040B3770C440C9C6C71B29E8E
+              7788A4806D96D4D95ECDC1C080A58C8E4006A235D051308F33B6ACC1F1B047F5
+              56C27A3A47CC9AB253BC135DCDFE39828A83972976FB0A9EB4390DC645F9808C
+              CED69189A410D646F1A10B6ADD15D12B5D9DF6A8B635B6DB131E171EDFF3EA4A
+              E0431714ACB45E14A3EDE2518390B5615DF4162E9314F7098FD79B8F1ED3347F
+              60F3B4DA3124EF4CD8F2D03E7D5AD7E64D598BC346F0F4544E6E0114D7E77C90
+              C7500EB9E5F93FCAB29CFC01D8D8E8D5719268610000000049454E44AE426082}
+            FileName = 'G:\Distr\Bitmap\gpro0618\16x16\paste image.bmp'
+          end>
+        Name = 'paste image'
+      end
+      item
+        MultiResBitmap = <
+          item
+            Width = 16
+            Height = 16
+            PNG = {
+              89504E470D0A1A0A0000000D49484452000000100000001008060000001FF3FF
+              61000000017352474200AECE1CE90000000467414D410000B18F0BFC61050000
+              017249444154384F6318FA80114A339497971FF8F3E70FC38F1F3F187EFFFECD
+              F0F3E7CF04207BC1F7EFDF194078F7EEDD0E50A52880094A83344DF8F5EB9701
+              50A33D105F58B870E1836FDFBE1D00E20740F104A8320C00770108A4A7A73B00
+              6DDD0FD4C0F0E5CB9742203B0097CD30C00CA5C1E0ECD9B30FD4D5D505810658
+              009DED01A40D1F3E7CF8032A8D15C0BD000340E7377CFDFA95E1DFBF7F0C9F3E
+              7D6A800AE304180600FDBC0168402128E0FEFFFF9F2F2F2F0FF642F8F4FB0A25
+              AB9E5DA8DFF4F4836FE75DB8C17003FCFDFD055C5C5C16800C387AF4E884B76F
+              DF4E64626202B968033F3FBF01372BCB84DB777F069CBAFC6582B11A573D541B
+              22105D5D5D0F809C0EB4F90250D30260204E408A52105D00C417E2663DBCC0C6
+              C2283027494E01AA9578605F7EB521A4FFF605D3AC2B065021CC30C0056C8AAE
+              0630313328DC7EF0C5E1D7CFDF02FAF1E7C12E404907F88057F38D03B2529CF6
+              7FFEFE67F8FCEDEFC75505CA0250A901050C0C008561D0BFA400929F00000000
+              49454E44AE426082}
+            FileName = 'H:\subscript.png'
+          end>
+        Name = 'subscript'
+      end
+      item
+        MultiResBitmap = <
+          item
+            Width = 16
+            Height = 16
+            PNG = {
+              89504E470D0A1A0A0000000D49484452000000100000001008060000001FF3FF
+              61000000017352474200AECE1CE90000000467414D410000B18F0BFC61050000
+              017C49444154384F6318FA80114A1304E1D3EF2BC80AB36FE0E6F8AF70EEFA8F
+              099BCB951B40E24C60592200372BCB84DB777F069CBAFC6582B11A573D549874
+              1037EBE18594798F1E40B90C2C509AA1BCBCFCC09F3F7F187EFCF8C1F0FBF76F
+              869F3F7F2600D90BBE7FFFCE00C2BB77EF76B02FBFDAF0EDEB2F86EBB77F0640
+              B521BC00D434E1D7AF5F06408DF6407C61E1C2850FBE7DFB7600881F00C5136C
+              8AAE0630313328DC7EF0C5E1D7CFDF02FAF1E71540FA5002313D3DDD0168EB7E
+              A006862F5FBE1402D901209B41725ECD370EC84A71DAFFF9FB9FE1F3B7BF1F57
+              15280B80C43162212C2C6C02D035F95FBF7E057943F0E0C1831FA0525801462C
+              0035358034FFFBF78FE1D3A74FE0A8C207300C00FA7903D0804250C0FDFFFF3F
+              5F5E5E1EEC055C80194A33F8FBFB0BC8CACACE006A3C70F4E8D109DCDCDC826C
+              6C6C161F3E7C08646666DE0174D90BA852140037404E4E6E07D07601A0013F84
+              84845E005D91F0EEDDBB87C0007D01C41E40251780DEC26AC8400206060020D0
+              CD23409CB3740000000049454E44AE426082}
+            FileName = 'H:\superscript.png'
+          end>
+        Name = 'superscript'
+      end
+      item
+        MultiResBitmap.TransparentColor = 536870912
+        MultiResBitmap = <
+          item
+            Width = 16
+            Height = 16
+            PNG = {
+              89504E470D0A1A0A0000000D49484452000000100000001008060000001FF3FF
+              61000000017352474200AECE1CE90000000467414D410000B18F0BFC61050000
+              01FB49444154384F95522D73DB40107DCE189CD88949F0A0CB6C181898B0C0D2
+              9AF52FF82F94B9CC81860DAB590D1526B30A1E3C31896999FB76CF71D299CE74
+              B273AB3BEDE7DB8F59D3FC3A4369B20388D8EFF59BCF5FF269324BACD7EB1903
+              34E7E816E65C98980617E37F91C0D160004ECF28EB1A3717390AE7305099C885
+              F728DF3194A957769E5C14042468DB16737556276A71487C3379501F4A7ABE2B
+              AA1E0265B55AD28A0164F4381EB52AC18DD623963D1B2DC85E6B21FB921739F1
+              3DD15191EF9F4ED86C0EF08A8864089AF48DB5092A04ACEA3B53547565778C82
+              C3CF84A7AE27C609A76E8493019F17A6C65C610CB2270AC1EF4EE8B0A4784421
+              8F6CE63D7A668DB1673D7C581F6A78AD11A71C40C7F3C9331C1BF323EDF1D244
+              80B0313594B129EE413BCCDA2E29AD5DE375AC73BD524F01B30AEDD9D13C6C2F
+              F43920B0298338022891C6055581FC3AF04B094DD352C800638E6A41C8431951
+              D7DFB10A019E084E31210ADF3493F4AE89A3D6A8BE79C1324CFEF771346EC380
+              CD9725BEAE980447439A629EAB8DD159737828BB3267AF7247F892460CA9C37D
+              15F0582D70474417AC19C1F27649812E29B7302333F2AE4028741B4B2C4385DE
+              B64557DD2EA3D976BB3DCBED9B84FB626BADA4DFCC6FFA921986C1E1E579444A
+              310750BD22F828A59430D3C76EB73B775D67BB6DFDF80FBDDA8510F00748DFEF
+              2B39965BDB0000000049454E44AE426082}
+            FileName = 'G:\Distr\Bitmap\gpro0618\16x16\image.bmp'
+          end>
+        Name = 'image'
+      end
+      item
+        MultiResBitmap.TransparentColor = 536870912
+        MultiResBitmap = <
+          item
+            Width = 16
+            Height = 16
+            PNG = {
+              89504E470D0A1A0A0000000D49484452000000100000001008060000001FF3FF
+              61000000017352474200AECE1CE90000000467414D410000B18F0BFC61050000
+              007E49444154384F63C006CE2533FCFFFF5D008E417CA814066082D264836160
+              0023944601D802CD682E76B578014731EED08701DA7881A3076AF3733009063F
+              7AB1ABC5E92F644370690601B084E29CF7FF2D3939C0022070FCFB0F86FB2982
+              8C20437E943030E29287722106C0C0F3EFFFFF83F8502930C0273F9A94191800
+              45734D541C4667540000000049454E44AE426082}
+            FileName = 'G:\Distr\Bitmap\gpro0618\16x16\grid insert column- style 2.bmp'
+          end>
+        Name = 'grid insert column- style 2'
+      end
+      item
+        MultiResBitmap.TransparentColor = 536870912
+        MultiResBitmap = <
+          item
+            Width = 16
+            Height = 16
+            PNG = {
+              89504E470D0A1A0A0000000D49484452000000100000001008060000001FF3FF
+              61000000017352474200AECE1CE90000000467414D410000B18F0BFC61050000
+              007D49444154384F630001C539EFFFC3C0F3EFFFFF9F4B66F8FFFFBB001C83F9
+              50009207A9076B040226284D3618780358A03443F4B21F5016034309944606C8
+              F20401B640844A61806110888C501A0560F3B3D15CEC6AF1028E62DC810703B4
+              F102470FD4E6E760120C7EF462578BD35FC886E0D24C10C00DA11D606000003E
+              294A6561FECF2B0000000049454E44AE426082}
+            FileName = 'G:\Distr\Bitmap\gpro0618\16x16\grid delete column- style 2.bmp'
+          end>
+        Name = 'grid delete column- style 2'
+      end
+      item
+        MultiResBitmap.TransparentColor = 536870912
+        MultiResBitmap = <
+          item
+            Width = 16
+            Height = 16
+            PNG = {
+              89504E470D0A1A0A0000000D49484452000000100000001008060000001FF3FF
+              61000000017352474200AECE1CE90000000467414D410000B18F0BFC61050000
+              008449444154384F63A014304269824071CEFBFF502679206AE9F7FFD8001354
+              9E6C4092012F7E6062C673C90C58FD663417123E1C3D0CFF7F943030E20C83FF
+              DF05FEA363644341068030948B01707A81A318A81188199E23F810162AC069C0
+              8F5E06461006738086C0D968807018006D06691ECEE9002A4710646FFD4F5918
+              D00830300000D25976EFF3EA5E9B0000000049454E44AE426082}
+            FileName = 'G:\Distr\Bitmap\gpro0618\16x16\grid insert row- style 2.bmp'
+          end>
+        Name = 'grid insert row- style 2'
+      end
+      item
+        MultiResBitmap.TransparentColor = 536870912
+        MultiResBitmap = <
+          item
+            Width = 16
+            Height = 16
+            PNG = {
+              89504E470D0A1A0A0000000D49484452000000100000001008060000001FF3FF
+              61000000017352474200AECE1CE90000000467414D410000B18F0BFC61050000
+              009749444154384F63A014302ACE79FF1FCAC60AEEA708324299D8C17F3C206A
+              E977BC8683001394261B30BDF8C1C0800B1FFF0E240800C673C90C049D090346
+              7319C0E1C1D1C3F0FF470984CDF8FFBB0051069CCFF980620088061942920156
+              02500E084802F1731203F1472F032308833940CD20367961500C0C039841D028
+              C70A063E1D100318B3B7FEC7EBCCA9DE8C10BF0E52C0C00000512683AC75DD56
+              BE0000000049454E44AE426082}
+            FileName = 'G:\Distr\Bitmap\gpro0618\16x16\grid delete row- style 2.bmp'
+          end>
+        Name = 'grid delete row- style 2'
+      end
+      item
+        MultiResBitmap.TransparentColor = 536870912
+        MultiResBitmap = <
+          item
+            Width = 16
+            Height = 16
+            PNG = {
+              89504E470D0A1A0A0000000D49484452000000100000001008060000001FF3FF
+              61000000017352474200AECE1CE90000000467414D410000B18F0BFC61050000
+              00B449444154384F63A014308288AD5BB7FE07F34804DEDEDE8C7003343535C1
+              82C482EBD7AF830D6081F2C1E043AB1294851F0854DF83B218189840C48F1F3F
+              18040505C102865304C0181F1BA416A40704C0065002C05E0099C6C1C1011638
+              9FF3014C83002E36482D4E17E07236321B19800D78FFFD3BDC05C400905A901E
+              104089051020C60BC8803A5EF8F101BBE9F8004C0FC55E00839E9E9EFFA40290
+              1E905E705EC8CE4E262B334D9D3A17AC9F02C0C000002E2281834876685E0000
+              000049454E44AE426082}
+            FileName = 'G:\Distr\Bitmap\gpro0618\16x16\grid select grid- style 2.bmp'
+          end>
+        Name = 'grid select grid- style 2'
+      end
+      item
+        MultiResBitmap.TransparentColor = 536870912
+        MultiResBitmap = <
+          item
+            Width = 16
+            Height = 16
+            PNG = {
+              89504E470D0A1A0A0000000D49484452000000100000001008060000001FF3FF
+              61000000017352474200AECE1CE90000000467414D410000B18F0BFC61050000
+              018249444154384FD552A152C340107DC920127771449E0CAE75AD6C1D75C1D5
+              16070E1C91ADE40F88C5350E496471A9A332F2E27A2E71616F73E9B4C3D0A9E5
+              4D6EEEF6B2FB76F7EDE1FFC3B13B260F9F6DBEA74310B02D9A06CF230FC9FDF0
+              E0D363BEDCB45278583D0E1DD75C88DB759B377E17EC797421A0A544528690F3
+              8F96A32CE2974DEB8F46C85567BB0B62D361C886500A4FA1468C0A28BEF9AEBC
+              19422C360792C6F75068A06A3ADB5D17A66ECAAAF6D0D9CC797D1E3BD96AEC20
+              9B3A838A4888D45483B8ABC4C4ED2844F504DA1E2651D7FB31B6E9D48985F1A6
+              7AA388498A42A1217DE863B006E790ADA6CE2224EF8AEA96117440ED6A3A732D
+              44406232F29D55E508CBB7A2354B5E7B10E5AE0B340175DD2DC2D5DD30405A12
+              9B15B287196BF265B2D80C949DD1D76E77374D483012901D699C7C4B90218D95
+              33D1BFE3B5A76534B104FC48CC28D3D29C3CC85AA17C9FFD7A3C7FE1E0681E4C
+              E99B361A0C28D3F642921327416362956B22C165242763340F098A7B210DAC78
+              6701FC003CC9A7F6B6DE10D20000000049454E44AE426082}
+            FileName = 'F:\Distr\Bitmap\gpro0618\16x16\redo.bmp'
+          end>
+        Name = 'redo'
+      end
+      item
+        MultiResBitmap.TransparentColor = 536870912
+        MultiResBitmap = <
+          item
+            Width = 16
+            Height = 16
+            PNG = {
+              89504E470D0A1A0A0000000D49484452000000100000001008060000001FF3FF
+              61000000017352474200AECE1CE90000000467414D410000B18F0BFC61050000
+              002C49444154384F631870C0E81554FC1FCA261A58193931D4D4783342B99481
+              51178CBA000406DE05030D18180033821807128897E30000000049454E44AE42
+              6082}
+            FileName = 'F:\Distr\Bitmap\gpro0618\16x16\align full.bmp'
+          end>
+        Name = 'align full'
+      end
+      item
+        MultiResBitmap.TransparentColor = 536870912
+        MultiResBitmap = <
+          item
+            Width = 16
+            Height = 16
+            PNG = {
+              89504E470D0A1A0A0000000D49484452000000100000001008060000001FF3FF
+              61000000017352474200AECE1CE90000000467414D410000B18F0BFC61050000
+              01A949444154384F8D532170C240105C3A15C1258EC897A903073275D8BA2223
+              91AD0B1289C535923A70AD2B92BAC63532F2E33E8E387A77794218E8B43BF3F9
+              BFCFEDDEDE65D28145BCD687521B1B5D87C952BC2E270D877126F03C766D7489
+              AF5D8E6493C2F37B58CEEE1BDE8DDD05AEE3FCBABA5D47724C3FC463FC719080
+              D00854666F4FE7A8ECDAEFF949675D20F3EE309EBE89C8ADDC5EC1769BE133CD
+              9167397ACA87524AEE9D748B8076AFD66B39A8EC0D81C959A6118E02C48B08A3
+              B08F426B1271318986149F6675368323B8F260A0A0025F6235A4733FA0362B54
+              8E0F4F8DE49E711228B53DA0B64D649E4A49C658C6F53DE842D74E69A8475C38
+              6002F7CC2DF0991BE3749D6B78BD5AD4B4DA3D09984236AEE01123DDD11CBE35
+              0CD95EBDF34C72F8778ADE738EA40ACEBE82547F1F41190FEB622C64B6CD9599
+              ECD297606E8B7F123025F5B91920FBCA919501A2784A823434CA66DB5299770E
+              BACCA8D1B4B00A1742DE54130CE3445AB946E6B80D11984FA3C3E74E13F901C3
+              A78554E676FE22334460B64C3A891E209CBF088121E4E3B26476DE722F68FEAA
+              69B46A7E90FF62994C3A3FF9B1D417DED2EA3B0000000049454E44AE426082}
+            FileName = 'F:\Distr\Bitmap\gpro0618\16x16\print preview.bmp'
+          end>
+        Name = 'print preview'
+      end>
+    Destination = <
+      item
+        Layers = <
+          item
+            Name = 'empty page'
+          end>
+      end
+      item
+        Layers = <
+          item
+            Name = 'Folder'
+          end>
+      end
+      item
+        Layers = <
+          item
+            Name = 'copy'
+          end>
+      end
+      item
+        Layers = <
+          item
+            Name = 'cut'
+          end>
+      end
+      item
+        Layers = <
+          item
+            Name = 'paste'
+          end>
+      end
+      item
+        Layers = <
+          item
+            Name = 'save'
+          end>
+      end
+      item
+        Layers = <
+          item
+            Name = 'Save As'
+          end>
+      end
+      item
+        Layers = <
+          item
+            Name = 'undo'
+          end>
+      end
+      item
+        Layers = <
+          item
+            Name = 'Bold'
+          end>
+      end
+      item
+        Layers = <
+          item
+            Name = 'align center'
+          end>
+      end
+      item
+        Layers = <
+          item
+            Name = 'align left'
+          end>
+      end
+      item
+        Layers = <
+          item
+            Name = 'align right'
+          end>
+      end
+      item
+        Layers = <
+          item
+            Name = 'indent increase'
+          end>
+      end
+      item
+        Layers = <
+          item
+            Name = 'indent decrease'
+          end>
+      end
+      item
+        Layers = <
+          item
+            Name = 'Italic'
+          end>
+      end
+      item
+        Layers = <
+          item
+            Name = 'Underline'
+          end>
+      end
+      item
+        Layers = <
+          item
+            Name = 'strikeout'
+          end>
+      end
+      item
+        Layers = <
+          item
+            Name = 'numbering'
+          end>
+      end
+      item
+        Layers = <
+          item
+            Name = 'bullets 3'
+          end>
+      end
+      item
+        Layers = <
+          item
+            Name = 'symbol'
+          end>
+      end
+      item
+        Layers = <
+          item
+            Name = 'link'
+          end>
+      end
+      item
+        Layers = <
+          item
+            Name = 'Item 0'
+          end>
+      end
+      item
+        Layers = <
+          item
+            Name = 'paste image'
+          end>
+      end
+      item
+        Layers = <
+          item
+            Name = 'subscript'
+          end>
+      end
+      item
+        Layers = <
+          item
+            Name = 'superscript'
+          end>
+      end
+      item
+        Layers = <
+          item
+            Name = 'image'
+          end>
+      end
+      item
+        Layers = <
+          item
+            Name = 'grid insert column- style 2'
+          end>
+      end
+      item
+        Layers = <
+          item
+            Name = 'grid delete column- style 2'
+          end>
+      end
+      item
+        Layers = <
+          item
+            Name = 'grid insert row- style 2'
+          end>
+      end
+      item
+        Layers = <
+          item
+            Name = 'grid delete row- style 2'
+          end>
+      end
+      item
+        Layers = <
+          item
+            Name = 'grid select grid- style 2'
+          end>
+      end
+      item
+        Layers = <
+          item
+            Name = 'redo'
+          end>
+      end
+      item
+        Layers = <
+          item
+            Name = 'align full'
+          end>
+      end
+      item
+        Layers = <
+          item
+            Name = 'print preview'
+          end>
+      end>
+    Left = 208
+    Top = 85
+  end
+end

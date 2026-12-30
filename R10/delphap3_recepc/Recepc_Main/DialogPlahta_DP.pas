@@ -93,7 +93,8 @@ begin
   cb_Z.Checked := dlgPlahta.ShowZakup;
   cb_B.Checked := dlgPlahta.ShowBlok;
   cb_N.Checked := dlgPlahta.ShowNeupor;
-  cbBarve.Checked := dlgPlahta.ShowBarve;
+  cbBarve.Checked := True; // dlgPlahta.ShowBarve;
+  cbBarve.Visible := False;
 
   btNastaviBarve.Enabled := cbBarve.Checked;
 
@@ -123,7 +124,7 @@ begin
     dlgPlahta.ShowBlok := cb_B.Checked;
     dlgPlahta.ShowNeupor := cb_N.Checked;
 
-    dlgPlahta.ShowBarve := cbBarve.Checked;
+    dlgPlahta.ShowBarve := True; // cbBarve.Checked;
 
     dlgPlahta.ShowOnlySkup := rgSkup.ItemIndex = 1;
 

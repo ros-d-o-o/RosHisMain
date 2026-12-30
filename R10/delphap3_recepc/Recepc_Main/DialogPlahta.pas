@@ -562,10 +562,10 @@ type
     TipProstora : Integer;
     Sumiraj_kred : Integer;
     OdObr_pp,DoObr_pp : Integer;
-    Premik : boolean;
+    Premik, PremikPrepovedan : boolean;
     PremikNaziv : string[50];
     PremikRezervacija,PremikDolocilo,PremikTipSobe,PremikSoba,PremikStatus : LongInt;
-    PremikX1,PremikX2,PremikY1,PremikY2 : Integer;
+    PremikX1,PremikX2,PremikY1,PremikY2,PremikStartCol,PremikStartRow : Integer;
 
     (*Andrej Dragging,Hint*)
     ti_SteviloObjektov:integer;
@@ -611,6 +611,7 @@ type
     procedure PodariTabMeseci(X : integer);
 
     procedure PobrisiMrezo;
+    procedure PosodobiNavigacijskeGumbe(ACol, ARow: Integer);
     procedure VrniPodatkeCelice(X,Y : integer; var Dat : TDateTime;
                                                var Tip,Soba,StatusS,
                                                    Prij,Rez,Dol : Integer;
@@ -649,11 +650,11 @@ type
     FCellData: array of array of TPodatkiCelice;
     FEmptyCelica: TPodatkiCelice;
     FRowPosebni: array of Boolean;
+    FOldOblikaKred: Integer;
     procedure EnsureCellDataSize;
     function IsRowPosebni(Row: Integer): Boolean; inline;
     function GetPodatkiCelice(Col, Row: Integer): TPodatkiCelice; inline;
     procedure SetPodatkiCelice(Col, Row: Integer; const Naz: string; Stat, B, P, R, D: Integer; const S, Z: string; X1, X2, Y1, Y2: Integer);
-
   public
     { Public declarations }
     PoKategorijah : integer;
@@ -1392,6 +1393,26 @@ begin
     Mreza.DefaultColWidth := Mreza.DefaultColWidth;
     Mreza.ColWidths[0] := Col_0_Width;
   end;
+end;
+
+procedure TdlgPlahta.PosodobiNavigacijskeGumbe(ACol, ARow: Integer);
+var
+  CanLeft, CanRight, CanUp, CanDown: Boolean;
+begin
+  CanLeft := (Mreza.ColCount > Mreza.FixedCols) and (ACol > Mreza.FixedCols);
+  CanRight := (Mreza.ColCount > Mreza.FixedCols) and (ACol < Mreza.ColCount - 1);
+  CanUp := (Mreza.RowCount > FixRow) and (ARow > FixRow);
+  CanDown := (Mreza.RowCount > FixRow) and (ARow < Mreza.RowCount - 1);
+
+  sbL1.Enabled := CanLeft;
+  sbL.Enabled := CanLeft;
+  sbR.Enabled := CanRight;
+  sbR1.Enabled := CanRight;
+
+  sbU1.Enabled := CanUp;
+  sbU.Enabled := CanUp;
+  sbD.Enabled := CanDown;
+  sbD1.Enabled := CanDown;
 end;
 
 procedure TdlgPlahta.PostaviStProsto;
@@ -2348,11 +2369,23 @@ order by coalesce(TIP_PROSTOR_SORT.SORT_ID,TIP_PROSTOR.SORT_ID)--,PROSTOR.RAJON,
       else begin
         KapaciteObrat_od := TekociObrat;
         KapaciteObrat_do := TekociObrat;
+        FixRow := 3;
+        if mreza.rowcount <= FixRow then
+          mreza.rowcount := FixRow + 1;
+        Mreza.FixedRows := FixRow;
+        if mreza.row < FixRow then
+          mreza.row := FixRow;
       end;
     end
     else begin
       KapaciteObrat_od := TekociObrat;
       KapaciteObrat_do := TekociObrat;
+      FixRow := 3;
+      if mreza.rowcount <= FixRow then
+        mreza.rowcount := FixRow + 1;
+      Mreza.FixedRows := FixRow;
+      if mreza.row < FixRow then
+        mreza.row := FixRow;
     end;
   end;
 
@@ -2437,14 +2470,71 @@ end;
 procedure TdlgPlahta.PostaviPlahto(pozor : boolean);
 var
   OldCursor : TCursor;
+  OldCol, OldRow, OldLeftCol, OldTopRow : Integer;
+  NewCol, NewRow, OldDateVal, lIdx, lRelRow : Integer;
+  OldRowObj : TObject;
+  OldRowText : string;
+  PreserveSel : Boolean;
 begin { PostaviPlahto }
   OldCursor := Screen.Cursor;
+  PreserveSel := (FOldOblikaKred = Oblika_kred);
+  OldCol := Mreza.Col;
+  OldRow := Mreza.Row;
+  OldLeftCol := Mreza.LeftCol;
+  OldTopRow := Mreza.TopRow;
+  OldRowObj := nil;
+  OldRowText := '';
+  OldDateVal := 0;
+  if PreserveSel then begin
+    if (OldRow >= FixRow) and (OldRow < Mreza.RowCount) then begin
+      OldRowObj := Mreza.Objects[0, OldRow];
+      OldRowText := Mreza.Cells[0, OldRow];
+    end;
+    if (OldCol >= Mreza.FixedCols) and (OldCol < Mreza.ColCount) then
+      OldDateVal := Integer(Mreza.Objects[OldCol, 0]);
+  end;
   Screen.Cursor := crHourGlass;
   try
     if StatusBar.Panels.Count > 2 then begin
       StatusBar.Panels[2].Text := 'Pripravljam plahto...';
       StatusBar.Update;
     end;
+
+    if PlahtaMreza_prm AND (Oblika_kred<>2) then begin
+      Mreza.Options := [goFixedVertLine,goFixedHorzLine,goHorzLine,goVertLine];
+      Mreza.DefaultDrawing := False;
+      if (PoKategorijah <> 1) or (PlahtaColWidth = 0) then
+        Mreza.DefaultColWidth := 32;
+    end
+    else if Oblika_kred=2 then begin
+      Mreza.DefaultDrawing := True;
+      Mreza.Options := [goFixedVertLine,goFixedHorzLine];
+      if MsSql then
+        Mreza.DefaultColWidth := 32
+      else
+        Mreza.DefaultColWidth := 48;
+    end
+    else begin
+      Mreza.DefaultDrawing := True;
+      Mreza.Options := [goFixedVertLine,goFixedHorzLine];
+      Mreza.DefaultColWidth := 42;
+    end;
+
+    if CrnaPlahta_prm AND (Oblika_kred<>2) then
+      Mreza.Color := $002C2C2C
+    else
+      Mreza.Color := clGray;
+
+    HintEditBox.Visible := Oblika_kred = 2;
+    btnStatuSobe.Visible := Oblika_kred <> 2;
+    btnZasedenostSobe.Visible := True;
+    Label3.Visible := Oblika_kred <> 2;
+    rgSort.Visible := Oblika_kred <> 2;
+    btnSortRez.Visible := Oblika_kred <> 2;
+    cbLezisca.Visible := (DefaultZaseda_prm <> '') and (Oblika_kred <> 2);
+    cbZakup.Visible := ObdelajZakup_prm and (Oblika_kred <> 2);
+    cbOdmakniZ.Visible := (TP_najem_prm <> 0) and (Oblika_kred <> 2);
+    btnRez_prod.Visible := not (MsSql and (Oblika_kred = 2));
 
     if not btnSortRez.Enabled then begin
       btnSortRez.Down := false;
@@ -2464,6 +2554,63 @@ begin { PostaviPlahto }
       BubbleSort;
       OsveziPlahto(false);
     end;
+    if PreserveSel then begin
+      NewCol := OldCol;
+      if NewCol < Mreza.FixedCols then NewCol := Mreza.FixedCols;
+      if NewCol >= Mreza.ColCount then NewCol := Mreza.ColCount - 1;
+      if OldDateVal <> 0 then begin
+        if not ((NewCol >= Mreza.FixedCols) and (NewCol < Mreza.ColCount) and (Integer(Mreza.Objects[NewCol, 0]) = OldDateVal)) then
+          for lIdx := Mreza.FixedCols to Mreza.ColCount - 1 do
+            if Integer(Mreza.Objects[lIdx, 0]) = OldDateVal then begin
+              NewCol := lIdx;
+              Break;
+            end;
+      end;
+
+      NewRow := OldRow;
+      if NewRow < FixRow then NewRow := FixRow;
+      if NewRow >= Mreza.RowCount then NewRow := Mreza.RowCount - 1;
+      if OldRowObj <> nil then begin
+        for lIdx := FixRow to Mreza.RowCount - 1 do
+          if (Mreza.Objects[0, lIdx] = OldRowObj) and (Mreza.Cells[0, lIdx] = OldRowText) then begin
+            NewRow := lIdx;
+            Break;
+          end;
+        if not ((Mreza.Objects[0, NewRow] = OldRowObj) and (Mreza.Cells[0, NewRow] = OldRowText)) then
+          for lIdx := FixRow to Mreza.RowCount - 1 do
+            if Mreza.Objects[0, lIdx] = OldRowObj then begin
+              NewRow := lIdx;
+              Break;
+            end;
+      end;
+
+      if OldLeftCol < Mreza.FixedCols then OldLeftCol := Mreza.FixedCols;
+      if OldLeftCol >= Mreza.ColCount then OldLeftCol := Mreza.ColCount - 1;
+      if (OldLeftCol >= Mreza.FixedCols) and (OldLeftCol < Mreza.ColCount) then
+        Mreza.LeftCol := OldLeftCol;
+
+      lRelRow := OldRow - OldTopRow;
+      if lRelRow < 0 then lRelRow := 0;
+      OldTopRow := NewRow - lRelRow;
+      if OldTopRow < FixRow then OldTopRow := FixRow;
+      if OldTopRow >= Mreza.RowCount then OldTopRow := Mreza.RowCount - 1;
+      if (OldTopRow >= FixRow) and (OldTopRow < Mreza.RowCount) then
+        Mreza.TopRow := OldTopRow;
+
+      if (NewCol >= Mreza.FixedCols) and (NewCol < Mreza.ColCount) then
+        Mreza.Col := NewCol;
+      if (NewRow >= FixRow) and (NewRow < Mreza.RowCount) then
+        Mreza.Row := NewRow;
+    end
+    else begin
+      if (Mreza.ColCount > Mreza.FixedCols) and (Mreza.RowCount > FixRow) then begin
+        Mreza.Col := Mreza.FixedCols;
+        Mreza.Row := FixRow;
+      end;
+      FOldOblikaKred := Oblika_kred;
+    end;
+    PobarvajLegendo;
+    PosodobiNavigacijskeGumbe(Mreza.Col, Mreza.Row);
   finally
     Screen.Cursor := OldCursor;
   end;
@@ -7005,13 +7152,11 @@ exit;
        i:=integer(mreza.Objects[col,row]);
        S:=formatdatetime('ddd',i);
 //       TextOut(RectT.Left+4,RectT.Top+1,  S);
-       TextOut(RectT.Left+PremikCenterH(RectT,S),RectT.Top+0, S);
+       TextOut(RectT.Left+PremikCenterH(RectT,S),RectT.Top-1, S);
        S:=formatdatetime('DD',i)+'.';
-//       TextOut(RectT.Left+4,RectT.Top+13, S);
-       TextOut(RectT.Left+PremikCenterH(RectT,S),RectT.Top+13, S);
+       TextOut(RectT.Left+PremikCenterH(RectT,S),RectT.Top+12, S);
        S:=formatdatetime('mmm',i);
-//       TextOut(RectT.Left+4,RectT.Top+24, S);
-       TextOut(RectT.Left+PremikCenterH(RectT,S),RectT.Top+24, S);
+       TextOut(RectT.Left+PremikCenterH(RectT,S),RectT.Top+23, S);
 
 //     +PremikCenterV(rectT)
 
@@ -7726,6 +7871,7 @@ begin
 try
 
   Premik := false;
+  PremikPrepovedan := false;
   mreza.ShowHint := false;
 
   Mreza.MouseToCell(X,Y, ACol, ARow);
@@ -7820,6 +7966,7 @@ try
 
       if StatusSobe in [2,3,12,13,16,18,20,22,24,26,28,31,33] then begin
         Premik := true;
+        PremikPrepovedan := (StatusSobe = 20);
         PremikNaziv := naziv;
         PremikRezervacija := R_id;
         PremikDolocilo := D_id;
@@ -7830,6 +7977,11 @@ try
         PremikX2 := X2;
         PremikY1 := Y1;
         PremikY2 := Y2;
+      end
+      else if StatusSobe <> 0 then begin
+        PremikPrepovedan := true;
+        PremikStartCol := ACol;
+        PremikStartRow := ARow;
       end;
 
       if PlahtaMreza_prm AND (Oblika_kred<>2) then begin
@@ -7874,17 +8026,17 @@ var
   var
     NovoDolocilo : Integer;
     Napaka, Prosto_L, M_Z, Obrat, TipGosta, TipProgram, Drzava, KolikoSob,KolikoOseb, KolikoOtrok, K_oseb,
-    KolikoR_S,KolikoP_S,KolikoR_O,KolikoP_O, S_id, Placnik : Integer;
+    KolikoR_S,KolikoP_S,KolikoR_O,KolikoP_O, S_id, Placnik, PogodbaId, VrstaProstora : Integer;
     S_ai : Double;
     Dat_zac, Dat_kon : TDateTime;
-    ImeGosta : string;
-    OK : boolean;
+    ImeGosta, AliZasedaLez, SpolDol : string;
+    OK, LokTransakcija : boolean;
 
     function KontrolaGosta : string;
     begin
       Result := '';
       if ImeGosta <> '' then
-        Result := ' and REZERV_DOLOCILA.NAZIV_OSEBA = '''+ImeGosta+'''';
+        Result := ' and REZERV_DOLOCILA.NAZIV_OSEBA = '+QuotedStr(ImeGosta);
     end;
 
     function KontrolaOtrok : string;
@@ -7933,6 +8085,11 @@ var
                         ' and REZERV_DOLOCILA.DRZAVA_ID = '+IntToStr(Drzava)+
                         ' and nvl(REZERV_DOLOCILA.STATUS,'''+' '+''')<>'''+'S'+''''+
                         ' and nvl(REZERV_DOLOCILA.NAR_PARTNER_ID,0) = '+IntToStr(Placnik)+
+                        ' and nvl(REZERV_DOLOCILA.POGODBA_ID,0) = '+IntToStr(PogodbaId)+
+                        ' and nvl(REZERV_DOLOCILA.VRSTA_PROSTORA,0) = '+IntToStr(VrstaProstora)+
+                        ' and nvl(REZERV_DOLOCILA.ALI_ZASEDA_LEZ,'''+' '+''') = '+QuotedStr(AliZasedaLez)+
+                        ' and nvl(REZERV_DOLOCILA.SPOL,'''+' '+''') = '+QuotedStr(SpolDol)+
+                        ' and REZERV_DOLOCILA.DOLOCILO_ID <> '+IntToStr(PremikDolocilo)+
                         ' and REZERV_DOLOCILA.REZERVACIJA_ID = '+IntToStr(PremikRezervacija)), 'dbRecepc');
         end
         else
@@ -7949,6 +8106,11 @@ var
                         ' and DRZAVA_ID = '+IntToStr(Drzava)+
                         ' and nvl(REZERV_DOLOCILA.STATUS,'''+' '+''')<>'''+'S'+''''+
                         ' and nvl(REZERV_DOLOCILA.NAR_PARTNER_ID,0) = '+IntToStr(Placnik)+
+                        ' and nvl(REZERV_DOLOCILA.POGODBA_ID,0) = '+IntToStr(PogodbaId)+
+                        ' and nvl(REZERV_DOLOCILA.VRSTA_PROSTORA,0) = '+IntToStr(VrstaProstora)+
+                        ' and nvl(REZERV_DOLOCILA.ALI_ZASEDA_LEZ,'''+' '+''') = '+QuotedStr(AliZasedaLez)+
+                        ' and nvl(REZERV_DOLOCILA.SPOL,'''+' '+''') = '+QuotedStr(SpolDol)+
+                        ' and DOLOCILO_ID <> '+IntToStr(PremikDolocilo)+
                         ' and REZERVACIJA_ID = '+IntToStr(PremikRezervacija)), 'dbRecepc');
 
         if (not dmSQL1.Prazno) AND (dmSQL1.SQL.FieldByName('DOLOCILO_ID').AsInteger<>0) then begin
@@ -8194,7 +8356,8 @@ var
                          'REZERV_DOLOCILA.KOLIKO_SOB,REZERV_DOLOCILA.KOLIKO_OSEB OSEB, '+
                          'nvl(REZERV_DOLOCILA.KOLIKO_OTROK,0)+nvl(REZERV_DOLOCILA.KOLIKO_OTROK_1,0)+nvl(REZERV_DOLOCILA.KOLIKO_OTROK_2,0) KOLIKO_OTROK, '+
                          'REZERV_PROSTORI.KOLIKO_OSEB,REZERVACIJA.STATUS, REZERV_PROSTORI.NAZIV_OSEBA, '+
-                         'RS.STORITEV_ID, RS.CENIK_AI, REZERV_DOLOCILA.NAR_PARTNER_ID '+
+                         'RS.STORITEV_ID, RS.CENIK_AI, REZERV_DOLOCILA.NAR_PARTNER_ID, '+
+                         'REZERV_DOLOCILA.POGODBA_ID, REZERV_DOLOCILA.VRSTA_PROSTORA '+
                   ' FROM REZERV_PROSTORI '+
                        ' inner join REZERV_DOLOCILA on REZERV_DOLOCILA.REZERVACIJA_ID = REZERV_PROSTORI.REZERVACIJA_ID '+
                                                  ' and REZERV_DOLOCILA.DOLOCILO_ID = REZERV_PROSTORI.DOLOCILO_ID '+
@@ -8217,6 +8380,12 @@ var
         S_ai := dmSQL.SQL.FieldByName('CENIK_AI').AsFloat;
         ImeGosta := dmSQL.SQL.FieldByName('NAZIV_OSEBA').AsString;
         Placnik := dmSQL.SQL.FieldByName('NAR_PARTNER_ID').AsInteger;
+        PogodbaId := dmSQL.SQL.FieldByName('POGODBA_ID').AsInteger;
+        VrstaProstora := dmSQL.SQL.FieldByName('VRSTA_PROSTORA').AsInteger;
+        AliZasedaLez := Trim(dmSQL.SQL.FieldByName('ALI_ZASEDA_LEZ').AsString);
+        if AliZasedaLez = '' then AliZasedaLez := ' ';
+        SpolDol := Trim(dmSQL.SQL.FieldByName('SPOL').AsString);
+        if SpolDol = '' then SpolDol := ' ';
 
         if dmSQL.SQL.FieldByName('ALI_ZASEDA_LEZ').AsString<>'D' then
           M_Z := $FF
@@ -8260,6 +8429,10 @@ var
           OK := PreveriOtroskePopuste;
 
         if OK then begin
+          LokTransakcija := not dmBazeROS.dbRecepcija.InTransaction;
+          if LokTransakcija then
+            dmBazeROS.dbRecepcija.StartTransaction;
+          try
 
 //----------------------
 
@@ -8301,8 +8474,10 @@ var
                          ' where REZERVACIJA_ID='+IntToStr(PremikRezervacija)+
                            ' and DOLOCILO_ID='+IntToStr(PremikDolocilo)), 'dbRecepc');
 
-              if ObstajaDolocilo then
-                PopraviDolocilo
+              if ObstajaDolocilo then begin
+                if not PopraviDolocilo then
+                  raise Exception.Create('Napaka pri posodobitvi ciljnega doloèila ('+IntToStr(NovoDolocilo)+')');
+              end
               else
                 VstaviDolocilo;
 
@@ -8342,7 +8517,7 @@ var
                              ' and REZERV_PROSTORI.REZERVACIJA_ID = '+IntToStr(PremikRezervacija), 'dbRecepc');
                 end
                 else
-                  MessageDlg(PrevedenTekst('Napaka v postopku'),mtError,[mbOk],0);
+                  raise Exception.Create('Napaka pri posodobitvi ciljnega doloèila ('+IntToStr(NovoDolocilo)+')');
 
               end
               else begin
@@ -8551,6 +8726,14 @@ var
             end;
 
           end;
+
+          if LokTransakcija and dmBazeROS.dbRecepcija.InTransaction then
+            dmBazeROS.dbRecepcija.Commit;
+          except
+            if LokTransakcija and dmBazeROS.dbRecepcija.InTransaction then
+              dmBazeROS.dbRecepcija.Rollback;
+            raise;
+          end;
         end
         else begin
           if Prevedi_prm then
@@ -8567,7 +8750,14 @@ var
         MessageDlg(PrevedenTekst('Napaka v postopku'),mtError,[mbOk],0);
 
     except
-      MessageDlg(PrevedenTekst('Napaka v postopku'),mtError,[mbOk],0);
+      on E: Exception do begin
+        if dmBazeROS.dbRecepcija.InTransaction then
+          dmBazeROS.dbRecepcija.Rollback;
+        dmKronologija.VpisiKronologijo(TekociObrat, AppGlob.Uporabnik, Now,
+          'NAPAKA PREMIK SOBE - REZ:' + IntToStr(PremikRezervacija) + '/' +
+          IntToStr(PremikDolocilo) + ' - ' + E.Message);
+        MessageDlg(PrevedenTekst('Napaka v postopku'),mtError,[mbOk],0);
+      end;
     end;
   end;
 
@@ -8852,6 +9042,10 @@ begin
     end;
   end;
   Timer1.Enabled := true;
+
+  PremikPrepovedan := false;
+  if (Screen.Cursor = crNo) or (Screen.Cursor = crDrag) then
+    Screen.Cursor := crArrow;
 
   if PlahtaMreza_prm AND (Oblika_kred<>2) then
     if DraggingON AND Premik then
@@ -9776,6 +9970,9 @@ begin
     end;
   end;
 
+  if CanSelect then
+    PosodobiNavigacijskeGumbe(Col, Row);
+
   PodariTabMeseci(Col);
 
   if pnl_zasedenost.Visible then
@@ -9877,6 +10074,7 @@ begin
   else
     rgSort.ItemIndex := 1; }
 
+  FOldOblikaKred := -1;
   Timer1.Enabled := false;
   Timer1.Interval := TimerP_prm;
 
@@ -10174,9 +10372,13 @@ end;
 
 procedure TdlgPlahta.MrezaTopLeftChanged(Sender: TObject);
 begin
-//Igor  if PlahtaMreza_prm then
-  if PlahtaMreza_prm AND (Oblika_kred<>2) AND MrezaRepaint_prm then
-    mreza.Repaint;
+  if PlahtaMreza_prm AND (Oblika_kred<>2) then
+  begin
+    if MrezaRepaint_prm then
+      Mreza.Repaint
+    else
+      Mreza.Invalidate;
+  end;
 end;
 
 procedure TdlgPlahta.MrezaClick(Sender: TObject);
@@ -10425,14 +10627,19 @@ begin
     try
       if DraggingON AND NOT DraggingPaused then
       begin
-        Dragging:=True;
         if //(DragPointOld.X<>DragPoint.X) or
            (DragPointOLD.Y<>DragPoint.Y) then
         begin
+          Dragging:=True;
           deltaX:=0;//DragPoint.X-DragPointOLD.X;
           deltaY:=DragPoint.y-DragPointOLD.y;
 
-          if (deltaY<>0) then screen.Cursor:=crDrag;
+          if (deltaY<>0) then begin
+            if PremikPrepovedan then
+              screen.Cursor := crNo
+            else
+              screen.Cursor := crDrag;
+          end;
 
           for i:=0 to MaxSteviloObjektov-1 do
           begin
@@ -10492,10 +10699,10 @@ begin
     try
       if DraggingON AND NOT DraggingPaused then
       begin
-        Dragging:=True;
         if //(DragPointOld.X<>DragPoint.X) or
            (DragPointOLD.Y<>DragPoint.Y) then
         begin
+          Dragging:=True;
           deltaX:=0;//DragPoint.X-DragPointOLD.X;
           deltaY:=DragPoint.y-DragPointOLD.y;
 
@@ -10710,6 +10917,9 @@ try
   end;
 
   mreza.MouseToCell(x,y,c,r);
+  if (ssLeft in Shift) and PremikPrepovedan and ((c <> PremikStartCol) or (r <> PremikStartRow)) then
+    Screen.Cursor := crNo;
+
   if (c <> C_save) or (r <> R_save) then begin
     C_save := c;
     R_save := r;
@@ -11032,6 +11242,7 @@ begin
     mreza.col := mreza.colcount-1
   else
     mreza.col := mreza.col+20;
+  PosodobiNavigacijskeGumbe(mreza.col, mreza.row);
 end;
 
 procedure TdlgPlahta.sbLClick(Sender: TObject);
@@ -11040,21 +11251,25 @@ begin
     mreza.col := 1
   else
     mreza.col := mreza.col-20;
+  PosodobiNavigacijskeGumbe(mreza.col, mreza.row);
 end;
 
 procedure TdlgPlahta.sbL1Click(Sender: TObject);
 begin
   mreza.col := 1;
+  PosodobiNavigacijskeGumbe(mreza.col, mreza.row);
 end;
 
 procedure TdlgPlahta.sbR1Click(Sender: TObject);
 begin
   mreza.col := mreza.colcount-1;
+  PosodobiNavigacijskeGumbe(mreza.col, mreza.row);
 end;
 
 procedure TdlgPlahta.sbU1Click(Sender: TObject);
 begin
   mreza.row := FixRow;
+  PosodobiNavigacijskeGumbe(mreza.col, mreza.row);
 end;
 
 procedure TdlgPlahta.sbUClick(Sender: TObject);
@@ -11063,6 +11278,7 @@ begin
     mreza.row := FixRow
   else
     mreza.row := mreza.row-20;
+  PosodobiNavigacijskeGumbe(mreza.col, mreza.row);
 end;
 
 procedure TdlgPlahta.sbDClick(Sender: TObject);
@@ -11071,11 +11287,13 @@ begin
     mreza.row := mreza.rowcount-1
   else
     mreza.row := mreza.row+20;
+  PosodobiNavigacijskeGumbe(mreza.col, mreza.row);
 end;
 
 procedure TdlgPlahta.sbD1Click(Sender: TObject);
 begin
   mreza.row := mreza.rowcount-1;
+  PosodobiNavigacijskeGumbe(mreza.col, mreza.row);
 end;
 
 procedure TdlgPlahta.FormResize(Sender: TObject);
@@ -11245,17 +11463,17 @@ begin
       Label5.Color := Barve[1].FillRectC;
       Label5.Font.Color := Barve[1].Font.Color;
 
-      Label7.Color := Barve[8].FillRectC;
-      Label7.Font.Color := Barve[8].Font.Color;
+      Label7.Color := Barve[11].FillRectC;
+      Label7.Font.Color := Barve[11].Font.Color;
 
-      Label8.Color := Barve[2].FillRectC;
-      Label8.Font.Color := Barve[2].Font.Color;
+      Label8.Color := Barve[5].FillRectC;
+      Label8.Font.Color := Barve[5].Font.Color;
 
-      Label9.Color := Barve[11].FillRectC;
-      Label9.Font.Color := Barve[11].Font.Color;
+      Label9.Color := Barve[8].FillRectC;
+      Label9.Font.Color := Barve[8].Font.Color;
 
-      Label6.Color := Barve[5].FillRectC;
-      Label6.Font.Color := Barve[5].Font.Color;
+      Label6.Color := Barve[2].FillRectC;
+      Label6.Font.Color := Barve[2].Font.Color;
 
       Label11.Color := Barve[14].FillRectC;
       Label11.Font.Color := Barve[14].Font.Color;
@@ -11282,6 +11500,10 @@ end;
 procedure TdlgPlahta.FormDeactivate(Sender: TObject);
 begin
   Timer1.Enabled := false;
+  Dragging := False;
+  DraggingPaused := True;
+  DragPodatki := nil;
+  Screen.Cursor := crArrow;
 end;
 
 procedure TdlgPlahta.btnRez_prodClick(Sender: TObject);
@@ -11753,5 +11975,6 @@ begin
 end;
 
 end.
+
 
 

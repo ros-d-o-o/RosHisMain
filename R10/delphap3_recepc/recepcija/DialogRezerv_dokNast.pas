@@ -13,7 +13,7 @@ uses
   FireDAC.Phys.SQLite, FireDAC.Phys.SQLiteDef, FireDAC.Stan.ExprFuncs, FireDAC.VCLUI.Wait, FireDAC.Phys.SQLiteVDataSet, FireDAC.Stan.Param,
   FireDAC.DatS, FireDAC.DApt.Intf, FireDAC.DApt, FireDAC.Comp.DataSet, FireDAC.Stan.StorageBin,
   dxScrollbarAnnotations, FireDAC.Phys.SQLiteWrapper.Stat, cxTextEdit, dxTokenEdit, dxDBTokenEdit, System.UITypes, HtmlGlobals,
-  cxEditRepositoryItems;
+  cxEditRepositoryItems, Vcl.Edge, Winapi.WebView2;
 
 type
   TdlgRezerv_dokNast = class(TForm)
@@ -405,6 +405,11 @@ type
     procedure grdEmailSenderCustom_tvColumn1GetProperties(Sender: TcxCustomGridTableItem; ARecord: TcxCustomGridRecord;var AProperties: TcxCustomEditProperties);
   private
     { Private declarations }
+    FUseEdgeBrowser: Boolean;
+    FEdgeViewer1: TEdgeBrowser;
+    FEdgeViewer2: TEdgeBrowser;
+    FPendingHtml1: string;
+    FPendingHtml2: string;
     procedure PripraviObrate(pGrdTV: TcxGridDBTableView; pQry: TFDQuery);
     procedure ShraniNastPredlogeDokumentov;
     procedure ShraniNastPredlogeEposte;
@@ -424,11 +429,20 @@ type
 
 
     function PotrdiSprememboPredloge(const ASporocilo: string): Boolean;
+    function GetEdgeUserDataFolder: string;
+    function GetEdgeViewer1: TEdgeBrowser;
+    function GetEdgeViewer2: TEdgeBrowser;
+    procedure SetUseEdgeBrowser(const Value: Boolean);
+    procedure LoadHtmlPreview1(const AHtml: string);
+    procedure LoadHtmlPreview2(const AHtml: string);
+    procedure EdgeViewer1CreateWebViewCompleted(Sender: TCustomEdgeBrowser; AResult: HResult);
+    procedure EdgeViewer2CreateWebViewCompleted(Sender: TCustomEdgeBrowser; AResult: HResult);
 
 //    function VrniTipPrilogeIzCbFilter: Integer;
   public
     { Public declarations }
     pVirDok: Integer;
+    property UseEdgeBrowser_prm: Boolean read FUseEdgeBrowser write SetUseEdgeBrowser;
   end;
 
 var
@@ -867,6 +881,7 @@ end;
 
 procedure TdlgRezerv_dokNast.FormShow(Sender: TObject);
 begin
+  UseEdgeBrowser_prm := HTMLEditorUseEdgeBrowser_prm;
   dmRezervDokumenti.PripraviJezikovneSkupine;
 
   // datamodul messagedlg posredujemo dialog vprašanje
@@ -1853,7 +1868,7 @@ begin
   tsPDDest.TabVisible := (i = 1);
   tsPDObrati.TabVisible := (i = 0);
 
-  if PageControl2.ActivePage = tsPDPredogled then HtmlViewer1.LoadFromString(memPDHtml.Text);
+  if PageControl2.ActivePage = tsPDPredogled then LoadHtmlPreview1(memPDHtml.Text);
 //  if PageControl2.ActivePage = tsPDObrati then PripraviObrate(grdPredlogeDokObrati_tv, dmRezervDokumenti.sqlNastPredlogeDokumentov);
 //  if PageControl2.ActivePage = tsPDDest then PripraviObrate(grdPredlogeDokDest_tv, dmRezervDokumenti.sqlNastPredlogeDokumentov);
 
@@ -1893,7 +1908,7 @@ begin
   tsPEDest.TabVisible := (i = 1);
   tsPEObrati.TabVisible := (i = 0);
 
-  if PageControl3.ActivePage = tsPEPredogled then HtmlViewer2.LoadFromString(memPEHtml.Text);
+  if PageControl3.ActivePage = tsPEPredogled then LoadHtmlPreview2(memPEHtml.Text);
 //  if PageControl3.ActivePage = tsPEObrati then PripraviObrate(grdPredlogeEposteObrati_tv, dmRezervDokumenti.sqlNastPredlogeEmailov);
 //  if PageControl3.ActivePage = tsPEDest then PripraviObrate(grdPredlogeEposteDest_tv, dmRezervDokumenti.sqlNastPredlogeEmailov);
 
@@ -1973,7 +1988,7 @@ end;
 
 procedure TdlgRezerv_dokNast.memPDHtmlChange(Sender: TObject);
 begin
-  if PageControl2.ActivePage = tsPDHtml then HtmlViewer1.LoadFromString(memPDHtml.Text);
+  if PageControl2.ActivePage = tsPDHtml then LoadHtmlPreview1(memPDHtml.Text);
 end;
 
 procedure TdlgRezerv_dokNast.memPDHtmlExit(Sender: TObject);
@@ -1983,7 +1998,7 @@ end;
 
 procedure TdlgRezerv_dokNast.memPEHtmlChange(Sender: TObject);
 begin
-  if PageControl3.ActivePage = tsPEHtml then HtmlViewer2.LoadFromString(memPEHtml.Text);
+  if PageControl3.ActivePage = tsPEHtml then LoadHtmlPreview2(memPEHtml.Text);
 end;
 
 procedure TdlgRezerv_dokNast.tsPDObratiShow(Sender: TObject);
@@ -1993,7 +2008,7 @@ end;
 
 procedure TdlgRezerv_dokNast.tsPDPredogledShow(Sender: TObject);
 begin
-  HtmlViewer1.LoadFromString(memPDHtml.Text);
+  LoadHtmlPreview1(memPDHtml.Text);
 end;
 
 procedure TdlgRezerv_dokNast.tsPEObratiShow(Sender: TObject);
@@ -2003,7 +2018,7 @@ end;
 
 procedure TdlgRezerv_dokNast.tsPEPredogledShow(Sender: TObject);
 begin
-  HtmlViewer2.LoadFromString(memPEHtml.Text);
+  LoadHtmlPreview2(memPEHtml.Text);
 end;
 
 procedure TdlgRezerv_dokNast.tsPRShow(Sender: TObject);
@@ -2146,4 +2161,141 @@ begin
   Result := MessageDlg(ASporocilo, mtConfirmation, [mbYes, mbNo], 0) = mrYes;
 end;
 
+function TdlgRezerv_dokNast.GetEdgeUserDataFolder: string;
+var
+  LBaseDir, LAppName: string;
+begin
+  LBaseDir := GetEnvironmentVariable('LOCALAPPDATA');
+  if LBaseDir = '' then
+    LBaseDir := TPath.GetTempPath;
+  LAppName := ChangeFileExt(ExtractFileName(ParamStr(0)), '');
+  if LAppName = '' then
+    LAppName := 'AI_Recepcija';
+  Result := TPath.Combine(TPath.Combine(LBaseDir, LAppName), 'WebView2');
+end;
+
+procedure TdlgRezerv_dokNast.SetUseEdgeBrowser(const Value: Boolean);
+begin
+  FUseEdgeBrowser := Value;
+  HtmlViewer1.Visible := not FUseEdgeBrowser;
+  HtmlViewer2.Visible := not FUseEdgeBrowser;
+  if FUseEdgeBrowser then
+  begin
+    if FEdgeViewer1 <> nil then
+      FEdgeViewer1.Visible := True;
+    if FEdgeViewer2 <> nil then
+      FEdgeViewer2.Visible := True;
+  end
+  else
+  begin
+    if FEdgeViewer1 <> nil then
+      FEdgeViewer1.Visible := False;
+    if FEdgeViewer2 <> nil then
+      FEdgeViewer2.Visible := False;
+  end;
+end;
+
+function TdlgRezerv_dokNast.GetEdgeViewer1: TEdgeBrowser;
+begin
+  if FEdgeViewer1 = nil then
+  begin
+    FEdgeViewer1 := TEdgeBrowser.Create(Self);
+    FEdgeViewer1.Parent := tsPDPredogled;
+    FEdgeViewer1.Align := alClient;
+    FEdgeViewer1.UserDataFolder := GetEdgeUserDataFolder;
+    FEdgeViewer1.OnCreateWebViewCompleted := EdgeViewer1CreateWebViewCompleted;
+    FEdgeViewer1.CreateWebView;
+  end;
+  Result := FEdgeViewer1;
+end;
+
+function TdlgRezerv_dokNast.GetEdgeViewer2: TEdgeBrowser;
+begin
+  if FEdgeViewer2 = nil then
+  begin
+    FEdgeViewer2 := TEdgeBrowser.Create(Self);
+    FEdgeViewer2.Parent := tsPEPredogled;
+    FEdgeViewer2.Align := alClient;
+    FEdgeViewer2.UserDataFolder := GetEdgeUserDataFolder;
+    FEdgeViewer2.OnCreateWebViewCompleted := EdgeViewer2CreateWebViewCompleted;
+    FEdgeViewer2.CreateWebView;
+  end;
+  Result := FEdgeViewer2;
+end;
+
+procedure TdlgRezerv_dokNast.LoadHtmlPreview1(const AHtml: string);
+var
+  LEdge: TEdgeBrowser;
+begin
+  if FUseEdgeBrowser then
+  begin
+    FPendingHtml1 := AHtml;
+    if PageControl2.ActivePage = tsPDPredogled then
+    begin
+      LEdge := GetEdgeViewer1;
+      if LEdge.WebViewCreated then
+        LEdge.NavigateToString(AHtml)
+      else
+        LEdge.CreateWebView;
+    end;
+  end
+  else
+    HtmlViewer1.LoadFromString(AHtml);
+end;
+
+procedure TdlgRezerv_dokNast.LoadHtmlPreview2(const AHtml: string);
+var
+  LEdge: TEdgeBrowser;
+begin
+  if FUseEdgeBrowser then
+  begin
+    FPendingHtml2 := AHtml;
+    if PageControl3.ActivePage = tsPEPredogled then
+    begin
+      LEdge := GetEdgeViewer2;
+      if LEdge.WebViewCreated then
+        LEdge.NavigateToString(AHtml)
+      else
+        LEdge.CreateWebView;
+    end;
+  end
+  else
+    HtmlViewer2.LoadFromString(AHtml);
+end;
+
+procedure TdlgRezerv_dokNast.EdgeViewer1CreateWebViewCompleted(Sender: TCustomEdgeBrowser; AResult: HResult);
+begin
+  if Succeeded(AResult) then
+  begin
+    if FPendingHtml1 <> '' then
+      Sender.NavigateToString(FPendingHtml1);
+  end
+  else
+  begin
+    if FEdgeViewer1 <> nil then
+      FEdgeViewer1.Visible := False;
+    HtmlViewer1.Visible := True;
+    if FPendingHtml1 <> '' then
+      HtmlViewer1.LoadFromString(FPendingHtml1);
+  end;
+end;
+
+procedure TdlgRezerv_dokNast.EdgeViewer2CreateWebViewCompleted(Sender: TCustomEdgeBrowser; AResult: HResult);
+begin
+  if Succeeded(AResult) then
+  begin
+    if FPendingHtml2 <> '' then
+      Sender.NavigateToString(FPendingHtml2);
+  end
+  else
+  begin
+    if FEdgeViewer2 <> nil then
+      FEdgeViewer2.Visible := False;
+    HtmlViewer2.Visible := True;
+    if FPendingHtml2 <> '' then
+      HtmlViewer2.LoadFromString(FPendingHtml2);
+  end;
+end;
+
 end.
+

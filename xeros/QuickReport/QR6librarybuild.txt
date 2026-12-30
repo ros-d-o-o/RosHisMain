@@ -1,0 +1,63 @@
+Building the QR6 libraries.
+---------------------------
+
+The zip contains the source and project files and in the appended directories are the outputs from the four builds. 
+The run-time library is already built.
+
+The run-time library QRWRunDXE10_3_w64.dproj must be built ( and the .bpl and .dcp files put in the Bin and Lib
+directories of the DXE10.3 installation.
+
+The design-time library can now be built and the .bpl placed in Bin.
+
+Kako instaliramo sveže : 
+
+1. C:\XEros\QuickReport\QR6-RAD-10-3-Rio\src
+QRWRunDXE10_3_w64.bpl - build
+2. briši 
+C:\XEros\QuickReport\QR6-RAD-10-3-Rio\src\QRWRunDXE10_3_w64.bpl in QRWRunDXE10_3_w64.dcp
+
+3. copy iz "C:\XEros\QuickReport\XE10_3\Win32\Release" QRWRunDXE10_3_w64.bpl in QRWRunDXE10_3_w64.dcp 
+na C:\Program Files (x86)\Embarcadero\Studio\22.0\bin
+
+4. QRWDesignDXE10_3.bpl - install
+
+4. path dodaj v aplikacije:
+C:\XEros\QuickReport\QR6-RAD-10-3-Rio\src
+
+2025 delphi13 :
+Build in kopiraj na studio...\bin in nato install package iz Delphi
+
+Path za programe: 
+C:\XEros\QuickReport\QR6-RAD-10-3-Rio\src
+C:\XEros\QuickReport\XE10_3\Win32\Release
+
+Infopower :
+0. wwifdef.pas  - dodamo {ifdef VER360}
+1. ipstudiowin.dproj
+2. dipstudiowin.dproj
+KOPIRAMO bpl na C:\Program Files (x86)\Embarcadero\Studio\22.0\bin
+
+
+Infopower4k :
+
+copy iz
+C:\InfoPower4kD11\bin\22.0\Win32
+
+na:
+C:\Program Files (x86)\Embarcadero\Studio\22.0\bin
+
+
+
+
+
+d11 path :
+C:\XEros\QuickReport\XE10_3\Win32\Release;C:\XEros\QuickReport\QR6-RAD-10-3-Rio\src;C:\InfoPower4kD11\source\windows\dcu
+
+C:\XEros\QuickReport\XE10_3\Win32\Release;C:\XEros\QuickReport\QR6-RAD-10-3-Rio\src;C:\InfoPower4kD11\source\windows
+
+
+
+$(BDSLIB)\$(Platform)\release;$(BDSUSERDIR)\Imports;$(BDS)\Imports;$(BDSCOMMONDIR)\Dcp\$(Platform);$(BDS)\include;C:\InfoPower4K\source\windows;C:\TFrameStand\source;C:\Program Files (x86)\SecureBlackbox.VCL\Units\Delphi10.3\Win32
+
+
+

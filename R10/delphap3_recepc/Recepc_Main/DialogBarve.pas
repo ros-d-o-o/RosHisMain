@@ -214,16 +214,16 @@ begin
 
   Dodaj('Aktivna celica', clNone, clBlack);                                // 0
   Dodaj('1  - prijavljena soba', $006868F0, $006868F0);                   // 1
-  Dodaj('2  - potrjena rezervacija - fizièna', $006CD66C, $006CD66C);    // 2
+  Dodaj('2  - nepotrjena rezervacija - fizièna', $006CD66C, $006CD66C);    // 2
   Dodaj('16 - pogodbena rezervacija - fizièna - A', $0054D2F2, $0054D2F2); // 3
   Dodaj('18 - opcija - rezervacija - fizièna - O', $00A664DE, $00A664DE);  // 4
-  Dodaj('3  - nepotrjena rezervacija - fizièna', clWhite, clWhite);       // 5
+  Dodaj('3  - potrjena rezervacija - fizièna', clWhite, clWhite);       // 5
   Dodaj('12 - ponudbena rezervacija - fizièna - U', $00CCC2BC, $00CCC2BC); // 6
   Dodaj('13 - informativna rezervacija - fizièna - I', $004699F0, $004699F0); // 7
-  Dodaj('4  - potrjena rezervacija', $0060B34F, $0060B34F);               // 8
+  Dodaj('4  - nepotrjena rezervacija', $0060B34F, $0060B34F);               // 8
   Dodaj('17 - pogodbena rezervacija - A', $00F08A82, $00F08A82);          // 9
   Dodaj('19 - opcija rezervacija - O', $00A664DE, $00A664DE);             // 10
-  Dodaj('5  - nepotrjena rezervacija', $0054D2F2, $0054D2F2);             // 11
+  Dodaj('5  - potrjena rezervacija', $0054D2F2, $0054D2F2);             // 11
   Dodaj('14 - ponudbena rezervacija - U', $00CCC2BC, $00CCC2BC);          // 12
   Dodaj('15 - informativna rezervacija - I', $004699F0, $004699F0);       // 13
   Dodaj('6  - blokirana soba', $004BABA6, $004BABA6);                     // 14
@@ -917,7 +917,8 @@ begin
 
         if (idx >= 0) and (idx < liZapisovBarv) then
         begin
-          pBarve[idx].Opis := ShortString(lSQL.FieldByName('IZPIS').AsString);
+          if pBarve[idx].Opis = '' then
+            pBarve[idx].Opis := ShortString(lSQL.FieldByName('IZPIS').AsString);
           if pBarve[idx].Font = nil then
             pBarve[idx].Font := TFont.Create;
           pBarve[idx].Font.Color := TColor(lSQL.FieldByName('FONT_COLOR').AsInteger);
@@ -1099,4 +1100,5 @@ finalization
   SprostitPoljeBarv(VseBarve.BarveHotel);
 
 end.
+
 

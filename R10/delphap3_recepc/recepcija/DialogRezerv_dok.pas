@@ -132,7 +132,6 @@ type
     procedure cbKongresChange(Sender: TObject);
     procedure cbPlanikPropertiesChange(Sender: TObject);
     procedure btCancelClick(Sender: TObject);
-    procedure FormClose(Sender: TObject; var Action: TCloseAction);
   private
     { Private declarations }
 //    function VrniDir(const Predpona,Pripona,Pot:string):TObjectList<TDatoteke>;
@@ -442,10 +441,9 @@ begin
         begin
           // Vnesemo timestamp pošiljanja
           // Spremenimo status v pripravljeno za pošiljanje
-//          if MsSql
-//            then dmSQL.Exec('UPDATE REZERVACIJA SET AUTO_PONUDBA = 100, AUTO_PONUDBA_POSLANO = CURRENT_TIMESTAMP WHERE REZERVACIJA_ID = ' + IntToStr(rezId), 'dbRecepc')
-//            else
-          dmSQL.Exec('UPDATE REZERVACIJA SET AUTO_PONUDBA = 100, AUTO_PONUDBA_POSLANO = CURRENT_TIMESTAMP WHERE REZERVACIJA_ID = ' + IntToStr(rezId), 'dbRecepc');
+          if MsSql
+            then dmSQL.Exec('UPDATE REZERVACIJA SET AUTO_PONUDBA = 100, AUTO_PONUDBA_POSLANO = CURRENT_TIMESTAMP WHERE REZERVACIJA_ID = ' + IntToStr(rezId), 'dbRecepc')
+            else dmSQL.Exec('UPDATE REZERVACIJA SET AUTO_PONUDBA = 100, AUTO_PONUDBA_POSLANO = CURRENT_TIMESTAMP WHERE REZERVACIJA_ID = ' + IntToStr(rezId), 'dbRecepc');
         end else
         if (sqlWork.RecordCount > 0) and (sqlWork.Fields[0].AsInteger = 10) then  //Napaka pri pošiljanju
         begin
@@ -1300,7 +1298,7 @@ procedure TdlgRezerv_dok.ResetirajHtmlEditor;
 begin
   if Assigned(htmlEditorLocal) then
   begin
-    htmlEditorLocal.HtmlViewer1.Clear;
+    htmlEditorLocal.ClearHtmlPreview;
     htmlEditorLocal.editorHTML.Doc.InnerHTML.Empty;
   end;
 end;
@@ -1315,18 +1313,16 @@ begin
   KonvertirajHtmlDokumentaInPrikaziDokument();
 end;
 
-procedure TdlgRezerv_dok.FormClose(Sender: TObject; var Action: TCloseAction);
-begin
-  if Assigned(htmlEditorLocal) then htmlEditorLocal.ClearPDFViewer;
-end;
-
 procedure TdlgRezerv_dok.FormCreate(Sender: TObject);
+var
+  btKonverzija: TToolButton;
 begin
   if not Assigned(htmlEditorLocal) then
   begin
     htmlEditorLocal := TfrmHtmlEditor.Create(pnlBody);
     htmlEditorLocal.BorderStyle := bsNone;
     htmlEditorLocal.Parent := pnlBody;
+    htmlEditorLocal.UseEdgeBrowser_prm := HTMLEditorUseEdgeBrowser_prm;
     htmlEditorLocal.Align := alClient;
     htmlEditorLocal.tabPDFPreview.TabVisible := False;
     htmlEditorLocal.tabHTMLPreview.PageIndex := 0;
@@ -1338,6 +1334,9 @@ begin
     htmlEditorLocal.btKonverzija.OnClick := btKonverzijaClick;
     htmlEditorLocal.btKonverzija.Visible := True;
     htmlEditorLocal.btPrintPDF.Visible := False;
+    btKonverzija := TToolButton.Create(htmlEditorLocal);
+    btKonverzija.Caption := 'Konverzija ROS polj';
+    btKonverzija.Style := tbsTextButton;
     htmlEditorLocal.Show;
     htmlEditorLocal.editorHTML.SetCaret(0,0);
     pnlVerzijaEmail.BringToFront;
@@ -1494,6 +1493,14 @@ begin
     pnlInfo.Top := pnlJezik.Height;
     pnlInfo.Visible := True;
     pnlInfoPredloge.Visible := False;
+//    pnlInfoDokumenti.Visible := True;
+//    pnlInfoDokumenti.Left := pnlInfoPodatki.Width + 1;
+//    pnlInfoPodatki.Left := 1;
+//    pnlInfoPodatki.Visible := True;
+//    pnlInfoPodatki.Enabled := True;
+//    pnlInfoPodatkiVzorec.Visible := True;
+//    pnlInfoPodatkiOstalo.Visible := True;
+//    pnlInfoPriloge.Visible := True;
     pnlInfoDokumenti.Visible := True;
     pnlInfoPodatki.Visible := True;
     pnlInfoPodatki.Enabled := True;
@@ -1844,14 +1851,15 @@ begin
     edSkp.Text := dmRezervDokumenti.sqlRezPoslanoNASLOV_SKP.AsString;
     edZadeva.Text := dmRezervDokumenti.sqlRezPoslanoSUBJECT.AsString;
     dmRezervDokumenti.PripraviPregledPoslanihPrilog(dmRezervDokumenti.sqlRezPoslanoREZERV_POSILJ_DOK_AI.AsInteger);
-    htmlEditorLocal.HtmlViewer1.LoadFromString(dmRezervDokumenti.sqlRezPoslanoSPOROCILO.AsWideString);
+    htmlEditorLocal.tabHTMLPreview.TabVisible := True;
+    htmlEditorLocal.tabHTMLEdit.TabVisible := False;
+    htmlEditorLocal.pcEditor.ActivePage := htmlEditorLocal.tabHTMLPreview;
+    htmlEditorLocal.LoadHtmlPreview(dmRezervDokumenti.sqlRezPoslanoSPOROCILO.AsWideString);
     // Naložimo tudi editor, da se lahko tiska / izvoz v PDF
     htmlEditorLocal.editorHTML.LoadFromString(dmRezervDokumenti.sqlRezPoslanoSPOROCILO.AsWideString);
     htmlEditorLocal.editorHTML.Doc.InnerHTML := dmRezervDokumenti.sqlRezPoslanoSPOROCILO.AsWideString;
     htmlEditorLocal.editorHTML.SetCaret(0,0);
     if htmlEditorLocal.editorHTML.CanFocus then htmlEditorLocal.editorHTML.SetFocus;
-    htmlEditorLocal.tabHTMLPreview.TabVisible := True;
-    htmlEditorLocal.tabHTMLEdit.TabVisible := False;
   end
   else if TipOkna = 3 then // Predogled dokumenta
   begin
@@ -1881,7 +1889,7 @@ begin
         end;
       end;
 
-      htmlEditorLocal.ClearPDFViewer;
+      htmlEditorLocal.ClearPdfPreview;
       htmlEditorLocal.tabHTMLEdit.TabVisible := False;
       htmlEditorLocal.tabHTMLPreview.TabVisible := False;
       htmlEditorLocal.tabPDFPreview.TabVisible := True;
@@ -2053,16 +2061,14 @@ begin
       htmlEditorLocal.editorHTML.LoadFromString(html);
       htmlEditorLocal.editorHTML.Doc.InnerHTML := html;
       htmlEditorLocal.editorHTML.Refresh(True);
-      htmlEditorLocal.HtmlViewer1.Clear;
-      htmlEditorLocal.HtmlViewer1.LoadFromString(html);
-      htmlEditorLocal.HtmlViewer1.Refresh;
+      htmlEditorLocal.ClearHtmlPreview;
+      htmlEditorLocal.LoadHtmlPreview(html);
       htmlEditorLocal.editorHTML.SetCaret(0,0);
       if Self.Visible and htmlEditorLocal.editorHTML.CanFocus then htmlEditorLocal.editorHTML.SetFocus;
     end else
     begin
-      htmlEditorLocal.HtmlViewer1.Clear;
-      htmlEditorLocal.HtmlViewer1.LoadFromString(html);
-      htmlEditorLocal.HtmlViewer1.Refresh;
+      htmlEditorLocal.ClearHtmlPreview;
+      htmlEditorLocal.LoadHtmlPreview(html);
 //      htmlEditorLocal.editorHTML.Doc.InnerHTML.Empty;
       htmlEditorLocal.editorHTML.LoadFromString(html);
       htmlEditorLocal.editorHTML.Doc.InnerHTML := html;
@@ -2103,8 +2109,8 @@ begin
     end;
 
     // Naložimo HTML v editor in viewer
-    htmlEditorLocal.HtmlViewer1.Clear;
-    htmlEditorLocal.HtmlViewer1.LoadFromString(html);
+    htmlEditorLocal.ClearHtmlPreview;
+    htmlEditorLocal.LoadHtmlPreview(html);
 //    htmlEditorLocal.editorHTML.Doc.InnerHTML.Empty;
     htmlEditorLocal.editorHTML.LoadFromString(html);
     htmlEditorLocal.editorHTML.Doc.InnerHTML := html;
@@ -2152,8 +2158,8 @@ begin
 //    end;
 
     // Naložimo HTML v editor in viewer
-    htmlEditorLocal.HtmlViewer1.Clear;
-    htmlEditorLocal.HtmlViewer1.LoadFromString(html);
+    htmlEditorLocal.ClearHtmlPreview;
+    htmlEditorLocal.LoadHtmlPreview(html);
 //    htmlEditorLocal.editorHTML.Doc.InnerHTML.Empty;
     htmlEditorLocal.editorHTML.LoadFromString(html);
     htmlEditorLocal.editorHTML.Doc.InnerHTML := html;
@@ -2225,39 +2231,38 @@ end;
 
 procedure TdlgRezerv_dok.PripraviHTMLPreview(pHtml: WideString; pAlowEdit: Boolean);
 begin
-  htmlEditorLocal.HtmlViewer1.Clear;
-  htmlEditorLocal.HtmlViewer1.LoadFromString(pHtml);
   htmlEditorLocal.tabHTMLPreview.TabVisible := True;
-  // V vsakem primeru napolnimo tudi editor, da lahko tiskamo ali izvozimo v pdf
-  htmlEditorLocal.editorHTML.LoadFromString(pHtml);
-  htmlEditorLocal.editorHTML.Doc.InnerHTML := pHtml;
   htmlEditorLocal.tabPDFPreview.TabVisible := False;
   if pAlowEdit then
   begin
     htmlEditorLocal.tabHTMLEdit.TabVisible := True;
-    htmlEditorLocal.pcEditor.TabIndex := 1;
+    htmlEditorLocal.pcEditor.ActivePage := htmlEditorLocal.tabHTMLEdit;
   end else
   begin
     htmlEditorLocal.tabHTMLEdit.TabVisible := False;
-    htmlEditorLocal.pcEditor.TabIndex := 0;
+    htmlEditorLocal.pcEditor.ActivePage := htmlEditorLocal.tabHTMLPreview;
   end;
+  // V vsakem primeru napolnimo tudi editor, da lahko tiskamo ali izvozimo v pdf
+  htmlEditorLocal.editorHTML.LoadFromString(pHtml);
+  htmlEditorLocal.editorHTML.Doc.InnerHTML := pHtml;
+  htmlEditorLocal.ClearHtmlPreview;
+  htmlEditorLocal.LoadHtmlPreview(pHtml);
   htmlEditorLocal.editorHTML.SetCaret(0,0);
   if htmlEditorLocal.editorHTML.CanFocus then htmlEditorLocal.editorHTML.SetFocus;
 end;
 
 procedure TdlgRezerv_dok.PripraviPDFPreview(pPDFstream: TStream);
 begin
-  htmlEditorLocal.HtmlViewer1.Clear;
-  htmlEditorLocal.HtmlViewer1.LoadFromString('');
+  htmlEditorLocal.ClearHtmlPreview;
   htmlEditorLocal.tabHTMLPreview.TabVisible := False;
   // V vsakem primeru napolnimo tudi editor, da lahko tiskamo ali izvozimo v pdf
   htmlEditorLocal.editorHTML.LoadFromString('');
   htmlEditorLocal.editorHTML.Doc.InnerHTML := '';
   htmlEditorLocal.tabHTMLEdit.TabVisible := False;
   htmlEditorLocal.tabPDFPreview.TabVisible := True;
+  htmlEditorLocal.pcEditor.ActivePage := htmlEditorLocal.tabPDFPreview;
 
-  //htmlEditorLocal.tabPDFPreview.TabIndex := 0;
-  htmlEditorLocal.dxPDFViewer1.LoadFromStream(pPDFstream);
+  htmlEditorLocal.LoadPdfFromStream(pPDFstream);
 
 end;
 

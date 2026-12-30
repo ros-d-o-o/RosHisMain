@@ -1,0 +1,23 @@
+<html>
+<style>
+div {font-size: 24px}
+span {color: green}
+</style>
+
+<script type="passcript">
+
+procedure UpdateTimer;
+begin
+  $('#timer').html := FormatDateTime('hh:nn:ss', EndTime - Now());
+  SetTimeout(@UpdateTimer, 1000);
+  Document.Repaint();
+end;
+
+EndTime := Now() + 2/24;
+SetTimeout(@UpdateTimer, 1000);
+
+</script>
+
+<div>Elapsed time <span id="timer">0:00:00</span></div>
+
+</html>

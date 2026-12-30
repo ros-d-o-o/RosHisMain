@@ -1,0 +1,149 @@
+object AddImageForm: TAddImageForm
+  Left = 0
+  Top = 0
+  Caption = 'Add Image'
+  ClientHeight = 367
+  ClientWidth = 562
+  Position = ScreenCenter
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  DesignerMasterStyle = 0
+  object Label1: TLabel
+    Position.X = 21.000000000000000000
+    Position.Y = 18.000000000000000000
+    Text = 'File'
+  end
+  object FileNameEdit: TEdit
+    Touch.InteractiveGestures = [LongTap, DoubleTap]
+    TabOrder = 2
+    Position.X = 21.000000000000000000
+    Position.Y = 42.000000000000000000
+    Size.Width = 481.000000000000000000
+    Size.Height = 22.000000000000000000
+    Size.PlatformDefault = False
+  end
+  object SelectFileBtn: TSpeedButton
+    Position.X = 505.000000000000000000
+    Position.Y = 42.000000000000000000
+    Size.Width = 33.000000000000000000
+    Size.Height = 22.000000000000000000
+    Size.PlatformDefault = False
+    Text = '. . .'
+    OnClick = SelectFileBtnClick
+  end
+  object Label2: TLabel
+    Position.X = 21.000000000000000000
+    Position.Y = 82.000000000000000000
+    Text = 'or URL'
+  end
+  object UrlEdit: TEdit
+    Touch.InteractiveGestures = [LongTap, DoubleTap]
+    TabOrder = 1
+    Position.X = 21.000000000000000000
+    Position.Y = 106.000000000000000000
+    Size.Width = 513.000000000000000000
+    Size.Height = 22.000000000000000000
+    Size.PlatformDefault = False
+  end
+  object GroupBox1: TGroupBox
+    Position.X = 21.000000000000000000
+    Position.Y = 154.000000000000000000
+    Size.Width = 225.000000000000000000
+    Size.Height = 169.000000000000000000
+    Size.PlatformDefault = False
+    Text = 'Align'
+    TabOrder = 5
+    object AlignInline: TRadioButton
+      IsChecked = True
+      Position.X = 24.000000000000000000
+      Position.Y = 32.000000000000000000
+      TabOrder = 3
+      Text = 'Inline'
+      OnClick = AlignInlineClick
+    end
+    object AlignLeft: TRadioButton
+      Position.X = 24.000000000000000000
+      Position.Y = 56.000000000000000000
+      TabOrder = 2
+      Text = 'Left'
+      OnClick = AlignInlineClick
+    end
+    object AlignRight: TRadioButton
+      Position.X = 24.000000000000000000
+      Position.Y = 80.000000000000000000
+      TabOrder = 1
+      Text = 'Right'
+      OnClick = AlignInlineClick
+    end
+    object AlignBackground: TRadioButton
+      Position.X = 24.000000000000000000
+      Position.Y = 104.000000000000000000
+      TabOrder = 0
+      Text = 'Set as background'
+      OnClick = AlignInlineClick
+    end
+    object ElementCombo: TComboBox
+      Position.X = 64.000000000000000000
+      Position.Y = 128.000000000000000000
+      Size.Width = 113.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 4
+      Visible = False
+    end
+  end
+  object EmbedBox: TCheckBox
+    Position.X = 293.000000000000000000
+    Position.Y = 162.000000000000000000
+    Size.Width = 217.000000000000000000
+    Size.Height = 19.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 6
+    Text = 'Embed image into document'
+  end
+  object Label3: TLabel
+    Position.X = 293.000000000000000000
+    Position.Y = 202.000000000000000000
+    Text = 'Width, px'
+  end
+  object Label4: TLabel
+    Position.X = 293.000000000000000000
+    Position.Y = 250.000000000000000000
+    Text = 'Height, px'
+  end
+  object WidthEdit: TSpinBox
+    Touch.InteractiveGestures = [LongTap, DoubleTap]
+    TabOrder = 9
+    Cursor = crIBeam
+    Position.X = 373.000000000000000000
+    Position.Y = 194.000000000000000000
+  end
+  object HeightEdit: TSpinBox
+    Touch.InteractiveGestures = [LongTap, DoubleTap]
+    TabOrder = 10
+    Cursor = crIBeam
+    Position.X = 373.000000000000000000
+    Position.Y = 242.000000000000000000
+  end
+  object Button1: TButton
+    ModalResult = 1
+    Position.X = 357.000000000000000000
+    Position.Y = 330.000000000000000000
+    TabOrder = 11
+    Text = 'OK'
+  end
+  object Button2: TButton
+    ModalResult = 2
+    Position.X = 453.000000000000000000
+    Position.Y = 330.000000000000000000
+    TabOrder = 12
+    Text = 'Cancel'
+  end
+  object OpenDialog1: TOpenDialog
+    Filter = 'Images|*.jpg;*.jpeg;*.png;*.bmp;*.gif|All Files|*.*'
+    Options = [ofEnableSizing]
+    Left = 112
+    Top = 8
+  end
+end

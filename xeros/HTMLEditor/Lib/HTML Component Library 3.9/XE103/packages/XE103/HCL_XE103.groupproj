@@ -1,0 +1,60 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{606910F8-C919-4D8C-8961-5F1F006C1F3B}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="hclcore_xe103.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="htmlcomp_xe103.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="htmlcompfm_xe103.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="hclcore_xe103">
+        <MSBuild Projects="hclcore_xe103.dproj"/>
+    </Target>
+    <Target Name="hclcore_xe103:Clean">
+        <MSBuild Projects="hclcore_xe103.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="hclcore_xe103:Make">
+        <MSBuild Projects="hclcore_xe103.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="htmlcomp_xe103">
+        <MSBuild Projects="htmlcomp_xe103.dproj"/>
+    </Target>
+    <Target Name="htmlcomp_xe103:Clean">
+        <MSBuild Projects="htmlcomp_xe103.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="htmlcomp_xe103:Make">
+        <MSBuild Projects="htmlcomp_xe103.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="htmlcompfm_xe103">
+        <MSBuild Projects="htmlcompfm_xe103.dproj"/>
+    </Target>
+    <Target Name="htmlcompfm_xe103:Clean">
+        <MSBuild Projects="htmlcompfm_xe103.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="htmlcompfm_xe103:Make">
+        <MSBuild Projects="htmlcompfm_xe103.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="hclcore_xe103;htmlcomp_xe103;htmlcompfm_xe103"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="hclcore_xe103:Clean;htmlcomp_xe103:Clean;htmlcompfm_xe103:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="hclcore_xe103:Make;htmlcomp_xe103:Make;htmlcompfm_xe103:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>

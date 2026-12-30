@@ -1,0 +1,1822 @@
+date/time          : 2017-05-16, 20:57:24, 906ms
+computer name      : SVSOFT
+user name          : sv <admin>
+registered owner   : Пользователь Windows
+operating system   : Windows 7 x64 Service Pack 1 build 7601
+system language    : Russian
+system up time     : 8 hours 2 minutes
+program up time    : 8 seconds
+processors         : 4x Intel(R) Core(TM) i5-4690K CPU @ 3.50GHz
+physical memory    : 10945/16336 MB (free/total)
+free disk space    : (C:) 8,88 GB
+display mode       : 2560x1440, 32 bit
+process id         : $1bf4
+allocated memory   : 58,79 MB
+largest free block : 1,07 GB
+executable         : dbreports.exe
+exec. date/time    : 2017-05-16 20:57
+version            : 1.0.0.0
+compiled with      : Delphi 7
+madExcept version  : 4.0.14
+callstack crc      : $3339e2a7, $4ea5dd23, $4e77d0e5
+count              : 4
+exception number   : 1
+exception class    : EConvertError
+exception message  : Format '%s' invalid or incompatible with argument.
+
+main thread ($2360):
+004661e5 +019 dbreports.exe SysUtils                     ConvertErrorFmt
+00467784 +04c dbreports.exe SysUtils                     FormatError
+00467967 +07d dbreports.exe SysUtils                     FormatBuf.@label
+00467850 +090 dbreports.exe SysUtils                     FormatBuf
+00467c16 +04a dbreports.exe SysUtils                     FmtStr
+00467bc2 +00a dbreports.exe SysUtils                     Format
+005730f1 +141 dbreports.exe htscriptparse       2091 +16 MagicFormat
+005764be +032 dbreports.exe htscriptparse       3312  +2 TScriptFunc.Run
+005785bc +060 dbreports.exe htscriptparse       4322  +9 TScriptExpression.CallFunc
+00577fcc +2f8 dbreports.exe htscriptparse       4084 +90 TScriptExpression.Calc
+0057eaec +02c dbreports.exe htscriptparse       6610  +3 TAssignStatement.Run
+00575c16 +132 dbreports.exe htscriptparse       3077 +19 TScriptFunc.CallLocalFunc
+00576511 +085 dbreports.exe htscriptparse       3321 +11 TScriptFunc.Run
+0057e23d +0d5 dbreports.exe htscriptparse       6281 +14 THtScriptParser.RunFunction
+005c7db9 +175 dbreports.exe htdefscriptadapter   137 +15 THtDefScriptAdapter.RunFunction
+00554ad1 +159 dbreports.exe htmldraw           10634 +19 THtDocument.RunElementEvents
+005537a0 +318 dbreports.exe htmldraw           10112 +65 THtDocument.OnMouseDown
+00562dae +07a dbreports.exe htmlcomp            1541 +12 THtPanel.MouseUp
+004be1c4 +02c dbreports.exe Controls                     TControl.DoMouseUp
+004be239 +069 dbreports.exe Controls                     TControl.WMLButtonUp
+004bdc40 +188 dbreports.exe Controls                     TControl.WndProc
+004c0b8b +157 dbreports.exe Controls                     TWinControl.WndProc
+004c0808 +02c dbreports.exe Controls                     TWinControl.MainWndProc
+0048771c +014 dbreports.exe Classes                      StdWndProc
+763a7bd5 +00a user32.dll                                 DispatchMessageA
+004dc39f +083 dbreports.exe Forms                        TApplication.ProcessMessage
+004dc3d6 +00a dbreports.exe Forms                        TApplication.HandleMessage
+004dc5f6 +096 dbreports.exe Forms                        TApplication.Run
+005c98e8 +068 dbreports.exe dbreports             26  +6 initialization
+75933368 +010 kernel32.dll                               BaseThreadInitThunk
+
+thread $c80:
+779e0166 +0e ntdll.dll                NtWaitForMultipleObjects
+76281714 +fa KERNELBASE.dll           WaitForMultipleObjectsEx
+759319f7 +89 kernel32.dll             WaitForMultipleObjectsEx
+763b0874 +00 user32.dll               MsgWaitForMultipleObjectsEx
+763b0b74 +1a user32.dll               MsgWaitForMultipleObjects
+0045f595 +0d dbreports.exe  madExcept CallThreadProcSafe
+0045f5ff +37 dbreports.exe  madExcept ThreadExceptFrame
+75933368 +10 kernel32.dll             BaseThreadInitThunk
+>> created by main thread ($2360) at:
+6fc678c5 +00 gdiplus.dll
+
+thread $fac (TAnimationThread):
+779dfd9a +00e ntdll.dll                        NtDelayExecution
+76283d36 +05f KERNELBASE.dll                   SleepEx
+76284607 +00a KERNELBASE.dll                   Sleep
+00528944 +310 dbreports.exe  htmlani   589 +98 TBaseAnimationThread.Execute
+0045f6b3 +02b dbreports.exe  madExcept         HookedTThreadExecute
+004861f0 +034 dbreports.exe  Classes           ThreadProc
+00404980 +028 dbreports.exe  System            ThreadWrapper
+0045f595 +00d dbreports.exe  madExcept         CallThreadProcSafe
+0045f5ff +037 dbreports.exe  madExcept         ThreadExceptFrame
+75933368 +010 kernel32.dll                     BaseThreadInitThunk
+>> created by main thread ($2360) at:
+0052857c +018 dbreports.exe  htmlani   462  +1 TBaseAnimationThread.Create
+
+thread $2054:
+779e1f4f +0b ntdll.dll     NtWaitForWorkViaWorkerFactory
+75933368 +10 kernel32.dll  BaseThreadInitThunk
+
+thread $2344:
+779e1f4f +0b ntdll.dll     NtWaitForWorkViaWorkerFactory
+75933368 +10 kernel32.dll  BaseThreadInitThunk
+
+modules:
+00400000 dbreports.exe  1.0.0.0            C:\htmldemo\36trial\Sample Projects\Reports D7
+10000000 gds32.dll      6.3.5.26952        C:\Windows\system32
+549a0000 FaultRep.dll   6.1.7601.17514     C:\Windows\system32
+6b3c0000 comctl32.dll   5.82.7601.18837    C:\Windows\WinSxS\x86_microsoft.windows.common-controls_6595b64144ccf1df_5.82.7601.18837_none_ec86b8d6858ec0bc
+6b7b0000 propsys.dll    7.0.7601.17514     C:\Windows\system32
+6e0a0000 cryptdll.dll   6.1.7600.16385     C:\Windows\system32
+6e100000 msv1_0.DLL     6.1.7601.23677     C:\Windows\SysWOW64
+6e150000 credssp.dll    6.1.7601.23677     C:\Windows\system32
+6e280000 dwmapi.dll     6.1.7601.18917     C:\Windows\system32
+6fbd0000 msimg32.dll    6.1.7600.16385     C:\Windows\system32
+6fc20000 gdiplus.dll    6.1.7601.23688     C:\Windows\WinSxS\x86_microsoft.windows.gdiplus_6595b64144ccf1df_1.1.7601.23688_none_5c0a8e35a00adeb9
+6fdf0000 uxtheme.dll    6.1.7600.16385     C:\Windows\system32
+6ff80000 winspool.drv   6.1.7601.17514     C:\Windows\system32
+6ffe0000 MPR.dll        6.1.7600.16385     C:\Windows\system32
+70060000 comctl32.DLL   6.10.7601.18837    C:\Windows\WinSxS\x86_microsoft.windows.common-controls_6595b64144ccf1df_6.0.7601.18837_none_41e855142bd5705d
+70fc0000 wsock32.dll    6.1.7600.16385     C:\Windows\system32
+72d50000 webio.dll      6.1.7601.17725     C:\Windows\system32
+72da0000 winhttp.dll    6.1.7601.17514     C:\Windows\system32
+74ff0000 ntmarta.dll    6.1.7600.16385     C:\Windows\system32
+75020000 fltlib.dll     6.1.7600.16385     C:\Windows\system32
+75030000 guard32.dll    8.2.0.5027         C:\Windows\SysWOW64
+750b0000 version.dll    6.1.7600.16385     C:\Windows\system32
+750c0000 secur32.dll    6.1.7601.23677     C:\Windows\system32
+750d0000 MSVCR80.dll    8.0.50727.6195     C:\Windows\WinSxS\x86_microsoft.vc80.crt_1fc8b3b9a1e18e3b_8.0.50727.6195_none_d09154e044272b9a
+75310000 CRYPTBASE.dll  6.1.7601.23677     C:\Windows\syswow64
+75320000 SspiCli.dll    6.1.7601.23677     C:\Windows\syswow64
+753a0000 MSCTF.dll      6.1.7601.18731     C:\Windows\syswow64
+75470000 RPCRT4.dll     6.1.7601.23677     C:\Windows\syswow64
+75570000 IMM32.DLL      6.1.7601.17514     C:\Windows\system32
+755d0000 LPK.dll        6.1.7601.18985     C:\Windows\syswow64
+75600000 oleaut32.dll   6.1.7601.18679     C:\Windows\syswow64
+75690000 Crypt32.dll    6.1.7601.18839     C:\Windows\syswow64
+75920000 kernel32.dll   6.1.7601.23677     C:\Windows\syswow64
+75a30000 WS2_32.dll     6.1.7601.17514     C:\Windows\syswow64
+75eb0000 CLBCatQ.DLL    2001.12.8530.16385 C:\Windows\syswow64
+75f40000 SETUPAPI.dll   6.1.7601.17514     C:\Windows\syswow64
+760e0000 USP10.dll      1.626.7601.23688   C:\Windows\syswow64
+76210000 SHLWAPI.dll    6.1.7601.17514     C:\Windows\syswow64
+76270000 KERNELBASE.dll 6.1.7601.23677     C:\Windows\syswow64
+762c0000 sechost.dll    6.1.7600.16385     C:\Windows\SysWOW64
+762e0000 comdlg32.dll   6.1.7601.17514     C:\Windows\syswow64
+76370000 MSASN1.dll     6.1.7601.17514     C:\Windows\syswow64
+76380000 NSI.dll        6.1.7600.16385     C:\Windows\syswow64
+76390000 user32.dll     6.1.7601.19061     C:\Windows\syswow64
+76490000 ADVAPI32.dll   6.1.7601.23677     C:\Windows\syswow64
+765d0000 WLDAP32.dll    6.1.7601.17514     C:\Windows\syswow64
+76620000 CFGMGR32.dll   6.1.7601.17621     C:\Windows\syswow64
+76680000 ole32.dll      6.1.7601.19131     C:\Windows\syswow64
+767e0000 msvcrt.dll     7.0.7601.17744     C:\Windows\syswow64
+768a0000 shell32.dll    6.1.7601.18952     C:\Windows\syswow64
+774f0000 DEVOBJ.dll     6.1.7601.17621     C:\Windows\syswow64
+77520000 GDI32.dll      6.1.7601.23688     C:\Windows\syswow64
+77990000 PSAPI.DLL      6.1.7600.16385     C:\Windows\syswow64
+779c0000 ntdll.dll      6.1.7601.23677     C:\Windows\SysWOW64
+
+processes:
+0000 Idle                         0 0    0
+0004 System                       0 0    0
+014c smss.exe                     0 0    0
+01f8 csrss.exe                    0 0    0
+0260 wininit.exe                  0 0    0
+026c csrss.exe                    1 0    0
+02a0 services.exe                 0 0    0
+02b0 lsass.exe                    0 0    0
+02b8 lsm.exe                      0 0    0
+02f8 winlogon.exe                 1 0    0
+0350 svchost.exe                  0 0    0
+0398 svchost.exe                  0 0    0
+03e0 cmdagent.exe                 0 0    0
+01cc svchost.exe                  0 0    0
+0244 atiesrxx.exe                 0 0    0
+0320 svchost.exe                  0 0    0
+0408 svchost.exe                  0 0    0
+0430 svchost.exe                  0 0    0
+0454 svchost.exe                  0 0    0
+04b8 svchost.exe                  0 0    0
+0548 dsAccessService.exe          0 0    0
+0574 atieclxx.exe                 1 0    0
+05b4 vpnagent.exe                 0 0    0
+06ac spoolsv.exe                  0 0    0
+06c8 svchost.exe                  0 0    0
+072c armsvc.exe                   0 0    0
+0744 AGSService.exe               0 0    0
+0790 AppleMobileDeviceService.exe 0 0    0
+07b4 mDNSResponder.exe            0 0    0
+07dc OfficeClickToRun.exe         0 0    0
+063c db2mgmtsvc.exe               0 0    0
+0814 DbxSvc.exe                   0 0    0
+0890 svchost.exe                  0 0    0
+08ac fbserver.exe                 0 0    0
+08e0 hasplms.exe                  0 0    0
+0924 LogWatNT.exe                 0 0    0
+094c lic98Service.exe             0 0    0
+0980 omtsreco.exe                 0 0    0
+09c0 TNSLSNR.EXE                  0 0    0
+09e4 oracle.exe                   0 0    0
+0a0c plays_service.exe            0 0    0
+0a70 TeamViewer_Service.exe       0 0    0
+0ab8 appsrv.exe                   0 0    0
+0b30 AppSrv2.exe                  0 0    0
+0b60 BS.exe                       0 0    0
+0a18 CServ.exe                    0 0    0
+0b9c DocSvc.exe                   0 0    0
+0d0c EMS.exe                      0 0    0
+0d9c FTPS.exe                     0 0    0
+0e38 Integ.exe                    0 0    0
+0e94 MSXE.exe                     0 0    0
+0ec0 RS.exe                       0 0    0
+0f58 Scheduler.exe                0 0    0
+0fc0 vmnat.exe                    0 0    0
+0fe8 vmware-authd.exe             0 0    0
+0a84 vmnetdhcp.exe                0 0    0
+0e10 vmware-usbarbitrator64.exe   0 0    0
+1030 vmware-hostd.exe             0 0    0
+11a8 cavwp.exe                    0 0    0
+13d0 dsAccessService.exe          0 0    0
+0bb0 taskhost.exe                 1 28   21   normal
+0d38 dwm.exe                      1 23   2    high
+1148 explorer.exe                 1 555  275  normal
+1368 taskeng.exe                  1 9    5    normal
+1144 cistray.exe                  1 105  48   normal
+140c RtkNGUI64.exe                1 41   31   normal
+14a0 iTunesHelper.exe             1 9    9    normal
+1524 Kies.exe                     1 9    9    normal       C:\Program Files (x86)\Samsung\Kies
+1560 thebat64.exe                 1 1378 238  normal
+15c0 vmware-tray.exe              1 15   10   normal       C:\Program Files (x86)\VMware\VMware Workstation
+15d8 KiesTrayAgent.exe            1 41   12   normal       C:\Program Files (x86)\Samsung\Kies
+1608 Dropbox.exe                  1 59   70   normal       C:\Program Files (x86)\Dropbox\Client
+1614 vpnui.exe                    1 140  100  normal       C:\Program Files (x86)\Cisco\Cisco AnyConnect Secure Mobility Client
+1658 acrotray.exe                 1 53   13   normal       C:\Program Files (x86)\Adobe\Acrobat 11.0\Acrobat
+1518 cis.exe                      1 17   17   normal
+174c SearchIndexer.exe            0 0    0
+15c8 iPodService.exe              0 0    0
+1760 svchost.exe                  0 0    0
+1964 wmpnetwk.exe                 0 0    0
+1a30 svchost.exe                  0 0    0
+0640 svchost.exe                  0 0    0
+18c0 svchost.exe                  0 0    0
+192c AdobeARM.exe                 1 25   31   below normal C:\Program Files (x86)\Common Files\Adobe\ARM\1.0
+1dc8 explorer.exe                 1 591  371  normal
+10b4 prevhost.exe                 1 17   18   normal
+0d64 prevhost.exe                 1 9    4    normal       C:\Windows\SysWOW64
+1ecc EXCEL.EXE                    1 298  111  normal
+0e60 bds.exe                      1 4016 1098 normal       C:\RAD\XE7\bin
+1c0c Toad.exe                     1 1004 456  normal       C:\Program Files (x86)\Quest Software\Toad for Oracle 10.6
+120c splwow64.exe                 1 4    2    normal
+135c Adb.exe                      1 4    2    normal       C:\Users\Public\Documents\Embarcadero\Studio\15.0\PlatformSDKs\adt-bundle-windows-x86-20131030\sdk\platform-tools
+1d74 acrord32.exe                 1 9    5    normal       c:\program files (x86)\adobe\acrobat 11.0\acrobat
+010c acrord32.exe                 1 46   57   normal       c:\program files (x86)\adobe\acrobat 11.0\acrobat
+1f54 delphi32.exe                 1 1242 629  normal       C:\RAD\Delphi7\Bin
+0588 firefox.exe                  1 38   59   normal       C:\Program Files (x86)\Mozilla Firefox
+1b90 firefox.exe                  1 13   10   normal       C:\Program Files (x86)\Mozilla Firefox
+0c68 firefox.exe                  1 11   22   normal       C:\Program Files (x86)\Mozilla Firefox
+0a80 audiodg.exe                  0 0    0
+19b4 SearchProtocolHost.exe       0 0    0
+1bf4 dbreports.exe                1 88   86   normal       C:\htmldemo\36trial\Sample Projects\Reports D7
+16e4 SearchFilterHost.exe         0 0    0    idle
+
+hardware:
++ Computer
+  - ACPI x64-based PC
++ Disk drives
+  - NVMe Samsung SSD 950 SCSI Disk Device
+  - SAMSUNG HD154UI SCSI Disk Device
+  - WDC WD20EARS-00MVWB0 SCSI Disk Device
+  - WDC WD40EZRZ-00WN9B0 SCSI Disk Device
++ Display adapters
+  - AMD Radeon HD 7700 Series (driver 21.19.137.1)
++ Human Interface Devices
+  - HID-совместимое устройство
+  - HID-совместимое устройство
+  - HID-совместимое устройство
+  - HID-совместимое устройство
+  - HID-совместимое устройство
+  - HID-совместимое устройство
+  - HID-совместимое устройство
+  - HID-совместимое устройство
+  - HID-совместимое устройство управления
+  - HID-совместимое устройство управления
+  - HID-совместимое устройство управления
+  - HID-совместимое устройство управления
+  - USB Input Device (Logitech Download Assistant) (driver 1.10.77.0)
+  - USB-устройство ввода
+  - USB-устройство ввода
+  - USB-устройство ввода
+  - USB-устройство ввода
+  - USB-устройство ввода
+  - USB-устройство ввода
+  - USB-устройство ввода
++ IDE ATA/ATAPI controllers
+  - Intel(R) 9 Series Chipset Family SATA AHCI Controller (driver 14.8.0.1042)
++ Imaging devices
+  - Display iSight
+  - Samsung Universal Scan Driver (driver 1.2.19.0)
++ Keyboards
+  - Клавиатура HID
+  - Клавиатура HID
++ Mice and other pointing devices
+  - HID-совместимая мышь
+  - HID-совместимая мышь
++ Monitors
+  - Универсальный монитор PnP
++ Network adapters
+  - Cisco AnyConnect Secure Mobility Client Virtual Miniport Adapter for Windows x64 (driver 3.1.6019.0)
+  - Juniper Networks Virtual Adapter Manager (driver 5.2.0.6009)
+  - Realtek PCIe GBE Family Controller (driver 7.94.723.2015)
+  - Teredo Tunneling Pseudo-Interface
+  - VMware Virtual Ethernet Adapter for VMnet1 (driver 4.2.3.0)
+  - VMware Virtual Ethernet Adapter for VMnet8 (driver 4.2.3.0)
+  - WAN Miniport (IKEv2)
+  - Адаптер Microsoft ISATAP
+  - Адаптер Microsoft ISATAP #2
+  - Адаптер Microsoft ISATAP #3
+  - Адаптер Microsoft ISATAP #4
+  - Мини-порт WAN (SSTP)
+  - Минипорт WAN (IP)
+  - Минипорт WAN (IPv6)
+  - Минипорт WAN (L2TP)
+  - Минипорт WAN (PPPoE)
+  - Минипорт WAN (PPTP)
+  - Минипорт WAN (Сетевой монитор)
++ Ports (COM & LPT)
+  - Порт принтера (LPT1)
+  - Последовательный порт (COM1)
++ Processors
+  - Intel(R) Core(TM) i5-4690K CPU @ 3.50GHz
+  - Intel(R) Core(TM) i5-4690K CPU @ 3.50GHz
+  - Intel(R) Core(TM) i5-4690K CPU @ 3.50GHz
+  - Intel(R) Core(TM) i5-4690K CPU @ 3.50GHz
++ Sound, video and game controllers
+  - AMD High Definition Audio Device (driver 7.12.0.7723)
+  - Display Audio
+  - Realtek High Definition Audio (driver 6.0.1.7708)
+  - Sound Blaster Recon3D (driver 1.3.17.9)
++ Storage controllers
+  - Samsung NVMe Controller (driver 1.4.7.17)
++ System devices
+  - CMOS и часы
+  - Intel 28F320C3 Flash Update Device Driver v6.4 (driver 6.4.0.0)
+  - Intel(R) 9 Series Chipset Family PCI Express Root Port 1 - 8C90 (driver 10.1.1.13)
+  - Intel(R) 9 Series Chipset Family PCI Express Root Port 3 - 8C94 (driver 10.1.1.13)
+  - Intel(R) 9 Series Chipset Family SMBus Host Controller - 8CA2 (driver 10.1.1.13)
+  - Intel(R) Management Engine Interface  (driver 11.0.0.1172)
+  - Intel(R) Smart Connect Technology Device (driver 1.0.11.0)
+  - Intel(R) Xeon(R) processor E3 - 1200 v3/4th Gen Core processor DRAM Controller - 0C00 (driver 10.1.1.13)
+  - Intel(R) Xeon(R) processor E3 - 1200 v3/4th Gen Core processor PCI Express x16 Controller - 0C01 (driver 10.1.1.13)
+  - Intel(R) Z97 Chipset LPC Controller - 8CC4 (driver 10.1.1.13)
+  - Microsoft ACPI-совместимая система
+  - Microsoft System Management BIOS драйвер
+  - Remote Desktop Device Redirector Bus
+  - UMBus перечислитель
+  - UMBus перечислитель корневой шины
+  - VMware VMCI Host Device (driver 9.7.1.0)
+  - Арифметический сопроцессор
+  - Вентилятор ACPI
+  - Вентилятор ACPI
+  - Вентилятор ACPI
+  - Вентилятор ACPI
+  - Вентилятор ACPI
+  - Высокоточный таймер событий
+  - Диспетчер томов
+  - Драйвер клавиатуры сервера терминалов
+  - Драйвер мыши сервера терминалов
+  - Драйвер перечислителя виртуальных дисков (Майкрософт)
+  - Драйвер файла в качестве тома
+  - Интерфейс управления для ACPI Microsoft Windows
+  - Интерфейс управления для ACPI Microsoft Windows
+  - Кнопка питания ACPI
+  - Кнопка спящего режима ACPI
+  - Контроллер High Definition Audio (Microsoft)
+  - Контроллер High Definition Audio (Microsoft)
+  - Контроллер прямого доступа к памяти
+  - Логический интерфейс порта принтера
+  - Перечислитель композитной шины
+  - Перечислитель программных устройств Plug and Play
+  - Программируемый контроллер прерываний
+  - Ресурсы системной платы
+  - Ресурсы системной платы
+  - Ресурсы системной платы
+  - Ресурсы системной платы
+  - Ресурсы системной платы
+  - Ресурсы системной платы
+  - Ресурсы системной платы
+  - Системная плата
+  - Системный таймер
+  - Термальная зона ACPI
+  - Термальная зона ACPI
+  - Фиксированная функциональная кнопка ACPI
+  - Шина PCI
++ Universal Serial Bus controllers
+  - Generic USB Hub
+  - Generic USB Hub
+  - Generic USB Hub
+  - SafeNet Inc. HASP Key (driver 5.90.0.0)
+  - SafeNet Inc. Sentinel HASP Key (driver 5.90.0.0)
+  - SafeNet Inc. USB Key (driver 5.90.0.0)
+  - Корневой USB-концентратор
+  - Корневой USB-концентратор
+  - Расширяемый хост-контроллер Intel(R) USB 3.0 (driver 4.0.3.49)
+  - Составное USB устройство
+  - Составное USB устройство
+  - Составное USB устройство
+  - Составное USB устройство
+  - Составное USB устройство
+  - Стандартный расширенный PCI - USB хост-контроллер
+  - Стандартный расширенный PCI - USB хост-контроллер
+
+cpu registers:
+eax = 05e39570
+ebx = 0042fca8
+ecx = 00000000
+edx = 004661ea
+esi = 0018e7d0
+edi = 00000000
+eip = 004661ea
+esp = 0018e770
+ebp = 0018e870
+
+stack dump:
+0018e770  ea 61 46 00 de fa ed 0e - 01 00 00 00 07 00 00 00  .aF.............
+0018e780  84 e7 18 00 ea 61 46 00 - 70 95 e3 05 a8 fc 42 00  .....aF.p.....B.
+0018e790  d0 e7 18 00 00 00 00 00 - 70 e8 18 00 a0 e7 18 00  ........p.......
+0018e7a0  00 00 00 00 c0 20 e3 05 - 02 00 00 00 89 77 46 00  ..... .......wF.
+0018e7b0  25 73 00 77 93 00 00 00 - d6 ad a4 77 98 e8 18 00  %s.w.......w....
+0018e7c0  09 25 a1 77 06 34 9f 77 - 79 ca 0e 76 80 04 00 00  .%.w.4.wy..v....
+0018e7d0  b0 e7 18 00 06 00 d6 03 - 8c e8 18 00 17 e8 18 00  ................
+0018e7e0  00 00 00 00 6c 79 46 00 - 55 78 46 00 ff 0f 00 00  ....lyF.UxF.....
+0018e7f0  cb 20 e3 05 00 00 00 00 - d8 f8 18 00 00 00 00 00  . ..............
+0018e800  00 10 00 00 90 56 d6 03 - 64 2f 00 00 7f 00 00 00  .....V..d/......
+0018e810  00 00 d6 03 c4 a2 a4 77 - 98 56 d6 03 48 a9 00 00  .......w.V..H...
+0018e820  ee fe ee fe 00 00 d6 03 - c0 46 d6 03 00 00 00 00  .........F......
+0018e830  2b 15 04 3a 00 00 00 00 - 90 56 d6 03 c4 00 d6 03  +..:.....V......
+0018e840  80 3c d6 03 f8 03 00 00 - c2 20 e3 05 ff ff ff ff  .<....... ......
+0018e850  00 00 00 00 22 a9 a4 73 - c0 20 e3 05 00 00 00 00  ...."..s. ......
+0018e860  00 00 00 00 01 00 00 00 - 8c e8 18 00 00 00 00 00  ................
+0018e870  94 f8 18 00 1b 7c 46 00 - 00 00 00 00 70 bd e3 05  .....|F.....p...
+0018e880  0b 00 00 00 00 00 00 00 - 01 00 00 00 18 00 04 1c  ................
+0018e890  81 eb 88 01 d8 f8 18 00 - 00 00 d6 03 50 01 d6 03  ............P...
+0018e8a0  50 01 d6 03 c4 00 d6 03 - 50 01 d6 03 c4 00 d6 03  P.......P.......
+
+disassembling:
+[...]
+005730e3        mov     eax, [ebp-$c]
+005730e6        call    -$16d0c7 ($406024)     ; System.@DynArrayHigh
+005730eb        mov     ecx, eax
+005730ed        mov     edx, [ebp-$c]
+005730f0        pop     eax
+005730f1      > call    -$10b53e ($467bb8)     ; SysUtils.Format
+005730f6        mov     edx, [ebp-$44]
+005730f9        mov     eax, [ebp+8]
+005730fc        call    -$100059 ($4730a8)     ; Variants.@VarFromLStr
+00573101        xor     eax, eax
+00573103        pop     edx
+[...]
+
+date/time          : 2017-05-16, 20:57:56, 238ms
+computer name      : SVSOFT
+user name          : sv <admin>
+registered owner   : Пользователь Windows
+operating system   : Windows 7 x64 Service Pack 1 build 7601
+system language    : Russian
+system up time     : 8 hours 3 minutes
+program up time    : 39 seconds
+processors         : 4x Intel(R) Core(TM) i5-4690K CPU @ 3.50GHz
+physical memory    : 10943/16336 MB (free/total)
+free disk space    : (C:) 8,88 GB
+display mode       : 2560x1440, 32 bit
+process id         : $1bf4
+allocated memory   : 62,89 MB
+largest free block : 1,07 GB
+executable         : dbreports.exe
+exec. date/time    : 2017-05-16 20:57
+version            : 1.0.0.0
+compiled with      : Delphi 7
+madExcept version  : 4.0.14
+callstack crc      : $c82bea00, $de4a9f52, $c70332d5
+exception number   : 2
+exception class    : EHtScriptException
+exception message  : Method value not found in class TInputElement at line 10.
+
+main thread ($2360):
+0057e115 +089 dbreports.exe htscriptparse 6239   +5 THtScriptParser.RunErrorFmt
+005786a7 +04f dbreports.exe htscriptparse 4418   +1 EMethodNotFound
+00578ad2 +3ea dbreports.exe htscriptparse 4765 +204 TScriptExpression.CallMethod
+00577fb6 +2e2 dbreports.exe htscriptparse 4081  +87 TScriptExpression.Calc
+0057eb19 +059 dbreports.exe htscriptparse 6616   +9 TAssignStatement.Run
+00575c16 +132 dbreports.exe htscriptparse 3077  +19 TScriptFunc.CallLocalFunc
+00576511 +085 dbreports.exe htscriptparse 3321  +11 TScriptFunc.Run
+0057e23d +0d5 dbreports.exe htscriptparse 6281  +14 THtScriptParser.RunFunction
+0057ffc7 +063 dbreports.exe htscriptparse 7429   +7 THtAsync.ExecAfter
+0048644b +00f dbreports.exe Classes                 TThread.CallOnTerminate
+00486119 +0fd dbreports.exe Classes                 CheckSynchronize
+004dbe9a +6a2 dbreports.exe Forms                   TApplication.WndProc
+0048771c +014 dbreports.exe Classes                 StdWndProc
+763a7bd5 +00a user32.dll                            DispatchMessageA
+004dc39f +083 dbreports.exe Forms                   TApplication.ProcessMessage
+004dc3d6 +00a dbreports.exe Forms                   TApplication.HandleMessage
+004dc5f6 +096 dbreports.exe Forms                   TApplication.Run
+005c98e8 +068 dbreports.exe dbreports       26   +6 initialization
+75933368 +010 kernel32.dll                          BaseThreadInitThunk
+
+thread $c80:
+779e0166 +0e ntdll.dll                NtWaitForMultipleObjects
+76281714 +fa KERNELBASE.dll           WaitForMultipleObjectsEx
+759319f7 +89 kernel32.dll             WaitForMultipleObjectsEx
+763b0874 +00 user32.dll               MsgWaitForMultipleObjectsEx
+763b0b74 +1a user32.dll               MsgWaitForMultipleObjects
+0045f595 +0d dbreports.exe  madExcept CallThreadProcSafe
+0045f5ff +37 dbreports.exe  madExcept ThreadExceptFrame
+75933368 +10 kernel32.dll             BaseThreadInitThunk
+>> created by main thread ($2360) at:
+6fc678c5 +00 gdiplus.dll
+
+thread $fac (TAnimationThread):
+779dfd9a +00e ntdll.dll                        NtDelayExecution
+76283d36 +05f KERNELBASE.dll                   SleepEx
+76284607 +00a KERNELBASE.dll                   Sleep
+00528944 +310 dbreports.exe  htmlani   589 +98 TBaseAnimationThread.Execute
+0045f6b3 +02b dbreports.exe  madExcept         HookedTThreadExecute
+004861f0 +034 dbreports.exe  Classes           ThreadProc
+00404980 +028 dbreports.exe  System            ThreadWrapper
+0045f595 +00d dbreports.exe  madExcept         CallThreadProcSafe
+0045f5ff +037 dbreports.exe  madExcept         ThreadExceptFrame
+75933368 +010 kernel32.dll                     BaseThreadInitThunk
+>> created by main thread ($2360) at:
+0052857c +018 dbreports.exe  htmlani   462  +1 TBaseAnimationThread.Create
+
+thread $2054:
+779e1f4f +0b ntdll.dll     NtWaitForWorkViaWorkerFactory
+75933368 +10 kernel32.dll  BaseThreadInitThunk
+
+thread $2344:
+779e1f4f +0b ntdll.dll     NtWaitForWorkViaWorkerFactory
+75933368 +10 kernel32.dll  BaseThreadInitThunk
+
+thread $20b4:
+779df8da +0e ntdll.dll                NtWaitForSingleObject
+762815c8 +92 KERNELBASE.dll           WaitForSingleObjectEx
+7593118f +3e kernel32.dll             WaitForSingleObjectEx
+75931143 +0d kernel32.dll             WaitForSingleObject
+0048652c +c8 dbreports.exe  Classes   TThread.Synchronize
+004865c0 +1c dbreports.exe  Classes   TThread.Synchronize
+0048645d +0d dbreports.exe  Classes   TThread.DoTerminate
+00486230 +74 dbreports.exe  Classes   ThreadProc
+00404980 +28 dbreports.exe  System    ThreadWrapper
+0045f595 +0d dbreports.exe  madExcept CallThreadProcSafe
+0045f5ff +37 dbreports.exe  madExcept ThreadExceptFrame
+75933368 +10 kernel32.dll             BaseThreadInitThunk
+
+modules:
+00400000 dbreports.exe  1.0.0.0            C:\htmldemo\36trial\Sample Projects\Reports D7
+10000000 gds32.dll      6.3.5.26952        C:\Windows\system32
+549a0000 FaultRep.dll   6.1.7601.17514     C:\Windows\system32
+6b3c0000 comctl32.dll   5.82.7601.18837    C:\Windows\WinSxS\x86_microsoft.windows.common-controls_6595b64144ccf1df_5.82.7601.18837_none_ec86b8d6858ec0bc
+6b7b0000 propsys.dll    7.0.7601.17514     C:\Windows\system32
+6e0a0000 cryptdll.dll   6.1.7600.16385     C:\Windows\system32
+6e100000 msv1_0.DLL     6.1.7601.23677     C:\Windows\SysWOW64
+6e150000 credssp.dll    6.1.7601.23677     C:\Windows\system32
+6e280000 dwmapi.dll     6.1.7601.18917     C:\Windows\system32
+6fbd0000 msimg32.dll    6.1.7600.16385     C:\Windows\system32
+6fc20000 gdiplus.dll    6.1.7601.23688     C:\Windows\WinSxS\x86_microsoft.windows.gdiplus_6595b64144ccf1df_1.1.7601.23688_none_5c0a8e35a00adeb9
+6fdf0000 uxtheme.dll    6.1.7600.16385     C:\Windows\system32
+6ff80000 winspool.drv   6.1.7601.17514     C:\Windows\system32
+6ffe0000 MPR.dll        6.1.7600.16385     C:\Windows\system32
+70060000 comctl32.DLL   6.10.7601.18837    C:\Windows\WinSxS\x86_microsoft.windows.common-controls_6595b64144ccf1df_6.0.7601.18837_none_41e855142bd5705d
+70fc0000 wsock32.dll    6.1.7600.16385     C:\Windows\system32
+72d50000 webio.dll      6.1.7601.17725     C:\Windows\system32
+72da0000 winhttp.dll    6.1.7601.17514     C:\Windows\system32
+74ff0000 ntmarta.dll    6.1.7600.16385     C:\Windows\system32
+75020000 fltlib.dll     6.1.7600.16385     C:\Windows\system32
+75030000 guard32.dll    8.2.0.5027         C:\Windows\SysWOW64
+750b0000 version.dll    6.1.7600.16385     C:\Windows\system32
+750c0000 secur32.dll    6.1.7601.23677     C:\Windows\system32
+750d0000 MSVCR80.dll    8.0.50727.6195     C:\Windows\WinSxS\x86_microsoft.vc80.crt_1fc8b3b9a1e18e3b_8.0.50727.6195_none_d09154e044272b9a
+75310000 CRYPTBASE.dll  6.1.7601.23677     C:\Windows\syswow64
+75320000 SspiCli.dll    6.1.7601.23677     C:\Windows\syswow64
+753a0000 MSCTF.dll      6.1.7601.18731     C:\Windows\syswow64
+75470000 RPCRT4.dll     6.1.7601.23677     C:\Windows\syswow64
+75570000 IMM32.DLL      6.1.7601.17514     C:\Windows\system32
+755d0000 LPK.dll        6.1.7601.18985     C:\Windows\syswow64
+75600000 oleaut32.dll   6.1.7601.18679     C:\Windows\syswow64
+75690000 Crypt32.dll    6.1.7601.18839     C:\Windows\syswow64
+75920000 kernel32.dll   6.1.7601.23677     C:\Windows\syswow64
+75a30000 WS2_32.dll     6.1.7601.17514     C:\Windows\syswow64
+75eb0000 CLBCatQ.DLL    2001.12.8530.16385 C:\Windows\syswow64
+75f40000 SETUPAPI.dll   6.1.7601.17514     C:\Windows\syswow64
+760e0000 USP10.dll      1.626.7601.23688   C:\Windows\syswow64
+76210000 SHLWAPI.dll    6.1.7601.17514     C:\Windows\syswow64
+76270000 KERNELBASE.dll 6.1.7601.23677     C:\Windows\syswow64
+762c0000 sechost.dll    6.1.7600.16385     C:\Windows\SysWOW64
+762e0000 comdlg32.dll   6.1.7601.17514     C:\Windows\syswow64
+76370000 MSASN1.dll     6.1.7601.17514     C:\Windows\syswow64
+76380000 NSI.dll        6.1.7600.16385     C:\Windows\syswow64
+76390000 user32.dll     6.1.7601.19061     C:\Windows\syswow64
+76490000 ADVAPI32.dll   6.1.7601.23677     C:\Windows\syswow64
+765d0000 WLDAP32.dll    6.1.7601.17514     C:\Windows\syswow64
+76620000 CFGMGR32.dll   6.1.7601.17621     C:\Windows\syswow64
+76650000 WINTRUST.dll   6.1.7601.18839     C:\Windows\syswow64
+76680000 ole32.dll      6.1.7601.19131     C:\Windows\syswow64
+767e0000 msvcrt.dll     7.0.7601.17744     C:\Windows\syswow64
+768a0000 shell32.dll    6.1.7601.18952     C:\Windows\syswow64
+774f0000 DEVOBJ.dll     6.1.7601.17621     C:\Windows\syswow64
+77520000 GDI32.dll      6.1.7601.23688     C:\Windows\syswow64
+77990000 PSAPI.DLL      6.1.7600.16385     C:\Windows\syswow64
+779c0000 ntdll.dll      6.1.7601.23677     C:\Windows\SysWOW64
+
+processes:
+0000 Idle                         0 0    0
+0004 System                       0 0    0
+014c smss.exe                     0 0    0
+01f8 csrss.exe                    0 0    0
+0260 wininit.exe                  0 0    0
+026c csrss.exe                    1 0    0
+02a0 services.exe                 0 0    0
+02b0 lsass.exe                    0 0    0
+02b8 lsm.exe                      0 0    0
+02f8 winlogon.exe                 1 0    0
+0350 svchost.exe                  0 0    0
+0398 svchost.exe                  0 0    0
+03e0 cmdagent.exe                 0 0    0
+01cc svchost.exe                  0 0    0
+0244 atiesrxx.exe                 0 0    0
+0320 svchost.exe                  0 0    0
+0408 svchost.exe                  0 0    0
+0430 svchost.exe                  0 0    0
+0454 svchost.exe                  0 0    0
+04b8 svchost.exe                  0 0    0
+0548 dsAccessService.exe          0 0    0
+0574 atieclxx.exe                 1 0    0
+05b4 vpnagent.exe                 0 0    0
+06ac spoolsv.exe                  0 0    0
+06c8 svchost.exe                  0 0    0
+072c armsvc.exe                   0 0    0
+0744 AGSService.exe               0 0    0
+0790 AppleMobileDeviceService.exe 0 0    0
+07b4 mDNSResponder.exe            0 0    0
+07dc OfficeClickToRun.exe         0 0    0
+063c db2mgmtsvc.exe               0 0    0
+0814 DbxSvc.exe                   0 0    0
+0890 svchost.exe                  0 0    0
+08ac fbserver.exe                 0 0    0
+08e0 hasplms.exe                  0 0    0
+0924 LogWatNT.exe                 0 0    0
+094c lic98Service.exe             0 0    0
+0980 omtsreco.exe                 0 0    0
+09c0 TNSLSNR.EXE                  0 0    0
+09e4 oracle.exe                   0 0    0
+0a0c plays_service.exe            0 0    0
+0a70 TeamViewer_Service.exe       0 0    0
+0ab8 appsrv.exe                   0 0    0
+0b30 AppSrv2.exe                  0 0    0
+0b60 BS.exe                       0 0    0
+0a18 CServ.exe                    0 0    0
+0b9c DocSvc.exe                   0 0    0
+0d0c EMS.exe                      0 0    0
+0d9c FTPS.exe                     0 0    0
+0e38 Integ.exe                    0 0    0
+0e94 MSXE.exe                     0 0    0
+0ec0 RS.exe                       0 0    0
+0f58 Scheduler.exe                0 0    0
+0fc0 vmnat.exe                    0 0    0
+0fe8 vmware-authd.exe             0 0    0
+0a84 vmnetdhcp.exe                0 0    0
+0e10 vmware-usbarbitrator64.exe   0 0    0
+1030 vmware-hostd.exe             0 0    0
+11a8 cavwp.exe                    0 0    0
+13d0 dsAccessService.exe          0 0    0
+0bb0 taskhost.exe                 1 28   22   normal
+0d38 dwm.exe                      1 23   2    high
+1148 explorer.exe                 1 562  275  normal
+1368 taskeng.exe                  1 9    5    normal
+1144 cistray.exe                  1 105  48   normal
+140c RtkNGUI64.exe                1 41   31   normal
+14a0 iTunesHelper.exe             1 9    9    normal
+1524 Kies.exe                     1 9    9    normal       C:\Program Files (x86)\Samsung\Kies
+1560 thebat64.exe                 1 1378 238  normal
+15c0 vmware-tray.exe              1 15   10   normal       C:\Program Files (x86)\VMware\VMware Workstation
+15d8 KiesTrayAgent.exe            1 41   12   normal       C:\Program Files (x86)\Samsung\Kies
+1608 Dropbox.exe                  1 59   70   normal       C:\Program Files (x86)\Dropbox\Client
+1614 vpnui.exe                    1 140  100  normal       C:\Program Files (x86)\Cisco\Cisco AnyConnect Secure Mobility Client
+1658 acrotray.exe                 1 53   13   normal       C:\Program Files (x86)\Adobe\Acrobat 11.0\Acrobat
+1518 cis.exe                      1 17   17   normal
+174c SearchIndexer.exe            0 0    0
+15c8 iPodService.exe              0 0    0
+1760 svchost.exe                  0 0    0
+1964 wmpnetwk.exe                 0 0    0
+1a30 svchost.exe                  0 0    0
+0640 svchost.exe                  0 0    0
+18c0 svchost.exe                  0 0    0
+192c AdobeARM.exe                 1 25   31   below normal C:\Program Files (x86)\Common Files\Adobe\ARM\1.0
+1dc8 explorer.exe                 1 585  370  normal
+10b4 prevhost.exe                 1 17   18   normal
+0d64 prevhost.exe                 1 9    4    normal       C:\Windows\SysWOW64
+1ecc EXCEL.EXE                    1 298  111  normal
+0e60 bds.exe                      1 4020 1100 normal       C:\RAD\XE7\bin
+1c0c Toad.exe                     1 1004 456  normal       C:\Program Files (x86)\Quest Software\Toad for Oracle 10.6
+120c splwow64.exe                 1 4    2    normal
+135c Adb.exe                      1 4    2    normal       C:\Users\Public\Documents\Embarcadero\Studio\15.0\PlatformSDKs\adt-bundle-windows-x86-20131030\sdk\platform-tools
+1d74 acrord32.exe                 1 9    5    normal       c:\program files (x86)\adobe\acrobat 11.0\acrobat
+010c acrord32.exe                 1 46   57   normal       c:\program files (x86)\adobe\acrobat 11.0\acrobat
+1f54 delphi32.exe                 1 1242 630  normal       C:\RAD\Delphi7\Bin
+0588 firefox.exe                  1 38   59   normal       C:\Program Files (x86)\Mozilla Firefox
+1b90 firefox.exe                  1 13   10   normal       C:\Program Files (x86)\Mozilla Firefox
+0c68 firefox.exe                  1 11   22   normal       C:\Program Files (x86)\Mozilla Firefox
+0a80 audiodg.exe                  0 0    0
+19b4 SearchProtocolHost.exe       0 0    0
+1bf4 dbreports.exe                1 91   88   normal       C:\htmldemo\36trial\Sample Projects\Reports D7
+16e4 SearchFilterHost.exe         0 0    0    idle
+
+hardware:
++ Computer
+  - ACPI x64-based PC
++ Disk drives
+  - NVMe Samsung SSD 950 SCSI Disk Device
+  - SAMSUNG HD154UI SCSI Disk Device
+  - WDC WD20EARS-00MVWB0 SCSI Disk Device
+  - WDC WD40EZRZ-00WN9B0 SCSI Disk Device
++ Display adapters
+  - AMD Radeon HD 7700 Series (driver 21.19.137.1)
++ Human Interface Devices
+  - HID-совместимое устройство
+  - HID-совместимое устройство
+  - HID-совместимое устройство
+  - HID-совместимое устройство
+  - HID-совместимое устройство
+  - HID-совместимое устройство
+  - HID-совместимое устройство
+  - HID-совместимое устройство
+  - HID-совместимое устройство управления
+  - HID-совместимое устройство управления
+  - HID-совместимое устройство управления
+  - HID-совместимое устройство управления
+  - USB Input Device (Logitech Download Assistant) (driver 1.10.77.0)
+  - USB-устройство ввода
+  - USB-устройство ввода
+  - USB-устройство ввода
+  - USB-устройство ввода
+  - USB-устройство ввода
+  - USB-устройство ввода
+  - USB-устройство ввода
++ IDE ATA/ATAPI controllers
+  - Intel(R) 9 Series Chipset Family SATA AHCI Controller (driver 14.8.0.1042)
++ Imaging devices
+  - Display iSight
+  - Samsung Universal Scan Driver (driver 1.2.19.0)
++ Keyboards
+  - Клавиатура HID
+  - Клавиатура HID
++ Mice and other pointing devices
+  - HID-совместимая мышь
+  - HID-совместимая мышь
++ Monitors
+  - Универсальный монитор PnP
++ Network adapters
+  - Cisco AnyConnect Secure Mobility Client Virtual Miniport Adapter for Windows x64 (driver 3.1.6019.0)
+  - Juniper Networks Virtual Adapter Manager (driver 5.2.0.6009)
+  - Realtek PCIe GBE Family Controller (driver 7.94.723.2015)
+  - Teredo Tunneling Pseudo-Interface
+  - VMware Virtual Ethernet Adapter for VMnet1 (driver 4.2.3.0)
+  - VMware Virtual Ethernet Adapter for VMnet8 (driver 4.2.3.0)
+  - WAN Miniport (IKEv2)
+  - Адаптер Microsoft ISATAP
+  - Адаптер Microsoft ISATAP #2
+  - Адаптер Microsoft ISATAP #3
+  - Адаптер Microsoft ISATAP #4
+  - Мини-порт WAN (SSTP)
+  - Минипорт WAN (IP)
+  - Минипорт WAN (IPv6)
+  - Минипорт WAN (L2TP)
+  - Минипорт WAN (PPPoE)
+  - Минипорт WAN (PPTP)
+  - Минипорт WAN (Сетевой монитор)
++ Ports (COM & LPT)
+  - Порт принтера (LPT1)
+  - Последовательный порт (COM1)
++ Processors
+  - Intel(R) Core(TM) i5-4690K CPU @ 3.50GHz
+  - Intel(R) Core(TM) i5-4690K CPU @ 3.50GHz
+  - Intel(R) Core(TM) i5-4690K CPU @ 3.50GHz
+  - Intel(R) Core(TM) i5-4690K CPU @ 3.50GHz
++ Sound, video and game controllers
+  - AMD High Definition Audio Device (driver 7.12.0.7723)
+  - Display Audio
+  - Realtek High Definition Audio (driver 6.0.1.7708)
+  - Sound Blaster Recon3D (driver 1.3.17.9)
++ Storage controllers
+  - Samsung NVMe Controller (driver 1.4.7.17)
++ System devices
+  - CMOS и часы
+  - Intel 28F320C3 Flash Update Device Driver v6.4 (driver 6.4.0.0)
+  - Intel(R) 9 Series Chipset Family PCI Express Root Port 1 - 8C90 (driver 10.1.1.13)
+  - Intel(R) 9 Series Chipset Family PCI Express Root Port 3 - 8C94 (driver 10.1.1.13)
+  - Intel(R) 9 Series Chipset Family SMBus Host Controller - 8CA2 (driver 10.1.1.13)
+  - Intel(R) Management Engine Interface  (driver 11.0.0.1172)
+  - Intel(R) Smart Connect Technology Device (driver 1.0.11.0)
+  - Intel(R) Xeon(R) processor E3 - 1200 v3/4th Gen Core processor DRAM Controller - 0C00 (driver 10.1.1.13)
+  - Intel(R) Xeon(R) processor E3 - 1200 v3/4th Gen Core processor PCI Express x16 Controller - 0C01 (driver 10.1.1.13)
+  - Intel(R) Z97 Chipset LPC Controller - 8CC4 (driver 10.1.1.13)
+  - Microsoft ACPI-совместимая система
+  - Microsoft System Management BIOS драйвер
+  - Remote Desktop Device Redirector Bus
+  - UMBus перечислитель
+  - UMBus перечислитель корневой шины
+  - VMware VMCI Host Device (driver 9.7.1.0)
+  - Арифметический сопроцессор
+  - Вентилятор ACPI
+  - Вентилятор ACPI
+  - Вентилятор ACPI
+  - Вентилятор ACPI
+  - Вентилятор ACPI
+  - Высокоточный таймер событий
+  - Диспетчер томов
+  - Драйвер клавиатуры сервера терминалов
+  - Драйвер мыши сервера терминалов
+  - Драйвер перечислителя виртуальных дисков (Майкрософт)
+  - Драйвер файла в качестве тома
+  - Интерфейс управления для ACPI Microsoft Windows
+  - Интерфейс управления для ACPI Microsoft Windows
+  - Кнопка питания ACPI
+  - Кнопка спящего режима ACPI
+  - Контроллер High Definition Audio (Microsoft)
+  - Контроллер High Definition Audio (Microsoft)
+  - Контроллер прямого доступа к памяти
+  - Логический интерфейс порта принтера
+  - Перечислитель композитной шины
+  - Перечислитель программных устройств Plug and Play
+  - Программируемый контроллер прерываний
+  - Ресурсы системной платы
+  - Ресурсы системной платы
+  - Ресурсы системной платы
+  - Ресурсы системной платы
+  - Ресурсы системной платы
+  - Ресурсы системной платы
+  - Ресурсы системной платы
+  - Системная плата
+  - Системный таймер
+  - Термальная зона ACPI
+  - Термальная зона ACPI
+  - Фиксированная функциональная кнопка ACPI
+  - Шина PCI
++ Universal Serial Bus controllers
+  - Generic USB Hub
+  - Generic USB Hub
+  - Generic USB Hub
+  - SafeNet Inc. HASP Key (driver 5.90.0.0)
+  - SafeNet Inc. Sentinel HASP Key (driver 5.90.0.0)
+  - SafeNet Inc. USB Key (driver 5.90.0.0)
+  - Корневой USB-концентратор
+  - Корневой USB-концентратор
+  - Расширяемый хост-контроллер Intel(R) USB 3.0 (driver 4.0.3.49)
+  - Составное USB устройство
+  - Составное USB устройство
+  - Составное USB устройство
+  - Составное USB устройство
+  - Составное USB устройство
+  - Стандартный расширенный PCI - USB хост-контроллер
+  - Стандартный расширенный PCI - USB хост-контроллер
+
+cpu registers:
+eax = 05fd2c94
+ebx = 05fd2c94
+ecx = 00000000
+edx = 0057e11a
+esi = 02d6a7b0
+edi = 0000000a
+eip = 0057e11a
+esp = 0018f8b0
+ebp = 0018f918
+
+stack dump:
+0018f8b0  1a e1 57 00 de fa ed 0e - 01 00 00 00 07 00 00 00  ..W.............
+0018f8c0  c4 f8 18 00 1a e1 57 00 - 94 2c fd 05 94 2c fd 05  ......W..,...,..
+0018f8d0  b0 a7 d6 02 0a 00 00 00 - 18 f9 18 00 e0 f8 18 00  ................
+0018f8e0  40 fa 18 00 8c 42 40 00 - 18 f9 18 00 80 04 40 02  @....B@.......@.
+0018f8f0  0b 2b e2 05 24 f9 18 00 - 04 00 00 00 00 00 00 00  .+..$...........
+0018f900  c0 fb 18 00 02 00 00 00 - 0a 00 00 00 00 00 00 00  ................
+0018f910  00 00 00 00 ec f8 18 00 - 34 fa 18 00 ac 86 57 00  ........4.....W.
+0018f920  01 00 00 00 0d 54 49 6e - 70 75 74 45 6c 65 6d 65  .....TInputEleme
+0018f930  6e 74 57 00 05 76 61 6c - 75 65 18 00 00 00 00 00  ntW..value......
+0018f940  c2 0f 57 00 64 f9 18 00 - ff cf 3a 76 b0 8f c4 00  ..W.d.....:v....
+0018f950  00 00 00 00 84 00 00 00 - 00 00 00 00 7b 04 7b 02  ............{.{.
+0018f960  01 00 00 00 c0 f9 18 00 - 64 0b e0 6f c2 0f 57 00  ........d..o..W.
+0018f970  84 00 00 00 00 00 00 00 - 7b 04 7b 02 00 00 00 00  ........{.{.....
+0018f980  18 76 5d 00 14 00 00 00 - 90 2c fd 05 5c 22 40 00  .v]......,..\"@.
+0018f990  c4 f9 18 00 05 00 00 00 - 14 00 00 00 80 04 40 02  ..............@.
+0018f9a0  c4 f9 18 00 0b 24 40 00 - cc 75 5d 00 13 24 40 00  .....$@..u]..$@.
+0018f9b0  05 00 00 00 b0 a7 d6 02 - 80 04 40 02 01 00 00 00  ..........@.....
+0018f9c0  94 2c fd 05 a4 2c fd 05 - 6c 13 00 00 90 2c fd 05  .,...,..l....,..
+0018f9d0  f0 f9 18 00 b1 25 40 00 - cc 75 5d 00 b9 25 40 00  .....%@..u]..%@.
+0018f9e0  b0 a7 d6 02 80 04 40 02 - 00 00 00 00 00 00 00 00  ......@.........
+
+disassembling:
+[...]
+0057e103        push    dword ptr [ebp-8]
+0057e106        lea     eax, [ebx+4]
+0057e109        mov     edx, 3
+0057e10e        call    -$17938b ($404d88)     ; System.@LStrCatN
+0057e113 6239   mov     eax, ebx
+0057e115      > call    -$179dc2 ($404358)     ; System.@RaiseExcept
+0057e11a        xor     eax, eax
+0057e11c        pop     edx
+0057e11d        pop     ecx
+0057e11e        pop     ecx
+0057e11f        mov     fs:[eax], edx
+[...]
+
+date/time          : 2017-05-16, 21:16:19, 149ms
+computer name      : SVSOFT
+user name          : sv <admin>
+registered owner   : Пользователь Windows
+operating system   : Windows 7 x64 Service Pack 1 build 7601
+system language    : Russian
+system up time     : 8 hours 21 minutes
+program up time    : 41 seconds
+processors         : 4x Intel(R) Core(TM) i5-4690K CPU @ 3.50GHz
+physical memory    : 10924/16336 MB (free/total)
+free disk space    : (C:) 8,88 GB
+display mode       : 2560x1440, 32 bit
+process id         : $1ec0
+allocated memory   : 63,98 MB
+largest free block : 1,07 GB
+executable         : dbreports.exe
+exec. date/time    : 2017-05-16 21:14
+version            : 1.0.0.0
+compiled with      : Delphi 7
+madExcept version  : 4.0.14
+callstack crc      : $45cad727, $7a1a6a3b, $592201c2
+exception number   : 1
+exception class    : EOSError
+exception message  : A call to an OS function failed.
+
+main thread ($23c4):
+0046c4a5 +075 dbreports.exe SysUtils              RaiseLastOSError
+005c1af0 +004 dbreports.exe htcanvasGDI  381   +1 SysCheck
+005c5f89 +095 dbreports.exe htcanvasGDI 2158  +13 THtPathGDI.DrawOnDC
+005c3c0d +2d1 dbreports.exe htcanvasGDI 1242  +51 THtCanvasGDI.InternalFillPath
+005c41be +216 dbreports.exe htcanvasGDI 1362  +30 THtCanvasGDI.FillGDIPath
+005c3d4e +026 dbreports.exe htcanvasGDI 1274   +2 THtCanvasGDI.FillPath
+00403e33 +007 dbreports.exe System                @ClassCreate
+00403e8b +007 dbreports.exe System                @AfterConstruction
+005c50e7 +013 dbreports.exe htcanvasGDI 1827   +1 THtBrushGDI.Create
+00595a33 +073 dbreports.exe htsvg        650  +15 TSVGBaseElement.CheckBrush
+005963f3 +0d7 dbreports.exe htsvg        801  +15 TSVGPathElement.DrawInline
+0053c43d +0bd dbreports.exe htmldraw    1980  +16 TElement.Draw
+0053ff65 +0bd dbreports.exe htmldraw    3107  +23 TElement.DrawInnerElements
+00595654 +070 dbreports.exe htsvg        562   +8 TSVGBaseElement.DrawInnerElements
+0053fbc6 +0be dbreports.exe htmldraw    3017  +20 TElement.DrawInline
+0053c43d +0bd dbreports.exe htmldraw    1980  +16 TElement.Draw
+0059785a +1ee dbreports.exe htsvg       1241  +23 TSVGElement.DrawInnerElements
+0053e789 +4ad dbreports.exe htmldraw    2636  +94 TElement.DrawBlock
+005975cc +080 dbreports.exe htsvg       1198   +9 TSVGElement.DrawBlock
+0053c45d +0dd dbreports.exe htmldraw    1984  +20 TElement.Draw
+00597540 +02c dbreports.exe htsvg       1185   +2 TSVGElement.Draw
+0053ff65 +0bd dbreports.exe htmldraw    3107  +23 TElement.DrawInnerElements
+0053e789 +4ad dbreports.exe htmldraw    2636  +94 TElement.DrawBlock
+0053c44d +0cd dbreports.exe htmldraw    1982  +18 TElement.Draw
+00550c8a +5d6 dbreports.exe htmldraw    9414 +103 THtDocument.Paint
+0054fcc0 +1d4 dbreports.exe htmldraw    9044  +27 THtDocument.Draw
+00562692 +152 dbreports.exe htmlcomp    1324  +24 THtPanel.Paint
+004c4deb +057 dbreports.exe Controls              TCustomControl.PaintWindow
+004c0d22 +04e dbreports.exe Controls              TWinControl.PaintHandler
+004c11ef +03f dbreports.exe Controls              TWinControl.WMPaint
+004c4d84 +010 dbreports.exe Controls              TCustomControl.WMPaint
+004bdc40 +188 dbreports.exe Controls              TControl.WndProc
+004bda10 +024 dbreports.exe Controls              TControl.Perform
+004c2e89 +025 dbreports.exe Controls              TWinControl.CMInvalidate
+004bdc40 +188 dbreports.exe Controls              TControl.WndProc
+004c0b8b +157 dbreports.exe Controls              TWinControl.WndProc
+004c0808 +02c dbreports.exe Controls              TWinControl.MainWndProc
+0048771c +014 dbreports.exe Classes               StdWndProc
+779d0117 +02b ntdll.dll                           KiUserCallbackDispatcher
+004c2f1e +00e dbreports.exe Controls              TWinControl.Repaint
+00562510 +014 dbreports.exe htmlcomp    1283   +3 THtPanel.Repaint
+0056583f +463 dbreports.exe htmlcomp    2980  +80 THtPanel.HTMLChange
+0047e9d9 +015 dbreports.exe Classes               TStringList.Changed
+0047eecb +00f dbreports.exe Classes               TStringList.SetUpdateState
+0047d7ad +00d dbreports.exe Classes               TStrings.EndUpdate
+0047e58d +091 dbreports.exe Classes               TStrings.SetTextStr
+005c9203 +0ef dbreports.exe Unit1        335  +10 TForm1.RunBtnClick
+005c89cd +18d dbreports.exe Unit1        122  +20 TForm1.MenuPanelUrlClick
+00562e28 +0c8 dbreports.exe htmlcomp    1546  +17 THtPanel.MouseUp
+004be1c4 +02c dbreports.exe Controls              TControl.DoMouseUp
+004be239 +069 dbreports.exe Controls              TControl.WMLButtonUp
+004bdc40 +188 dbreports.exe Controls              TControl.WndProc
+004c0b8b +157 dbreports.exe Controls              TWinControl.WndProc
+004c0808 +02c dbreports.exe Controls              TWinControl.MainWndProc
+0048771c +014 dbreports.exe Classes               StdWndProc
+763a7bd5 +00a user32.dll                          DispatchMessageA
+004dc39f +083 dbreports.exe Forms                 TApplication.ProcessMessage
+004dc3d6 +00a dbreports.exe Forms                 TApplication.HandleMessage
+004dc5f6 +096 dbreports.exe Forms                 TApplication.Run
+005c9ae8 +068 dbreports.exe dbreports     26   +6 initialization
+75933368 +010 kernel32.dll                        BaseThreadInitThunk
+
+thread $f20:
+779e0166 +0e ntdll.dll                NtWaitForMultipleObjects
+76281714 +fa KERNELBASE.dll           WaitForMultipleObjectsEx
+759319f7 +89 kernel32.dll             WaitForMultipleObjectsEx
+763b0874 +00 user32.dll               MsgWaitForMultipleObjectsEx
+763b0b74 +1a user32.dll               MsgWaitForMultipleObjects
+0045f595 +0d dbreports.exe  madExcept CallThreadProcSafe
+0045f5ff +37 dbreports.exe  madExcept ThreadExceptFrame
+75933368 +10 kernel32.dll             BaseThreadInitThunk
+>> created by main thread ($23c4) at:
+6fc678c5 +00 gdiplus.dll
+
+thread $17b8 (TAnimationThread):
+779dfd9a +00e ntdll.dll                        NtDelayExecution
+76283d36 +05f KERNELBASE.dll                   SleepEx
+76284607 +00a KERNELBASE.dll                   Sleep
+00528944 +310 dbreports.exe  htmlani   589 +98 TBaseAnimationThread.Execute
+0045f6b3 +02b dbreports.exe  madExcept         HookedTThreadExecute
+004861f0 +034 dbreports.exe  Classes           ThreadProc
+00404980 +028 dbreports.exe  System            ThreadWrapper
+0045f595 +00d dbreports.exe  madExcept         CallThreadProcSafe
+0045f5ff +037 dbreports.exe  madExcept         ThreadExceptFrame
+75933368 +010 kernel32.dll                     BaseThreadInitThunk
+>> created by main thread ($23c4) at:
+0052857c +018 dbreports.exe  htmlani   462  +1 TBaseAnimationThread.Create
+
+thread $188c:
+779e1f4f +0b ntdll.dll     NtWaitForWorkViaWorkerFactory
+75933368 +10 kernel32.dll  BaseThreadInitThunk
+
+thread $23cc:
+779e1f4f +0b ntdll.dll     NtWaitForWorkViaWorkerFactory
+75933368 +10 kernel32.dll  BaseThreadInitThunk
+
+modules:
+00400000 dbreports.exe  1.0.0.0            C:\htmldemo\36trial\Sample Projects\Reports D7
+10000000 gds32.dll      6.3.5.26952        C:\Windows\system32
+549a0000 FaultRep.dll   6.1.7601.17514     C:\Windows\system32
+6b3c0000 comctl32.dll   5.82.7601.18837    C:\Windows\WinSxS\x86_microsoft.windows.common-controls_6595b64144ccf1df_5.82.7601.18837_none_ec86b8d6858ec0bc
+6b7b0000 propsys.dll    7.0.7601.17514     C:\Windows\system32
+6e0a0000 cryptdll.dll   6.1.7600.16385     C:\Windows\system32
+6e100000 msv1_0.DLL     6.1.7601.23677     C:\Windows\SysWOW64
+6e150000 credssp.dll    6.1.7601.23677     C:\Windows\system32
+6e280000 dwmapi.dll     6.1.7601.18917     C:\Windows\system32
+6fbd0000 msimg32.dll    6.1.7600.16385     C:\Windows\system32
+6fc20000 gdiplus.dll    6.1.7601.23688     C:\Windows\WinSxS\x86_microsoft.windows.gdiplus_6595b64144ccf1df_1.1.7601.23688_none_5c0a8e35a00adeb9
+6fdf0000 uxtheme.dll    6.1.7600.16385     C:\Windows\system32
+6ff80000 winspool.drv   6.1.7601.17514     C:\Windows\system32
+6ffe0000 MPR.dll        6.1.7600.16385     C:\Windows\system32
+70060000 comctl32.DLL   6.10.7601.18837    C:\Windows\WinSxS\x86_microsoft.windows.common-controls_6595b64144ccf1df_6.0.7601.18837_none_41e855142bd5705d
+70fc0000 wsock32.dll    6.1.7600.16385     C:\Windows\system32
+72d50000 webio.dll      6.1.7601.17725     C:\Windows\system32
+72da0000 winhttp.dll    6.1.7601.17514     C:\Windows\system32
+74ff0000 ntmarta.dll    6.1.7600.16385     C:\Windows\system32
+75020000 fltlib.dll     6.1.7600.16385     C:\Windows\system32
+75030000 guard32.dll    8.2.0.5027         C:\Windows\SysWOW64
+750b0000 version.dll    6.1.7600.16385     C:\Windows\system32
+750c0000 secur32.dll    6.1.7601.23677     C:\Windows\system32
+750d0000 MSVCR80.dll    8.0.50727.6195     C:\Windows\WinSxS\x86_microsoft.vc80.crt_1fc8b3b9a1e18e3b_8.0.50727.6195_none_d09154e044272b9a
+75310000 CRYPTBASE.dll  6.1.7601.23677     C:\Windows\syswow64
+75320000 SspiCli.dll    6.1.7601.23677     C:\Windows\syswow64
+753a0000 MSCTF.dll      6.1.7601.18731     C:\Windows\syswow64
+75470000 RPCRT4.dll     6.1.7601.23677     C:\Windows\syswow64
+75570000 IMM32.DLL      6.1.7601.17514     C:\Windows\system32
+755d0000 LPK.dll        6.1.7601.18985     C:\Windows\syswow64
+75600000 oleaut32.dll   6.1.7601.18679     C:\Windows\syswow64
+75690000 Crypt32.dll    6.1.7601.18839     C:\Windows\syswow64
+75920000 kernel32.dll   6.1.7601.23677     C:\Windows\syswow64
+75a30000 WS2_32.dll     6.1.7601.17514     C:\Windows\syswow64
+75eb0000 CLBCatQ.DLL    2001.12.8530.16385 C:\Windows\syswow64
+75f40000 SETUPAPI.dll   6.1.7601.17514     C:\Windows\syswow64
+760e0000 USP10.dll      1.626.7601.23688   C:\Windows\syswow64
+76210000 SHLWAPI.dll    6.1.7601.17514     C:\Windows\syswow64
+76270000 KERNELBASE.dll 6.1.7601.23677     C:\Windows\syswow64
+762c0000 sechost.dll    6.1.7600.16385     C:\Windows\SysWOW64
+762e0000 comdlg32.dll   6.1.7601.17514     C:\Windows\syswow64
+76370000 MSASN1.dll     6.1.7601.17514     C:\Windows\syswow64
+76380000 NSI.dll        6.1.7600.16385     C:\Windows\syswow64
+76390000 user32.dll     6.1.7601.19061     C:\Windows\syswow64
+76490000 ADVAPI32.dll   6.1.7601.23677     C:\Windows\syswow64
+765d0000 WLDAP32.dll    6.1.7601.17514     C:\Windows\syswow64
+76620000 CFGMGR32.dll   6.1.7601.17621     C:\Windows\syswow64
+76680000 ole32.dll      6.1.7601.19131     C:\Windows\syswow64
+767e0000 msvcrt.dll     7.0.7601.17744     C:\Windows\syswow64
+768a0000 shell32.dll    6.1.7601.18952     C:\Windows\syswow64
+774f0000 DEVOBJ.dll     6.1.7601.17621     C:\Windows\syswow64
+77520000 GDI32.dll      6.1.7601.23688     C:\Windows\syswow64
+77990000 PSAPI.DLL      6.1.7600.16385     C:\Windows\syswow64
+779c0000 ntdll.dll      6.1.7601.23677     C:\Windows\SysWOW64
+
+processes:
+0000 Idle                         0 0    0
+0004 System                       0 0    0
+014c smss.exe                     0 0    0
+01f8 csrss.exe                    0 0    0
+0260 wininit.exe                  0 0    0
+026c csrss.exe                    1 0    0
+02a0 services.exe                 0 0    0
+02b0 lsass.exe                    0 0    0
+02b8 lsm.exe                      0 0    0
+02f8 winlogon.exe                 1 0    0
+0350 svchost.exe                  0 0    0
+0398 svchost.exe                  0 0    0
+03e0 cmdagent.exe                 0 0    0
+01cc svchost.exe                  0 0    0
+0244 atiesrxx.exe                 0 0    0
+0320 svchost.exe                  0 0    0
+0408 svchost.exe                  0 0    0
+0430 svchost.exe                  0 0    0
+0454 svchost.exe                  0 0    0
+04b8 svchost.exe                  0 0    0
+0548 dsAccessService.exe          0 0    0
+0574 atieclxx.exe                 1 0    0
+05b4 vpnagent.exe                 0 0    0
+06ac spoolsv.exe                  0 0    0
+06c8 svchost.exe                  0 0    0
+072c armsvc.exe                   0 0    0
+0744 AGSService.exe               0 0    0
+0790 AppleMobileDeviceService.exe 0 0    0
+07b4 mDNSResponder.exe            0 0    0
+07dc OfficeClickToRun.exe         0 0    0
+063c db2mgmtsvc.exe               0 0    0
+0814 DbxSvc.exe                   0 0    0
+0890 svchost.exe                  0 0    0
+08ac fbserver.exe                 0 0    0
+08e0 hasplms.exe                  0 0    0
+0924 LogWatNT.exe                 0 0    0
+094c lic98Service.exe             0 0    0
+0980 omtsreco.exe                 0 0    0
+09c0 TNSLSNR.EXE                  0 0    0
+09e4 oracle.exe                   0 0    0
+0a0c plays_service.exe            0 0    0
+0a70 TeamViewer_Service.exe       0 0    0
+0ab8 appsrv.exe                   0 0    0
+0b30 AppSrv2.exe                  0 0    0
+0b60 BS.exe                       0 0    0
+0a18 CServ.exe                    0 0    0
+0b9c DocSvc.exe                   0 0    0
+0d0c EMS.exe                      0 0    0
+0d9c FTPS.exe                     0 0    0
+0e38 Integ.exe                    0 0    0
+0e94 MSXE.exe                     0 0    0
+0ec0 RS.exe                       0 0    0
+0f58 Scheduler.exe                0 0    0
+0fc0 vmnat.exe                    0 0    0
+0fe8 vmware-authd.exe             0 0    0
+0a84 vmnetdhcp.exe                0 0    0
+0e10 vmware-usbarbitrator64.exe   0 0    0
+1030 vmware-hostd.exe             0 0    0
+11a8 cavwp.exe                    0 0    0
+13d0 dsAccessService.exe          0 0    0
+0bb0 taskhost.exe                 1 28   22   normal
+0d38 dwm.exe                      1 22   2    high
+1148 explorer.exe                 1 553  272  normal
+1368 taskeng.exe                  1 9    5    normal
+1144 cistray.exe                  1 105  48   normal
+140c RtkNGUI64.exe                1 41   31   normal
+14a0 iTunesHelper.exe             1 9    9    normal
+1524 Kies.exe                     1 9    9    normal       C:\Program Files (x86)\Samsung\Kies
+1560 thebat64.exe                 1 1378 237  normal
+15c0 vmware-tray.exe              1 15   10   normal       C:\Program Files (x86)\VMware\VMware Workstation
+15d8 KiesTrayAgent.exe            1 41   12   normal       C:\Program Files (x86)\Samsung\Kies
+1608 Dropbox.exe                  1 59   70   normal       C:\Program Files (x86)\Dropbox\Client
+1614 vpnui.exe                    1 140  100  normal       C:\Program Files (x86)\Cisco\Cisco AnyConnect Secure Mobility Client
+1658 acrotray.exe                 1 53   13   normal       C:\Program Files (x86)\Adobe\Acrobat 11.0\Acrobat
+1518 cis.exe                      1 17   16   normal
+174c SearchIndexer.exe            0 0    0
+15c8 iPodService.exe              0 0    0
+1760 svchost.exe                  0 0    0
+1964 wmpnetwk.exe                 0 0    0
+1a30 svchost.exe                  0 0    0
+0640 svchost.exe                  0 0    0
+18c0 svchost.exe                  0 0    0
+192c AdobeARM.exe                 1 25   31   below normal C:\Program Files (x86)\Common Files\Adobe\ARM\1.0
+1dc8 explorer.exe                 1 585  364  normal
+10b4 prevhost.exe                 1 17   18   normal
+0d64 prevhost.exe                 1 9    4    normal       C:\Windows\SysWOW64
+1ecc EXCEL.EXE                    1 298  111  normal
+0e60 bds.exe                      1 4016 1095 normal       C:\RAD\XE7\bin
+1c0c Toad.exe                     1 1004 456  normal       C:\Program Files (x86)\Quest Software\Toad for Oracle 10.6
+120c splwow64.exe                 1 4    2    normal
+135c Adb.exe                      1 4    2    normal       C:\Users\Public\Documents\Embarcadero\Studio\15.0\PlatformSDKs\adt-bundle-windows-x86-20131030\sdk\platform-tools
+1d74 acrord32.exe                 1 9    5    normal       c:\program files (x86)\adobe\acrobat 11.0\acrobat
+010c acrord32.exe                 1 46   57   normal       c:\program files (x86)\adobe\acrobat 11.0\acrobat
+1f54 delphi32.exe                 1 1242 622  normal       C:\RAD\Delphi7\Bin
+0588 firefox.exe                  1 38   59   normal       C:\Program Files (x86)\Mozilla Firefox
+1b90 firefox.exe                  1 13   10   normal       C:\Program Files (x86)\Mozilla Firefox
+0c68 firefox.exe                  1 11   22   normal       C:\Program Files (x86)\Mozilla Firefox
+1eec audiodg.exe                  0 0    0
+2198 SearchProtocolHost.exe       0 0    0
+1fd0 SearchFilterHost.exe         0 0    0    idle
+1ec0 dbreports.exe                1 103  84   normal       C:\htmldemo\36trial\Sample Projects\Reports D7
+1574 taskeng.exe                  0 0    0
+0108 DropboxUpdate.exe            0 0    0
+
+hardware:
++ Computer
+  - ACPI x64-based PC
++ Disk drives
+  - NVMe Samsung SSD 950 SCSI Disk Device
+  - SAMSUNG HD154UI SCSI Disk Device
+  - WDC WD20EARS-00MVWB0 SCSI Disk Device
+  - WDC WD40EZRZ-00WN9B0 SCSI Disk Device
++ Display adapters
+  - AMD Radeon HD 7700 Series (driver 21.19.137.1)
++ Human Interface Devices
+  - HID-совместимое устройство
+  - HID-совместимое устройство
+  - HID-совместимое устройство
+  - HID-совместимое устройство
+  - HID-совместимое устройство
+  - HID-совместимое устройство
+  - HID-совместимое устройство
+  - HID-совместимое устройство
+  - HID-совместимое устройство управления
+  - HID-совместимое устройство управления
+  - HID-совместимое устройство управления
+  - HID-совместимое устройство управления
+  - USB Input Device (Logitech Download Assistant) (driver 1.10.77.0)
+  - USB-устройство ввода
+  - USB-устройство ввода
+  - USB-устройство ввода
+  - USB-устройство ввода
+  - USB-устройство ввода
+  - USB-устройство ввода
+  - USB-устройство ввода
++ IDE ATA/ATAPI controllers
+  - Intel(R) 9 Series Chipset Family SATA AHCI Controller (driver 14.8.0.1042)
++ Imaging devices
+  - Display iSight
+  - Samsung Universal Scan Driver (driver 1.2.19.0)
++ Keyboards
+  - Клавиатура HID
+  - Клавиатура HID
++ Mice and other pointing devices
+  - HID-совместимая мышь
+  - HID-совместимая мышь
++ Monitors
+  - Универсальный монитор PnP
++ Network adapters
+  - Cisco AnyConnect Secure Mobility Client Virtual Miniport Adapter for Windows x64 (driver 3.1.6019.0)
+  - Juniper Networks Virtual Adapter Manager (driver 5.2.0.6009)
+  - Realtek PCIe GBE Family Controller (driver 7.94.723.2015)
+  - Teredo Tunneling Pseudo-Interface
+  - VMware Virtual Ethernet Adapter for VMnet1 (driver 4.2.3.0)
+  - VMware Virtual Ethernet Adapter for VMnet8 (driver 4.2.3.0)
+  - WAN Miniport (IKEv2)
+  - Адаптер Microsoft ISATAP
+  - Адаптер Microsoft ISATAP #2
+  - Адаптер Microsoft ISATAP #3
+  - Адаптер Microsoft ISATAP #4
+  - Мини-порт WAN (SSTP)
+  - Минипорт WAN (IP)
+  - Минипорт WAN (IPv6)
+  - Минипорт WAN (L2TP)
+  - Минипорт WAN (PPPoE)
+  - Минипорт WAN (PPTP)
+  - Минипорт WAN (Сетевой монитор)
++ Ports (COM & LPT)
+  - Порт принтера (LPT1)
+  - Последовательный порт (COM1)
++ Processors
+  - Intel(R) Core(TM) i5-4690K CPU @ 3.50GHz
+  - Intel(R) Core(TM) i5-4690K CPU @ 3.50GHz
+  - Intel(R) Core(TM) i5-4690K CPU @ 3.50GHz
+  - Intel(R) Core(TM) i5-4690K CPU @ 3.50GHz
++ Sound, video and game controllers
+  - AMD High Definition Audio Device (driver 7.12.0.7723)
+  - Display Audio
+  - Realtek High Definition Audio (driver 6.0.1.7708)
+  - Sound Blaster Recon3D (driver 1.3.17.9)
++ Storage controllers
+  - Samsung NVMe Controller (driver 1.4.7.17)
++ System devices
+  - CMOS и часы
+  - Intel 28F320C3 Flash Update Device Driver v6.4 (driver 6.4.0.0)
+  - Intel(R) 9 Series Chipset Family PCI Express Root Port 1 - 8C90 (driver 10.1.1.13)
+  - Intel(R) 9 Series Chipset Family PCI Express Root Port 3 - 8C94 (driver 10.1.1.13)
+  - Intel(R) 9 Series Chipset Family SMBus Host Controller - 8CA2 (driver 10.1.1.13)
+  - Intel(R) Management Engine Interface  (driver 11.0.0.1172)
+  - Intel(R) Smart Connect Technology Device (driver 1.0.11.0)
+  - Intel(R) Xeon(R) processor E3 - 1200 v3/4th Gen Core processor DRAM Controller - 0C00 (driver 10.1.1.13)
+  - Intel(R) Xeon(R) processor E3 - 1200 v3/4th Gen Core processor PCI Express x16 Controller - 0C01 (driver 10.1.1.13)
+  - Intel(R) Z97 Chipset LPC Controller - 8CC4 (driver 10.1.1.13)
+  - Microsoft ACPI-совместимая система
+  - Microsoft System Management BIOS драйвер
+  - Remote Desktop Device Redirector Bus
+  - UMBus перечислитель
+  - UMBus перечислитель корневой шины
+  - VMware VMCI Host Device (driver 9.7.1.0)
+  - Арифметический сопроцессор
+  - Вентилятор ACPI
+  - Вентилятор ACPI
+  - Вентилятор ACPI
+  - Вентилятор ACPI
+  - Вентилятор ACPI
+  - Высокоточный таймер событий
+  - Диспетчер томов
+  - Драйвер клавиатуры сервера терминалов
+  - Драйвер мыши сервера терминалов
+  - Драйвер перечислителя виртуальных дисков (Майкрософт)
+  - Драйвер файла в качестве тома
+  - Интерфейс управления для ACPI Microsoft Windows
+  - Интерфейс управления для ACPI Microsoft Windows
+  - Кнопка питания ACPI
+  - Кнопка спящего режима ACPI
+  - Контроллер High Definition Audio (Microsoft)
+  - Контроллер High Definition Audio (Microsoft)
+  - Контроллер прямого доступа к памяти
+  - Логический интерфейс порта принтера
+  - Перечислитель композитной шины
+  - Перечислитель программных устройств Plug and Play
+  - Программируемый контроллер прерываний
+  - Ресурсы системной платы
+  - Ресурсы системной платы
+  - Ресурсы системной платы
+  - Ресурсы системной платы
+  - Ресурсы системной платы
+  - Ресурсы системной платы
+  - Ресурсы системной платы
+  - Системная плата
+  - Системный таймер
+  - Термальная зона ACPI
+  - Термальная зона ACPI
+  - Фиксированная функциональная кнопка ACPI
+  - Шина PCI
++ Universal Serial Bus controllers
+  - Generic USB Hub
+  - Generic USB Hub
+  - Generic USB Hub
+  - SafeNet Inc. HASP Key (driver 5.90.0.0)
+  - SafeNet Inc. Sentinel HASP Key (driver 5.90.0.0)
+  - SafeNet Inc. USB Key (driver 5.90.0.0)
+  - Корневой USB-концентратор
+  - Корневой USB-концентратор
+  - Расширяемый хост-контроллер Intel(R) USB 3.0 (driver 4.0.3.49)
+  - Составное USB устройство
+  - Составное USB устройство
+  - Составное USB устройство
+  - Составное USB устройство
+  - Составное USB устройство
+  - Стандартный расширенный PCI - USB хост-контроллер
+  - Стандартный расширенный PCI - USB хост-контроллер
+
+cpu registers:
+eax = 0820facc
+ebx = 00000000
+ecx = 00000000
+edx = 0046c4aa
+esi = 6601241c
+edi = 0826addc
+eip = 0046c4aa
+esp = 0018f1e4
+ebp = 0018f238
+
+stack dump:
+0018f1e4  aa c4 46 00 de fa ed 0e - 01 00 00 00 07 00 00 00  ..F.............
+0018f1f4  f8 f1 18 00 aa c4 46 00 - cc fa 20 08 00 00 00 00  ......F... .....
+0018f204  1c 24 01 66 dc ad 26 08 - 38 f2 18 00 14 f2 18 00  .$.f..&.8.......
+0018f214  54 f2 18 00 8c 42 40 00 - 38 f2 18 00 01 00 00 00  T....B@.8.......
+0018f224  00 00 00 00 01 00 00 00 - a4 f2 18 00 89 5f 5c 00  ............._\.
+0018f234  1c 24 01 66 a4 f2 18 00 - f5 1a 5c 00 8e 5f 5c 00  .$.f......\.._\.
+0018f244  5c 13 5c 00 dc ad 26 08 - dc ad 26 08 12 3c 5c 00  \.\...&...&..<\.
+0018f254  4c f4 18 00 8c 42 40 00 - a4 f2 18 00 5c 13 5c 00  L....B@.....\.\.
+0018f264  80 fa 20 08 dc ad 26 08 - 8a 23 40 00 c4 46 26 08  .. ...&..#@..F&.
+0018f274  24 00 00 00 a0 46 26 08 - 9c f2 18 00 b1 25 40 00  $....F&......%@.
+0018f284  cc 75 5d 00 dc fb 4b 06 - dc fb 4b 06 fc 95 48 00  .u]...K...K...H.
+0018f294  dc fb 4b 06 00 00 00 00 - f9 8d 48 00 80 fa 20 08  ..K.......H... .
+0018f2a4  fc f2 18 00 c3 41 5c 00 - 50 4c 6f 06 5c 13 5c 00  .....A\.PLo.\.\.
+0018f2b4  dc ad 26 08 80 fa 20 08 - e4 f2 18 00 f9 8d 48 00  ..&... .......H.
+0018f2c4  e8 15 69 02 18 76 5d 00 - 4c 00 00 00 7c fa 20 08  ..i..v].L...|. .
+0018f2d4  5c 22 40 00 0c f3 18 00 - c8 aa 26 08 4c 00 00 00  \"@.......&.L...
+0018f2e4  cc cc cc ff 0c f3 18 00 - 0b 24 40 00 cc 75 5d 00  .........$@..u].
+0018f2f4  13 24 40 00 70 b2 7c 06 - 50 f3 18 00 53 3d 5c 00  .$@.p.|.P...S=\.
+0018f304  5c 13 5c 00 70 b2 7c 06 - d0 a9 26 08 cc cc cc ff  \.\.p.|...&.....
+0018f314  60 16 5c 00 78 3a 40 00 - d0 a9 26 08 36 3e 40 00  `.\.x:@...&.6>@.
+
+disassembling:
+005c1aec     public htcanvasGDI.SysCheck:     ; function entry point
+005c1aec 380   test    eax, eax
+005c1aee       jnz     loc_5c1af5
+005c1af0 381 > call    -$1556c5 ($46c430)     ; SysUtils.RaiseLastOSError
+005c1af5 382   ret
+
+date/time          : 2017-05-16, 21:17:16, 832ms
+computer name      : SVSOFT
+user name          : sv <admin>
+registered owner   : Пользователь Windows
+operating system   : Windows 7 x64 Service Pack 1 build 7601
+system language    : Russian
+system up time     : 8 hours 22 minutes
+program up time    : 18 seconds
+processors         : 4x Intel(R) Core(TM) i5-4690K CPU @ 3.50GHz
+physical memory    : 10934/16336 MB (free/total)
+free disk space    : (C:) 8,88 GB
+display mode       : 2560x1440, 32 bit
+process id         : $219c
+allocated memory   : 59,86 MB
+largest free block : 1,07 GB
+executable         : dbreports.exe
+exec. date/time    : 2017-05-16 21:14
+version            : 1.0.0.0
+compiled with      : Delphi 7
+madExcept version  : 4.0.14
+callstack crc      : $46c1b1ff, $a55ec850, $ed80bd8a
+count              : 2
+exception number   : 1
+exception class    : EAccessViolation
+exception message  : Access violation at address 0053B8E6 in module 'dbreports.exe'. Read of address 00000090.
+
+main thread ($1cf4):
+0053b8e6 +00e dbreports.exe htmldraw   1749  +1 TElement.ClientToDestCanvas
+00558877 +05f dbreports.exe htmldraw  12647 +12 TOverflowData.SetVOffset
+0055890b +00f dbreports.exe htmldraw  12673  +2 TOverflowData.Change
+004b5e04 +01c dbreports.exe StdCtrls            TScrollBar.Change
+004b5d24 +11c dbreports.exe StdCtrls            TScrollBar.SetParams
+004b5d5d +00d dbreports.exe StdCtrls            TScrollBar.SetPosition
+004b5f35 +109 dbreports.exe StdCtrls            TScrollBar.DoScroll
+004b5f4c +000 dbreports.exe StdCtrls            TScrollBar.CNVScroll
+004bdc40 +188 dbreports.exe Controls            TControl.WndProc
+004c0b8b +157 dbreports.exe Controls            TWinControl.WndProc
+004bda10 +024 dbreports.exe Controls            TControl.Perform
+004c0cc3 +023 dbreports.exe Controls            DoControlMsg
+004c13cf +00b dbreports.exe Controls            TWinControl.WMVScroll
+00563754 +014 dbreports.exe htmlcomp   1882  +3 THtPanel.WMVScroll
+004bdc40 +188 dbreports.exe Controls            TControl.WndProc
+004c0b8b +157 dbreports.exe Controls            TWinControl.WndProc
+004c0808 +02c dbreports.exe Controls            TWinControl.MainWndProc
+0048771c +014 dbreports.exe Classes             StdWndProc
+779d0117 +02b ntdll.dll                         KiUserCallbackDispatcher
+763b7955 +016 user32.dll                        CallWindowProcA
+004c0c6f +0d7 dbreports.exe Controls            TWinControl.DefaultHandler
+004bded1 +015 dbreports.exe Controls            TControl.WMLButtonDown
+004bdc40 +188 dbreports.exe Controls            TControl.WndProc
+004c0b8b +157 dbreports.exe Controls            TWinControl.WndProc
+004c0808 +02c dbreports.exe Controls            TWinControl.MainWndProc
+0048771c +014 dbreports.exe Classes             StdWndProc
+763a7bd5 +00a user32.dll                        DispatchMessageA
+004dc39f +083 dbreports.exe Forms               TApplication.ProcessMessage
+004dc3d6 +00a dbreports.exe Forms               TApplication.HandleMessage
+004dc5f6 +096 dbreports.exe Forms               TApplication.Run
+005c9ae8 +068 dbreports.exe dbreports    26  +6 initialization
+75933368 +010 kernel32.dll                      BaseThreadInitThunk
+
+thread $1ac0:
+779e0166 +0e ntdll.dll                NtWaitForMultipleObjects
+76281714 +fa KERNELBASE.dll           WaitForMultipleObjectsEx
+759319f7 +89 kernel32.dll             WaitForMultipleObjectsEx
+763b0874 +00 user32.dll               MsgWaitForMultipleObjectsEx
+763b0b74 +1a user32.dll               MsgWaitForMultipleObjects
+0045f595 +0d dbreports.exe  madExcept CallThreadProcSafe
+0045f5ff +37 dbreports.exe  madExcept ThreadExceptFrame
+75933368 +10 kernel32.dll             BaseThreadInitThunk
+>> created by main thread ($1cf4) at:
+6fc678c5 +00 gdiplus.dll
+
+thread $1eb0 (TAnimationThread):
+779dfd9a +00e ntdll.dll                        NtDelayExecution
+76283d36 +05f KERNELBASE.dll                   SleepEx
+76284607 +00a KERNELBASE.dll                   Sleep
+00528944 +310 dbreports.exe  htmlani   589 +98 TBaseAnimationThread.Execute
+0045f6b3 +02b dbreports.exe  madExcept         HookedTThreadExecute
+004861f0 +034 dbreports.exe  Classes           ThreadProc
+00404980 +028 dbreports.exe  System            ThreadWrapper
+0045f595 +00d dbreports.exe  madExcept         CallThreadProcSafe
+0045f5ff +037 dbreports.exe  madExcept         ThreadExceptFrame
+75933368 +010 kernel32.dll                     BaseThreadInitThunk
+>> created by main thread ($1cf4) at:
+0052857c +018 dbreports.exe  htmlani   462  +1 TBaseAnimationThread.Create
+
+thread $1bb8:
+779e1f4f +0b ntdll.dll     NtWaitForWorkViaWorkerFactory
+75933368 +10 kernel32.dll  BaseThreadInitThunk
+
+thread $1900:
+779e1f4f +0b ntdll.dll     NtWaitForWorkViaWorkerFactory
+75933368 +10 kernel32.dll  BaseThreadInitThunk
+
+modules:
+00400000 dbreports.exe  1.0.0.0            C:\htmldemo\36trial\Sample Projects\Reports D7
+10000000 gds32.dll      6.3.5.26952        C:\Windows\system32
+549a0000 FaultRep.dll   6.1.7601.17514     C:\Windows\system32
+6b3c0000 comctl32.dll   5.82.7601.18837    C:\Windows\WinSxS\x86_microsoft.windows.common-controls_6595b64144ccf1df_5.82.7601.18837_none_ec86b8d6858ec0bc
+6b7b0000 propsys.dll    7.0.7601.17514     C:\Windows\system32
+6e0a0000 cryptdll.dll   6.1.7600.16385     C:\Windows\system32
+6e100000 msv1_0.DLL     6.1.7601.23677     C:\Windows\SysWOW64
+6e150000 credssp.dll    6.1.7601.23677     C:\Windows\system32
+6e280000 dwmapi.dll     6.1.7601.18917     C:\Windows\system32
+6fbd0000 msimg32.dll    6.1.7600.16385     C:\Windows\system32
+6fc20000 gdiplus.dll    6.1.7601.23688     C:\Windows\WinSxS\x86_microsoft.windows.gdiplus_6595b64144ccf1df_1.1.7601.23688_none_5c0a8e35a00adeb9
+6fdf0000 uxtheme.dll    6.1.7600.16385     C:\Windows\system32
+6ff80000 winspool.drv   6.1.7601.17514     C:\Windows\system32
+6ffe0000 MPR.dll        6.1.7600.16385     C:\Windows\system32
+70060000 comctl32.DLL   6.10.7601.18837    C:\Windows\WinSxS\x86_microsoft.windows.common-controls_6595b64144ccf1df_6.0.7601.18837_none_41e855142bd5705d
+70fc0000 wsock32.dll    6.1.7600.16385     C:\Windows\system32
+72d50000 webio.dll      6.1.7601.17725     C:\Windows\system32
+72da0000 winhttp.dll    6.1.7601.17514     C:\Windows\system32
+74ff0000 ntmarta.dll    6.1.7600.16385     C:\Windows\system32
+75020000 fltlib.dll     6.1.7600.16385     C:\Windows\system32
+75030000 guard32.dll    8.2.0.5027         C:\Windows\SysWOW64
+750b0000 version.dll    6.1.7600.16385     C:\Windows\system32
+750c0000 secur32.dll    6.1.7601.23677     C:\Windows\system32
+750d0000 MSVCR80.dll    8.0.50727.6195     C:\Windows\WinSxS\x86_microsoft.vc80.crt_1fc8b3b9a1e18e3b_8.0.50727.6195_none_d09154e044272b9a
+75310000 CRYPTBASE.dll  6.1.7601.23677     C:\Windows\syswow64
+75320000 SspiCli.dll    6.1.7601.23677     C:\Windows\syswow64
+753a0000 MSCTF.dll      6.1.7601.18731     C:\Windows\syswow64
+75470000 RPCRT4.dll     6.1.7601.23677     C:\Windows\syswow64
+75570000 IMM32.DLL      6.1.7601.17514     C:\Windows\system32
+755d0000 LPK.dll        6.1.7601.18985     C:\Windows\syswow64
+75600000 oleaut32.dll   6.1.7601.18679     C:\Windows\syswow64
+75690000 Crypt32.dll    6.1.7601.18839     C:\Windows\syswow64
+75920000 kernel32.dll   6.1.7601.23677     C:\Windows\syswow64
+75a30000 WS2_32.dll     6.1.7601.17514     C:\Windows\syswow64
+75eb0000 CLBCatQ.DLL    2001.12.8530.16385 C:\Windows\syswow64
+75f40000 SETUPAPI.dll   6.1.7601.17514     C:\Windows\syswow64
+760e0000 USP10.dll      1.626.7601.23688   C:\Windows\syswow64
+76210000 SHLWAPI.dll    6.1.7601.17514     C:\Windows\syswow64
+76270000 KERNELBASE.dll 6.1.7601.23677     C:\Windows\syswow64
+762c0000 sechost.dll    6.1.7600.16385     C:\Windows\SysWOW64
+762e0000 comdlg32.dll   6.1.7601.17514     C:\Windows\syswow64
+76370000 MSASN1.dll     6.1.7601.17514     C:\Windows\syswow64
+76380000 NSI.dll        6.1.7600.16385     C:\Windows\syswow64
+76390000 user32.dll     6.1.7601.19061     C:\Windows\syswow64
+76490000 ADVAPI32.dll   6.1.7601.23677     C:\Windows\syswow64
+765d0000 WLDAP32.dll    6.1.7601.17514     C:\Windows\syswow64
+76620000 CFGMGR32.dll   6.1.7601.17621     C:\Windows\syswow64
+76680000 ole32.dll      6.1.7601.19131     C:\Windows\syswow64
+767e0000 msvcrt.dll     7.0.7601.17744     C:\Windows\syswow64
+768a0000 shell32.dll    6.1.7601.18952     C:\Windows\syswow64
+774f0000 DEVOBJ.dll     6.1.7601.17621     C:\Windows\syswow64
+77520000 GDI32.dll      6.1.7601.23688     C:\Windows\syswow64
+77990000 PSAPI.DLL      6.1.7600.16385     C:\Windows\syswow64
+779c0000 ntdll.dll      6.1.7601.23677     C:\Windows\SysWOW64
+
+processes:
+0000 Idle                         0 0    0
+0004 System                       0 0    0
+014c smss.exe                     0 0    0
+01f8 csrss.exe                    0 0    0
+0260 wininit.exe                  0 0    0
+026c csrss.exe                    1 0    0
+02a0 services.exe                 0 0    0
+02b0 lsass.exe                    0 0    0
+02b8 lsm.exe                      0 0    0
+02f8 winlogon.exe                 1 0    0
+0350 svchost.exe                  0 0    0
+0398 svchost.exe                  0 0    0
+03e0 cmdagent.exe                 0 0    0
+01cc svchost.exe                  0 0    0
+0244 atiesrxx.exe                 0 0    0
+0320 svchost.exe                  0 0    0
+0408 svchost.exe                  0 0    0
+0430 svchost.exe                  0 0    0
+0454 svchost.exe                  0 0    0
+04b8 svchost.exe                  0 0    0
+0548 dsAccessService.exe          0 0    0
+0574 atieclxx.exe                 1 0    0
+05b4 vpnagent.exe                 0 0    0
+06ac spoolsv.exe                  0 0    0
+06c8 svchost.exe                  0 0    0
+072c armsvc.exe                   0 0    0
+0744 AGSService.exe               0 0    0
+0790 AppleMobileDeviceService.exe 0 0    0
+07b4 mDNSResponder.exe            0 0    0
+07dc OfficeClickToRun.exe         0 0    0
+063c db2mgmtsvc.exe               0 0    0
+0814 DbxSvc.exe                   0 0    0
+0890 svchost.exe                  0 0    0
+08ac fbserver.exe                 0 0    0
+08e0 hasplms.exe                  0 0    0
+0924 LogWatNT.exe                 0 0    0
+094c lic98Service.exe             0 0    0
+0980 omtsreco.exe                 0 0    0
+09c0 TNSLSNR.EXE                  0 0    0
+09e4 oracle.exe                   0 0    0
+0a0c plays_service.exe            0 0    0
+0a70 TeamViewer_Service.exe       0 0    0
+0ab8 appsrv.exe                   0 0    0
+0b30 AppSrv2.exe                  0 0    0
+0b60 BS.exe                       0 0    0
+0a18 CServ.exe                    0 0    0
+0b9c DocSvc.exe                   0 0    0
+0d0c EMS.exe                      0 0    0
+0d9c FTPS.exe                     0 0    0
+0e38 Integ.exe                    0 0    0
+0e94 MSXE.exe                     0 0    0
+0ec0 RS.exe                       0 0    0
+0f58 Scheduler.exe                0 0    0
+0fc0 vmnat.exe                    0 0    0
+0fe8 vmware-authd.exe             0 0    0
+0a84 vmnetdhcp.exe                0 0    0
+0e10 vmware-usbarbitrator64.exe   0 0    0
+1030 vmware-hostd.exe             0 0    0
+11a8 cavwp.exe                    0 0    0
+13d0 dsAccessService.exe          0 0    0
+0bb0 taskhost.exe                 1 28   21   normal
+0d38 dwm.exe                      1 22   2    high
+1148 explorer.exe                 1 557  272  normal
+1368 taskeng.exe                  1 9    5    normal
+1144 cistray.exe                  1 105  47   normal
+140c RtkNGUI64.exe                1 41   31   normal
+14a0 iTunesHelper.exe             1 9    9    normal
+1524 Kies.exe                     1 9    9    normal       C:\Program Files (x86)\Samsung\Kies
+1560 thebat64.exe                 1 1378 237  normal
+15c0 vmware-tray.exe              1 15   10   normal       C:\Program Files (x86)\VMware\VMware Workstation
+15d8 KiesTrayAgent.exe            1 41   12   normal       C:\Program Files (x86)\Samsung\Kies
+1608 Dropbox.exe                  1 59   70   normal       C:\Program Files (x86)\Dropbox\Client
+1614 vpnui.exe                    1 140  100  normal       C:\Program Files (x86)\Cisco\Cisco AnyConnect Secure Mobility Client
+1658 acrotray.exe                 1 53   13   normal       C:\Program Files (x86)\Adobe\Acrobat 11.0\Acrobat
+1518 cis.exe                      1 17   16   normal
+174c SearchIndexer.exe            0 0    0
+15c8 iPodService.exe              0 0    0
+1760 svchost.exe                  0 0    0
+1964 wmpnetwk.exe                 0 0    0
+1a30 svchost.exe                  0 0    0
+0640 svchost.exe                  0 0    0
+18c0 svchost.exe                  0 0    0
+192c AdobeARM.exe                 1 25   31   below normal C:\Program Files (x86)\Common Files\Adobe\ARM\1.0
+1dc8 explorer.exe                 1 585  364  normal
+10b4 prevhost.exe                 1 17   18   normal
+0d64 prevhost.exe                 1 9    4    normal       C:\Windows\SysWOW64
+1ecc EXCEL.EXE                    1 298  111  normal
+0e60 bds.exe                      1 4016 1095 normal       C:\RAD\XE7\bin
+1c0c Toad.exe                     1 1004 456  normal       C:\Program Files (x86)\Quest Software\Toad for Oracle 10.6
+120c splwow64.exe                 1 4    2    normal
+135c Adb.exe                      1 4    2    normal       C:\Users\Public\Documents\Embarcadero\Studio\15.0\PlatformSDKs\adt-bundle-windows-x86-20131030\sdk\platform-tools
+1d74 acrord32.exe                 1 9    5    normal       c:\program files (x86)\adobe\acrobat 11.0\acrobat
+010c acrord32.exe                 1 46   57   normal       c:\program files (x86)\adobe\acrobat 11.0\acrobat
+1f54 delphi32.exe                 1 1242 623  normal       C:\RAD\Delphi7\Bin
+0588 firefox.exe                  1 38   58   normal       C:\Program Files (x86)\Mozilla Firefox
+1b90 firefox.exe                  1 13   10   normal       C:\Program Files (x86)\Mozilla Firefox
+0c68 firefox.exe                  1 11   22   normal       C:\Program Files (x86)\Mozilla Firefox
+1eec audiodg.exe                  0 0    0
+2198 SearchProtocolHost.exe       0 0    0
+1fd0 SearchFilterHost.exe         0 0    0    idle
+1574 taskeng.exe                  0 0    0
+219c dbreports.exe                1 97   84   normal       C:\htmldemo\36trial\Sample Projects\Reports D7
+
+hardware:
++ Computer
+  - ACPI x64-based PC
++ Disk drives
+  - NVMe Samsung SSD 950 SCSI Disk Device
+  - SAMSUNG HD154UI SCSI Disk Device
+  - WDC WD20EARS-00MVWB0 SCSI Disk Device
+  - WDC WD40EZRZ-00WN9B0 SCSI Disk Device
++ Display adapters
+  - AMD Radeon HD 7700 Series (driver 21.19.137.1)
++ Human Interface Devices
+  - HID-совместимое устройство
+  - HID-совместимое устройство
+  - HID-совместимое устройство
+  - HID-совместимое устройство
+  - HID-совместимое устройство
+  - HID-совместимое устройство
+  - HID-совместимое устройство
+  - HID-совместимое устройство
+  - HID-совместимое устройство управления
+  - HID-совместимое устройство управления
+  - HID-совместимое устройство управления
+  - HID-совместимое устройство управления
+  - USB Input Device (Logitech Download Assistant) (driver 1.10.77.0)
+  - USB-устройство ввода
+  - USB-устройство ввода
+  - USB-устройство ввода
+  - USB-устройство ввода
+  - USB-устройство ввода
+  - USB-устройство ввода
+  - USB-устройство ввода
++ IDE ATA/ATAPI controllers
+  - Intel(R) 9 Series Chipset Family SATA AHCI Controller (driver 14.8.0.1042)
++ Imaging devices
+  - Display iSight
+  - Samsung Universal Scan Driver (driver 1.2.19.0)
++ Keyboards
+  - Клавиатура HID
+  - Клавиатура HID
++ Mice and other pointing devices
+  - HID-совместимая мышь
+  - HID-совместимая мышь
++ Monitors
+  - Универсальный монитор PnP
++ Network adapters
+  - Cisco AnyConnect Secure Mobility Client Virtual Miniport Adapter for Windows x64 (driver 3.1.6019.0)
+  - Juniper Networks Virtual Adapter Manager (driver 5.2.0.6009)
+  - Realtek PCIe GBE Family Controller (driver 7.94.723.2015)
+  - Teredo Tunneling Pseudo-Interface
+  - VMware Virtual Ethernet Adapter for VMnet1 (driver 4.2.3.0)
+  - VMware Virtual Ethernet Adapter for VMnet8 (driver 4.2.3.0)
+  - WAN Miniport (IKEv2)
+  - Адаптер Microsoft ISATAP
+  - Адаптер Microsoft ISATAP #2
+  - Адаптер Microsoft ISATAP #3
+  - Адаптер Microsoft ISATAP #4
+  - Мини-порт WAN (SSTP)
+  - Минипорт WAN (IP)
+  - Минипорт WAN (IPv6)
+  - Минипорт WAN (L2TP)
+  - Минипорт WAN (PPPoE)
+  - Минипорт WAN (PPTP)
+  - Минипорт WAN (Сетевой монитор)
++ Ports (COM & LPT)
+  - Порт принтера (LPT1)
+  - Последовательный порт (COM1)
++ Processors
+  - Intel(R) Core(TM) i5-4690K CPU @ 3.50GHz
+  - Intel(R) Core(TM) i5-4690K CPU @ 3.50GHz
+  - Intel(R) Core(TM) i5-4690K CPU @ 3.50GHz
+  - Intel(R) Core(TM) i5-4690K CPU @ 3.50GHz
++ Sound, video and game controllers
+  - AMD High Definition Audio Device (driver 7.12.0.7723)
+  - Display Audio
+  - Realtek High Definition Audio (driver 6.0.1.7708)
+  - Sound Blaster Recon3D (driver 1.3.17.9)
++ Storage controllers
+  - Samsung NVMe Controller (driver 1.4.7.17)
++ System devices
+  - CMOS и часы
+  - Intel 28F320C3 Flash Update Device Driver v6.4 (driver 6.4.0.0)
+  - Intel(R) 9 Series Chipset Family PCI Express Root Port 1 - 8C90 (driver 10.1.1.13)
+  - Intel(R) 9 Series Chipset Family PCI Express Root Port 3 - 8C94 (driver 10.1.1.13)
+  - Intel(R) 9 Series Chipset Family SMBus Host Controller - 8CA2 (driver 10.1.1.13)
+  - Intel(R) Management Engine Interface  (driver 11.0.0.1172)
+  - Intel(R) Smart Connect Technology Device (driver 1.0.11.0)
+  - Intel(R) Xeon(R) processor E3 - 1200 v3/4th Gen Core processor DRAM Controller - 0C00 (driver 10.1.1.13)
+  - Intel(R) Xeon(R) processor E3 - 1200 v3/4th Gen Core processor PCI Express x16 Controller - 0C01 (driver 10.1.1.13)
+  - Intel(R) Z97 Chipset LPC Controller - 8CC4 (driver 10.1.1.13)
+  - Microsoft ACPI-совместимая система
+  - Microsoft System Management BIOS драйвер
+  - Remote Desktop Device Redirector Bus
+  - UMBus перечислитель
+  - UMBus перечислитель корневой шины
+  - VMware VMCI Host Device (driver 9.7.1.0)
+  - Арифметический сопроцессор
+  - Вентилятор ACPI
+  - Вентилятор ACPI
+  - Вентилятор ACPI
+  - Вентилятор ACPI
+  - Вентилятор ACPI
+  - Высокоточный таймер событий
+  - Диспетчер томов
+  - Драйвер клавиатуры сервера терминалов
+  - Драйвер мыши сервера терминалов
+  - Драйвер перечислителя виртуальных дисков (Майкрософт)
+  - Драйвер файла в качестве тома
+  - Интерфейс управления для ACPI Microsoft Windows
+  - Интерфейс управления для ACPI Microsoft Windows
+  - Кнопка питания ACPI
+  - Кнопка спящего режима ACPI
+  - Контроллер High Definition Audio (Microsoft)
+  - Контроллер High Definition Audio (Microsoft)
+  - Контроллер прямого доступа к памяти
+  - Логический интерфейс порта принтера
+  - Перечислитель композитной шины
+  - Перечислитель программных устройств Plug and Play
+  - Программируемый контроллер прерываний
+  - Ресурсы системной платы
+  - Ресурсы системной платы
+  - Ресурсы системной платы
+  - Ресурсы системной платы
+  - Ресурсы системной платы
+  - Ресурсы системной платы
+  - Ресурсы системной платы
+  - Системная плата
+  - Системный таймер
+  - Термальная зона ACPI
+  - Термальная зона ACPI
+  - Фиксированная функциональная кнопка ACPI
+  - Шина PCI
++ Universal Serial Bus controllers
+  - Generic USB Hub
+  - Generic USB Hub
+  - Generic USB Hub
+  - SafeNet Inc. HASP Key (driver 5.90.0.0)
+  - SafeNet Inc. Sentinel HASP Key (driver 5.90.0.0)
+  - SafeNet Inc. USB Key (driver 5.90.0.0)
+  - Корневой USB-концентратор
+  - Корневой USB-концентратор
+  - Расширяемый хост-контроллер Intel(R) USB 3.0 (driver 4.0.3.49)
+  - Составное USB устройство
+  - Составное USB устройство
+  - Составное USB устройство
+  - Составное USB устройство
+  - Составное USB устройство
+  - Стандартный расширенный PCI - USB хост-контроллер
+  - Стандартный расширенный PCI - USB хост-контроллер
+
+cpu registers:
+eax = 061aa0ac
+ebx = 061aa0ac
+ecx = 0018f590
+edx = 00000000
+esi = 0018f5a8
+edi = 0018f590
+eip = 0053b8e6
+esp = 0018f57c
+ebp = 0018f5f4
+
+stack dump:
+0018f57c  90 f5 18 00 a8 f5 18 00 - 05 00 00 00 10 9f 09 06  ................
+0018f58c  7c 88 55 00 dc 0a 26 00 - 02 00 00 00 00 00 00 00  |.U...&.........
+0018f59c  00 00 00 00 00 00 00 00 - 00 00 00 00 00 00 00 00  ................
+0018f5ac  00 00 00 00 05 00 00 00 - e8 5d 4b 00 10 9f 09 06  .........]K.....
+0018f5bc  10 89 55 00 e8 5d 4b 00 - ac a1 09 06 0a 5e 4b 00  ..U..]K......^K.
+0018f5cc  ac a1 09 06 29 5d 4b 00 - 30 f9 18 00 8c 42 40 00  ....)]K.0....B@.
+0018f5dc  f4 f5 18 00 84 f7 18 00 - 0c 5e 4b 00 ac a1 09 06  .........^K.....
+0018f5ec  00 00 00 00 00 00 00 00 - 58 f7 18 00 62 5d 4b 00  ........X...b]K.
+0018f5fc  98 08 00 00 3a 5f 4b 00 - 05 00 00 00 1c 00 00 00  ....:_K.........
+0018f60c  17 00 00 00 00 00 00 00 - 98 08 00 00 f4 01 00 00  ................
+0018f61c  00 00 00 00 05 00 00 00 - ac a1 09 06 ac a1 09 06  ................
+0018f62c  84 f7 18 00 51 5f 4b 00 - 43 dc 4b 00 ac a1 09 06  ....Q_K.C.K.....
+0018f63c  84 f7 18 00 ac a1 09 06 - 06 34 9f 77 31 34 9f 77  .........4.w14.w
+0018f64c  36 00 00 00 00 00 00 00 - 00 00 00 00 04 00 00 00  6...............
+0018f65c  3c f7 18 00 44 f7 18 00 - 00 00 00 00 63 79 3b 76  <...D.......cy;v
+0018f66c  dc 0a 26 00 15 02 00 00 - 00 00 00 00 dc 0a 26 00  ..&...........&.
+0018f67c  a0 f6 18 00 32 cb 3e 76 - 20 3b c2 00 00 00 00 00  ....2.>v ;......
+0018f68c  00 00 00 00 00 00 00 00 - 00 00 00 00 94 5f a6 77  ............._.w
+0018f69c  94 5f a6 77 bc f6 18 00 - b6 cb 3e 76 dc 0a 26 00  ._.w......>v..&.
+0018f6ac  00 00 00 00 00 00 00 01 - dc 0a 26 00 04 00 00 00  ..........&.....
+
+disassembling:
+[...]
+0053b8dc        mov     edi, ecx
+0053b8de        mov     esi, edx
+0053b8e0        mov     ebx, eax
+0053b8e2 1749   mov     eax, ebx
+0053b8e4        mov     edx, [eax]
+0053b8e6      > call    dword ptr [edx+$90]
+0053b8ec        add     eax, [esi]
+0053b8ee        mov     edx, [ebx+$c4]
+0053b8f4        add     eax, [edx+$290]
+0053b8fa        mov     [esp], eax
+0053b8fd        fild    dword ptr [esp]
+[...]
+

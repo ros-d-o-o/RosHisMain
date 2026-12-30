@@ -1,0 +1,60 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{D53817FF-2A53-424B-B7F2-DB1C80A2EB76}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="htmleditcore_xe103.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="htmledit_xe103.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="htmleditfm_xe103.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="htmleditcore_xe103">
+        <MSBuild Projects="htmleditcore_xe103.dproj"/>
+    </Target>
+    <Target Name="htmleditcore_xe103:Clean">
+        <MSBuild Projects="htmleditcore_xe103.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="htmleditcore_xe103:Make">
+        <MSBuild Projects="htmleditcore_xe103.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="htmledit_xe103">
+        <MSBuild Projects="htmledit_xe103.dproj"/>
+    </Target>
+    <Target Name="htmledit_xe103:Clean">
+        <MSBuild Projects="htmledit_xe103.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="htmledit_xe103:Make">
+        <MSBuild Projects="htmledit_xe103.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="htmleditfm_xe103">
+        <MSBuild Projects="htmleditfm_xe103.dproj"/>
+    </Target>
+    <Target Name="htmleditfm_xe103:Clean">
+        <MSBuild Projects="htmleditfm_xe103.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="htmleditfm_xe103:Make">
+        <MSBuild Projects="htmleditfm_xe103.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="htmleditcore_xe103;htmledit_xe103;htmleditfm_xe103"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="htmleditcore_xe103:Clean;htmledit_xe103:Clean;htmleditfm_xe103:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="htmleditcore_xe103:Make;htmledit_xe103:Make;htmleditfm_xe103:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>

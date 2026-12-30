@@ -1,0 +1,50 @@
+package hclcore_xe103;
+
+{$R *.res}
+{$IFDEF IMPLICITBUILDING This IFDEF should not be used by users}
+{$ALIGN 8}
+{$ASSERTIONS ON}
+{$BOOLEVAL OFF}
+{$DEBUGINFO OFF}
+{$EXTENDEDSYNTAX ON}
+{$IMPORTEDDATA ON}
+{$IOCHECKS ON}
+{$LOCALSYMBOLS ON}
+{$LONGSTRINGS ON}
+{$OPENSTRINGS ON}
+{$OPTIMIZATION OFF}
+{$OVERFLOWCHECKS OFF}
+{$RANGECHECKS OFF}
+{$REFERENCEINFO ON}
+{$SAFEDIVIDE OFF}
+{$STACKFRAMES ON}
+{$TYPEDADDRESS OFF}
+{$VARSTRINGCHECKS ON}
+{$WRITEABLECONST OFF}
+{$MINENUMSIZE 1}
+{$IMAGEBASE $400000}
+{$DEFINE DEBUG}
+{$ENDIF IMPLICITBUILDING}
+{$DESCRIPTION 'HTML Component Library Core'}
+{$IMPLICITBUILD ON}
+
+requires
+  rtl,
+  soaprtl;
+
+contains
+  htmlani in '..\..\source\htmlani.pas',
+  htmlcss in '..\..\source\htmlcss.pas',
+  htmlpars in '..\..\source\htmlpars.pas',
+  htutils in '..\..\source\htutils.pas',
+  htxml in '..\..\source\htxml.pas',
+  htcanvas in '..\..\source\htcanvas.pas',
+  htinet in '..\..\Source\htinet.pas',
+  htscriptparse in '..\..\source\htscriptparse.pas',
+  hthints in '..\..\Source\hthints.pas',
+  htdictionary in '..\..\Source\htdictionary.pas',
+  htresource in '..\..\Source\htresource.pas',
+  htplatform in '..\..\Source\htplatform.pas',
+  httemplates in '..\..\Source\httemplates.pas';
+
+end.

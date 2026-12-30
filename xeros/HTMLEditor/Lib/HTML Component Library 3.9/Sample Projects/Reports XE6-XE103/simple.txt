@@ -1,0 +1,24 @@
+<html>
+<!-- Simple report. Only SQL and fields -->
+
+<h2>Customer list</h2>
+
+<DATAPACKET>
+ <METADATA>
+  <FIELDS>
+   <FIELD name="CUSTNO"/>
+   <FIELD name="ADDR1" />
+   <FIELD name="COMPANY" />
+   <FIELD name="CITY" />
+   <FIELD name="STATE" />
+   <FIELD name="PHONE" />
+   <FIELD name="CONTACT" />
+  </FIELDS>
+  <SQL>
+   select * from customer
+  </SQL>
+ </METADATA>
+ <ROWDATA/>
+</DATAPACKET>
+
+</html>
